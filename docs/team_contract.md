@@ -1,1 +1,0 @@
-Add your group’s team contract here, or replace this file with your document in another accepted format.
