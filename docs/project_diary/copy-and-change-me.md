@@ -1,6 +1,6 @@
 # Meeting information
 
-**Date and time:** 8 December 2026, 09:15  
+**Date and time:** 25. November 2026, 10:45  
 **Attending:** Birkir, Gústi, Iðunn, Karolina, Milla (all on-site)
 
 # Project status
