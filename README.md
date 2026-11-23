@@ -9,7 +9,7 @@ TODO: Give your project a name and briefly describe its purpose and intended use
 ### Group members
 
 Ágúst Már Þórðarson - GustiKall
-Birkir Emil Ásdísarson - BirkirEmil
+Birkir Emil Ásdísarson - BirkirEmil cool
 Iðunn Hrafnkelsdóttir - IdunnHrafnkels
 Karolina Staselyte - KarolinaStaselyte-creator
 Ragnheiður M. Bergsveinsdóttir - millabergsveinsdottir-design
