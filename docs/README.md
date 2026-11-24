@@ -54,6 +54,7 @@ As we use GitHub, I will learn more about it and how it works.
 I will also watch videos about GitHub and ask my teammates about it. 
 
 Ragnheiður
+
 What do I want to learn?
 - Learn how to use GitHub, to contribute code to a team project. 
 - I want to learn how to test a feature and report a bug clearly. 
@@ -64,6 +65,7 @@ I will use the reviewer’s feedback to improve my change.
 - Debug the groups code 
 
 Iðunn
+
 What do I want to learn?
 - How to use GitHub.  
 - How to apply a three-tier architecture design pattern. 
@@ -77,6 +79,7 @@ How will I show progress?
 - Work every day according to the schedule in an organized manner.
 
 Birkir
+
 What do I want to learn?
 
 - Learn how to properly use Git and Github for a real project. 
@@ -87,6 +90,7 @@ How will I show progress?
 - By committing to the repo, showing up every day, being active in the discord and writing what I do in the diary 
 
 Ágúst
+
 What do I want to learn?
 
 - Learn UML
