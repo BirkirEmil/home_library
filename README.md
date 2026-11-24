@@ -1,10 +1,13 @@
 # T-113-VLN1 — Practical Project 1 (2026)
 
-Starter repository for the T-113-VLN1 Practical Project 1 course at Reykjavik University in 2026.
+Repository for the T-113-VLN1 Practical Project 1 course at Reykjavik University in 2026.
 
 ### Project name and description
 
-TODO: Give your project a name and briefly describe its purpose and intended users.
+####        !!!Robo-brarian-3000!!!
+**!A software designed for librarians!**
+Has abilitites such as book, physical copy and branch management and hopefully maybe more?! 
+
 
 ### Group members
 
