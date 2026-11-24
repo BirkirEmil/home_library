@@ -6,7 +6,7 @@ Starter repository for the T-113-VLN1 Practical Project 1 course at Reykjavik Un
 
 TODO: Give your project a name and briefly describe its purpose and intended users.
 
-### Group members
+# Group members
 Group members of group two and their GitHub usernames
 
 - Ágúst Már Þórðarson - GustiKall
@@ -15,24 +15,24 @@ Group members of group two and their GitHub usernames
 - Karolina Staselyte - KarolinaStaselyte-creator
 - Ragnheiður M. Bergsveinsdóttir - millabergsveinsdottir-design
 
-### Sharded Agreements
+# Sharded Agreements
 
-# Communication 
+### Communication 
 - We use Discord for project updates, if we have any questions or if we are making any decisions. If we get stuck on a project or if we are late to the team meeting we will let the team know early. 
 
-# Shared work hours and meetings 
+### Shared work hours and meetings 
 - We work together in person from 10:00 to 14:00 every weekday for three weeks. Our daily meeting starts at 10:45 and lasts 10–15 minutes. We review our progress, agree on next steps, and update the project log during the meeting. 
 
-# Attendance 
+### Attendance 
 - We show up on time for meetings and scheduled work sessions. If we’re running late or can’t make it, we’ll let the team know on Discord as soon as possible. We’ll also update the team on any tasks that might be affected and agree on who can take over if needed. Occasionally, we might work from home outside of the aforementioned working hours
 
-# Task Assignment and Progress 
+### Task Assignment and Progress 
 - We use GitHub Issues to track tasks and agree on who is responsible for each task and when it is due. If we fall behind, we adjust the plan or share the work differently. During meetings we divide the work by day and make sure yesterday’s goals are met. 
 
-# Disagreements
+### Disagreements
 - If we disagree, we listen to each other and discuss what best meets the project requirements. If we still can’t agree, we ask the instructor for help. 
 
-### Learning goals
+# Learning goals
 
 Karolina
 
