@@ -34,7 +34,7 @@ Group members of group two and their GitHub usernames
 
 # Learning goals
 
-Karolina
+### Karolina
 
 What do I want to learn?  
 - I want to strengthen my communication skills as well as learn more about how to properly use GitHub.
@@ -44,7 +44,7 @@ How will I show progress?
 As we use GitHub, I will learn more about it and how it works. 
 I will also watch videos about GitHub and ask my teammates about it. 
 
-Ragnheiður
+### Ragnheiður
 
 What do I want to learn?
 - Learn how to use GitHub, to contribute code to a team project. 
@@ -55,7 +55,7 @@ How will I show progress?
 I will use the reviewer’s feedback to improve my change. 
 - Debug the groups code 
 
-Iðunn
+### Iðunn
 
 What do I want to learn?
 - How to use GitHub.  
@@ -69,7 +69,7 @@ How will I show progress?
 - Record progress in project diary. 
 - Work every day according to the schedule in an organized manner.
 
-Birkir
+### Birkir
 
 What do I want to learn?
 
@@ -80,7 +80,7 @@ What do I want to learn?
 How will I show progress?
 - By committing to the repo, showing up every day, being active in the discord and writing what I do in the diary 
 
-Ágúst
+### Ágúst
 
 What do I want to learn?
 
