@@ -1,5 +1,5 @@
-# Group 2
-**Members**: Ágúst Már Þórðarson, Birkir Emil Ásdísarson, Iðunn Hrafnkelsdóttir, Karolina Staselyte, Ragnheiður M Bergsveinsdóttir.
+# Group Members
+Ágúst Már Þórðarson, Birkir Emil Ásdísarson, Iðunn Hrafnkelsdóttir, Karolina Staselyte, Ragnheiður M Bergsveinsdóttir.
 
 
 # Team Schedule
