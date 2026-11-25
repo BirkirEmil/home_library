@@ -32,3 +32,7 @@ TODO: Explain the main folders and how the code is organised.
 
 TODO: Link to your group's design report.
 
+### Team contract
+
+TODO: Link to your group's team report.
+
