@@ -13,7 +13,7 @@ Say what we did since the previous meeting and how that went, and what we will d
 
 ## Birkir
 
-- How were gonna devide the workload
+- How were gonna divide the workload
 
 ## Gústi
  
@@ -33,4 +33,4 @@ Say what we did since the previous meeting and how that went, and what we will d
 
 # State of the group
 
-How we are feeling about the worload and how its devided.
+How we are feeling about the workload and how its divided.
