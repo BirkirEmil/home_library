@@ -1,6 +1,5 @@
 class Reservation:
-    """
-    Represents a particular member's reservation of a particular book. 
+    """Represents a particular member's reservation of a particular book. 
     Once a copy of the book is available to them and they borrow it, 
     or the reservation expires, the reservation is cancelled.
     """
