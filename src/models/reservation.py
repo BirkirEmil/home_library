@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 + reservationDate : str
 + expirationDate : str 
 + reservationMember : memberID
@@ -6,6 +7,8 @@
 + reservationStatus : boolean
 + reservationQueue : list
 =======
+=======
+>>>>>>> 4680b2b09912c5691c3da5c6e2f3e9949b14c784
 class Reservation:
     """
     Represents a particular member's reservation of a particular book. 
@@ -45,4 +48,15 @@ class Reservation:
 # + expirationDate : str 
 # + reservationStatus : boolean
 # + reservationQueue : list
+<<<<<<< HEAD
 >>>>>>> 8566a13985637ea5360215bb901e6e0f6bc74f27
+=======
+=======
++ reservationDate : str
++ expirationDate : str 
++ reservationMember : memberID
++ reservedBook : bookID
++ reservationStatus : boolean
++ reservationQueue : list
+>>>>>>> e7f9b7b (Gera Class Modules)
+>>>>>>> 4680b2b09912c5691c3da5c6e2f3e9949b14c784
