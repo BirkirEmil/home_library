@@ -1,9 +1,12 @@
+bookList = [["Ronja", 123, "Karólína Jónsdóttir", "hryllingur", 2000], ["Ronja", 123, "Karólína Jónsdóttir", "hryllingur", 2000]]
+
 class BookUI:
-    def __init__(self, title, ISBN, author, category):
-        title : str = self.title
-        ISBN : str = self.ISBN
-        author : str = self.author
-        category : str = self.category
+    def __init__(self, title: str, ISBN: str, author: str, category: str, year: int):
+        title = self.title
+        ISBN = self.ISBN
+        author = self.author
+        category = self.category
+        year = self.year
 
     print("[1]Register new book \n"
     "[2]List of all books \n"
@@ -26,7 +29,9 @@ class BookUI:
 
         return enterBook,enterISBN, enterAuthor, enterCategory, enterYear
 
-    def listBooks():
+    def listBooks(bookList: list):
+        for i in bookList:
+            print(i)
         return
     def infoBook():
         return
@@ -45,5 +50,10 @@ class BookUI:
     def editCategory():
         return
 
-print(BookUI.regBook())
+    if selection == 1:
+        regBook()
+    elif selection == 2:
+        listBooks(bookList)
+
+print(BookUI)
     
