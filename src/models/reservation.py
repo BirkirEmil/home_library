@@ -1,0 +1,30 @@
+class Reservation:
+    """
+    Represents a particular member's reservation of a particular book. 
+    Once a copy of the book is available to them and they borrow it, 
+    or the reservation expires, the reservation is cancelled.
+    """
+    def __init__(
+            self, 
+            reservationMember: str, 
+            reservedBook: str, 
+            reservationDate: str = None, 
+            expirationDate: str = None,
+            reservationStatus: bool = False,
+            reservationQueue: int = None #indexið í listanum +1 ??
+    ) -> None:
+        self.reservationMember = reservationMember
+        self.reservedBook = reservedBook
+        self.reservationDate = reservationDate
+        self.expirationDate = expirationDate
+        self.reservationStatus = reservationStatus
+        self.reservationQueue = reservationQueue
+
+
+
+# + reservationMember : memberID
+# + reservedBook : bookID
+# + reservationDate : str
+# + expirationDate : str 
+# + reservationStatus : boolean
+# + reservationQueue : list
