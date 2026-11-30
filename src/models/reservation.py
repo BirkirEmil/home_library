@@ -19,6 +19,15 @@ class Reservation:
         self.expirationDate = expirationDate
         self.reservationStatus = reservationStatus
         self.reservationQueue = reservationQueue
+    
+    def regReserve(self, reservationMember, reservedBook):
+        raise
+    def listBookReserve(self, reservedBook):
+        raise
+    def listMemberReserve(self, reservationMember):
+        raise
+    def cancelReserve(self, reservationMember, reservedBook):
+        raise
 
 
 
