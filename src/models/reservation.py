@@ -10,7 +10,7 @@ class Reservation:
             reservationDate: str = None, 
             expirationDate: str = None,
             reservationStatus: bool = False,
-            reservationQueue: int | None #indexið í listanum +1? óviss með þetta
+            reservationQueue: int | None = None #indexið í listanum +1? óviss með þetta
     ):
         self.reservationMember = reservationMember
         self.reservedBook = reservedBook
