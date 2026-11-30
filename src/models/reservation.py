@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 class Reservation:
     """
     Represents a particular member's reservation of a particular book. 
@@ -37,3 +38,11 @@ class Reservation:
 # + expirationDate : str 
 # + reservationStatus : boolean
 # + reservationQueue : list
+=======
++ reservationDate : str
++ expirationDate : str 
++ reservationMember : memberID
++ reservedBook : bookID
++ reservationStatus : boolean
++ reservationQueue : list
+>>>>>>> e7f9b7b (Gera Class Modules)

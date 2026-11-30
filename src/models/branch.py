@@ -21,3 +21,4 @@ class Branch():
         self.infoBranch = infoBranch
         self.editBranch = editBranch
         self.listCopiesInBranch = listCopiesInBranch
+

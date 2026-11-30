@@ -1,3 +1,3 @@
-copyID : bookID (barcode?)
-copyName : bookName
-copyLoc :  branchName
+copyID = bookID
+copyName = bookName
+copyLoc =  branchName
