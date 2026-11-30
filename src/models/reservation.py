@@ -12,19 +12,10 @@ class Reservation:
             expirationDate: str = None,
             reservationStatus: bool = False,
             reservationQueue: int | None #indexið í listanum +1? óviss með þetta
-    ) -> None:
+    ):
         self.reservationMember = reservationMember
         self.reservedBook = reservedBook
         self.reservationDate = reservationDate
         self.expirationDate = expirationDate
         self.reservationStatus = reservationStatus
         self.reservationQueue = reservationQueue
-    
-    def regReserve(self, reservationMember, reservedBook):
-        raise
-    def listBookReserve(self, reservedBook):
-        raise
-    def listMemberReserve(self, reservationMember):
-        raise
-    def cancelReserve(self, reservationMember, reservedBook):
-        raise
