@@ -1,7 +1,12 @@
 class ReservationUI:
+    print("[1] Register New Reservation n\
+    [2] View Reservations For a Book n\
+    [3] View Reservations For a Member n\
+    [4] Cancel Reservation")
+    action = input("Please choose an action [1-4]: ").strip()
     def __init__(self):
         raise
-    print
+    
     def regReserve(self):
         memberID = input("Please enter Member ID: ").strip()
     def listBookReserve(self):
