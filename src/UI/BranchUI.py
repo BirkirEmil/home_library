@@ -19,24 +19,24 @@ class BranchUI:
             choice = input("Please choose an action [1-5]:\t")
             print()
 
-            if choice == 1:
+            if choice == "1":
                 # List all branches
                 break
 
-            elif choice == 2:
+            elif choice == "2":
                 # View info on any branch
                 break
 
-            elif choice == 3:
+            elif choice == "3":
 
                 # List all copies in branch
                 break
 
-            elif choice == 4:
+            elif choice == "4":
                 # Add a new branch
                 break
 
-            elif choice == 5:
+            elif choice == "5":
                 # Update info on an existing branch
                 break
 
