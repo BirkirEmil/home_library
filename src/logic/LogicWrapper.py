@@ -2,7 +2,7 @@ from src.models.author import Author
 from src.models.book import Book
 from src.models.branch import Branch
 from src.models.category import Category
-from src.models.exception import Exception
+#from src.models.exception import Exception
 from src.models.fine import Fine
 from src.models.loan import Loan
 from src.models.member import Member
@@ -55,9 +55,6 @@ class logicWrapper:
     def listBookCopies(copy)-> list[PhysicalCopy]:
         '''Calls upon copy and returns a list of copy of a book'''
         return [copy]
-
-    def listCopiesInBranch(copy)-> list[PhysicalCopy]:
-        '''Calls upon copy and returns a list of physicalCopies in a given branch'''
 
 #Loans
     def regLoan(loan)-> Loan:
@@ -138,6 +135,10 @@ class logicWrapper:
     def editBranch(branch)-> Branch:
         '''Calls branch and returns a modified branch'''
         return branch
+    
+    def listCopiesInBranch(branch)-> list[Branch]:
+        '''Calls upon copy and returns a list of physicalCopies in a given branch'''
+        return [branch]
 
 #Categories & Authors
     def regCategory(category)-> Category:
