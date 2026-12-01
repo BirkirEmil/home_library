@@ -18,3 +18,11 @@ class Reservation:
         self.expirationDate = expirationDate
         self.reservationStatus = reservationStatus
         self.reservationQueue = reservationQueue
+
+
+# + reservationMember : memberID
+# + reservedBook : bookID
+# + reservationDate : str
+# + expirationDate : str 
+# + reservationStatus : boolean
+# + reservationQueue : list
