@@ -21,7 +21,6 @@ class Reservation:
         self.reservationQueue = reservationQueue
 
 
-
 # + reservationMember : memberID
 # + reservedBook : bookID
 # + reservationDate : str
