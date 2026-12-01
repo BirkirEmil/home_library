@@ -43,7 +43,7 @@ class BranchUI:
             else:
                 print("Invalid input, Please try again")
 
-    def regBranch(self, confirmation: bool):
+    def registerBranch(self, confirmation: bool):
         """Create a new branch.
         Gets information about the new branch and sends it to the wrapper."""
         
