@@ -1,4 +1,4 @@
-from models import member
+from src.models.member import Member
 
 class MemberUI:
     def __init__(self)-> None:
