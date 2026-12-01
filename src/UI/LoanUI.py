@@ -1,14 +1,20 @@
 class LoanUI:
     
-    def registerLoan(self):
-        bookTitle = input("Enter book Title: ").strip()
-        if not bookTitle:
-            print("Please enter a book title.")
+    def regLoan(self):
+        memberID = input("Enter member ID: ").strip()
+        if not memberID:
+            print("Please enter a member ID")
             return
         
+        copyID = input("Enter copy ID: ").strip()
+        if not copyID:
+            print("Please enter a copy ID.")
+            return
+
 
     def listLoans(self):
         pass
+
 
     def listLoanMember(self):
         pass
