@@ -9,7 +9,7 @@ from src.models.member import Member
 from src.models.physicalCopy import PhysicalCopy
 from src.models.reservation import Reservation
 
-class logicWrapper:
+class LogicWrapper:
     def __init__(self):
         pass
 
