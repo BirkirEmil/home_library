@@ -1,11 +1,32 @@
+"""Errors that the logic layer raises when a rule is broken.
+
+These exceptions are a part of the logic layer,
+they are raised when when the UI catches them
+and shows a message to the user.
+"""
+
+class LibraryError(Exception):
+    """Base class for unique errors that the logic layer raises"""
 
 
+class ValidationError(LibraryError):
+    """A input value breaks one of the set rules"""
 
 
+class AlreadyExistsError(LibraryError):
+    """Something being registered is already in the system"""
 
 
+class NotFoundError(LibraryError):
+    """Something asked for was not found
+    e.g. a member does not exists
+    """
 
 
+class CopyStillExistsError(LibraryError):
+    """A book or a branch can't be deleted while a copy exists."""
 
 
-# Teacher said that we should have a model for Exceptins we make ourselves here.
+class MemberAlreadyInQueue(LibraryError):
+    """The member is already registered in queue to a certain book"""
+
