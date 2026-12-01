@@ -9,5 +9,3 @@ class PhysicalCopyLogic:
         raise
     def listCopiesInBranch(self):
         raise
-    def editCopy():
-        raise
