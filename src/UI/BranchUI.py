@@ -46,16 +46,20 @@ class BranchUI:
     def regBranch(self, confirmation: bool):
         """Create a new branch.
         Gets information about the new branch and sends it to the wrapper."""
-        newBranchName: str = print("Add a new branch: n\ Name of branch: ").strip()
-        newBranchAddress: str = input("Address of branch: ").strip()
-        newBranchZip: str = input("Branch zip code: ").strip()
+        
+        newBranchInfo: list[str] = []
+        
+        print("Add a new branch: ")
+        
+        newBranchInfo.append: str = input("Add a new branch: n\ Name of branch: ").strip()
+        newBranchInfo.append: str = input("Address of branch: ").strip()
+        newBranchInfo.append: str = input("Branch zip code: ").strip()
 
-        self.logicWrapper.registerBranch #TA approved
+        self.logicWrapper.registerBranch(newBranchInfo) # sends info to the logic wrapper
 
-        return branchName, branchAddress, branchZip
-        if confirmation is True:
-            print("Branch successfully added!")
-            print()  # print all the branch info
+        # missing
+        print("Branch successfully added!")
+        print()  # print all the branch info
 
     def listBranches(self, branches: dict[branches]):
         """Lists all branches is the system.
