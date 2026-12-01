@@ -11,6 +11,9 @@ from src.models.reservation import Reservation
 
 from src.logic.BranchLogic import BranchLogic
 
+
+from src.data.DataWrapper import DataWrapper
+
 class LogicWrapper:
     """The single entry point to the logic layer.
     
@@ -19,7 +22,13 @@ class LogicWrapper:
     so the UI does not need to know how it is done.
     """
     def __init__(self) -> None:
-        self.BranchLogic = BranchLogic
+        self.BranchLogic = BranchLogic()
+        
+        
+        
+        
+        
+        self.Datawrapper = DataWrapper()
 
 #Members
     def registerMember(member:Member)-> Member:
@@ -131,7 +140,7 @@ class LogicWrapper:
     def registerBranch(self, newBranchInfo)-> Branch:
         '''Calls branch and returns a newly registered branch'''
         
-        self.BranchLogic.registerBranch(newBranchInfo)
+        return self.BranchLogic.registerBranch(self.Datawrapper, newBranchInfo)
        
 
         

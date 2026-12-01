@@ -19,7 +19,7 @@ class DataWrapper:
     so the logic does not need to do it or know how it is done.
     """
     def __init__(self) -> None:
-        self.
+        self.BranchData = BranchData()
 
 #Members
     def registerMember(self)-> Member:
@@ -140,12 +140,12 @@ class DataWrapper:
         return self
 
 #Branches
-    def registerBranch(self)-> Branch:
+    def registerBranch(self, newBranchInfo)-> Branch:
         '''Calls upon branch and registers a new branch'''
         
-        self.br
+        return self.BranchData.saveBranch(newBranchInfo)
         
-        return self
+        
 
     def listBranches(self)-> list[Branch]:
         '''Calls upon branch and lists all branches'''

@@ -3,6 +3,7 @@ from src.logic.LogicWrapper import LogicWrapper #TA approved - Importað hér ba
 
 class BranchUI:
     def __init__(self, logicWrapper: LogicWrapper): #TA approved
+        
         self.logicWrapper = logicWrapper #TA approved
 
     def menuBranch(self):
@@ -33,7 +34,7 @@ class BranchUI:
                 break
 
             elif choice == "4":
-                # Add a new branch
+                self.registerBranch()
                 break
 
             elif choice == "5":
@@ -43,7 +44,8 @@ class BranchUI:
             else:
                 print("Invalid input, Please try again")
 
-    def registerBranch(self, confirmation: bool):
+    def registerBranch(self):
+        print("registerBranch was called")
         """Create a new branch.
         Gets information about the new branch and sends it to the wrapper."""
         
@@ -51,17 +53,21 @@ class BranchUI:
         
         print("Add a new branch: ")
         
-        newBranchInfo.append: str = input("Add a new branch: n\ Name of branch: ").strip()
-        newBranchInfo.append: str = input("Address of branch: ").strip()
-        newBranchInfo.append: str = input("Branch zip code: ").strip()
+        newName: str = input("Name of branch: ").strip()
+        newAddress: str = input("Address of branch: ").strip()
+        newZip: str = input("Branch zip code: ").strip()
 
-        self.logicWrapper.registerBranch(newBranchInfo) # sends info to the logic wrapper
+        newBranchInfo.append(newName)
+        newBranchInfo.append(newAddress)
+        newBranchInfo.append(newZip)
+
+        savedBranchInfo = self.logicWrapper.registerBranch(newBranchInfo) # sends info to the logic wrapper
 
         # missing
         print("Branch successfully added!")
-        print()  # print all the branch info
+        print(savedBranchInfo)  # print all the branch info
 
-    def listBranches(self, branches: dict[branches]):
+    def listBranches(self, branches: dict[str, Branch]):
         """Lists all branches is the system.
         Shows their ID, name and address"""
         print("List all branches:")
@@ -73,7 +79,7 @@ class BranchUI:
             print(f"|{branchID}|{branchName}|{branchAddress}|")
         # now i need to call info branch? maybe better to make this into one thing
 
-    def infoBranch(self, branches: dict[branches]):
+    def infoBranch(self, branches: dict[str, Branch]):
         """Get information about a specific branch"""
         print(listBranches)
         branchID = input("Please enter branch ID for more info: ")

@@ -1,9 +1,9 @@
-from src.UI.BookUI import BookUI
+# from src.UI.BookUI import BookUI
 from src.UI.BranchUI import BranchUI
-from src.UI.FinesUI import FinesUI
-from src.UI.LoanUI import LoanUI
-from src.UI.MemberUI import MemberUI
-from src.UI.ReservationUI import ReservationUI
+# from src.UI.FinesUI import FinesUI
+# from src.UI.LoanUI import LoanUI
+# from src.UI.MemberUI import MemberUI
+# from src.UI.ReservationUI import ReservationUI
 from src.logic.LogicWrapper import LogicWrapper
 
 class MainMenuUI:
@@ -18,7 +18,7 @@ class MainMenuUI:
                 "[2] Books \n"
                 "[3] Loans \n"
                 "[4] Reservations\n"
-                "[5] Branches\n "
+                "[5] Branches\n"
                 "[6] Fines\n"
             )
 
@@ -42,7 +42,7 @@ class MainMenuUI:
                 break
 
             elif choice == "5":
-                BranchUI(self.logicWrapper)
+                BranchUI(self.logicWrapper).menuBranch()
                 break
 
             elif choice == "6":
@@ -52,13 +52,5 @@ class MainMenuUI:
             else:
                 print("Invalid input, Please try again")
 
-
-
-            
-
-
-
-
-
-
-
+menu = MainMenuUI()
+menu.menuMainMenu()

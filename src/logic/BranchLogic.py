@@ -5,15 +5,17 @@ from src.data.DataWrapper import DataWrapper
 
 class BranchLogic:
     def __init__(self):
-        self.DataWrapper = DataWrapper
+        pass
 
 
-    def registerBranch(self, newBranchInfo):
+    def registerBranch(self, dataWrapper, newBranchInfo):
         
         # check if zip code is okay and make an ID
+        DUMMY: int = 221
 
+        newBranchInfo.append(DUMMY)
         
-        self.DataWrapper.registerBranch(newBranchInfo)
+        return dataWrapper.registerBranch(newBranchInfo)
 
 
 
