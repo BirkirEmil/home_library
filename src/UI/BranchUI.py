@@ -2,7 +2,7 @@ from src.models.branch import Branch
 
 class BranchUI:
     def __init__(self, logicWrapper):
-        self.logicWrapper = logicWrapper()
+        self.logicWrapper = logicWrapper
 
     def menuBranch(self):
         while True:
