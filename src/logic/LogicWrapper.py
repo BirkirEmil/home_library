@@ -10,11 +10,17 @@ from src.models.physicalCopy import PhysicalCopy
 from src.models.reservation import Reservation
 
 class LogicWrapper:
-    def __init__(self):
+    """The single entry point to the logic layer.
+    
+    Gives the UI layer access to the systems logic. 
+    Each method hands the work to a specific logic class that handles the operations,
+    so the UI does not need to know how it is done.
+    """
+    def __init__(self) -> None:
         pass
 
 #Members
-    def regMember(member:Member)-> Member:
+    def registerMember(member:Member)-> Member:
         '''Calls upon member data and returns newly made member data'''
         member.memberID=1
         return member
@@ -32,7 +38,7 @@ class LogicWrapper:
         return member
     
 #Books
-    def regBook(book)-> Book:
+    def registerBook(book)-> Book:
         '''Calls upon book and returns newly made book data'''
         return book
 
@@ -48,7 +54,7 @@ class LogicWrapper:
         '''Calls upon book and returns newly modified book data'''
         return book
 
-    def regCopy(copy)-> PhysicalCopy:
+    def registerCopy(copy)-> PhysicalCopy:
         '''Calls upon physicalCopy and returns a newly registered physical copy'''
         return copy
 
@@ -57,7 +63,7 @@ class LogicWrapper:
         return [copy]
 
 #Loans
-    def regLoan(loan)-> Loan:
+    def registerLoan(loan)-> Loan:
         '''Calls upon loan and registers a new loan'''
         return loan
 
@@ -81,12 +87,12 @@ class LogicWrapper:
         '''Calls upon loan and returns copy's loan history'''
         return loan
 
-    def regReturnCopy(loan)-> Loan:
+    def registerReturnCopy(loan)-> Loan:
         '''Calls upon loan and registers new return for copy'''
         return loan
 
 #Reservations
-    def regReserve(reservation)-> Reservation:
+    def registerReserve(reservation)-> Reservation:
         '''Calls reservation and registers new reservation for book'''
         return reservation
 
@@ -120,7 +126,7 @@ class LogicWrapper:
         return fine
 
 #Branches
-    def regBranch(branch)-> Branch:
+    def registerBranch(branch)-> Branch:
         '''Calls branch and returns a newly registered branch'''
         return branch
 
@@ -141,7 +147,7 @@ class LogicWrapper:
         return [branch]
 
 #Categories & Authors
-    def regCategory(category)-> Category:
+    def registerCategory(category)-> Category:
         '''Calls category and returns a newly registered category'''
         return category
 
@@ -149,7 +155,7 @@ class LogicWrapper:
         '''Calls category and returns a modified category'''
         return category
 
-    def regAuthor(author)-> Author:
+    def registerAuthor(author)-> Author:
         '''Calls author and returns a newly registered author'''
         return author
 
