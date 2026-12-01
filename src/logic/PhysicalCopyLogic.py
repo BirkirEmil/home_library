@@ -5,8 +5,6 @@ class PhysicalCopyLogic:
         raise
     def regCopy(self):
         raise
-    def infoCopy(self):
-        raise
     def listBookCopies(self):
         raise
     def listCopiesInBranch(self):
