@@ -9,7 +9,6 @@ from src.logic.LogicWrapper import LogicWrapper
 class MainMenuUI:
     def __init__(self):
         self.logicWrapper = LogicWrapper()
-        pass
         
     def menuMainMenu(self):
         while True:
