@@ -1,3 +1,5 @@
+from src.models.branch import Branch
+
 class BranchUI:
     def __init__(self):
         

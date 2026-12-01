@@ -1,3 +1,5 @@
+from src.models.reservation import Reservation
+
 class ReservationUI:
     print("[1] Register New Reservation n\
     [2] View Reservations For a Book n\
