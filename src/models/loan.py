@@ -9,7 +9,7 @@ class Loan:
         loanDate: str,
         loanDueDate: str,
         returnDate: int
-        ) -> None: # don't think it should return none because an initialized class is not empty
+        ) -> None:
         self.memberLoaned = memberLoaned #vantar memberID
         self.copyLoaned = copyLoaned #vantar copyID
         self.loanDate = loanDate
