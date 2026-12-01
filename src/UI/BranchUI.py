@@ -1,8 +1,9 @@
 from src.models.branch import Branch
+from src.logic.LogicWrapper import LogicWrapper #TA approved - Importað hér bara til að fá type hint
 
 class BranchUI:
-    def __init__(self, logicWrapper):
-        self.logicWrapper = logicWrapper
+    def __init__(self, logicWrapper: LogicWrapper): #TA approved
+        self.logicWrapper = logicWrapper #TA approved
 
     def menuBranch(self):
         while True:
@@ -49,8 +50,7 @@ class BranchUI:
         newBranchAddress: str = input("Address of branch: ").strip()
         newBranchZip: str = input("Branch zip code: ").strip()
 
-        self.logicWrapper.regBranch()
-
+        self.logicWrapper.registerBranch #TA approved
 
         return branchName, branchAddress, branchZip
         if confirmation is True:
