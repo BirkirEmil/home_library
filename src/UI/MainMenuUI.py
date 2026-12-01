@@ -7,8 +7,8 @@ from src.UI.ReservationUI import ReservaitonUI
 from src.logic.LogicWrapper import LogicWrapper
 
 class MainMenuUI:
-    def __init__(self, LogicWrapper):
-        self.logicwrapper 
+    def __init__(self):
+        self.logicwrapper = LogicWrapper()
         pass
         
     def menuMainMenu(self):

@@ -1,9 +1,9 @@
 from src.models.branch import Branch
-
+from src.logic.LogicWrapper import LogicWrapper
 
 class BranchUI:
     def __init__(self):
-        pass
+        self.logicWrapper = LogicWrapper()
 
     def menuBranch(self):
         while True:
@@ -46,10 +46,12 @@ class BranchUI:
     def regBranch(self, confirmation: bool):
         """Create a new branch.
         Gets information about the new branch and sends it to the wrapper."""
-        newBranchName: str = print("Add a new branch: n\
-            Name of branch: ").strip()
+        newBranchName: str = print("Add a new branch: n\ Name of branch: ").strip()
         newBranchAddress: str = input("Address of branch: ").strip()
         newBranchZip: str = input("Branch zip code: ").strip()
+
+        self.logicWrapper.regBranch()
+
 
         return branchName, branchAddress, branchZip
         if confirmation is True:
