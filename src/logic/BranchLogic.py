@@ -1,10 +1,22 @@
 from src.models.branch import Branch
 
+from src.data.DataWrapper import DataWrapper
+
+
 class BranchLogic:
     def __init__(self):
-        raise
-    def regBranch(self):
-        raise
+        self.DataWrapper = DataWrapper
+
+
+    def registerBranch(self, newBranchInfo):
+        
+        # check if zip code is okay and make an ID
+
+        
+        self.DataWrapper.registerBranch(newBranchInfo)
+
+
+
     def listBranches(self):
         raise
     def infoBranch(self):

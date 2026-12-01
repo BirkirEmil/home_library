@@ -9,6 +9,8 @@ from src.models.member import Member
 from src.models.physicalCopy import PhysicalCopy
 from src.models.reservation import Reservation
 
+from src.logic.BranchLogic import BranchLogic
+
 class LogicWrapper:
     """The single entry point to the logic layer.
     
@@ -17,7 +19,7 @@ class LogicWrapper:
     so the UI does not need to know how it is done.
     """
     def __init__(self) -> None:
-        pass
+        self.BranchLogic = BranchLogic
 
 #Members
     def registerMember(member:Member)-> Member:
@@ -126,9 +128,14 @@ class LogicWrapper:
         return fine
 
 #Branches
-    def registerBranch(branch)-> Branch:
+    def registerBranch(self, , newBranchInfo)-> Branch:
         '''Calls branch and returns a newly registered branch'''
-        return branch
+        
+        self.BranchLogic.registerBranch(newBranchInfo)
+       
+
+        
+
 
     def listBranches(branch)-> list[Branch]:
         '''Calls branch and returns a list of branches'''

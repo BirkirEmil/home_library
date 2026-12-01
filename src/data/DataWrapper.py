@@ -9,6 +9,8 @@ from src.models.member import Member
 from src.models.physicalCopy import PhysicalCopy
 from src.models.reservation import Reservation
 
+from src.data.BranchData import BranchData
+
 class DataWrapper:
     """The single entry point to the data layer.
     
@@ -17,7 +19,7 @@ class DataWrapper:
     so the logic does not need to do it or know how it is done.
     """
     def __init__(self) -> None:
-        pass
+        self.
 
 #Members
     def registerMember(self)-> Member:
@@ -140,6 +142,9 @@ class DataWrapper:
 #Branches
     def registerBranch(self)-> Branch:
         '''Calls upon branch and registers a new branch'''
+        
+        self.br
+        
         return self
 
     def listBranches(self)-> list[Branch]:
