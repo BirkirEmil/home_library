@@ -5,7 +5,7 @@ class Category():
         categoryName: str,
         categoryID: str,
         subcategory: str
-    ):
+    ) -> None:
         self.categoryName = categoryName
         self.categoryID = categoryID
         self.subcategory = subcategory
