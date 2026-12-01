@@ -43,7 +43,7 @@ class MainMenuUI:
                 break
 
             elif choice == 5:
-                BranchUI()
+                BranchUI().menuBranch()
                 break
 
             elif choice == 6:
