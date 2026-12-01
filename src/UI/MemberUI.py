@@ -1,13 +1,14 @@
 from models import member
 
 class MemberUI:
-    def __init__(self, memberID: str, memberName: str, memberPhone: str, memberEmail: str)-> None:
-        self.memberID = memberID
-        self.memberName = memberName
-        self.memberPhone = memberPhone
-        self.memberEmail = memberEmail
-    print("Member:\n[1] Register new member\n[2] Find a member")
-    input("Please select an action [1-2]:\t")
+    def __init__(self)-> None:
+        #memberID: str, memberName: str, memberPhone: str, memberEmail: str
+        #self.memberID = memberID
+        #self.memberName = memberName
+        #self.memberPhone = memberPhone
+        #self.memberEmail = memberEmail
+        print("Member:\n[1] Register new member\n[2] Find a member")
+        input("Please select an action [1-2]:\t")
 
 
     def menuMember(self):
@@ -34,19 +35,19 @@ class MemberUI:
         print()
 
         print("Member Information:")
-        print(f"Member ID: {self.memberID}")
-        print(f"Name: {self.memberName}")
-        print(f"Phone Number: {self.memberPhone}")
-        print(f"Email Address: {self.memberEmail}")
+        print(f"Member ID: {}")
+        print(f"Name: {}")
+        print(f"Phone Number: {}")
+        print(f"Email Address: {}")
 
-    def editMember(memberName: str, memberPhone: str, memberEmail: str):
+    def editMember(self):
         edit = input("Type \"edit\" to modify member information:\t")
         print()
 
         print("Modifying member with the ID M-JJO-1:")
-        print(f"[1] Name: {memberName}")
-        print(f"[2] Phone Number: {memberPhone}")
-        print(f"[3] Email Address: {memberEmail}")
+        print(f"[1] Name: {}")
+        print(f"[2] Phone Number: {}")
+        print(f"[3] Email Address: {}")
         select = input("Please select what you would like to modify [1-3]:\t")
 
 
