@@ -1,24 +1,50 @@
 from src.models.branch import Branch
 
+
 class BranchUI:
     def __init__(self):
-        
-        # need literally all the init stuff, or do I?
+        pass
 
-        choice = input("Branches: \n"
-        "[1] List all branches \n"
-        "[2] View info on any branch \n"
-        "[3] List all copies in branch \n"
-        "[4] Add a new branch \n"
-        "[5] Update info on an existing branch \n"
-        "Please choose an action [1-5]: ").strip()
+    def menuBranch(self):
+        while True:
+            print(
+                "Branches: \n"
+                "[1] List all branches\n"
+                "[2] View info on any branch \n"
+                "[3] List all copies in branch \n"
+                "[4] Add a new branch\n"
+                "[5] Update info on an existing branch\n "
+            )
 
-        ## need to get choice back from logic where it has checked if the input is valid, then initiate 
+            choice = input("Please choose an action [1-5]:\t")
+            print()
 
-    
+            if choice == 1:
+                # List all branches
+                break
+
+            elif choice == 2:
+                # View info on any branch
+                break
+
+            elif choice == 3:
+
+                # List all copies in branch
+                break
+
+            elif choice == 4:
+                # Add a new branch
+                break
+
+            elif choice == 5:
+                # Update info on an existing branch
+                break
+
+            else:
+                print("Invalid input, Please try again")
 
     def regBranch(self, confirmation: bool):
-        """Create a new branch. 
+        """Create a new branch.
         Gets information about the new branch and sends it to the wrapper."""
         newBranchName: str = print("Add a new branch: n\
             Name of branch: ").strip()
@@ -28,8 +54,7 @@ class BranchUI:
         return branchName, branchAddress, branchZip
         if confirmation is True:
             print("Branch successfully added!")
-            print() # print all the branch info
-
+            print()  # print all the branch info
 
     def listBranches(self, branches: dict[branches]):
         """Lists all branches is the system.
@@ -54,7 +79,6 @@ class BranchUI:
         Address: {branchAddress}n\
         Zip code: {branchZip}")
 
-
     def editBranch(self):
         """Modify branch info"""
         print("Update info on an existing branch:")
@@ -70,10 +94,9 @@ class BranchUI:
 
             change = input(f"Please enter new {foo}: ")
 
-            # need to send data to wrapper so data can be changed 
+            # need to send data to wrapper so data can be changed
 
             print(f"{foo} successfully updated!")
-
 
     def listCopiesInBranch(self):
         """list of all physical copies at a particular branch"""
@@ -87,6 +110,3 @@ class BranchUI:
             copyAddress: str = self.api.getBranch(address)
 
             print(f"|{copyID}|{copyName}|{copyStatus}|")
-
-
-BranchUI()
