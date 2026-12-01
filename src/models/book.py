@@ -8,7 +8,7 @@ class Book:
         bookAuthor: authorID,
         bookCategory: categoryID,
         bookYear: int
-        ) -> None: # don't think it should return none because an initialized class is not empty
+        ) -> None:
         self.bookID = bookID
         self.bookName = bookName
         self.bookISBN = bookISBN

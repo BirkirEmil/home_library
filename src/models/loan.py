@@ -7,18 +7,14 @@ class Loan:
 
     def __init__(
         self,
-        memberID: str,
-        copyID: str,
-        borrowDate: date | None = None,
-        dueDate: date | None = None,
-        loanID: str | None = None,
-        returnDate: date | None = None,
-
-    ) -> None:
-
-        self.memberID = memberID
-        self.copyID = copyID
-        self.borrowDate = borrowDate
-        self.dueDate = dueDate
-        self.loanID = loanID
+        memberLoaned: str,
+        copyLoaned: str,
+        loanDate: str,
+        loanDueDate: str,
+        returnDate: int
+        ) -> None:
+        self.memberLoaned = memberLoaned #vantar memberID
+        self.copyLoaned = copyLoaned #vantar copyID
+        self.loanDate = loanDate
+        self.loanDueDate = loanDueDate
         self.returnDate = returnDate

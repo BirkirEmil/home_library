@@ -8,7 +8,7 @@ class Member:
         memberName: str,
         memberPhone: str,
         memberEmail: str
-        ) -> None: # don't think it should return none because an initialized class is not empty
+        ) -> None:
         self.memberID = memberID
         self.memberName = memberName
         self.memberPhone = memberPhone

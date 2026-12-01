@@ -6,7 +6,7 @@ class Branch():
         branchID: str,
         branchAddress: str,
         branchZip: str,
-    ):
+    ) -> None:
         self.branchName = branchName
         self.branchID = branchID
         self.branchAddress = branchAddress
