@@ -2,21 +2,30 @@ from src.models.member import Member
 
 class MemberUI:
     def __init__(self)-> None:
-        #memberID: str, memberName: str, memberPhone: str, memberEmail: str
-        #self.memberID = memberID
-        #self.memberName = memberName
-        #self.memberPhone = memberPhone
-        #self.memberEmail = memberEmail
-        print("Member:\n[1] Register new member\n[2] Find a member")
-        input("Please select an action [1-2]:\t")
-
+        pass
 
     def menuMember(self):
-        print("Member:")
-        print("[1] Register New Member")
-        print("[2] Find and View Member")
-        select = input("Please select an action [1-2]:\t")
-        print()
+        while True:
+            print("Member: n\
+            [1] Register New Member n\
+            [2] Find and View Member n\
+            ")
+
+            choice = input("Please choose an action [1-2]:\t").strip()
+            print()
+
+            if choice == 1:
+                #RegisterNewMember
+                break
+                
+            elif choice == 2:
+                #FindandViewMember
+                break
+                
+            else:
+                print("Invalid input, Please try again")        
+        
+
 
     def regMember(self):
         print("Register New Member:")

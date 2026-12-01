@@ -1,6 +1,48 @@
 from src.models.reservation import Reservation
 
 class ReservationUI:
+
+    def __init__(self):
+        pass
+    
+    def menuReservation(self):
+
+        while True:
+            print("Reservations: n\
+            [1] Register New Reservationn\
+            [2] Veiw Reservations for a Book n\
+            [3] Veiw Reservation for a Member n\
+            [4] Cancel Reservation n\
+            ")
+
+            choice = input("Please choose an action [1-4]:\t").strip()
+            print()
+
+
+            if choice == 1:
+                #RegisterNewReservation
+                break
+                
+            elif choice == 2:
+                #ViewReservationsForaBook
+                break
+                
+            elif choice == 3:
+                #ViewReservationsforaMember
+                break
+                
+            elif choice == 4:
+                #CancelReservation
+                break
+                
+            else:
+                print("Invalid input, Please try again")        
+        
+
+
+
+
+
     print("[1] Register New Reservation n\
     [2] View Reservations For a Book n\
     [3] View Reservations For a Member n\
