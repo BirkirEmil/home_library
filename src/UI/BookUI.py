@@ -1,7 +1,8 @@
 from src.models.book import Book
 
 class BookUI:
-    def __init__(self):
+    def __init__(self, logicWrapper):
+        self.logicWrapper = LogicWrapper
         pass
 
     def menuBook(self):

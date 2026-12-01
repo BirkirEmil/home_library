@@ -3,12 +3,12 @@ from src.UI.BranchUI import BranchUI
 from src.UI.FinesUI import FinesUI
 from src.UI.LoanUI import LoanUI
 from src.UI.MemberUI import MemberUI
-from src.UI.ReservationUI import ReservaitonUI
+from src.UI.ReservationUI import ReservationUI
 from src.logic.LogicWrapper import LogicWrapper
 
 class MainMenuUI:
     def __init__(self):
-        self.logicwrapper = LogicWrapper()
+        self.logicWrapper = LogicWrapper()
         pass
         
     def menuMainMenu(self):
@@ -43,7 +43,7 @@ class MainMenuUI:
                 break
 
             elif choice == "5":
-                BranchUI()
+                BranchUI(self.logicWrapper)
                 break
 
             elif choice == "6":

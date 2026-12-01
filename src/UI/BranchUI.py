@@ -1,9 +1,8 @@
 from src.models.branch import Branch
-from src.logic.LogicWrapper import LogicWrapper
 
 class BranchUI:
-    def __init__(self):
-        self.logicWrapper = LogicWrapper()
+    def __init__(self, logicWrapper):
+        self.logicWrapper = logicWrapper()
 
     def menuBranch(self):
         while True:
