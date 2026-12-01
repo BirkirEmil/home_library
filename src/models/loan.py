@@ -1,7 +1,10 @@
-class Loan:
-    """Initializes Loan class module.
-    Serves as the base for any functions that include loan of books
+from datetime import date
+class Loan: 
     """
+    Represents a borrowed transactions:
+    A particular member borrows a particular physical copy of a book.
+    """
+
     def __init__(
         self,
         memberLoaned: str,
@@ -15,5 +18,3 @@ class Loan:
         self.loanDate = loanDate
         self.loanDueDate = loanDueDate
         self.returnDate = returnDate
-
-        LOAN_PERIOD = 30
