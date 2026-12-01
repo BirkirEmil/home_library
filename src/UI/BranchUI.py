@@ -1,15 +1,18 @@
 class BranchUI:
     def __init__(self):
         
-        # need literally all the init stuff
+        # need literally all the init stuff, or do I?
 
-        print("Branches: n\
-        [1] List all branches n\
-        [2] View info on any branch n\
-        [3] List all copies in branch n\
-        [4] Add a new branch n\
-        [5] Update info on an existing branch n\
-        Please choose an action [1-5]: ").strip()
+        choice = input("Branches: \n"
+        "[1] List all branches \n"
+        "[2] View info on any branch \n"
+        "[3] List all copies in branch \n"
+        "[4] Add a new branch \n"
+        "[5] Update info on an existing branch \n"
+        "Please choose an action [1-5]: ").strip()
+
+        ## need to get choice back from logic where it has checked if the input is valid, then initiate 
+
     
 
     def regBranch(self, confirmation: bool):
@@ -31,7 +34,9 @@ class BranchUI:
         Shows their ID, name and address"""
         print("List all branches:")
         for branch in branches:
-            branchID: str, branchName: str, branchAddress: str = self.api.getBranch(ID, name, address)
+            branchID: str = self.api.getBranch(ID)
+            branchName: str = self.api.getBranch(name)
+            branchAddress: str = self.api.getBranch(address)
 
             print(f"|{branchID}|{branchName}|{branchAddress}|")
         # now i need to call info branch? maybe better to make this into one thing
@@ -61,11 +66,11 @@ class BranchUI:
             [3] Zip code: {branchZip} n\
             Please select what you would like to modify [1-3]: ")
 
-            change = input(f"Please enter new {}: ")
+            change = input(f"Please enter new {foo}: ")
 
             # need to send data to wrapper so data can be changed 
 
-            print(f"{} successfully updated!")
+            print(f"{foo} successfully updated!")
 
 
     def listCopiesInBranch(self):
@@ -75,6 +80,11 @@ class BranchUI:
         # get copies in that branch
         print(f"All physical copies at {branchName}")
         for copy in copies:
-            copyID: str, copyName: str, copyStatus: str = self.api.getBranch(ID, name, address)
+            copyID: str = self.api.getBranch(ID)
+            copyName: str = self.api.getBranch(name)
+            copyAddress: str = self.api.getBranch(address)
 
             print(f"|{copyID}|{copyName}|{copyStatus}|")
+
+
+BranchUI()
