@@ -1,3 +1,5 @@
+from src.models.loan import Loan
+
 class LoanUI:
     
     def regLoan(self):
