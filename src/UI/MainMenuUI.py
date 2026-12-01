@@ -26,27 +26,27 @@ class MainMenuUI:
             choice = input("Please choose an action [1-6]:\t")
             print()
 
-            if choice == 1:
+            if choice == "1":
                 #MemberUI.menuMember()
                 break
 
-            elif choice == 2:
+            elif choice == "2":
                 BookUI()
                 break
 
-            elif choice == 3:
+            elif choice == "3":
                 LoanUI()
                 break
 
-            elif choice == 4:
+            elif choice == "4":
                 ReservationUI()
                 break
 
-            elif choice == 5:
+            elif choice == "5":
                 BranchUI()
                 break
 
-            elif choice == 6:
+            elif choice == "6":
                 FinesUI()
                 break
 

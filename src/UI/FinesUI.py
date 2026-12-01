@@ -14,10 +14,10 @@ class FinesUI:
             choice = input("Please choose an action [1-2]:\t").strip()
             print()
             
-            if choice == 1:
+            if choice == "1":
                 #MemberFines
                 break
-            elif choice == 2:
+            elif choice == "2":
                 #RecordFine
                 break
             else:
