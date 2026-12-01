@@ -22,5 +22,3 @@ class Loan:
         self.dueDate = dueDate
         self.loanID = loanID
         self.returnDate = returnDate
-
-

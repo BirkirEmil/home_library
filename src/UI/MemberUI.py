@@ -1,11 +1,15 @@
+from models import member
+
 class MemberUI:
-    print("Member:\n[1] Register new member\n[2] Find a member")
-    input("Please select an action [1-2]:\t")
-    # def __init__(self, memberID : str, memberName : str, memberPhone : str, memberEmail : str):
-    #     self.memberID = memberID
-    #     self.memberName = memberName
-    #     self.memberPhone = memberPhone
-    #     self.memberEmail = memberEmail
+    def __init__(self)-> None:
+        #memberID: str, memberName: str, memberPhone: str, memberEmail: str
+        #self.memberID = memberID
+        #self.memberName = memberName
+        #self.memberPhone = memberPhone
+        #self.memberEmail = memberEmail
+        print("Member:\n[1] Register new member\n[2] Find a member")
+        input("Please select an action [1-2]:\t")
+
 
     def menuMember(self):
         print("Member:")
