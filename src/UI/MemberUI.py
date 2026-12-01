@@ -14,11 +14,11 @@ class MemberUI:
             choice = input("Please choose an action [1-2]:\t").strip()
             print()
 
-            if choice == 1:
+            if choice == "1":
                 #RegisterNewMember
                 break
                 
-            elif choice == 2:
+            elif choice == "2":
                 #FindandViewMember
                 break
                 

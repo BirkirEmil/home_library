@@ -22,39 +22,39 @@ class BookUI:
             choice = input("Please choose an action [1-9]:\t")
             print()
 
-            if choice == 1:
+            if choice == "1":
                 #RegisterNewBook
                 break
             
-            elif choice == 2:
+            elif choice == "2":
                 #ListofallBooks
                 break
             
-            elif choice == 3:
+            elif choice == "3":
                 #RegisterNewPhysical-Copy
                 break
             
-            elif choice == 4:
+            elif choice == "4":
                 #ViewPhysicalCopiesofaBook
                 break
             
-            elif choice == 5:
+            elif choice == "5":
                 #BookReturn
                 break
             
-            elif choice == 6:
+            elif choice == "6":
                 #RegisterNewAUthor
                 break
 
-            elif choice == 7:
+            elif choice == "7":
                 #ModifyaAthor
                 break
 
-            elif choice == 8:
+            elif choice == "8":
                 #RegisterNewCetagory
                 break
             
-            elif choice == 9:
+            elif choice == "9":
                 #ModifyaCatagory
                 break
 
