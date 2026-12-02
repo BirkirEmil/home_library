@@ -13,3 +13,5 @@ class Member:
         self.memberName = memberName
         self.memberPhone = memberPhone
         self.memberEmail = memberEmail
+
+        

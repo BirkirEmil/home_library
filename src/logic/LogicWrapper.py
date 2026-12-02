@@ -2,7 +2,7 @@ from src.models.author import Author
 from src.models.book import Book
 from src.models.branch import Branch
 from src.models.category import Category
-#from src.models.exception import Exception
+from src.models.exceptions import Exceptions
 from src.models.fine import Fine
 from src.models.loan import Loan
 from src.models.member import Member
@@ -10,8 +10,6 @@ from src.models.physicalCopy import PhysicalCopy
 from src.models.reservation import Reservation
 
 from src.logic.BranchLogic import BranchLogic
-
-
 from src.data.DataWrapper import DataWrapper
 
 class LogicWrapper:
@@ -23,17 +21,11 @@ class LogicWrapper:
     """
     def __init__(self) -> None:
         self.BranchLogic = BranchLogic()
-        
-        
-        
-        
-        
         self.Datawrapper = DataWrapper()
 
 #Members
     def registerMember(member:Member)-> Member:
         '''Calls upon member data and returns newly made member data'''
-        member.memberID=1
         return member
 
     def listMembers(member:list)-> list[Member]:
@@ -142,10 +134,6 @@ class LogicWrapper:
         
         return self.BranchLogic.registerBranch(self.Datawrapper, newBranchInfo)
        
-
-        
-
-
     def listBranches(branch)-> list[Branch]:
         '''Calls branch and returns a list of branches'''
         return branch
@@ -178,3 +166,6 @@ class LogicWrapper:
     def editAuthor(author)-> Author:
         '''Calls author and returns a modified author'''
         return author
+
+    def expentions(exceptions)-> Exceptions:
+        return exceptions

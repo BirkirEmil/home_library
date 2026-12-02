@@ -6,7 +6,7 @@ and shows a message to the user.
 """
 class Exceptions:
 
-    class LibraryError(Exception):
+    class LibraryError():
         """Base class for unique errors that the logic layer raises"""
 
 

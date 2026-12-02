@@ -1,6 +1,6 @@
 # from src.UI.BookUI import BookUI
 from src.UI.BranchUI import BranchUI
-# from src.UI.FinesUI import FinesUI
+from src.UI.FinesUI import FinesUI
 # from src.UI.LoanUI import LoanUI
 # from src.UI.MemberUI import MemberUI
 # from src.UI.ReservationUI import ReservationUI
