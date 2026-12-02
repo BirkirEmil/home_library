@@ -13,9 +13,9 @@ class BranchLogic:
         # check if zip code is okay and make an ID
         branchID: int = 2 # THIS IS A FUCKING DUMMY SHIT FUCK REPLACE FUCKING LATER PLEASE DONT FUCKING FORGET OR ILL CRY
 
-       
+        branch = branchName, branchAddress, branchZip, branchID
         
-        return self.DataWrapper.registerBranch(branchName, branchAddress, branchZip, branchID)
+        return self.DataWrapper.registerBranch(branch)
 
 
 
