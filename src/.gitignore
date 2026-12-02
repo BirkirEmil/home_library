@@ -1,4 +1,4 @@
-src/data/ __pycache__
-src/logic/ __pycache__
-src/models/ __pycache__
-src/UI/ __pycache__
+src/data/__pycache__
+src/logic/__pycache__
+src/models/__pycache__
+src/UI/__pycache__
