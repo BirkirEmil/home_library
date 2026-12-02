@@ -4,12 +4,8 @@ class Branch():
         self,
         branchName: str,
         branchAddress: str,
-<<<<<<< HEAD
-        branchZip: str,
-=======
         branchZip: int,
         branchID: int | None = None
->>>>>>> origin/main
     ) -> None:
         self.branchName = branchName
         self.branchAddress = branchAddress

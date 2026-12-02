@@ -3,10 +3,10 @@ from logic.LogicWrapper import LogicWrapper
 
 from data.DataWrapper import DataWrapper
 
-my_logic_wrapper = LogicWrapper()
+myLogicWrapper = LogicWrapper()
 
-my_data_wrapper = DataWrapper()
+myDataWrapper = DataWrapper()
 
-my_fines_ui = FinesUI
+fines = FinesUI(LogicWrapper, 123)
 
-my_fines_ui.memberFines()
+fines.memberFines()

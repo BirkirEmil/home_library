@@ -1,8 +1,4 @@
 from datetime import date
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 class Loan: 
     """
     Represents a borrowed transactions:
@@ -11,14 +7,6 @@ class Loan:
 
     def __init__(
         self,
-<<<<<<< HEAD
-        memberLoaned: str,
-        copyLoaned: str,
-        loanDate: str,
-        loanDueDate: str,
-        returnDate: int
-        ) -> None:
-=======
         memberLoaned: int | None = None, #memberID
         copyLoaned: int | None = None, #copyID
         #pæla að hafa default none á bæði member og copy því það er 
@@ -27,7 +15,6 @@ class Loan:
         loanDueDate: date = None,
         returnDate: date = None
     ) -> None:
->>>>>>> origin/main
         self.memberLoaned = memberLoaned #vantar memberID
         self.copyLoaned = copyLoaned #vantar copyID
         self.loanDate = loanDate

@@ -1,6 +1,6 @@
-from src.models.branch import Branch
+from models.branch import Branch
 
-from src.data.DataWrapper import DataWrapper
+from data.DataWrapper import DataWrapper
 
 
 class BranchLogic:

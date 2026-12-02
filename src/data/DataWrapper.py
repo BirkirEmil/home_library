@@ -1,20 +1,14 @@
-from src.models.author import Author
-from src.models.book import Book
-from src.models.branch import Branch
-from src.models.category import Category
-<<<<<<< HEAD
-# from src.models.exception import Exception ## import LibraryError??
-=======
-from src.models.exceptions import Exceptions
->>>>>>> origin/main
-from src.models.fine import Fine
-from src.models.loan import Loan
-from src.models.member import Member
-from src.models.physicalCopy import PhysicalCopy
-from src.models.reservation import Reservation
-
-<<<<<<< HEAD
-from src.data.BranchData import BranchData
+from models.author import Author
+from models.book import Book
+from models.branch import Branch
+from models.category import Category
+#from models.exceptions import Exceptions
+from data.FineData import FineData
+from models.loan import Loan
+from models.member import Member
+from models.physicalCopy import PhysicalCopy
+from models.reservation import Reservation
+from data.BranchData import BranchData
 
 class DataWrapper:
     """The single entry point to the data layer.
@@ -24,12 +18,8 @@ class DataWrapper:
     so the logic does not need to do it or know how it is done.
     """
     def __init__(self) -> None:
-        self.BranchData = BranchData()
-=======
-class DataWrapper:
-    def __init__(self):
-        pass
->>>>>>> origin/main
+        self.branchData = BranchData()
+        self.fineData = FineData()
 
 #Members
     def registerMember(self)-> Member:
@@ -129,9 +119,9 @@ class DataWrapper:
         '''Calls upon fines and lists all overdue loans'''
         return self
 
-    def listFinesMember(self)-> list[Fine]:
+    def listFinesMember(self, memberID:int)-> list[Fine]:
         '''Calls upon fines and lists all fines attatched to a member'''
-        return self
+        return self.fineData.listFinesMember(memberID)
 
     def calcFine(self)-> Fine:
         '''Calls upon fines and calculates fines from day of overdue'''
@@ -150,19 +140,11 @@ class DataWrapper:
         return self
 
 #Branches
-<<<<<<< HEAD
     def registerBranch(self, newBranchInfo)-> Branch:
         '''Calls upon branch and registers a new branch'''
         
-        return self.BranchData.saveBranch(newBranchInfo)
+        return self.branchData.saveBranch(newBranchInfo)
         
-        
-=======
-    def registerBranch(self)-> Branch:
-        '''Calls upon branch and registers a new branch'''
-        return self
->>>>>>> origin/main
-
     def listBranches(self)-> list[Branch]:
         '''Calls upon branch and lists all branches'''
         return self
@@ -194,9 +176,5 @@ class DataWrapper:
 
     def editCategory(self)-> Category:
         '''Calls upon category and returns modified info on category'''
-<<<<<<< HEAD
         return self
     
-=======
-        return self
->>>>>>> origin/main

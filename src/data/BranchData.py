@@ -1,4 +1,4 @@
-from src.models.branch import Branch
+from models.branch import Branch
 
 class BranchData:
     def __init__(self):
