@@ -1,13 +1,14 @@
+from src.models.author import Author
 class Book:
     """The data representing a particular work in our system"""
     def __init__(
         self,
-        bookID: str,
         bookName: str,
-        bookISBN: str,
-        bookAuthor: authorID,
-        bookCategory: categoryID,
-        bookYear: int
+        bookAuthor: str, #authorID
+        bookCategory: str, #categoryID
+        bookYear: str,
+        bookISBN: str = None,
+        bookID: str = None
         ) -> None:
         self.bookID = bookID
         self.bookName = bookName

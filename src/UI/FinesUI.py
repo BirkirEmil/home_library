@@ -1,8 +1,10 @@
 from src.models.fine import Fine
+from src.logic.LogicWrapper import LogicWrapper
 
 class FinesUI:
-    def __init__(self):
-        pass
+    def __init__(self, logicWrapper: LogicWrapper, fine: Fine)-> None:
+        self.logicWrapper = logicWrapper
+        self.fine = fine
 
     def menuFiles(self):
         while True:
@@ -15,10 +17,12 @@ class FinesUI:
             print()
             
             if choice == "1":
-                #MemberFines
+                self.memberFines()
                 break
             elif choice == "2":
-                #RecordFine
+                self.recordFine()
                 break
             else:
                 print("Invalid input, Please try again")
+
+    #def memberFines():
