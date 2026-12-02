@@ -8,21 +8,16 @@ class MemberUI:
     def menuMember(self):
         while True:
             print(
-                "Member: n\
-                [1] Register New Member n\
-                [2] Find and View Member n\
->>>>>>> origin/main
-            ")
+                "Member:\n"
+                "[1] Register New Member\n"
+                "[2] Find and View Member"
+            )
 
             choice = input("Please choose an action [1-2]:\t").strip()
             print()
 
             if choice == "1":
-<<<<<<< HEAD
-                #RegisterNewMember
-=======
                 self.registerMember()
->>>>>>> origin/main
                 break
                 
             elif choice == "2":
@@ -33,8 +28,6 @@ class MemberUI:
                 print("Invalid input, Please try again")        
         
 
-<<<<<<< HEAD
-=======
 
     def registerMember(self):
         newMemberInfo: list[str] = []
@@ -44,7 +37,6 @@ class MemberUI:
         newPhoneNumber: str = input("Phone Number:\t").strip()
         newEmailAddress: str = input("Email Address:\t").strip()
         print()
->>>>>>> origin/main
 
         newMemberInfo.append(newName)
         newMemberInfo.append(newPhoneNumber)
@@ -65,19 +57,19 @@ class MemberUI:
         print()
 
         print("Member Information:")
-        print(f"Member ID: {}")
-        print(f"Name: {}")
-        print(f"Phone Number: {}")
-        print(f"Email Address: {}")
+        print(f"Member ID: {""}")
+        print(f"Name: {""}")
+        print(f"Phone Number: {""}")
+        print(f"Email Address: {""}")
 
     def editMember(self):
         edit = input("Type \"edit\" to modify member information:\t")
         print()
 
         print("Modifying member with the ID M-JJO-1:")
-        print(f"[1] Name: {}")
-        print(f"[2] Phone Number: {}")
-        print(f"[3] Email Address: {}")
+        print(f"[1] Name: {""}")
+        print(f"[2] Phone Number: {""}")
+        print(f"[3] Email Address: {""}")
         select = input("Please select what you would like to modify [1-3]:\t")
 
 
