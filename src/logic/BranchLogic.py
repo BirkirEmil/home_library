@@ -5,7 +5,7 @@ from data.DataWrapper import DataWrapper as DataWrapper_Type_hint # for type hin
 
 class BranchLogic:
     def __init__(self, dataWrapper):
-        self.DataWrapper = dataWrapper
+        self.dataWrapper = dataWrapper
 
 
     def registerBranch(self, branchName, branchAddress, branchZip, branchID):
@@ -15,7 +15,7 @@ class BranchLogic:
 
         branch = branchName, branchAddress, branchZip, branchID
         
-        return self.DataWrapper.registerBranch(branch)
+        return self.dataWrapper.registerBranch(branch)
 
 
 
