@@ -1,9 +1,8 @@
-from src.models.branch import Branch
-from src.logic.LogicWrapper import LogicWrapper #TA approved - Importað hér bara til að fá type hint
+from models.branch import Branch
+from logic.LogicWrapper import LogicWrapper #TA approved - Importað hér bara til að fá type hint
 
 class BranchUI:
     def __init__(self, logicWrapper: LogicWrapper): #TA approved
-        
         self.logicWrapper = logicWrapper #TA approved
 
     def menuBranch(self):
@@ -21,16 +20,15 @@ class BranchUI:
             print()
 
             if choice == "1":
-                # List all branches
+                self.listBranches()
                 break
 
             elif choice == "2":
-                # View info on any branch
+                self.infoBranch()
                 break
 
             elif choice == "3":
-
-                # List all copies in branch
+                self.listCopiesInBranch()
                 break
 
             elif choice == "4":
@@ -38,34 +36,37 @@ class BranchUI:
                 break
 
             elif choice == "5":
-                # Update info on an existing branch
+                self.editBranch()
                 break
 
             else:
                 print("Invalid input, Please try again")
 
     def registerBranch(self):
-        print("registerBranch was called")
         """Create a new branch.
         Gets information about the new branch and sends it to the wrapper."""
         
-        newBranchInfo: list[str] = []
-        
         print("Add a new branch: ")
-        
-        newName: str = input("Name of branch: ").strip()
-        newAddress: str = input("Address of branch: ").strip()
-        newZip: str = input("Branch zip code: ").strip()
 
-        newBranchInfo.append(newName)
-        newBranchInfo.append(newAddress)
-        newBranchInfo.append(newZip)
 
-        savedBranchInfo = self.logicWrapper.registerBranch(newBranchInfo) # sends info to the logic wrapper
+        branchName: str = input("Name of branch: ").strip()
+        branchAddress: str = input("Address of branch: ").strip()
+        branchZip: str = input("Branch zip code: ").strip()
+        branchID = None
 
-        # missing
-        print("Branch successfully added!")
-        print(savedBranchInfo)  # print all the branch info
+        branch = self.logicWrapper.registerBranch(branchName, branchAddress, branchZip, branchID) # sends new info to the logic wrapper and gets saved info back or error
+
+        if branch is not None:
+            print("Branch successfully added!")
+            print(f"\n"
+            f"Branch ID: {branchID}\n"
+            f"Name of branch: {branchName}\n"
+            f"Address of branch: {branchAddress}\n"
+            f"Zip of branch: {branchZip}\n"
+            )   
+        else:
+            print("Could not create new Branch") ## maybe make a couple of reasons for why it failed
+
 
     def listBranches(self, branches: dict[str, Branch]):
         """Lists all branches is the system.

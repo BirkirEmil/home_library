@@ -1,16 +1,18 @@
-from src.models.author import Author
-from src.models.book import Book
-from src.models.branch import Branch
-from src.models.category import Category
-from src.models.exceptions import Exceptions
-from src.models.fine import Fine
-from src.models.loan import Loan
-from src.models.member import Member
-from src.models.physicalCopy import PhysicalCopy
-from src.models.reservation import Reservation
+from models.author import Author
+from models.book import Book
+from models.branch import Branch
+from models.category import Category
+#from models.exception import Exception
+from models.fine import Fine
+from models.loan import Loan
+from models.member import Member
+from models.physicalCopy import PhysicalCopy
+from models.reservation import Reservation
 
-from src.logic.BranchLogic import BranchLogic
-from src.data.DataWrapper import DataWrapper
+from logic.BranchLogic import BranchLogic
+
+
+from data.DataWrapper import DataWrapper
 
 class LogicWrapper:
     """The single entry point to the logic layer.
@@ -20,8 +22,15 @@ class LogicWrapper:
     so the UI does not need to know how it is done.
     """
     def __init__(self) -> None:
-        self.BranchLogic = BranchLogic()
         self.Datawrapper = DataWrapper()
+        
+        self.BranchLogic = BranchLogic(self.Datawrapper)
+        # locic classar hér
+        
+        
+        
+        
+        
 
 #Members
     def registerMember(member:Member)-> Member:
@@ -129,11 +138,15 @@ class LogicWrapper:
         return fine
 
 #Branches
-    def registerBranch(self, newBranchInfo)-> Branch:
+    def registerBranch(self, branchName, branchAddress, branchZip, branchID)-> Branch:
         '''Calls branch and returns a newly registered branch'''
         
-        return self.BranchLogic.registerBranch(self.Datawrapper, newBranchInfo)
+        return self.BranchLogic.registerBranch(branchName, branchAddress, branchZip, branchID)
        
+
+        
+
+
     def listBranches(branch)-> list[Branch]:
         '''Calls branch and returns a list of branches'''
         return branch

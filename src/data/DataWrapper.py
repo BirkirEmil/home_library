@@ -1,17 +1,26 @@
-from src.models.author import Author
-from src.models.book import Book
-from src.models.branch import Branch
-from src.models.category import Category
-from src.models.exceptions import Exceptions
-from src.models.fine import Fine
-from src.models.loan import Loan
-from src.models.member import Member
-from src.models.physicalCopy import PhysicalCopy
-from src.models.reservation import Reservation
+from models.author import Author
+from models.book import Book
+from models.branch import Branch
+from models.category import Category
+# from models.exceptions import Exceptions ## import LibraryError??
+from models.fine import Fine
+from models.loan import Loan
+from models.member import Member
+from models.physicalCopy import PhysicalCopy
+from models.reservation import Reservation
+
+from data.BranchData import BranchData
 
 class DataWrapper:
-    def __init__(self):
-        pass
+    """The single entry point to the data layer.
+    
+    Gives the logic layer access to the systems data. 
+    Each method hands the work to a specific data class that handles the operations,
+    so the logic does not need to do it or know how it is done.
+    """
+    
+    def __init__(self) -> None:
+        self.BranchData = BranchData()
 
 #Members
     def registerMember(self)-> Member:
@@ -132,9 +141,9 @@ class DataWrapper:
         return self
 
 #Branches
-    def registerBranch(self)-> Branch:
-        '''Calls upon branch and registers a new branch'''
-        return self
+    def registerBranch(self, branchName, branchAddress, branchZip, branchID)-> Branch:
+        """Calls upon branch and registers a new branch""" # wrong now
+        return self.BranchData.saveBranch(branchName, branchAddress, branchZip, branchID)
 
     def listBranches(self)-> list[Branch]:
         '''Calls upon branch and lists all branches'''
