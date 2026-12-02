@@ -2,24 +2,16 @@ from src.models.author import Author
 from src.models.book import Book
 from src.models.branch import Branch
 from src.models.category import Category
-# from src.models.exception import Exception ## import LibraryError??
+from src.models.exceptions import Exceptions
 from src.models.fine import Fine
 from src.models.loan import Loan
 from src.models.member import Member
 from src.models.physicalCopy import PhysicalCopy
 from src.models.reservation import Reservation
 
-from src.data.BranchData import BranchData
-
 class DataWrapper:
-    """The single entry point to the data layer.
-    
-    Gives the logic layer access to the systems data. 
-    Each method hands the work to a specific data class that handles the operations,
-    so the logic does not need to do it or know how it is done.
-    """
-    def __init__(self) -> None:
-        self.BranchData = BranchData()
+    def __init__(self):
+        pass
 
 #Members
     def registerMember(self)-> Member:
@@ -140,12 +132,9 @@ class DataWrapper:
         return self
 
 #Branches
-    def registerBranch(self, newBranchInfo)-> Branch:
+    def registerBranch(self)-> Branch:
         '''Calls upon branch and registers a new branch'''
-        
-        return self.BranchData.saveBranch(newBranchInfo)
-        
-        
+        return self
 
     def listBranches(self)-> list[Branch]:
         '''Calls upon branch and lists all branches'''
@@ -179,4 +168,3 @@ class DataWrapper:
     def editCategory(self)-> Category:
         '''Calls upon category and returns modified info on category'''
         return self
-    
