@@ -22,39 +22,39 @@ class BookUI:
             choice = input("Please choose an action [1-9]:\t")
             print()
 
-            if choice == 1:
-                self.regNewBook()
+            if choice == "1":
+                self.registerNewBook()
                 break
             
-            elif choice == 2:
+            elif choice == "2":
                 self.listAllBooks()
                 break
             
-            elif choice == 3:
+            elif choice == "3":
                 self.registerNewPhysicalCopy()
                 break
             
-            elif choice == 4:
+            elif choice == "4":
                 self.viewPhysicalCopiesofBook()
                 break
             
-            elif choice == 5:
+            elif choice == "5":
                 self.bookReturn()
                 break
             
-            elif choice == 6:
+            elif choice == "6":
                 self.registerNewAuthor()
                 break
 
-            elif choice == 7:
+            elif choice == "7":
                 self.modifyAuthor()
                 break
 
-            elif choice == 8:
+            elif choice == "8":
                 self.registerNewCategory()
                 break
             
-            elif choice == 9:
+            elif choice == "9":
                 self.modifyCategory()
                 break
 
@@ -90,10 +90,6 @@ class BookUI:
         print(f"ISBN: {bookISBN}")
 
 
-
-        
-
-
     def listAllBooks(self, books):
         print("List of all Books:")
         print("ID | Title | Author | Year | Category | ISBN")
@@ -105,7 +101,18 @@ class BookUI:
             )
 
         print("Search for a Book: ")
+        print(
+        "Book:\n"
+        "[1] Register New Book\n"
+        "[2] List of all Books \n"
+        "[3] Register New Physical-Copy \n"
+        )
         
+
+
+
+
+
 
 
 
