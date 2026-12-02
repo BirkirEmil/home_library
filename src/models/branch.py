@@ -3,11 +3,11 @@ class Branch():
     def __init__(
         self,
         branchName: str,
-        branchID: str,
         branchAddress: str,
-        branchZip: str,
+        branchZip: int,
+        branchID: int | None = None
     ) -> None:
         self.branchName = branchName
-        self.branchID = branchID
         self.branchAddress = branchAddress
         self.branchZip = branchZip
+        self.branchID = branchID

@@ -18,19 +18,19 @@ class LoanUI:
             print()
 
 
-            if choice == 1:
+            if choice == "1":
                 #RegisterNewBook
                 break
                 
-            elif choice == 2:
+            elif choice == "2":
                 #ListofallBooks
                 break
                 
-            elif choice == 3:
+            elif choice == "3":
                 #RegisterNewPhysical-Copy
                 break
                 
-            elif choice == 4:
+            elif choice == "4":
                 #ViewPhysicalCopiesofaBook
                 break
                 

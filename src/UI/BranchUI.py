@@ -1,9 +1,10 @@
 from src.models.branch import Branch
-
+from src.logic.LogicWrapper import LogicWrapper #TA approved - Importað hér bara til að fá type hint
 
 class BranchUI:
-    def __init__(self):
-        pass
+    def __init__(self, logicWrapper: LogicWrapper): #TA approved
+        
+        self.logicWrapper = logicWrapper #TA approved
 
     def menuBranch(self):
         while True:
@@ -19,45 +20,54 @@ class BranchUI:
             choice = input("Please choose an action [1-5]:\t")
             print()
 
-            if choice == 1:
+            if choice == "1":
                 # List all branches
                 break
 
-            elif choice == 2:
+            elif choice == "2":
                 # View info on any branch
                 break
 
-            elif choice == 3:
+            elif choice == "3":
 
                 # List all copies in branch
                 break
 
-            elif choice == 4:
-                # Add a new branch
+            elif choice == "4":
+                self.registerBranch()
                 break
 
-            elif choice == 5:
+            elif choice == "5":
                 # Update info on an existing branch
                 break
 
             else:
                 print("Invalid input, Please try again")
 
-
-    def regBranch(self, confirmation: bool):
+    def registerBranch(self):
+        print("registerBranch was called")
         """Create a new branch.
         Gets information about the new branch and sends it to the wrapper."""
-        newBranchName: str = print("Add a new branch: n\
-            Name of branch: ").strip()
-        newBranchAddress: str = input("Address of branch: ").strip()
-        newBranchZip: str = input("Branch zip code: ").strip()
+        
+        newBranchInfo: list[str] = []
+        
+        print("Add a new branch: ")
+        
+        newName: str = input("Name of branch: ").strip()
+        newAddress: str = input("Address of branch: ").strip()
+        newZip: str = input("Branch zip code: ").strip()
 
-        return branchName, branchAddress, branchZip
-        if confirmation is True:
-            print("Branch successfully added!")
-            print()  # print all the branch info
+        newBranchInfo.append(newName)
+        newBranchInfo.append(newAddress)
+        newBranchInfo.append(newZip)
 
-    def listBranches(self, branches: dict[branches]):
+        savedBranchInfo = self.logicWrapper.registerBranch(newBranchInfo) # sends info to the logic wrapper
+
+        # missing
+        print("Branch successfully added!")
+        print(savedBranchInfo)  # print all the branch info
+
+    def listBranches(self, branches: dict[str, Branch]):
         """Lists all branches is the system.
         Shows their ID, name and address"""
         print("List all branches:")
@@ -69,7 +79,7 @@ class BranchUI:
             print(f"|{branchID}|{branchName}|{branchAddress}|")
         # now i need to call info branch? maybe better to make this into one thing
 
-    def infoBranch(self, branches: dict[branches]):
+    def infoBranch(self, branches: dict[str, Branch]):
         """Get information about a specific branch"""
         print(listBranches)
         branchID = input("Please enter branch ID for more info: ")

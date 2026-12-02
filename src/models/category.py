@@ -3,9 +3,7 @@ class Category():
     def __init__(
         self,
         categoryName: str,
-        categoryID: str,
-        subcategory: str
+        subCategory: str = None
     ) -> None:
         self.categoryName = categoryName
-        self.categoryID = categoryID
-        self.subcategory = subcategory
+        self.subCategory = subCategory

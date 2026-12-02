@@ -2,7 +2,7 @@ from src.models.author import Author
 from src.models.book import Book
 from src.models.branch import Branch
 from src.models.category import Category
-#from src.models.exception import Exception
+from src.models.exceptions import Exceptions
 from src.models.fine import Fine
 from src.models.loan import Loan
 from src.models.member import Member
@@ -14,7 +14,7 @@ class DataWrapper:
         pass
 
 #Members
-    def regMember(self)-> Member:
+    def registerMember(self)-> Member:
         '''Calls upon member and returns a newly registered member'''
         return self
 
@@ -31,7 +31,7 @@ class DataWrapper:
         return self
 
 #Books
-    def regBook(self)-> Book:
+    def registerBook(self)-> Book:
         '''Calls upon book and returns a newly registered book'''
         return self
 
@@ -48,7 +48,7 @@ class DataWrapper:
         return self
 
 #Copies
-    def regCopy(self)-> PhysicalCopy:
+    def registerCopy(self)-> PhysicalCopy:
         '''Calls upon PhysicalCopy and returns a newly registered copy'''
         return copyright
 
@@ -61,7 +61,7 @@ class DataWrapper:
         return self
 
 #Loans
-    def regLoan(self)-> Loan:
+    def registerLoan(self)-> Loan:
         '''Calls upon loan and returns a newly registered loan'''
         return self
 
@@ -85,12 +85,12 @@ class DataWrapper:
         '''Calls upon loan and returns a list of copy's loan history'''
         return self
 
-    def regReturnCopy(self)-> Loan:
+    def registerReturnCopy(self)-> Loan:
         '''Calls upon loan and returns a newly registered return'''
         return self
 
 #Reservations
-    def regReserve(self)-> Reservation:
+    def registerReserve(self)-> Reservation:
         '''Calls upon reservation and returns a newly registered reservation'''
         return self
 
@@ -168,4 +168,3 @@ class DataWrapper:
     def editCategory(self)-> Category:
         '''Calls upon category and returns modified info on category'''
         return self
-    
