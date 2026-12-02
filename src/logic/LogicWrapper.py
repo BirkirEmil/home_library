@@ -2,7 +2,11 @@ from src.models.author import Author
 from src.models.book import Book
 from src.models.branch import Branch
 from src.models.category import Category
+<<<<<<< HEAD
 #from src.models.exception import Exception
+=======
+from src.models.exceptions import Exceptions
+>>>>>>> origin/main
 from src.models.fine import Fine
 from src.models.loan import Loan
 from src.models.member import Member
@@ -10,6 +14,7 @@ from src.models.physicalCopy import PhysicalCopy
 from src.models.reservation import Reservation
 
 from src.logic.BranchLogic import BranchLogic
+<<<<<<< HEAD
 
 
 from src.data.DataWrapper import DataWrapper
@@ -44,6 +49,34 @@ class LogicWrapper:
         '''Calls upon the given member and returns appropriate info'''
         return member
 
+=======
+from src.data.DataWrapper import DataWrapper
+
+class LogicWrapper:
+    """The single entry point to the logic layer.
+    
+    Gives the UI layer access to the systems logic. 
+    Each method hands the work to a specific logic class that handles the operations,
+    so the UI does not need to know how it is done.
+    """
+    def __init__(self) -> None:
+        self.BranchLogic = BranchLogic()
+        self.Datawrapper = DataWrapper()
+
+#Members
+    def registerMember(member:Member)-> Member:
+        '''Calls upon member data and returns newly made member data'''
+        return member
+
+    def listMembers(member:list)-> list[Member]:
+        '''Calls upon all members and returns a list'''
+        return [member] #Á að vera list
+
+    def infoMember(member:Member)-> Member:
+        '''Calls upon the given member and returns appropriate info'''
+        return member
+
+>>>>>>> origin/main
     def editMember(member)-> Member:
         '''Calls upon member and returns newly modified member data'''
         return member
@@ -142,10 +175,13 @@ class LogicWrapper:
         
         return self.BranchLogic.registerBranch(self.Datawrapper, newBranchInfo)
        
+<<<<<<< HEAD
 
         
 
 
+=======
+>>>>>>> origin/main
     def listBranches(branch)-> list[Branch]:
         '''Calls branch and returns a list of branches'''
         return branch
@@ -177,4 +213,11 @@ class LogicWrapper:
 
     def editAuthor(author)-> Author:
         '''Calls author and returns a modified author'''
+<<<<<<< HEAD
         return author
+=======
+        return author
+
+    def expentions(exceptions)-> Exceptions:
+        return exceptions
+>>>>>>> origin/main

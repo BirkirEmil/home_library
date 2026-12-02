@@ -2,13 +2,18 @@ from src.models.author import Author
 from src.models.book import Book
 from src.models.branch import Branch
 from src.models.category import Category
+<<<<<<< HEAD
 # from src.models.exception import Exception ## import LibraryError??
+=======
+from src.models.exceptions import Exceptions
+>>>>>>> origin/main
 from src.models.fine import Fine
 from src.models.loan import Loan
 from src.models.member import Member
 from src.models.physicalCopy import PhysicalCopy
 from src.models.reservation import Reservation
 
+<<<<<<< HEAD
 from src.data.BranchData import BranchData
 
 class DataWrapper:
@@ -20,6 +25,11 @@ class DataWrapper:
     """
     def __init__(self) -> None:
         self.BranchData = BranchData()
+=======
+class DataWrapper:
+    def __init__(self):
+        pass
+>>>>>>> origin/main
 
 #Members
     def registerMember(self)-> Member:
@@ -140,12 +150,18 @@ class DataWrapper:
         return self
 
 #Branches
+<<<<<<< HEAD
     def registerBranch(self, newBranchInfo)-> Branch:
         '''Calls upon branch and registers a new branch'''
         
         return self.BranchData.saveBranch(newBranchInfo)
         
         
+=======
+    def registerBranch(self)-> Branch:
+        '''Calls upon branch and registers a new branch'''
+        return self
+>>>>>>> origin/main
 
     def listBranches(self)-> list[Branch]:
         '''Calls upon branch and lists all branches'''
@@ -178,5 +194,9 @@ class DataWrapper:
 
     def editCategory(self)-> Category:
         '''Calls upon category and returns modified info on category'''
+<<<<<<< HEAD
         return self
     
+=======
+        return self
+>>>>>>> origin/main

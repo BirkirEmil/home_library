@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 from src.models.fine import Fine
 from src.logic.LogicWrapper import LogicWrapper
+=======
+from models.fine import Fine
+from logic.LogicWrapper import LogicWrapper
+>>>>>>> origin/main
 
 class FinesUI:
     def __init__(self, logicWrapper: LogicWrapper, fine: Fine)-> None:
@@ -25,4 +30,15 @@ class FinesUI:
             else:
                 print("Invalid input, Please try again")
 
+<<<<<<< HEAD
     #def memberFines():
+=======
+    def memberFines(self):
+        leListi123 = []
+        memberID = input("Please enter member's ID: ").strip()
+
+        getLoanMember = self.logicWrapper.listLoanMember(self)
+        print(getLoanMember)
+
+
+>>>>>>> origin/main
