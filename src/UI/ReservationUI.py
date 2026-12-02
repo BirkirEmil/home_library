@@ -56,9 +56,9 @@ class ReservationUI:
         #sending info to logicWrapper
         savedReservationInfo = self.logicWrapper.registerReserve(reservationMember, reservedBook)
         
-        print("Reservation made successfully.") #vantar eitthvað ef þetta virkaði ekki
-        print(self.reservation)
+        print("Reservation made successfully.") #vantar eitthvað ef unsuccessful
         #print(savedReservationInfo)
+        
         print(f"Book: {'bookName'}\nBook ID: {'bookID'}\n"
               "Member: {'memberName'} ({'memberID'})\nQueue position: {'reservationQueue[þetta res index]+1'}")
 
@@ -79,7 +79,7 @@ class ReservationUI:
         else:
             print(f"All reservations for {'bookName'}:")
             print("NO. : MEMBER ID : MEMBER NAME    : RESERVED ON")
-            #print reservations, fer eftir hvernig gögnin koma til baka
+            #vantar print reservations, fer eftir hvernig gögnin koma til baka
         
 
 
@@ -87,6 +87,7 @@ class ReservationUI:
         print("View Reservations for a Member:")
         reservationMember = input("Enter member ID: ").strip()
 
+        #Fá lista af member's reservations
         reservationsForMember = self.logicWrapper.listMemberReserve(reservationMember)
 
         if reservationsForMember == None:
@@ -94,12 +95,13 @@ class ReservationUI:
         else:
             print(f"Active reservations for member ID {reservationMember}:")
             print("BOOK ID : TITLE : RESERVED ON")
-            #print reservations, fer eftir hvernig gögnin koma til baka
+            #vantar print reservations, fer eftir hvernig gögnin koma til baka
 
     def cancelReserve(self):
         print("Cancel Reservation:")
         reservationMember = input("Please enter Member ID: ").strip()
 
+        #Fá lista af member's reservations
         reservationsForMember = self.logicWrapper.listMemberReserve(reservationMember)
 
         if reservationsForMember == None:
@@ -107,14 +109,9 @@ class ReservationUI:
         else:
             print(f"Current Active Reservations with member ID {reservationMember}:")
             print("No.   :   BOOK ID   :   TITLE   :   RESERVED ON   :   STATUS")
-            #prenta lista af reservations
+            #vantar að prenta lista af reservations
             cancellation = input("Please choose a reservation to cancel: ").strip() #bookID : int
             
-
-
-        
-        
-        
-        
-        #prenta returnið, ætti að vera confirmation að þetta hefði 
-        print(self.api.cancelReserve(reservationMember, cancellation))
+            #senda memberID og bookID í cancelReserve í logic layer
+            self.logicWrapper.cancelReserve(reservationMember, cancellation)
+            
