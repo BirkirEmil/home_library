@@ -8,15 +8,15 @@ class BookUI:
         while True:
             print(
             "Book:\n"
-            "[1] Register New Book\n"
-            "[2] List of all Books \n"
-            "[3] Register New Physical-Copy \n"
-            "[4] View Physical Copies of a Book\n"
-            "[5] Book Return\n "
-            "[6] Register New Author\n"
-            "[7] Modify a Author\n"
-            "[8] Register New Catagory\n"
-            "[9] Modify a Catagory\n"
+            "[1] Register New Book:\n"
+            "[2] List of all Books:\n"
+            "[3] Register New Physical-Copy:\n"
+            "[4] View Physical Copies of a Book:\n"
+            "[5] Book Return:\n "
+            "[6] Register New Author:\n"
+            "[7] Modify a Author:\n"
+            "[8] Register New Catagory:\n"
+            "[9] Modify a Catagory:\n"
             )
 
             choice = input("Please choose an action [1-9]:\t")
@@ -89,7 +89,6 @@ class BookUI:
         print(f"Category: {bookCategory}")
         print(f"ISBN: {bookISBN}")
 
-
     def listAllBooks(self, books):
         print("List of all Books:")
         print("ID | Title | Author | Year | Category | ISBN")
@@ -103,20 +102,21 @@ class BookUI:
         print("Search for a Book: ")
         print(
         "Book:\n"
-        "[1] Register New Book\n"
-        "[2] List of all Books \n"
-        "[3] Register New Physical-Copy \n"
+        "[1] Search by ID:\n"
+        "[2] Search by Title:\n"
+        "[3] Search by Author: \n"
+        "[4] Search by Category:\n"
+        "[5] Search by ISBN:\n"
         )
-        
-
-
-
-
-
-
-
+        choice = input("Please choose an action [1-5]").strip
 
     def registerNewPhysicalCopy(self):
+        print("Register New Physical Copy: ")
+        bookid = int(input("Enter Book ID: ")).strip().upper()
+
+        selectedBook = None
+
+       #VANTAR BOOK ID
 
 
     def viewPhysicalCopiesofBook(self):
