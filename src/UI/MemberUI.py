@@ -1,5 +1,5 @@
-from src.models.member import Member
-from src.logic.LogicWrapper import LogicWrapper
+from models.member import Member
+from logic.LogicWrapper import LogicWrapper
 
 class MemberUI:
     def __init__(self, logicWrapper: LogicWrapper):

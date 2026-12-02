@@ -1,4 +1,4 @@
-from models.branch import Branch
+
 from logic.LogicWrapper import LogicWrapper #TA approved - Importað hér bara til að fá type hint
 
 class BranchUI:
