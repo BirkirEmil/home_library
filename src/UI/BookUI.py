@@ -13,14 +13,13 @@ class BookUI:
             "[2] List of all Books:\n"
             "[3] Register New Physical-Copy:\n"
             "[4] View Physical Copies of a Book:\n"
-            "[5] Book Return:\n "
-            "[6] Register New Author:\n"
-            "[7] Modify a Author:\n"
-            "[8] Register New Catagory:\n"
-            "[9] Modify a Catagory:\n"
+            "[5] Register New Author:\n"
+            "[6] Modify a Author:\n"
+            "[7] Register New Catagory:\n"
+            "[8] Modify a Catagory:\n"
             )
 
-            choice = input("Please choose an action [1-9]:\t")
+            choice = input("Please choose an action [1-8]:\t")
             print()
 
             if choice == "1":
@@ -38,31 +37,27 @@ class BookUI:
             elif choice == "4":
                 self.viewPhysicalCopiesofBook()
                 break
-            
+
             elif choice == "5":
-                self.bookReturn()
-                break
-            
-            elif choice == "6":
                 self.registerNewAuthor()
                 break
 
-            elif choice == "7":
+            elif choice == "6":
                 self.modifyAuthor()
                 break
 
-            elif choice == "8":
+            elif choice == "7":
                 self.registerNewCategory()
                 break
             
-            elif choice == "9":
+            elif choice == "8":
                 self.modifyCategory()
                 break
 
             else:
                 print("Invalid input, Please try again")
 
-    def regNewBook(self):
+    def registerNewBook(self):
         """Register New Book.
         Gets information about the new book and sends it to the wrapper."""
         print("Register New Book: ")
@@ -91,6 +86,8 @@ class BookUI:
         print(f"ISBN: {bookISBN}")
 
     def listAllBooks(self, books):
+        """ Staff can see lists of all registered books,
+        they can see the book ID, book category, the year it was published and the books category"""
         print("List of all Books:")
         print("ID | Title | Author | Year | Category | ISBN")
 
@@ -112,6 +109,7 @@ class BookUI:
         choice = input("Please choose an action [1-5]").strip
 
     def registerNewPhysicalCopy(self):
+        """ Staff can register a new physical copy of a book"""
         print("Register New Physical Copy: ")
         bookid = int(input("Enter Book ID: ")).strip().upper()
 
@@ -119,23 +117,73 @@ class BookUI:
 
        #VANTAR BOOK ID
 
-
     def viewPhysicalCopiesofBook(self):
-
-    def bookReturn(self):
+        """Staff can view all physical copies of """
+        print("View Physical Copies of a Book: ")
+        bookID = input("Enter Book ID: ").strip().upper()
+         #VANTAR BOOK ID
 
     def registerNewAuthor(self):
+        print("Register New Author: ")
+        newAuthorName = input("Enter Authors name or pen name: ").strip()
 
-    def modifyAuthor(self):
+        if not authorName:
+            print("Please enter Authors name: ")
+            return
+
+        #þurfum að savea the author id til að geta séð hvort hann sé nokkuð ekki til nú þegar
+        #annars savea hann
+
+    def modifyAuthor(self, authors):
+        """Modify Author info"""
+        print("Modify an Author: ")
+        authorIDModify = input("Enter the author’s ID: ").strip().upper()
+
+        for author in authors:
+            if str(author.authorID).upper() == authorIDModify:
+                break
+            else:
+                print("Author not found.")
+                return
+
+            print(f"Modifying Author with the ID {authorIDModify}:")
+            print(f"Current author name: {author.authorName}")
+            newAuthorName = input("Enter the updated name or pen name: ").strip()
+
+            if not newAuthorName:
+                print("Please enter an author name. ")
+
+                return
+            return authorIDModify, newAuthorName
 
     def registerNewCategory(self):
+        print("Register New Category: ")
+        newCategoryName = input("Enter category name: ").strip()
 
+        if newCategoryName == "":
+            print("Please enter a category name.")
+            return
+
+        return newCategoryName
+        
     def modifyCategory(self):
+        """Modify Category Info"""
+        print("Modify Category:")
+        currentCategoryName = input("Enter the current category name: ").strip()
 
-    
-        
-        
-        
+        if currentCategoryName == "":
+            print("Please enter the current category name.")
+            return
+
+        print(f"Modifying category with the name {currentCategoryName}:")
+        print(f"Current category name: {currentCategoryName}")
+        newCategoryName = input("Enter the new category name: ").strip()
+
+        if newCategoryName == "":
+            print("Please enter a new category name.")
+            return
+
+        return currentCategoryName, newCategoryName
 
 
         
