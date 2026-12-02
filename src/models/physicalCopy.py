@@ -3,7 +3,7 @@ class PhysicalCopy:
     def __init__(
         self,
         copyName: str,
-        copyLoc: str = None, #branchID? þá int
+        copyLoc: int, #branchID? þá int
         copyID: int | None = None,
     )-> None:
         self.copyName = copyName

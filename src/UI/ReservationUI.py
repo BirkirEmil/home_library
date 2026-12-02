@@ -1,19 +1,21 @@
 from src.models.reservation import Reservation
+from logic.LogicWrapper import LogicWrapper 
 
 class ReservationUI:
 
-    def __init__(self):
-        pass
+    def __init__(self, logicWrapper: LogicWrapper, reservation : Reservation):
+        self.logicWrapper = logicWrapper
+        self.reservation = reservation
     
     def menuReservation(self):
 
         while True:
-            print("Reservations: n\
-            [1] Register New Reservationn\
-            [2] Veiw Reservations for a Book n\
-            [3] Veiw Reservation for a Member n\
-            [4] Cancel Reservation n\
-            ")
+            print("Reservations:\n"
+            "[1] Register New Reservation\n"
+            "[2] View Reservations for a Book\n"
+            "[3] View Reservations for a Member\n"
+            "[4] Cancel Reservation\n"
+        )
 
             choice = input("Please choose an action [1-4]:\t").strip()
             print()
@@ -21,80 +23,98 @@ class ReservationUI:
 
             if choice == "1":
                 #RegisterNewReservation
+                self.registerReserve()
                 break
                 
             elif choice == "2":
                 #ViewReservationsForaBook
+                self.listBookReserve()
                 break
                 
             elif choice == "3":
                 #ViewReservationsforaMember
+                self.listMemberReserve()
                 break
                 
             elif choice == "4":
                 #CancelReservation
+                self.cancelReserve()
                 break
                 
             else:
                 print("Invalid input, Please try again")        
+
+        
+    def registerReserve(self):
+        """Creates a member's reservation for a specific book. 
+        Gets the member's and the book's IDs and sends to the LogicWrapper"""
+        print("Register New Reservation:")
+
+        reservationMember: int = input("Please enter Member ID: ").strip()
+        reservedBook: int = input("Please enter Book ID that the member wants to reserve: ").strip()
+
+        #sending info to logicWrapper
+        savedReservationInfo = self.logicWrapper.registerReserve(reservationMember, reservedBook)
+        
+        print("Reservation made successfully.") #vantar eitthvað ef þetta virkaði ekki
+        print(self.reservation)
+        #print(savedReservationInfo)
+        print(f"Book: {'bookName'}\nBook ID: {'bookID'}\n"
+              "Member: {'memberName'} ({'memberID'})\nQueue position: {'reservationQueue[þetta res index]+1'}")
+
+        #ATH!! bæta við ef við viljum sýna listann af reservations fyrir bókina (eins og í figma)
+        # print()
+        # print("Reservation Queue")
+        # print(self.listBookReserve(reservedBook))
+
+    def listBookReserve(self):
+        """Displays active reservations of a particular book"""
+        print("View Reservations For a Book:")
+        reservedBook: int = input("Enter Book ID: ").strip()
+        
+        reservationsForBook = self.logicWrapper.listBookReserve(reservedBook)
+
+        if reservationsForBook == None:
+            print(f"No active reservations for {'bookName'}")
+        else:
+            print(f"All reservations for {'bookName'}:")
+            print("NO. : MEMBER ID : MEMBER NAME    : RESERVED ON")
+            #print reservations, fer eftir hvernig gögnin koma til baka
         
 
 
+    def listMemberReserve(self):
+        print("View Reservations for a Member:")
+        reservationMember = input("Enter member ID: ").strip()
+
+        reservationsForMember = self.logicWrapper.listMemberReserve(reservationMember)
+
+        if reservationsForMember == None:
+            print(f"No active reservations for {reservationMember}")
+        else:
+            print(f"Active reservations for member ID {reservationMember}:")
+            print("BOOK ID : TITLE : RESERVED ON")
+            #print reservations, fer eftir hvernig gögnin koma til baka
+
+    def cancelReserve(self):
+        print("Cancel Reservation:")
+        reservationMember = input("Please enter Member ID: ").strip()
+
+        reservationsForMember = self.logicWrapper.listMemberReserve(reservationMember)
+
+        if reservationsForMember == None:
+            print(f"No active reservations for {reservationMember}")
+        else:
+            print(f"Current Active Reservations with member ID {reservationMember}:")
+            print("No.   :   BOOK ID   :   TITLE   :   RESERVED ON   :   STATUS")
+            #prenta lista af reservations
+            cancellation = input("Please choose a reservation to cancel: ").strip() #bookID : int
+            
 
 
-
-    print("[1] Register New Reservation n\
-    [2] View Reservations For a Book n\
-    [3] View Reservations For a Member n\
-    [4] Cancel Reservation")
-    action = input("Please choose an action [1-4]: ").strip()
-    
-    # if action == "1":
-    #     regReserve()
-    # elif action == "2":
-    #     listBookReserve()
-    # elif action == "3":
-    #     listBookReserve()
-    # elif action == "4":
-    #     listMemberReserve()
-    # else:
-    #     print("Invalid input")
-
-    # def __init__(self):
-    #     #logicWrapper??
-    #     raise
-    
-    # def regReserve(self, reservationMember: str, reservedBook: str) -> None:
-    #     print("Register New Reservation:")
-    #     reservationMember = input("Please enter Member ID: ").strip()
-    #     reservedBook = input("Please enter Book ID that the member wants to reserve: ").strip()
-    #     self.api.regReserve(reservationMember, reservedBook)
-    #     #print "Reservation reserved successfully."
-    #     #print info on reservation
-    #     #print reservation queue
-
-    # def listBookReserve(self, reservedBook: str) -> list:
-    #     print("View Reservations For a Book:")
-    #     reservedBook = input("Enter Book ID: ").strip()
-    #     #all reservations for bookname í logic
-    #     print(self.api.listBookReserve(reservedBook))
-
-    # def listMemberReserve(self, reservationMember : str) -> list | str:
-    #     print("View Reservations for a Member:")
-    #     reservationMember = input("Enter member ID: ").strip()
-    #     print(f"Active reservations for member {reservationMember}:")
-    #     print(self.api.listMemberReserve(reservationMember))
-
-    # def cancelReserve(self, reservationMember: str) -> list | str:
-    #     print("Cancel Reservation:")
-    #     reservationMember = input("Please enter Member ID: ").strip()
-    #     #Vesen, þarf að velja res úr lista, vantar [1]... fyrir framan
-    #     # hvert, senda action. Kannski frekar skrifa inn bookID
-    #     print(f"Current Active Reservations with member ID {reservationMember}:")
-    #     print("No.   :   BOOK ID   :   TITLE   :   RESERVED ON   :   STATUS")
-    #     #prenta lista af reservations
-    #     reserveList = self.api.listMemberReserve(reservationMember)
-    #     #velja úr lista, bookID??
-    #     cancellation = input("Please choose the Reservation that needs to be Cancelled: ").strip()
-    #     #prenta returnið, ætti að vera confirmation að þetta hefði 
-    #     print(self.api.cancelReserve(reservationMember, cancellation))
+        
+        
+        
+        
+        #prenta returnið, ætti að vera confirmation að þetta hefði 
+        print(self.api.cancelReserve(reservationMember, cancellation))
