@@ -4,8 +4,8 @@ class Author:
         self,
         authorName: str, 
         authorYear: int,
-        authorID: str = None,
-        ) -> None:
+        authorID: int | None = None,
+    ) -> None:
         self.authorName = authorName
-        self.authorID = authorID
         self.authorYear = authorYear
+        self.authorID = authorID
