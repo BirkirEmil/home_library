@@ -1,4 +1,3 @@
-from models.author import Author
 class Book:
     """The data representing a particular work in our system"""
     def __init__(
