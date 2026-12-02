@@ -1,4 +1,4 @@
-from src.models.fine import Fine
+from models.fine import Fine
 
 class FineData:
     def __init__(self):
