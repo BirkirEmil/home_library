@@ -3,9 +3,9 @@ class Author:
     def __init__(
         self,
         authorName: str,
-        authorID: str,
+        authorID: str, 
         authorYear: int
-        ) -> None: # don't think it should return none because an initialized class is not empty
+        ) -> None:
         self.authorName = authorName
         self.authorID = authorID
         self.authorYear = authorYear

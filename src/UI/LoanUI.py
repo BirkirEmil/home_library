@@ -1,51 +1,39 @@
-from datetime import date
-class Loan: 
-    """
-    Represents a borrowed transactions:
-    A particular member borrows a
-    particular physical copy of a book.
-    """
-
-    def __init__(
-        self,
-        memberID: str,
-        copyID: str,
-        borrowDate: date, 
-        dueDate: date, 
-        loanID: str | None = None,
-        returnDate: date | None = None,
-    ) -> None:
-        self.memberID = memberID
-        self.copyID = copyID
-
-        self.borrowDate = borrowDate
-        self.dueDate = dueDate
-        self.loanID = loanID
-        self.returnDate = returnDate
+from src.models.loan import Loan
 
 class LoanUI:
-    
-    def registerLoan(self):
-        bookTitle = input("Enter book Title: ").strip()
-        if not bookTitle:
-            print("Please enter a book title.")
-            return
+
+    def __init__(self):
+        pass
+
+    def menuLoan(self):
+        while True:
+            print("Loans: n\
+            [1] Register Loan n\
+            [2] Member with Loans n\
+            [3] Information of Loaned Copy n\
+            [4] Return Loan n\
+            ")
+
+            choice = input("Please choose an action [1-4]:\t").strip()
+            print()
+
+
+            if choice == "1":
+                #RegisterNewBook
+                break
+                
+            elif choice == "2":
+                #ListofallBooks
+                break
+                
+            elif choice == "3":
+                #RegisterNewPhysical-Copy
+                break
+                
+            elif choice == "4":
+                #ViewPhysicalCopiesofaBook
+                break
+                
+            else:
+                print("Invalid input, Please try again")        
         
-
-    def listLoans(self):
-        pass
-
-    def listLoanMember(self):
-        pass
-
-    def listLoanHistoryMember(self):
-        pass
-
-    def infoLoanCopy(self):
-        pass
-
-    def listLoanCopyHistory(self):
-        pass
-
-    def regReturnCopy(self):
-        pass
