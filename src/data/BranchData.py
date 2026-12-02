@@ -1,16 +1,16 @@
-from src.models.branch import Branch
+from models.branch import Branch
 
 class BranchData:
     def __init__(self):
         pass
 
 
-    def saveBranch(self,newBranchInfo):
+    def saveBranch(self,branchName, branchAddress, branchZip, branchID):
         
         # save the new branch into a json file
-        savedBranchInfo = newBranchInfo
+        
 
-        return savedBranchInfo
+        return branchName, branchAddress, branchZip, branchID
         
     def loadBranches(self):
         pass

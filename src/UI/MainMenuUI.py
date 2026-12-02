@@ -1,15 +1,15 @@
 # from src.UI.BookUI import BookUI
-from src.UI.BranchUI import BranchUI
+from UI.BranchUI import BranchUI
 # from src.UI.FinesUI import FinesUI
 # from src.UI.LoanUI import LoanUI
 # from src.UI.MemberUI import MemberUI
 # from src.UI.ReservationUI import ReservationUI
-from src.logic.LogicWrapper import LogicWrapper
+from logic.LogicWrapper import LogicWrapper
 
 class MainMenuUI:
     def __init__(self):
         self.logicWrapper = LogicWrapper()
-        
+        # initialize all classes here that are gonna be used 
     def menuMainMenu(self):
         while True:
             print(
@@ -51,6 +51,3 @@ class MainMenuUI:
 
             else:
                 print("Invalid input, Please try again")
-
-menu = MainMenuUI()
-menu.menuMainMenu()
