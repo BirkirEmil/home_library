@@ -1,21 +1,23 @@
 from src.models.member import Member
+from src.logic.LogicWrapper import LogicWrapper
 
 class MemberUI:
-    def __init__(self)-> None:
-        pass
+    def __init__(self, logicWrapper: LogicWrapper):
+        self.logicWrapper = logicWrapper
 
     def menuMember(self):
         while True:
-            print("Member: n\
-            [1] Register New Member n\
-            [2] Find and View Member n\
+            print(
+                "Member: n\
+                [1] Register New Member n\
+                [2] Find and View Member n\
             ")
 
             choice = input("Please choose an action [1-2]:\t").strip()
             print()
 
             if choice == "1":
-                #RegisterNewMember
+                self.registerMember()
                 break
                 
             elif choice == "2":
@@ -27,12 +29,23 @@ class MemberUI:
         
 
 
-    def regMember(self):
+    def registerMember(self):
+        newMemberInfo: list[str] = []
+
         print("Register New Member:")
-        nameMember = input("Name of Member:\t")
-        phoneNumberMember = input("Phone Number:\t")
-        emailAddressMember = input("Email Address:\t")
+        newName: str = input("Name of Member:\t").strip()
+        newPhoneNumber: str = input("Phone Number:\t").strip()
+        newEmailAddress: str = input("Email Address:\t").strip()
         print()
+
+        newMemberInfo.append(newName)
+        newMemberInfo.append(newPhoneNumber)
+        newMemberInfo.append(newEmailAddress)
+        savedMemberInfo = self.logicWrapper.registerMember(newMemberInfo) # sends info to the logic wrapper
+
+        # missing from logiclayer
+        print
+
         
     def listMembers(self): #Addmin
         print("All Members:")

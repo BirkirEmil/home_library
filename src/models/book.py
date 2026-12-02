@@ -4,14 +4,18 @@ class Book:
     def __init__(
         self,
         bookName: str,
-        bookAuthor: str, #authorID
-        bookCategory: str, #categoryID
-        bookYear: str,
+        bookYear: int,
+        bookAuthor: int, #authorID
+        bookCategory: str, #categoryName
+        bookSubCategory: str = None,
         bookISBN: str = None,
-        bookID: str = None
-        ) -> None:
-        self.bookID = bookID
+        bookID: int | None = None
+    ) -> None:
         self.bookName = bookName
+        self.bookYear = bookYear
+        self.bookAuthor = bookAuthor #authorID
+        self.bookCategory = bookCategory #categoryName
+        self.bookSubCategory = bookSubCategory
         self.bookISBN = bookISBN
         self.bookAuthor = bookAuthor #vantar authorID
         self.bookCategory = bookCategory #vantar categoryID
