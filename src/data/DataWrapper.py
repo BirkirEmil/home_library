@@ -1,13 +1,4 @@
-from models.author import Author
-from models.book import Book
-from models.branch import Branch
-from models.category import Category
-# from models.exceptions import Exceptions ## import LibraryError??
-from models.fine import Fine
-from models.loan import Loan
-from models.member import Member
-from models.physicalCopy import PhysicalCopy
-from models.reservation import Reservation
+
 
 from data.BranchData import BranchData
 
@@ -141,9 +132,9 @@ class DataWrapper:
         return self
 
 #Branches
-    def registerBranch(self, branchName, branchAddress, branchZip, branchID)-> Branch:
+    def registerBranch(self, branch)-> Branch:
         """Calls upon branch and registers a new branch""" # wrong now
-        return self.BranchData.saveBranch(branchName, branchAddress, branchZip, branchID)
+        return self.BranchData.saveBranch(branch)
 
     def listBranches(self)-> list[Branch]:
         '''Calls upon branch and lists all branches'''
