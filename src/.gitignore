@@ -1,0 +1,4 @@
+data/ __pycache__
+logic/ __pycache__
+models/ __pycache__
+UI/ __pycache__
