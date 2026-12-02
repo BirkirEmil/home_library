@@ -1,17 +1,5 @@
-from src.models.member import Member
-<<<<<<< HEAD
-
-class MemberUI:
-    def __init__(self)-> None:
-        pass
-
-    def menuMember(self):
-        while True:
-            print("Member: n\
-            [1] Register New Member n\
-            [2] Find and View Member n\
-=======
-from src.logic.LogicWrapper import LogicWrapper
+from models.member import Member
+from logic.LogicWrapper import LogicWrapper
 
 class MemberUI:
     def __init__(self, logicWrapper: LogicWrapper):

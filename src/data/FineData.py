@@ -1,5 +1,4 @@
 from models.fine import Fine
-from data.DataWrapper import DataWrapper
 
 class FineData:
     def __init__(self, dataWrapper: DataWrapper, fine: Fine)->None:

@@ -1,4 +1,4 @@
-from src.models.book import Book
+from models.book import Book
 
 class BookUI:
     def __init__(self, logicWrapper):
