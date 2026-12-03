@@ -4,11 +4,16 @@ class Book:
         self,
         bookName: str,
         bookYear: int,
-        bookAuthor: int, #auhtorID
+        bookAuthor: str,
         bookISBN: str, 
         bookCategory: str, #categoryName
         bookSubCategory: str = None,
-        bookID: int | None = None
+        bookID: int | None = None,
+        bookNumber: int | None = None,
+        authorID: int | None = None,
+        categoryID: int | None = None
+        
+
     ) -> None:
         self.bookName = bookName
         self.bookYear = bookYear
@@ -18,3 +23,8 @@ class Book:
         self.bookSubCategory = bookSubCategory
         self.bookISBN = bookISBN
         self.bookID = bookID
+        self.bookNumber = bookNumber
+        self.authorID = authorID
+        self.categoryID = categoryID
+
+
