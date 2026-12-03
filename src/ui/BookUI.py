@@ -1,14 +1,16 @@
 from models.book import Book
 
 class BookUI:
-    def __init__(self, logicWrapper):
+    def __init__(self, fancyTerminal: FancyTerminal, logicWrapper):
+        self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper
         pass
 
     def menuBook(self):
         while True:
+            self.fancyTerminal.topBanner()
             print(
-            "Book:\n"
+            "Book:\n\n"
             "[1] Register New Book:\n"
             "[2] List of all Books:\n"
             "[3] Register New Physical-Copy:\n"
@@ -60,7 +62,8 @@ class BookUI:
     def registerNewBook(self):
         """Register New Book.
         Gets information about the new book and sends it to the wrapper."""
-        print("Register New Book: ")
+        self.fancyTerminal.topBanner()
+        print("Register New Book:\n")
         bookTitle = input("Enter Book Title: ").strip()
         bookISBN  = input("Enter ISBN: ").strip()
         if not bookISBN.isdigit():
@@ -115,12 +118,14 @@ class BookUI:
     def listAllBooks(self):
         """ Staff can see lists of all registered books,
         they can see the book ID, book category, the year it was published and the books category"""
+        
+        self.fancyTerminal.topBanner()
         books = self.logicWrapper.listBook()
         if not books:
             print("No books registered.")
             return
         
-        print("List of all Books:")
+        print("List of all Books:\n")
         print("ID | Title | Author | Year | Category | ISBN")
 
         for book in books:
@@ -183,7 +188,8 @@ class BookUI:
     def registerNewPhysicalCopy(self):
         """ Staff can register a new physical copy of a book"""
         
-        print("Register New Physical Copy: ")
+        self.fancyTerminal.topBanner()
+        print("Register New Physical Copy:\n")
         bookID = input("Enter Book ID: ").strip()
         books = self.logicWrapper.listBook()
         selectedBook = None
@@ -201,6 +207,8 @@ class BookUI:
 
     def viewPhysicalCopiesofBook(self):
         """Staff can view all physical copies of """
+
+        self.fancyTerminal.topBanner()
         print("View Physical Copies of a Book: ")
         bookID = input("Enter Book ID: ").strip()
 
@@ -239,7 +247,10 @@ class BookUI:
 
 
     def registerNewAuthor(self):
-        print("Register New Author: ")
+        """"""
+
+        self.fancyTerminal.topBanner()
+        print("Register New Author: \n")
         newAuthorName = input("Enter Authors name or pen name: ").strip()
 
         if not newAuthorName:
@@ -251,7 +262,9 @@ class BookUI:
 
     def modifyAuthor(self, authors):
         """Modify Author info"""
-        print("Modify an Author: ")
+
+        self.fancyTerminal.topBanner()
+        print("Modify an Author:\n")
         authorIDModify = input("Enter the author’s ID: ").strip().upper()
 
         for author in authors:
@@ -272,7 +285,10 @@ class BookUI:
             return authorIDModify, newAuthorName
 
     def registerNewCategory(self):
-        print("Register New Category: ")
+        """"""
+
+        self.fancyTerminal.topBanner()
+        print("Register New Category:\n")
         newCategoryName = input("Enter category name: ").strip()
 
         if newCategoryName == "":
@@ -283,7 +299,9 @@ class BookUI:
         
     def modifyCategory(self):
         """Modify Category Info"""
-        print("Modify Category:")
+
+        self.fancyTerminal.topBanner()
+        print("Modify Category:\n")
         currentCategoryName = input("Enter the current category name: ").strip()
 
         if currentCategoryName == "":

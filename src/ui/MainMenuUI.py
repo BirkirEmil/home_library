@@ -1,20 +1,24 @@
-from UI.BookUI import BookUI
-from UI.BranchUI import BranchUI
-from UI.FinesUI import FinesUI
-from UI.LoanUI import LoanUI
-from UI.MemberUI import MemberUI
-from UI.ReservationUI import ReservationUI
+from ui.Terminal import FancyTerminal
+
+from ui.BookUI import BookUI
+from ui.BranchUI import BranchUI
+# from ui.FinesUI import FinesUI # gives and error when run
+# from ui.LoanUI import LoanUI # gives and error when run
+from ui.MemberUI import MemberUI
+from ui.ReservationUI import ReservationUI
 
 from logic.LogicWrapper import LogicWrapper
 
 class MainMenuUI:
     def __init__(self):
+        self.fancyTerminal = FancyTerminal()
         self.logicWrapper = LogicWrapper()
         # initialize all classes here that are gonna be used 
     def menuMainMenu(self):
         while True:
+            self.fancyTerminal.topBanner()
             print(
-                "Welcome NAME, what do you want to do:\n"
+                "Welcome NAME, what do you want to do:\n\n"
                 "[1] Member\n"
                 "[2] Books \n"
                 "[3] Loans \n"
@@ -31,7 +35,7 @@ class MainMenuUI:
                 break
 
             elif choice == "2":
-                BookUI(self.logicWrapper).menuBook()
+                BookUI(self.fancyTerminal, self.logicWrapper).menuBook()
                 break
 
             elif choice == "3":
@@ -43,7 +47,7 @@ class MainMenuUI:
                 break
 
             elif choice == "5":
-                BranchUI(self.logicWrapper).menuBranch()
+                BranchUI(self.fancyTerminal, self.logicWrapper).menuBranch()
                 break
 
             elif choice == "6":
