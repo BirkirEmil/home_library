@@ -1,9 +1,11 @@
 
 from logic.LogicWrapper import LogicWrapper as LogicWrapper_Type_hint #TA approved - for type hints only
+from models.branch import Branch
 
 class BranchUI:
     def __init__(self, logicWrapper: LogicWrapper): #TA approved
         self.logicWrapper = logicWrapper #TA approved
+        self.branch = branch #TA approved
 
     def menuBranch(self):
         while True:
@@ -49,13 +51,13 @@ class BranchUI:
         print("Add a new branch: ")
 
 
-        branchName: str = input("Name of branch: ").strip()
-        branchAddress: str = input("Address of branch: ").strip()
-        branchZip: str = input("Branch zip code: ").strip()
+        branch = Branch(branchName = input("Name of branch: ").strip(), #TA approved
+            branchAddress = input("Address of branch: ").strip(), #TA approved
+            branchZip = input("Branch zip code: ").strip()) #TA approved
      
-        branch = self.logicWrapper.registerBranch(branchName, branchAddress, branchZip) # sends new info to the logic wrapper and gets saved info back or error
+        branch = self.logicWrapper.registerBranch(branch) # sends new info to the logic wrapper and gets saved info back or error
 
-        if branch is not None:
+        if branch is not None: #TA approved
             print("Branch successfully added!")
             print(f"\n"
             f"Branch ID: {branchID}\n"
@@ -78,7 +80,7 @@ class BranchUI:
             print(f"|{branch.branchID}|{branch.branchName}|{branch.branchAddress}|")
 
 
-    def infoBranch(self, branch: Branch)
+    def infoBranch(self, branch: Branch):
         """Get information about a specific branch"""
         print(listBranches())
         branchID = input("Please Enter Branch ID for More Information: ")
