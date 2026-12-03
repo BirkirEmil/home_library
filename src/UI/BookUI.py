@@ -43,7 +43,7 @@ class BookUI:
                 break
 
             elif choice == "6":
-                self.modifyAuthor()
+                self.modifyAuthor(authors)
                 break
 
             elif choice == "7":
@@ -127,7 +127,7 @@ class BookUI:
         print("Register New Author: ")
         newAuthorName = input("Enter Authors name or pen name: ").strip()
 
-        if not authorName:
+        if not newAuthorName:
             print("Please enter Authors name: ")
             return
 
