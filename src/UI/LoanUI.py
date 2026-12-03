@@ -1,4 +1,5 @@
 from models.loan import Loan
+from logic.LogicWrapper import LogicWrapper
 
 class LoanUI:
     def __init__(self, logicWrapper: LogicWrapper):
