@@ -1,5 +1,4 @@
 from datetime import date
-
 class Loan: 
     """
     Represents a borrowed transactions:

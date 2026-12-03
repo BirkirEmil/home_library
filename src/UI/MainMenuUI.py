@@ -1,15 +1,16 @@
-# from src.UI.BookUI import BookUI
-from src.UI.BranchUI import BranchUI
-from src.UI.FinesUI import FinesUI
-# from src.UI.LoanUI import LoanUI
-# from src.UI.MemberUI import MemberUI
-# from src.UI.ReservationUI import ReservationUI
-from src.logic.LogicWrapper import LogicWrapper
+from UI.BookUI import BookUI
+from UI.BranchUI import BranchUI
+from UI.FinesUI import FinesUI
+from UI.LoanUI import LoanUI
+from UI.MemberUI import MemberUI
+from UI.ReservationUI import ReservationUI
+
+from logic.LogicWrapper import LogicWrapper
 
 class MainMenuUI:
     def __init__(self):
         self.logicWrapper = LogicWrapper()
-        
+        # initialize all classes here that are gonna be used 
     def menuMainMenu(self):
         while True:
             print(
@@ -26,19 +27,19 @@ class MainMenuUI:
             print()
 
             if choice == "1":
-                #MemberUI.menuMember()
+                MemmberUI(self.logicWrapper).menuMember()
                 break
 
             elif choice == "2":
-                BookUI()
+                BookUI(self.logicWrapper).menuBook()
                 break
 
             elif choice == "3":
-                LoanUI()
+                LoanUI(self.logicWrapper).menuLoan()
                 break
 
             elif choice == "4":
-                ReservationUI()
+                ReservationUI(self.logicWrapper).menuReservation()
                 break
 
             elif choice == "5":
@@ -46,11 +47,8 @@ class MainMenuUI:
                 break
 
             elif choice == "6":
-                FinesUI()
+                FinesUI(self.logicWrapper).memberFines()
                 break
 
             else:
                 print("Invalid input, Please try again")
-
-menu = MainMenuUI()
-menu.menuMainMenu()

@@ -3,7 +3,7 @@ from logic.LogicWrapper import LogicWrapper
 
 class FinesUI:
     def __init__(self, logicWrapper: LogicWrapper, fine: Fine)-> None:
-        self.logicWrapper = logicWrapper
+        self.logicWrapper = logicWrapper()
         self.fine = fine
 
     def menuFiles(self):
@@ -26,10 +26,7 @@ class FinesUI:
                 print("Invalid input, Please try again")
 
     def memberFines(self):
-        leListi123 = []
-        memberID = input("Please enter member's ID: ").strip()
+        memberID = int(input("Please enter member's ID: "))
 
-        getLoanMember = self.logicWrapper.listLoanMember(self)
+        getLoanMember = self.logicWrapper.listFinesMember(memberID)
         print(getLoanMember)
-
-
