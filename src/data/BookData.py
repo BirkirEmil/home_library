@@ -8,24 +8,38 @@ class BookData:
     def saveBook(self, book):
         books = self.loadBooks()
 
-        highestID = 0
+        highestNumber = 0
         for savedBook in books:
-            if savedBook.bookID > highestID:
-                highestID = savedBook.bookID
+            number = savedBook.bookNumber
+            if number is None:
+                number = savedBook.bookID
 
-        book.bookID = highestID + 1
+            if number is not None and number > highestNumber:
+                highestNumber = number
+
+        book.bookNumber = highestNumber + 1
+                
+        book.bookID = int(f"{book.bookNumber}{book.authorID}{book.categoryID}")
+
+        for savedBook in books:
+            if savedBook.bookID == book.bookID:
+                raise ValueError("This Book ID already exists.")
+            
         books.append(book)
 
         booksToSave = []
         for savedBook in books:
             bookInfo = {
                 "bookID": savedBook.bookID,
+                "bookNumber": savedBook.bookNumber,
+                "categoryID": savedBook.categoryID,
                 "bookName": savedBook.bookName,
                 "bookYear": savedBook.bookYear,
                 "bookAuthor": savedBook.bookAuthor,
                 "bookISBN": savedBook.bookISBN,
                 "bookCategory": savedBook.bookCategory,
-                "bookSubCategory": savedBook.bookSubCategory
+                "bookSubCategory": savedBook.bookSubCategory,
+                "authorID": savedBook.authorID
             }
             booksToSave.append(bookInfo)
 
