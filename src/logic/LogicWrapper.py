@@ -123,7 +123,7 @@ class LogicWrapper:
         return fine
 
 #Branches
-    def registerBranch(self, branchName, branchAddress, branchZip, branchID)-> Branch:
+    def registerBranch(self, branch)-> Branch:
         '''Calls branch and returns a newly registered branch'''
         
         return self.BranchLogic.registerBranch(branchName, branchAddress, branchZip, branchID)
