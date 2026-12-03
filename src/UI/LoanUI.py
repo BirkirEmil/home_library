@@ -34,7 +34,7 @@ class LoanUI:
             else:
                 print("Invalid input, Please try again")        
 
-
+#-----------------------------------------------------------------------------------------------------
         
     def registerLoan(self):
         print("Register New Loan:")
@@ -44,36 +44,46 @@ class LoanUI:
 
         savedLoanInfo = self.logicWrapper.registerLoan(memberID, copyID)
 
-        # missing / If sucsesful
-        print(f"Member with ID of {savedLoanInfo.memberID} is loaning copy of {savedLoanInfo.copyID}?")
-        confermation = input("Please enter (Y/N):\t")
-        print()
-
-        if confermation.lower() == "y":
-            # missing / If sucsesful
-            print("Loan successfully added!")
+        if savedLoanInfo is not None:
+            print(f"Member with ID of {savedLoanInfo.memberID} is loaning copy of {savedLoanInfo.copyID}?")
+            confermation = input("Please enter (Y/N):\t")
             print()
 
-            print(savedLoanInfo)
-            # Need to add date
-            print(
-                f"Loan Date: {}\n"
-                f"Due Date: {}"
-            )
+            if confermation.lower() == "y":
+                # missing / If sucsesful
+                print("Loan successfully added!")
+                print()
 
+                print(savedLoanInfo)
+                # Need to add date
+                print(
+                    f"Loan Date: {}\n"
+                    f"Due Date: {}"
+                )
+            elif confermation.lower() == "n":
+                return # IDK if corect
+            else:
+                print("PLease chose ether Y for Yes and N for No")
+        else:
+        # posible errors
+        # member already has max loned
+        # member id does not exist
+        # copy in alrady loned out
+        # copy id does not exists
 
+#-----------------------------------------------------------------------------------------------------
 
     def listLoans(self): #ADDMIN
         print("View all Current Loans:")
         loans = self.logicWrapper.listLoans()
+        book = self.logicWrapper.infoBook()
 
-        # What if there is no Loans?
-
+        if loans is not None:
         # May want to do the print below bold if time alowes
-        print("COPY ID\t\tBOOK TITLE\t\tAUTHOR/S\t|\tDATE LOANED\t|\tMEMBER ID\t\tMEMBER NAME\t|\tSTATUS")
-        for loan in loans:
-            # Missing info in print
-            print(f"{loan.copyLoaned}\t\t{}\t\t{}\t|\t{loan.loanDate}\t|\t{loan.memberLoaned}\t\t{}\t|\t{}")
+            print("COPY ID\t\tBOOK TITLE\t\tAUTHOR/S\t|\tDATE LOANED\t|\tMEMBER ID\t\tMEMBER NAME\t|\tSTATUS")
+            for loan in loans:
+                # Missing info in print
+                print(f"{loan.copyLoaned}\t\t{}\t\t{}\t|\t{loan.loanDate}\t|\t{loan.memberLoaned}\t\t{}\t|\t{}")
 
 
 

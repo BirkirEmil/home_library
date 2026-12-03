@@ -10,16 +10,16 @@ class Reservation:
             reservationMember: int, #memberID 
             reservedBook: int, #bookID 
             reservationDate: date = None,
-            RESERVATION_PERIOD: int = 7, #þegar copy verður available hefur member 7 daga til að pikka upp, ekki hægt að reserva að eilífu 
-            expirationDate: date = None, #reservationDate + RESERVATION_PERIOD 
+            reservationQueue: int | None = None, #indexið í listanum +1? óviss með þetta
             reservationStatus: bool = False,
-            reservationQueue: int | None = None #indexið í listanum +1? óviss með þetta
+            expirationDate: date = None, #reservationDate + RESERVATION_PERIOD 
+            RESERVATION_PERIOD: int = 7 #þegar copy verður available hefur member 7 daga til að pikka upp, ekki hægt að reserva að eilífu
     ) -> None:
         self.reservationMember = reservationMember
         self.reservedBook = reservedBook
         self.reservationDate = reservationDate
-        self.RESERVATION_PERIOD = RESERVATION_PERIOD
-        self.expirationDate = expirationDate
-        self.reservationStatus = reservationStatus
         self.reservationQueue = reservationQueue
+        self.reservationStatus = reservationStatus
+        self.expirationDate = expirationDate
+        self.RESERVATION_PERIOD = RESERVATION_PERIOD
 
