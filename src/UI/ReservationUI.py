@@ -1,4 +1,4 @@
-from src.models.reservation import Reservation
+from models.reservation import Reservation
 from logic.LogicWrapper import LogicWrapper 
 
 class ReservationUI:
@@ -50,17 +50,15 @@ class ReservationUI:
         Gets the member's and the book's IDs and sends to the LogicWrapper"""
         print("Register New Reservation:")
 
-        reservationMember: int = input("Please enter Member ID: ").strip()
-        reservedBook: int = input("Please enter Book ID that the member wants to reserve: ").strip()
+        memberID: int = input("Please enter Member ID: ").strip()
+        bookID: int = input("Please enter Book ID that the member wants to reserve: ").strip()
 
         #sending info to logicWrapper
-        savedReservationInfo = self.logicWrapper.registerReserve(reservationMember, reservedBook)
+        reservation = self.logicWrapper.registerReserve(memberID, bookID)
         
         print("Reservation made successfully.") #vantar eitthvað ef unsuccessful
-        #print(savedReservationInfo)
-        
-        print(f"Book: {'bookName'}\nBook ID: {'bookID'}\n"
-              "Member: {'memberName'} ({'memberID'})\nQueue position: {'reservationQueue[þetta res index]+1'}")
+        print(f"Book: {reservation.reservedBook}\nBook ID: {reservation.reservedBook}\n"
+              "Member: {reservation.reservationMember} ({reservation.reservationMember})\nQueue position: {newReservation.reservationQueue}")
 
         #ATH!! bæta við ef við viljum sýna listann af reservations fyrir bókina (eins og í figma)
         # print()
@@ -99,6 +97,7 @@ class ReservationUI:
         else:
             print(f"Active reservations for member ID {reservationMember}:")
             print("BOOK ID : TITLE : RESERVED ON")
+
             #vantar print reservations, fer eftir hvernig gögnin koma til baka
 
     def cancelReserve(self):
