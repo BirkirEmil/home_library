@@ -14,7 +14,6 @@ class ReservationLogic:
         self.dataWrapper.registerReserve(reservation)
         return reservation
 
-        pass
     def listBookReserve(self):
         pass
     def listMemberReserve(self):
