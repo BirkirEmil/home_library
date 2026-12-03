@@ -132,19 +132,19 @@ class LogicWrapper:
         
         return self.BranchLogic.registerBranch(branch)
        
-    def listBranches()-> list[Branch]:
+    def listBranches(self)-> list[Branch]:
         '''Calls branch and returns a list of branches'''
         return self.BranchLogic.listBranches()
 
-    def infoBranch(branchID)-> Branch:
+    def infoBranch(self, branchID)-> Branch:
         '''Calls branch and returns information on said branch'''
         return self.BranchLogic.infoBranch(branchID)
 
-    def editBranch(branchID)-> Branch:
+    def editBranch(self, branch)-> Branch:
         '''Calls branch and returns a modified branch'''
-        return self.BranchLogic.editBranch(branchID)
+        return self.BranchLogic.editBranch(branch)
     
-    def listCopiesInBranch(branchID)-> list[Branch]:
+    def listCopiesInBranch(self, branchID)-> list[Branch]:
         '''Calls upon copy and returns a list of physicalCopies in a given branch'''
         return self.BranchLogic.listCopiesInBranch(branchID)
 
