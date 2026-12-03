@@ -1,4 +1,4 @@
-from UI.FinesUI import FinesUI
+from ui.FinesUI import FinesUI
 from models.fine import Fine
 
 from logic.LogicWrapper import LogicWrapper

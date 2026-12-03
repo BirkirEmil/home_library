@@ -1,36 +1,15 @@
-
-import os # for main menu
 from logic.LogicWrapper import LogicWrapper as LogicWrapper_Type_hint #TA approved - for type hints only
 from models.branch import Branch
 
 class BranchUI:
-    def __init__(self, logicWrapper: LogicWrapper) -> None: #TA approved
+    def __init__(self, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
+        self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper #TA approved
         self.branch = Branch #TA approved
 
-    def clearScreen(self) -> None: # for main menu
-        """Removes everything from the terminal"""
-        if os.name =="nt":
-            os.system("cls")
-        else:
-            os.system("clear")
-
-    def topBanner(self) -> None:
-        """Clears the screan and shows the banner and breadcrumbs on top"""
-        self.clearScreen()
-        print(
-            f"{"-"*56}\n"
-            f"|   {" /-/|": <15} {" "*35}|\n"
-            f"|   {"/_/ |": <15} THE LIBRARY SYSTEM {" "*16}|\n"
-            f"|   {"| |/|": <15} {" "*35}|\n"
-            f"|   {"|^| |": <15} {" "*35}|\n"
-            f"|   {"|_|/": <14}  BREADCRUMBS COME HERE {" "*13}|\n"
-            f"{"-"*56}\n"
-            )
-
     def menuBranch(self):
         while True:
-            self.topBanner()
+            self.fancyTerminal.topBanner()
             print(
                 "Branches: \n\n"
                 "[1] List All Branches\n"
@@ -72,7 +51,7 @@ class BranchUI:
         Shows their ID, name and address as well as a modification prompt"""
         
         branchlist: list[branches] = self.logicWrapper.listBranches()
-        self.topBanner()
+        self.fancyTerminal.topBanner()
         print("List of all branches: \n")
         print(f"|Branch ID |Branch name{" "*9}|Branch address{" "*6}|")
         print("-"*54)
@@ -90,7 +69,7 @@ class BranchUI:
             print("ID does not exist, please try again")
             self.infoBranch()
         else:
-            self.topBanner()
+            self.fancyTerminal.topBanner()
             print(
                 f"Information for branch with the ID {branch_info.branchID}: \n\n"
                 f"|ID:      |{branch_info.branchID: <20}|\n"
@@ -108,7 +87,7 @@ class BranchUI:
         branch: Branch = self.logicWrapper.infoBranch(branchID)
         branchCopies: list[physicalCopy] = self.logicWrapper.listCopiesInBranch(branchID)
 
-        self.topBanner()
+        self.fancyTerminal.topBanner()
         print(f"All physical copies at: {branch.branchName}\n")
         print(f"|Copy ID |Title{" "*9}|Status{" "*22}|")
         print("-"*54)
@@ -130,7 +109,7 @@ class BranchUI:
         newBranch = self.logicWrapper.registerBranch(branch)
 
         if newBranch is not None:
-            self.topBanner()
+            self.fancyTerminal.topBanner()
             print("Branch successfully added!\n")
             print(
                 f" |ID:      |{newBranch.branchID: <20}|\n",
@@ -144,14 +123,14 @@ class BranchUI:
 
     def editBranch(self):
         """Modify branch info"""
-        self.topBanner()
+        self.fancyTerminal.topBanner()
         print("Update info on an existing branch")
         self.listBranches()
         branchID = input("Please enter branch ID to modify: ")
 
         branch: Branch = self.logicWrapper.infoBranch(branchID)
 
-        self.topBanner()
+        self.fancyTerminal.topBanner()
         while True:
             print(
                 f"Modifying branch with the ID {branch.branchID}:\n\n"
@@ -173,7 +152,7 @@ class BranchUI:
                     branch.branchZip = change
                 editedBranch = self.logicWrapper.editBranch(branch)
 
-                self.topBanner()
+                self.fancyTerminal.topBanner()
                 print(f"Information Successfully Updated!")
                 print()
                 self.logicWrapper.infoBranch(editedBranch)
@@ -182,6 +161,6 @@ class BranchUI:
                 break
             
             else:
-                self.topBanner()
+                self.fancyTerminal.topBanner()
                 print("Wrong input, try again")
                 print()

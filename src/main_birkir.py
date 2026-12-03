@@ -2,7 +2,7 @@
 Run it from this folder with: python main_birkir.py
 """
 
-from UI.MainMenuUI import MainMenuUI
+from ui.MainMenuUI import MainMenuUI
 
 print("Initiating programme!")
 

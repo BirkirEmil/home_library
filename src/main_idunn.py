@@ -1,7 +1,7 @@
 from data.DataWrapper import DataWrapper
 from models.reservation import Reservation
 from logic.LogicWrapper import LogicWrapper
-from UI.ReservationUI import ReservationUI
+from ui.ReservationUI import ReservationUI
 
 myLogicWrapper = LogicWrapper()
 myDataWrapper = DataWrapper()
