@@ -1,6 +1,7 @@
 from logic.BranchLogic import BranchLogic
 from data.DataWrapper import DataWrapper
 from logic.FineLogic import FineLogic
+from logic.ReservationLogic import ReservationLogic
 
 from models import *
 
@@ -15,6 +16,7 @@ class LogicWrapper:
         self.Datawrapper = DataWrapper()
         self.BranchLogic = BranchLogic(self.Datawrapper)
         self.fineLogic = FineLogic(self.Datawrapper)
+        self.reservationLogic = ReservationLogic(self.Datawrapper)
         # locic classar hér
         
 #Members
@@ -89,9 +91,9 @@ class LogicWrapper:
         return loan
 
 #Reservations
-    def registerReserve(reservation)-> Reservation:
+    def registerReserve(self, memberID: int, bookID: int)-> Reservation:
         '''Calls reservation and registers new reservation for book'''
-        return reservation
+        return self.reservationLogic.registerReserve(memberID, bookID)
 
     def listBookReserve(reservation)-> list[Reservation]:
         '''Calls reservation and returns a list of reservations made for a book'''
