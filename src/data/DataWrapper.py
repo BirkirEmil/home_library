@@ -1,17 +1,17 @@
-from src.models.author import Author
-from src.models.book import Book
-from src.models.branch import Branch
-from src.models.category import Category
-from src.models.exceptions import Exceptions
-from src.models.fine import Fine
-from src.models.loan import Loan
-from src.models.member import Member
-from src.models.physicalCopy import PhysicalCopy
-from src.models.reservation import Reservation
+
+
+from data.BranchData import BranchData
 
 class DataWrapper:
-    def __init__(self):
-        pass
+    """The single entry point to the data layer.
+    
+    Gives the logic layer access to the systems data. 
+    Each method hands the work to a specific data class that handles the operations,
+    so the logic does not need to do it or know how it is done.
+    """
+    
+    def __init__(self) -> None:
+        self.BranchData = BranchData()
 
 #Members
     def registerMember(self)-> Member:
@@ -111,9 +111,9 @@ class DataWrapper:
         '''Calls upon fines and lists all overdue loans'''
         return self
 
-    def listFinesMember(self)-> list[Fine]:
+    def listFinesMember(self, memberID:int)-> list[Fine]:
         '''Calls upon fines and lists all fines attatched to a member'''
-        return self
+        return self.fineData.listFinesMember(memberID)
 
     def calcFine(self)-> Fine:
         '''Calls upon fines and calculates fines from day of overdue'''
@@ -132,9 +132,9 @@ class DataWrapper:
         return self
 
 #Branches
-    def registerBranch(self)-> Branch:
-        '''Calls upon branch and registers a new branch'''
-        return self
+    def registerBranch(self, branch)-> Branch:
+        """Calls upon branch and registers a new branch""" # wrong now
+        return self.BranchData.saveBranch(branch)
 
     def listBranches(self)-> list[Branch]:
         '''Calls upon branch and lists all branches'''
@@ -168,3 +168,4 @@ class DataWrapper:
     def editCategory(self)-> Category:
         '''Calls upon category and returns modified info on category'''
         return self
+    

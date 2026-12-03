@@ -2,11 +2,11 @@ class PhysicalCopy:
     """All the physical versions of books that exist in libraries"""
     def __init__(
         self,
-        copyName: str,
-        copyLoc: str = None, #branchID? þá int
+        copyOfBookID: int, #bookID sem þetta er eintak af
+        copyLoc: int, #branchID
         copyID: int | None = None,
     )-> None:
-        self.copyName = copyName
+        self.copyOfBookID = copyOfBookID
         self.copyID = copyID
         
         self.copyLoc = copyLoc

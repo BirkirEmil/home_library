@@ -11,7 +11,7 @@ class Fine:
         fineDatePaid: date,
         fineStatus: str
     ) -> None:
-        self.fineMember = fineMember #vantar memberID
+        self.fineMember = fineMember
         self.fineDate = fineDate
         self.fineDatePaid = fineDatePaid
         self.fineStatus = fineStatus
