@@ -5,9 +5,6 @@ from logic.LogicWrapper import LogicWrapper
 class FinesUI:
     def __init__(self, logicWrapper: LogicWrapper)-> None:
         self.logicWrapper = logicWrapper
-
-    def __repr__(self, getLoanMember):
-        f"{self.memberFines(getLoanMember)}"
         
     def menuFiles(self):
         while True:
@@ -24,19 +21,21 @@ class FinesUI:
                 break
             elif choice == "2":
                 self.recordFine()
+                break
             else:
                 print("Invalid input, Please try again")
 
     def memberFines(self):
+        ''''Á að skila lista'''
         memberID = int(input("Please enter member's ID: "))
 
-        getLoanMember = self.logicWrapper.listFinesMember(memberID)
-        return getLoanMember
+        #getLoanMember = self.logicWrapper.listFinesMember(memberID)
+        #print(getLoanMember)
+        le = self.logicWrapper.calcFine(memberID)
+        print(le)
 
     def recordFine(self):
         memberID = int(input("Please enter member's ID: "))
 
         getLoanMember = self.logicWrapper.listFinesMember(memberID)
         print(getLoanMember)
-
-print(repr())

@@ -1,4 +1,5 @@
 from datetime import date
+from models.member import Member
 
 class Fine:
     """The money owed by a member for not 
@@ -7,7 +8,7 @@ class Fine:
     def __init__(
         self,
         fineMemberID: int,
-        fineMemberData: str,
+        fineMemberData: Member,
         fineDate: date,
         fineDatePaid: date,
         fineStatus: str
@@ -17,3 +18,6 @@ class Fine:
         self.fineDate = fineDate
         self.fineDatePaid = fineDatePaid
         self.fineStatus = fineStatus
+
+    def __repr__(self):
+        return f"fine: {self.fineMember},{self.fineMemberData}"

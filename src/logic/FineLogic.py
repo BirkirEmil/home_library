@@ -11,14 +11,16 @@ class FineLogic:
         raise
 
     def listFinesMember(self, memberID:int)-> list[Fine]:
-        getMember = self.dataWrapper.infoMember(memberID)
+        '''Calls fine and returns a list of fines for a member'''
+        getMember = self.dataWrapper.listLoanHistoryMember(memberID)
+        for i in getMember:
+            print(i)
 
-        getMemberLoanHistory = self.dataWrapper.listLoanHistoryMember(memberID)
-        return [getMember,getMemberLoanHistory]
-        #return self.dataWrapper.listFinesMember(memberID)
+        return [getMember]
     
-    def calcFine(self):
-        raise
+    def calcFine(self,memberID):
+        getLoanInfo = self.dataWrapper.listLoanHistoryMember(memberID)
+        print(getLoanInfo)
 
     def regFine(self):
         raise

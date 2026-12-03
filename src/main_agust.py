@@ -7,7 +7,5 @@ from data.DataWrapper import DataWrapper
 myLogicWrapper = LogicWrapper()
 myDataWrapper = DataWrapper()
 
-#myFine = Fine(1,2,3,4)
-
 fines = FinesUI(myLogicWrapper)
 fines.menuFiles()
