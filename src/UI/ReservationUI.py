@@ -58,7 +58,7 @@ class ReservationUI:
         
         print("Reservation made successfully.") #vantar eitthvað ef unsuccessful
         print(f"Book: {reservation.reservedBook}\nBook ID: {reservation.reservedBook}\n"
-              "Member: {reservation.reservationMember} ({reservation.reservationMember})\nQueue position: {newReservation.reservationQueue}")
+              f"Member: {reservation.reservationMember} ({reservation.reservationMember})\nQueue position: {reservation.reservationQueue}")
 
         #ATH!! bæta við ef við viljum sýna listann af reservations fyrir bókina (eins og í figma)
         # print()
@@ -76,10 +76,10 @@ class ReservationUI:
             print(f"No active reservations for {'bookName'}")
         else:
             print(f"All reservations for {'bookName'}:")
-            print("NO. : MEMBER ID : MEMBER NAME    : RESERVED ON")
+            print("NO. | MEMBER ID | MEMBER NAME\t| RESERVED ON")
             no = 1
             for reservation in reservationsForBook: #fyrir hvert reservation í listanum af reservationsForBook
-                print(f"{no}    : {reservation.reservationMember} : {"member name"} : {reservation.reservationDate} ")
+                print(f"{no}    | {reservation.reservationMember} | {reservation.reservationMember} | {reservation.reservationDate} ")
                 no += 1
             #vantar örugglega að laga spacing í print
         
@@ -87,16 +87,18 @@ class ReservationUI:
 
     def listMemberReserve(self):
         print("View Reservations for a Member:")
-        reservationMember = input("Enter member ID: ").strip()
+        memberID = input("Enter member ID: ").strip()
 
         #Fá lista af member's reservations
-        reservationsForMember = self.logicWrapper.listMemberReserve(reservationMember)
+        reservationsForMember = self.logicWrapper.listMemberReserve(memberID)
 
         if reservationsForMember == None:
-            print(f"No active reservations for {reservationMember}")
+            print(f"No active reservations for {memberID}")
         else:
-            print(f"Active reservations for member ID {reservationMember}:")
+            print(f"Active reservations for member ID {memberID}:")
             print("BOOK ID : TITLE : RESERVED ON")
+            for reservation in reservationsForMember:
+                print(f"{reservation.reservedBook} : {reservation.reservedBook} : {reservation.reservationDate}")
 
             #vantar print reservations, fer eftir hvernig gögnin koma til baka
 
