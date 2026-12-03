@@ -151,19 +151,19 @@ class DataWrapper:
 
     def listBranches(self)-> list[Branch]:
         '''Calls upon branch and lists all branches'''
-        return self
+        return self.BranchData.loadBranches()
 
-    def infoBranches(self)-> Branch:
+    def infoBranch(self)-> Branch:
         '''Calls upon branch and returns info on said branches'''
-        return self
+        return self.BranchData.loadBranchInfo()
 
-    def editBranches(self)-> Branch:
+    def editBranches(self, branchID, branch)-> Branch:
         '''Calls upon branch and returns modified info on branch'''
-        return self
+        return self.BranchData.updateBranch(branchID, branch)
 
-    def listCopiesInBranch(self)-> list[Branch]:
+    def listCopiesInBranch(self, branchID)-> list[Branch]:
         '''Calls upon branch and lists all copies of a book in a given branch'''
-        return self
+        return self.BranchData.loadCopiesInBranch(branchID)
 
 #Author & Category
     def registerAuthor(self)-> Author:

@@ -118,6 +118,9 @@ class LogicWrapper:
         '''Calls fine and returns a list of all paid fines'''
         return [fine]
 
+    def calcFine(self)-> int:
+        return self
+
     def payFines(fine)-> Fine:
         '''Calls fine and returns a paid fine'''
         return fine
@@ -126,27 +129,23 @@ class LogicWrapper:
     def registerBranch(self, branch)-> Branch:
         '''Calls branch and returns a newly registered branch'''
         
-        return self.BranchLogic.registerBranch(branchName, branchAddress, branchZip, branchID)
+        return self.BranchLogic.registerBranch(branch)
        
-
-        
-
-
-    def listBranches(branch)-> list[Branch]:
+    def listBranches(self)-> list[Branch]:
         '''Calls branch and returns a list of branches'''
-        return branch
+        return self.BranchLogic.listBranches()
 
-    def infoBranch(branch)-> Branch:
+    def infoBranch(self,branchID)-> Branch:
         '''Calls branch and returns information on said branch'''
-        return branch
+        return self.BranchLogic.infoBranch(branchID)
 
-    def editBranch(branch)-> Branch:
+    def editBranch(self,branchID)-> Branch:
         '''Calls branch and returns a modified branch'''
-        return branch
+        return self.BranchLogic.editBranch(branchID)
     
-    def listCopiesInBranch(branch)-> list[Branch]:
+    def listCopiesInBranch(self,branchID)-> list[Branch]:
         '''Calls upon copy and returns a list of physicalCopies in a given branch'''
-        return [branch]
+        return self.BranchLogic.listCopiesInBranch(branchID)
 
 #Categories & Authors
     def registerCategory(category)-> Category:
