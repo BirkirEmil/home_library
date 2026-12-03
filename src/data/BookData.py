@@ -1,4 +1,4 @@
-from src.models.book import Book
+from models.book import Book
 
 class BookData:
     def __init__(self):

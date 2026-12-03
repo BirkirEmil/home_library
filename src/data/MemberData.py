@@ -1,4 +1,4 @@
-from src.models.member import Member
+from models.member import Member
 
 class MemberData:
     def __init__(self):

@@ -1,12 +1,13 @@
 from UI.FinesUI import FinesUI
-from logic.LogicWrapper import LogicWrapper
+from models.fine import Fine
 
+from logic.LogicWrapper import LogicWrapper
 from data.DataWrapper import DataWrapper
 
 myLogicWrapper = LogicWrapper()
-
 myDataWrapper = DataWrapper()
 
-fines = FinesUI(LogicWrapper, 123)
+#myFine = Fine(1,2,3,4)
 
-fines.memberFines()
+fines = FinesUI(myLogicWrapper)
+fines.menuFiles()

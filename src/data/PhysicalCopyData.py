@@ -1,4 +1,4 @@
-from src.models.physicalCopy import PhysicalCopy
+from models.physicalCopy import PhysicalCopy
 
 class PhysicalCopyData:
     def __init__(self):
