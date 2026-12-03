@@ -19,7 +19,10 @@ class FineLogic:
         return [getMember]
     
     def calcFine(self,memberID):
+        '''Calculates the fine for a member'''
         getLoanInfo = self.dataWrapper.listLoanHistoryMember(memberID)
+        for i in getLoanInfo:
+            print(i)
         print(getLoanInfo)
 
     def regFine(self):
