@@ -79,7 +79,11 @@ class ReservationUI:
         else:
             print(f"All reservations for {'bookName'}:")
             print("NO. : MEMBER ID : MEMBER NAME    : RESERVED ON")
-            #vantar print reservations, fer eftir hvernig gögnin koma til baka
+            no = 1
+            for reservation in reservationsForBook: #fyrir hvert reservation í listanum af reservationsForBook
+                print(f"{no}    : {reservation.reservationMember} : {"member name"} : {reservation.reservationDate} ")
+                no += 1
+            #vantar örugglega að laga spacing í print
         
 
 
@@ -110,7 +114,7 @@ class ReservationUI:
             print(f"Current Active Reservations with member ID {reservationMember}:")
             print("No.   :   BOOK ID   :   TITLE   :   RESERVED ON   :   STATUS")
             #vantar að prenta lista af reservations
-            cancellation = input("Please choose a reservation to cancel: ").strip() #bookID : int
+            cancellation = input("Please enter book ID to modify: ").strip() #bookID : int
             
             #senda memberID og bookID í cancelReserve í logic layer
             self.logicWrapper.cancelReserve(reservationMember, cancellation)

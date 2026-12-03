@@ -8,12 +8,12 @@ class BranchLogic:
         self.dataWrapper = dataWrapper
 
 
-    def registerBranch(self, branchName, branchAddress, branchZip, branchID):
+    def registerBranch(self, branchName, branchAddress, branchZip):
         
         # check if zip code is okay and make an ID
         branchID: int = 2 # THIS IS A FUCKING DUMMY SHIT FUCK REPLACE FUCKING LATER PLEASE DONT FUCKING FORGET OR ILL CRY
 
-        branch = branchName, branchAddress, branchZip, branchID
+        branch = Branch(branchName, branchAddress, branchZip, branchID)
         
         return self.dataWrapper.registerBranch(branch)
 

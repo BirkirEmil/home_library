@@ -1,5 +1,5 @@
 
-from logic.LogicWrapper import LogicWrapper #TA approved - Importað hér bara til að fá type hint
+from logic.LogicWrapper import LogicWrapper as LogicWrapper_Type_hint #TA approved - for type hints only
 
 class BranchUI:
     def __init__(self, logicWrapper: LogicWrapper): #TA approved
@@ -52,9 +52,8 @@ class BranchUI:
         branchName: str = input("Name of branch: ").strip()
         branchAddress: str = input("Address of branch: ").strip()
         branchZip: str = input("Branch zip code: ").strip()
-        branchID = None
-
-        branch = self.logicWrapper.registerBranch(branchName, branchAddress, branchZip, branchID) # sends new info to the logic wrapper and gets saved info back or error
+     
+        branch = self.logicWrapper.registerBranch(branchName, branchAddress, branchZip) # sends new info to the logic wrapper and gets saved info back or error
 
         if branch is not None:
             print("Branch successfully added!")
@@ -69,56 +68,58 @@ class BranchUI:
 
 
     def listBranches(self, branches: dict[str, Branch]):
-        """Lists all branches is the system.
-        Shows their ID, name and address"""
+        """Lists all branches and can modify information.
+        Shows their ID, name and address as well as a modification prompt"""
+        
+        branches: list[branches] = self.logicWrapper.listBranches()
+
         print("List all branches:")
         for branch in branches:
-            branchID: str = self.api.getBranch(ID)
-            branchName: str = self.api.getBranch(name)
-            branchAddress: str = self.api.getBranch(address)
+            print(f"|{branch.branchID}|{branch.branchName}|{branch.branchAddress}|")
 
-            print(f"|{branchID}|{branchName}|{branchAddress}|")
-        # now i need to call info branch? maybe better to make this into one thing
 
-    def infoBranch(self, branches: dict[str, Branch]):
+    def infoBranch(self, branch: Branch)
         """Get information about a specific branch"""
-        print(listBranches)
-        branchID = input("Please enter branch ID for more info: ")
-        # stuff happens
-        print(f"Information for branch with the ID {branchID}: n\
-        ID: {branchID} n\
-        Name: {branchName} n\
-        Address: {branchAddress}n\
-        Zip code: {branchZip}")
+        print(listBranches())
+        branchID = input("Please Enter Branch ID for More Information: ")
+        branch = self.logicWrapper.infoBranch(branchID)
+        print(f"Information for branch with the ID {branch.branchID}: n\
+        ID: {branch.branchID} n\
+        Name: {branch.branchName} n\
+        Address: {branch.branchAddress}n\
+        Zip code: {branch.branchZip}")
+
 
     def editBranch(self):
         """Modify branch info"""
         print("Update info on an existing branch:")
-        print(listBranches)
+        print(listBranches())
         branchID = input("Please enter branch ID to modify")
-        # fetch info for that branch
-        while true:
-            infoToChange = input(f"Modifying branch with the ID {branchID}: n\
-            [1] Name: {branchName} n\
-            [2] Address: {branchAddress}n\
-            [3] Zip code: {branchZip} n\
-            Please select what you would like to modify [1-3]: ")
 
-            change = input(f"Please enter new {foo}: ")
+        branch: Branch = self.logicWrapper.getBranch(branchID) # need to figure out how to get model of a particular branch, maybe create getBranch?
 
-            # need to send data to wrapper so data can be changed
+        while True: # of þreyttur til þess að láta þetta ganga aftur og aftur þangað til að maður ýtir á q
+            infoToChange = input(f"Modifying Branch With the ID {branch.branchID}: n\
+            [1] Name: {branch.branchName} n\
+            [2] Address: {branch.branchAddress}n\
+            [3] Zip Code: {branch.branchZip} n\
+            Please Select What You Would Like to Modify [1-3]: ")
 
-            print(f"{foo} successfully updated!")
+            if infoToChange == 1-3: # tékka hvort að þetta actually virkar
+                self.logicWrapper.editBranch(infoToChange)
+                print(f"Information Successfully Updated!")
+            else:
+                print("Wrong Input")
+
 
     def listCopiesInBranch(self):
         """list of all physical copies at a particular branch"""
-        print(listBranches)
+        print(listBranches())
         branchID = input("Please enter branch ID: ")
-        # get copies in that branch
-        print(f"All physical copies at {branchName}")
-        for copy in copies:
-            copyID: str = self.api.getBranch(ID)
-            copyName: str = self.api.getBranch(name)
-            copyAddress: str = self.api.getBranch(address)
+        
+        branch: Branch = self.logicWrapper.getBranch(branchID)
+        branchCopies: list[physicalCopy] = self.logicWrapper.listCopiesInBranch(branchID)
 
-            print(f"|{copyID}|{copyName}|{copyStatus}|")
+        print(f"All physical copies at {branch.branchName}")
+        for copy in branchCopies:
+            print(f"|{physicalCopy.copyID}|{physicalCopy.copyName}|{physicalCopy.copyStatus}|")
