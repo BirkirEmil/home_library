@@ -1,4 +1,5 @@
 from models.book import Book
+from ui.Terminal import FancyTerminal
 
 class BookUI:
     def __init__(self, fancyTerminal: FancyTerminal, logicWrapper):

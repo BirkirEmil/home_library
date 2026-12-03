@@ -9,9 +9,10 @@ from data.LoanData import LoanData
 from data.MemberData import MemberData
 from data.PhysicalCopyData import PhysicalCopyData
 from data.ReservationData import ReservationData
-#from data.UserIDData import
 
-from models import * #Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
+# from data.UserIDData import
+
+from models import *  # Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
 
 
 class DataWrapper:
@@ -36,9 +37,14 @@ class DataWrapper:
         """Calls upon member and returns a list of registered members"""
         return self
 
-    def infoMember(self, memberID)-> Member:
-        '''Calls upon member and returns info about said member'''
-        mandarinuMember = Member(memberName="Mandarína",memberPhone="58-12345", memberEmail="mandarina@dominos.is", memberID=memberID)
+    def infoMember(self, memberID) -> Member:
+        """Calls upon member and returns info about said member"""
+        mandarinuMember = Member(
+            memberName="Mandarína",
+            memberPhone="58-12345",
+            memberEmail="mandarina@dominos.is",
+            memberID=memberID,
+        )
         return mandarinuMember
 
     def editMember(self) -> Member:
@@ -53,7 +59,7 @@ class DataWrapper:
 
     def listBooks(self) -> list[Book]:
         """Calls upon book and returns a list of all books"""
-        return self
+        return self.bookData.loadBooks()
 
     def infoBook(self) -> Book:
         """Calls upon book and returns info about said book"""
@@ -88,11 +94,23 @@ class DataWrapper:
     def listLoanMember(self) -> list[Loan]:
         """Calls upon loan and returns a list of loans for a member"""
         return self
-    
-    def listLoanHistoryMember(self,memberID) -> list[Loan]:
-        '''Calls upon loan and returns a list of member's loan history'''
-        fine = Loan(memberLoaned=memberID, copyLoaned="Harry Potter", loanDate=120, loanDueDate=150, returnDate=145)
-        unpaidFine = Loan(memberLoaned=memberID, copyLoaned="Harry Potter:2", loanDate=120, loanDueDate=150, returnDate=160)
+
+    def listLoanHistoryMember(self, memberID) -> list[Loan]:
+        """Calls upon loan and returns a list of member's loan history"""
+        fine = Loan(
+            memberLoaned=memberID,
+            copyLoaned="Harry Potter",
+            loanDate=120,
+            loanDueDate=150,
+            returnDate=145,
+        )
+        unpaidFine = Loan(
+            memberLoaned=memberID,
+            copyLoaned="Harry Potter:2",
+            loanDate=120,
+            loanDueDate=150,
+            returnDate=160,
+        )
         return [fine, unpaidFine]
 
     def infoLoanCopy(self) -> Loan:
@@ -129,8 +147,8 @@ class DataWrapper:
         """Calls upon fines and lists all overdue loans"""
         return self
 
-    def listFinesMember(self, memberID:int)-> list[Fine]:
-        '''Calls upon fines and lists all fines attatched to a member'''
+    def listFinesMember(self, memberID: int) -> list[Fine]:
+        """Calls upon fines and lists all fines attatched to a member"""
         return self.fineData.loadFinesMember(memberID)
 
     def calcFine(self) -> Fine:
@@ -149,21 +167,21 @@ class DataWrapper:
         """Calls upon fines and registers a paid fine into the data layer"""
         return self
 
-#Branches
-    def registerBranch(self, branch)-> Branch:
-        """Calls upon branch and registers a new branch""" # wrong now
+    # Branches
+    def registerBranch(self, branch) -> Branch:
+        """Calls upon branch and registers a new branch"""  # wrong now
         return self.BranchData.saveNewBranch(branch)
 
     def listBranches(self) -> list[Branch]:
         """Calls upon branch and lists all branches"""
         return self.BranchData.loadBranches()
 
-    def infoBranch(self, branchID)-> Branch:
-        '''Calls upon branch and returns info on said branches'''
+    def infoBranch(self, branchID) -> Branch:
+        """Calls upon branch and returns info on said branches"""
         return self.BranchData.loadBranchInfo(branchID)
 
-    def editBranch(self, branch)-> Branch:
-        '''Calls upon branch and returns modified info on branch'''
+    def editBranch(self, branch) -> Branch:
+        """Calls upon branch and returns modified info on branch"""
         return self.BranchData.updateBranch(branch)
 
     def listCopiesInBranch(self, branchID) -> list[Branch]:
