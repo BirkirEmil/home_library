@@ -4,9 +4,7 @@ from data.DataWrapper import DataWrapper
 class FineLogic:
     def __init__(self, dataWrapper: DataWrapper)-> None:
         self.dataWrapper = dataWrapper
-        
-
-        
+              
     def listCurrentOverdues(self):
         raise
 
