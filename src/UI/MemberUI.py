@@ -8,76 +8,98 @@ class MemberUI:
     def menuMember(self):
         while True:
             print(
-                "Member: n\
-                [1] Register New Member n\
-                [2] Find and View Member n\
->>>>>>> origin/main
-            ")
-
+                "Member:\n"
+                "[1] Register New Member\n"
+                "[2] Find and View Member"
+            )
             choice = input("Please choose an action [1-2]:\t").strip()
             print()
 
             if choice == "1":
-<<<<<<< HEAD
-                #RegisterNewMember
-=======
                 self.registerMember()
->>>>>>> origin/main
                 break
-                
             elif choice == "2":
-                #FindandViewMember
-                break
-                
+                self.findAndViewMember()
+                break   
             else:
                 print("Invalid input, Please try again")        
-        
 
-<<<<<<< HEAD
-=======
+
 
     def registerMember(self):
-        newMemberInfo: list[str] = []
-
         print("Register New Member:")
-        newName: str = input("Name of Member:\t").strip()
-        newPhoneNumber: str = input("Phone Number:\t").strip()
-        newEmailAddress: str = input("Email Address:\t").strip()
+        newName = input("Name of Member:\t").strip()
+        newPhoneNumber = input("Phone Number:\t").strip()
+        newEmailAddress = input("Email Address:\t").strip()
         print()
->>>>>>> origin/main
 
-        newMemberInfo.append(newName)
-        newMemberInfo.append(newPhoneNumber)
-        newMemberInfo.append(newEmailAddress)
-        savedMemberInfo = self.logicWrapper.registerMember(newMemberInfo) # sends info to the logic wrapper
+        savedMemberInfo = self.logicWrapper.registerMember(newName, newPhoneNumber, newEmailAddress)
 
-        # missing from logiclayer
-        print
+        # missing from logiclayer?
+        print("Member successfully added!")
+        print()
+
+        print(savedMemberInfo)
+
 
         
     def listMembers(self): #Addmin
         print("All Members:")
+        members = self.logicWrapper.listMembers()
 
-# May need to add more search option such as name
-    def infoMember(self):
+        # WHat if their is no mebers?
+
+        # May want to do the print below bold if time alowes
+        print("ID\t|\tFULL NAME\t|\tPHONE NUMBER\t|\tEMAIL ADDRESS")
+        for member in members:
+            print(f"{member.memberID}\t|\t{member.memberName}\t|\t{member.memberPhone}\t|\t{member.memberEmail}")
+
+
+
+    def findAndViewMember(self):
         print("Find and View Member:")
-        idMember = input("Please enter Member ID:\t")
+        # May need to add more search option such as name
+        memberID = int(input("Please enter Member ID:\t")).strip()
+        print() 
+
+        member = self.logicWrapper.infoMember(memberID)
+
+        # Need to check if meber id exists
+
+        print(
+            f"Member Information:\n"
+            f"Member ID: {member.memberID}\n"
+            f"Name: {member.memberName}\n"
+            f"Phone Number: {member.memberPhone}\n"
+            f"Email Address: {member.memberEmail}"
+        )
+        # Start of Member Edit =============================================================================
+        editMember = input("Type \"edit\" to modify Member Information:\t").strip()
         print()
 
-        print("Member Information:")
-        print(f"Member ID: {}")
-        print(f"Name: {}")
-        print(f"Phone Number: {}")
-        print(f"Email Address: {}")
+        if editMember.lower() == "edit":
+            print(
+                f"Modifying member with the ID {member.memberID}:\n"
+                f"[1] Name: {member.memberName}\n"
+                f"[2] Phone Number: {member.memberPhone}\n"
+                f"[3] Email Address: {member.memberEmail}"
+            )
+            select = input("Please select what you would like to modify [1-3]:\t").strip()
+            print()
 
-    def editMember(self):
-        edit = input("Type \"edit\" to modify member information:\t")
-        print()
+            if select == "1":
+                print("Modifying Name:")
+                newInfo = input("Please enter new Name:\t").strip()
+            elif select == "2":
+                print("Modifying Phone Number:")
+                newInfo =  input("Please enter new Phone Number:\t").strip()
+            elif select == "3":
+                print("Modifying Email Address:")
+                newInfo =  input("Please enter new Email Address:\t").strip() 
+            else:
+                print("Invalid input, Please try again")
 
-        print("Modifying member with the ID M-JJO-1:")
-        print(f"[1] Name: {}")
-        print(f"[2] Phone Number: {}")
-        print(f"[3] Email Address: {}")
-        select = input("Please select what you would like to modify [1-3]:\t")
+            # idk what to put in editMember()
+            updatedMember = self.logicWrapper.editMember()
 
-
+            # Need to check if updatemeber is sucsesfull or not

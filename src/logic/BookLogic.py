@@ -11,3 +11,4 @@ class BookLogic:
         raise
     def editBook(self):
         raise
+
