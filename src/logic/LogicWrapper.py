@@ -21,7 +21,7 @@ class LogicWrapper:
         self.BranchLogic = BranchLogic(self.Datawrapper)
         self.fineLogic = FineLogic(self.Datawrapper)
         self.reservationLogic = ReservationLogic(self.Datawrapper)
-        # locic classar hér
+        # logic classes hér
 
     # Members
     def registerMember(member: Member) -> Member:
@@ -30,7 +30,7 @@ class LogicWrapper:
 
     def listMembers(member: list) -> list[Member]:
         """Calls upon all members and returns a list"""
-        return [member]  # Á að vera list
+        return [member]  # should be list
 
     def infoMember(member: Member) -> Member:
         """Calls upon the given member and returns appropriate info"""
@@ -117,7 +117,7 @@ class LogicWrapper:
 
     # Fines
     def listCurrentOverdues(fine) -> list[Fine]:
-        """Calls fine and returns a list of all current overdues and fines"""
+        """Calls fine and returns a list of all current overdue's and fines"""
         return [fine]
 
     def listFinesMember(self, memberID: int) -> list[Fine]:
@@ -141,7 +141,6 @@ class LogicWrapper:
 
         return self.BranchLogic.registerBranch(branch)
        
-    def listBranches(self)-> list[Branch]:
     def listBranches(self)-> list[Branch]:
         '''Calls branch and returns a list of branches'''
         return self.BranchLogic.listBranches()
