@@ -77,6 +77,14 @@ class BookUI:
         if confirmation != "Y":
             return
 
+        savedBook = self.logicWrapper.registerBook(
+            bookTitle,
+            bookISBN,
+            bookAuthor,
+            bookCategory,
+            bookPublicationYear,
+        )
+
         print("\nBook Registered Successfully!\n")
         print(f"Book ID: {bookID}")
         print(f"Title: {bookTitle}")
