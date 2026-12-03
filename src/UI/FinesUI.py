@@ -34,8 +34,8 @@ class FinesUI:
         le = self.logicWrapper.calcFine(memberID)
         print(le)
 
-    def recordFine(self):
-        memberID = int(input("Please enter member's ID: "))
-
-        getLoanMember = self.logicWrapper.listFinesMember(memberID)
-        print(getLoanMember)
+    #def recordFine(self):
+    #    memberID = int(input("Please enter member's ID: "))
+    #
+    #    getLoanMember = self.logicWrapper.listFinesMember(memberID)
+    #    print(getLoanMember)

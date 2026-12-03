@@ -119,7 +119,7 @@ class LogicWrapper:
         return [fine]
 
     def calcFine(self,memberID)-> int:
-        return memberID
+        return self.fineLogic.calcFine(memberID)
 
     def payFines(fine)-> Fine:
         '''Calls fine and returns a paid fine'''
