@@ -1,7 +1,8 @@
-
-
 from logic.BranchLogic import BranchLogic
 from data.DataWrapper import DataWrapper
+from logic.FineLogic import FineLogic
+
+from models import *
 
 class LogicWrapper:
     """The single entry point to the logic layer.
@@ -12,15 +13,10 @@ class LogicWrapper:
     """
     def __init__(self) -> None:
         self.Datawrapper = DataWrapper()
-        
         self.BranchLogic = BranchLogic(self.Datawrapper)
+        self.fineLogic = FineLogic(self.Datawrapper)
         # locic classar hér
         
-        
-        
-        
-        
-
 #Members
     def registerMember(member:Member)-> Member:
         '''Calls upon member data and returns newly made member data'''

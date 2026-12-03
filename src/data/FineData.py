@@ -1,14 +1,14 @@
 from models.fine import Fine
 
 class FineData:
-    def __init__(self, dataWrapper: DataWrapper, fine: Fine)->None:
-        self.dataWrapper = dataWrapper
-        self.fine = Fine
+    def __init__(self)->None:
+        pass
+        
     def loadCurrentOverdues(self):
         pass
 
-    def loadFinesMember(self):
-        raise self
+    def loadFinesMember(self,memberID):
+        return memberID
 
     def updateFine(self):
         pass

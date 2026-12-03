@@ -1,4 +1,4 @@
-from src.models.category import Category
+from models.category import Category
 
 class CategoryData:
     def __init__(self):

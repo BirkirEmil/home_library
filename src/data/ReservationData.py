@@ -1,4 +1,4 @@
-from src.models.reservation import Reservation
+from models.reservation import Reservation
 
 class ReservationData:
     def __init__(self):

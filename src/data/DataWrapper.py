@@ -1,6 +1,15 @@
-
-
 from data.BranchData import BranchData
+from data.FineData import FineData
+from data.AuthorData import AuthorData
+from data.BookData import BookData
+from data.CategoryData import CategoryData
+from data.LoanData import LoanData
+from data.MemberData import MemberData
+from data.PhysicalCopyData import PhysicalCopyData
+from data.ReservationData import ReservationData
+#from data.UserIDData import
+
+from models import * #Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
 
 class DataWrapper:
     """The single entry point to the data layer.
@@ -12,6 +21,7 @@ class DataWrapper:
     
     def __init__(self) -> None:
         self.BranchData = BranchData()
+        self.fineData = FineData()
 
 #Members
     def registerMember(self)-> Member:
@@ -22,9 +32,10 @@ class DataWrapper:
         '''Calls upon member and returns a list of registered members'''
         return self
 
-    def infoMember(self)-> Member:
+    def infoMember(self, memberID)-> Member:
         '''Calls upon member and returns info about said member'''
-        return self
+        mandarinuMember = Member(memberName="Mandarína",memberPhone="58-12345", memberEmail="mandarina@dominos.is", memberID=memberID)
+        return mandarinuMember
 
     def editMember(self)-> Member:
         '''Calls upon member and returns edited info on member'''
@@ -73,9 +84,11 @@ class DataWrapper:
         '''Calls upon loan and returns a list of loans for a member'''
         return self
     
-    def listLoanHistoryMember(self) -> list[Loan]:
+    def listLoanHistoryMember(self,memberID) -> list[Loan]:
         '''Calls upon loan and returns a list of member's loan history'''
-        return self
+        fine = Loan(memberLoaned=memberID, copyLoaned="Harry Potter", loanDate=120, loanDueDate=150, returnDate=145)
+        unpaidFine = Loan(memberLoaned=memberID, copyLoaned="Harry Potter:2", loanDate=120, loanDueDate=150, returnDate=160)
+        return [fine, unpaidFine]
 
     def infoLoanCopy(self)-> Loan:
         '''Calls upon loan and returns info on loaned copy'''
@@ -113,7 +126,7 @@ class DataWrapper:
 
     def listFinesMember(self, memberID:int)-> list[Fine]:
         '''Calls upon fines and lists all fines attatched to a member'''
-        return self.fineData.listFinesMember(memberID)
+        return self.fineData.loadFinesMember(memberID)
 
     def calcFine(self)-> Fine:
         '''Calls upon fines and calculates fines from day of overdue'''

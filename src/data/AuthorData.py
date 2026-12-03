@@ -1,4 +1,4 @@
-from src.models.author import Author
+from models.author import Author
 
 class AuthorData:
     def __init__(self):

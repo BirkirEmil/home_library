@@ -6,12 +6,14 @@ class Fine:
     """
     def __init__(
         self,
-        fineMember: str,
+        fineMemberID: int,
+        fineMemberData: str,
         fineDate: date,
         fineDatePaid: date,
         fineStatus: str
     ) -> None:
-        self.fineMember = fineMember
+        self.fineMember = fineMemberID
+        self.fineMemberData = fineMemberData
         self.fineDate = fineDate
         self.fineDatePaid = fineDatePaid
         self.fineStatus = fineStatus
