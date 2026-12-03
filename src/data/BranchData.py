@@ -26,7 +26,7 @@ class BranchData:
                     branchID = "1"
                     )
         branch2 = Branch(branchName = "name2",
-                    branchAddress = "address2",
+                    branchAddress = "address2, hint: I work",
                     branchZip = "zip2",
                     branchID = "2"
                     )
