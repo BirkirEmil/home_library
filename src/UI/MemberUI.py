@@ -27,18 +27,13 @@ class MemberUI:
 
 
     def registerMember(self):
-        newMemberInfo: list[str] = []
-
         print("Register New Member:")
         newName = input("Name of Member:\t").strip()
         newPhoneNumber = input("Phone Number:\t").strip()
         newEmailAddress = input("Email Address:\t").strip()
         print()
 
-        newMemberInfo.append(newName)
-        newMemberInfo.append(newPhoneNumber)
-        newMemberInfo.append(newEmailAddress)
-        savedMemberInfo = self.logicWrapper.registerMember(newMemberInfo)
+        savedMemberInfo = self.logicWrapper.registerMember(newName, newPhoneNumber, newEmailAddress)
 
         # missing from logiclayer?
         print("Member successfully added!")
