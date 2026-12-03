@@ -37,20 +37,15 @@ class LoanUI:
 
         
     def registerLoan(self):
-        newLoanInfo: list[str] = []
-
         print("Register New Loan:")
         memberID = input("Enter Member ID:\t").strip()
         copyID = input("Enter Copy ID:\t").strip()
         print()
 
-        newLoanInfo.append(memberID)
-        newLoanInfo.append(copyID)
-        savedLoanInfo = self.logicWrapper.registerLoan(newLoanInfo)
+        savedLoanInfo = self.logicWrapper.registerLoan(memberID, copyID)
 
         # missing / If sucsesful
-        # Need to add in {}
-        print(f"Member with ID of {} is loaning copy of {}?")
+        print(f"Member with ID of {savedLoanInfo.memberID} is loaning copy of {savedLoanInfo.copyID}?")
         confermation = input("Please enter (Y/N):\t")
         print()
 
