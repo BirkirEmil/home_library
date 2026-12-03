@@ -54,17 +54,24 @@ class ReservationUI:
 
         #sending info to logicWrapper
         reservation = self.logicWrapper.registerReserve(Reservation(memberID, bookID))
+        #Getting information on the member and the book to print memberName and bookName
         member = self.logicWrapper.infoMember(memberID)
         book = self.logicWrapper.infoBook(bookID)
 
         print("Reservation made successfully.") #vantar eitthvað ef unsuccessful
         print(f"Book: {book.bookName}\nBook ID: {bookID}\n"
               f"Member: {member.memberName} ({memberID})\nQueue position: {reservation.reservationQueue}")
+        print()
+        print("Reservation queue")
+        #showing the reservations for the book in order
+        print("NO. | MEMBER ID | MEMBER NAME\t| RESERVED ON")
+        reservations = self.logicWrapper.listBookReserve(bookID)
+        no = 1
+        for reservation in reservations: #fyrir hvert reservation í listanum af reservationsForBook
+            member = self.logicWrapper.infoMember(reservation.reservationMember)
+            print(f"{no}    | {reservation.reservationMember} | {member.memberName} | {reservation.reservationDate} ")
+            no += 1
 
-        #ATH!! bæta við ef við viljum sýna listann af reservations fyrir bókina (eins og í figma)
-        # print()
-        # print("Reservation Queue")
-        # print(self.listBookReserve(reservedBook))
 
     def listBookReserve(self):
         """Displays active reservations of a particular book"""
