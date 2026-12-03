@@ -8,24 +8,41 @@ class BranchLogic:
         self.dataWrapper = dataWrapper
 
 
-    def registerBranch(self, branchName, branchAddress, branchZip):
-        
-        # check if zip code is okay and make an ID
-        branchID: int = 2 # THIS IS A FUCKING DUMMY SHIT FUCK REPLACE FUCKING LATER PLEASE DONT FUCKING FORGET OR ILL CRY
+    def registerBranch(self, newBranch):
+        """Checks, sends and returns a new branch.
+        Checks if Zip code conforms to the Icelandic standard
+        and sends information to the data wrapper so it can make the ID,
+        save the  new branch and send it to the UI layer for confirmation"""
 
-        branch = Branch(branchName, branchAddress, branchZip, branchID)
+        # TO DO: check if zip code is okay
         
-        return self.dataWrapper.registerBranch(branch)
-
+        return self.dataWrapper.registerBranch(newBranch)
 
 
     def listBranches(self):
-        print("List of All Branches: ")
+        """Gets and returns information about all branches.
+        Does not need to touch the information being passed along.
+        """
+
+        return self.dataWrapper.listBranches()
+
+
+    def infoBranch(self, branchID):
+        """Gets information about a specific branch"""
+
+        return self.dataWrapper.infoBranch(branchID)
+
+
+    def editBranch(self, branch):
+        """Gets information about what to change and passed it along"""
         
-        raise
-    def infoBranch(self):
-        raise
-    def editBranch(self):
-        raise
+        return self.dataWrapper.editBranch(branch)
+
+
+    def listCopiesInBranch(self, branchID):
+        """Gets information about copies in a specific branch"""
+        
+        return self.dataWrapper.listCopiesInBranch(branchID)
+
 
 

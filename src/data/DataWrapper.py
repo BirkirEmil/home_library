@@ -149,22 +149,22 @@ class DataWrapper:
         """Calls upon fines and registers a paid fine into the data layer"""
         return self
 
-    # Branches
-    def registerBranch(self, branch) -> Branch:
-        """Calls upon branch and registers a new branch"""  # wrong now
-        return self.BranchData.saveBranch(branch)
+#Branches
+    def registerBranch(self, branch)-> Branch:
+        """Calls upon branch and registers a new branch""" # wrong now
+        return self.BranchData.saveNewBranch(branch)
 
     def listBranches(self) -> list[Branch]:
         """Calls upon branch and lists all branches"""
         return self.BranchData.loadBranches()
 
-    def infoBranch(self) -> Branch:
-        """Calls upon branch and returns info on said branches"""
-        return self.BranchData.loadBranchInfo()
+    def infoBranch(self, branchID)-> Branch:
+        '''Calls upon branch and returns info on said branches'''
+        return self.BranchData.loadBranchInfo(branchID)
 
-    def editBranches(self, branchID, branch) -> Branch:
-        """Calls upon branch and returns modified info on branch"""
-        return self.BranchData.updateBranch(branchID, branch)
+    def editBranch(self, branch)-> Branch:
+        '''Calls upon branch and returns modified info on branch'''
+        return self.BranchData.updateBranch(branch)
 
     def listCopiesInBranch(self, branchID) -> list[Branch]:
         """Calls upon branch and lists all copies of a book in a given branch"""
