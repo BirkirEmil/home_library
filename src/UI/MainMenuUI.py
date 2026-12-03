@@ -27,7 +27,7 @@ class MainMenuUI:
             print()
 
             if choice == "1":
-                MemmberUI(self.logicWrapper).menuMember()
+                MemberUI(self.logicWrapper).menuMember()
                 break
 
             elif choice == "2":
