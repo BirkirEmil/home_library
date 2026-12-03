@@ -45,7 +45,7 @@ class BookUI:
                 break
 
             elif choice == "6":
-                self.modifyAuthor(authors)
+                self.modifyAuthor(author)
                 break
 
             elif choice == "7":
@@ -81,13 +81,17 @@ class BookUI:
         if confirmation != "Y":
             return
 
-        savedBook = self.logicWrapper.registerBook(
-            bookTitle,
-            bookISBN,
-            bookAuthor,
-            bookCategory,
-            bookPublicationYear,
+        book = Book(
+            bookName=bookTitle,
+            bookYear=bookPublicationYear,
+            bookAuthor=bookAuthor,
+            bookISBN=bookISBN,
+            bookCategory=bookCategory
         )
+
+        savedBook = self.logicWrapper.registerBook(book)
+
+
 
         print("\nBook Registered Successfully!\n")
         print(f"Book ID: {savedBook.bookID}")

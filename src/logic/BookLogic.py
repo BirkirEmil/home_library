@@ -1,5 +1,3 @@
-from src.models.book import Book
-
 class BookLogic:
     def __init__(self, dataWrapper):
         self.dataWrapper = dataWrapper
@@ -7,10 +5,13 @@ class BookLogic:
     def registerBook(self, book):
         savedBook = self.dataWrapper.registerBook(book)
         return savedBook
+
     def listBooks(self):
-        raise
+        books = self.dataWrapper.listBooks()
+        return books
+
     def infoBook(self):
         raise
+
     def editBook(self):
         raise
-
