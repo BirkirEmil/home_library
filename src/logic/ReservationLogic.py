@@ -14,9 +14,17 @@ class ReservationLogic:
         self.dataWrapper.registerReserve(reservation)
         return reservation
 
-    def listBookReserve(self):
-        pass
-    def listMemberReserve(self):
-        pass
-    def cancelReserve(self):
-        pass
+    def listBookReserve(self, bookID: int) -> list[Reservation]:
+        """Lists active reservations for a book, oldest first"""
+        return self.dataWrapper.listBookReserve(bookID)
+    
+    def listMemberReserve(self, memberID: int) -> list[Reservation]:
+        """Lists active reservations for a member"""
+        return self.dataWrapper.listMemberReserve(memberID)
+    
+    def cancelReserve(self, memberID: int, bookID: int) -> None:
+        """Cancels a member's active reservation for a book"""
+        #stuuuffff
+        #CANCELLED ætti að vera status option
+        reservation.reservationStatus = Reservation.CANCELLED
+        self.dataWrapper.cancelReserve(memberID, bookID)
