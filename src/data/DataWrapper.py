@@ -1,3 +1,5 @@
+from data.BookData import BookData
+from models.book import Book
 from data.BranchData import BranchData
 from data.FineData import FineData
 from data.AuthorData import AuthorData
@@ -11,25 +13,27 @@ from data.ReservationData import ReservationData
 
 from models import * #Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
 
+
 class DataWrapper:
     """The single entry point to the data layer.
-    
-    Gives the logic layer access to the systems data. 
+
+    Gives the logic layer access to the systems data.
     Each method hands the work to a specific data class that handles the operations,
     so the logic does not need to do it or know how it is done.
     """
-    
+
     def __init__(self) -> None:
         self.BranchData = BranchData()
         self.fineData = FineData()
+        self.bookData = BookData()
 
-#Members
-    def registerMember(self)-> Member:
-        '''Calls upon member and returns a newly registered member'''
+    # Members
+    def registerMember(self) -> Member:
+        """Calls upon member and returns a newly registered member"""
         return self
 
-    def listMembers(self)-> list[Member]:
-        '''Calls upon member and returns a list of registered members'''
+    def listMembers(self) -> list[Member]:
+        """Calls upon member and returns a list of registered members"""
         return self
 
     def infoMember(self, memberID)-> Member:
@@ -37,51 +41,52 @@ class DataWrapper:
         mandarinuMember = Member(memberName="Mandarína",memberPhone="58-12345", memberEmail="mandarina@dominos.is", memberID=memberID)
         return mandarinuMember
 
-    def editMember(self)-> Member:
-        '''Calls upon member and returns edited info on member'''
+    def editMember(self) -> Member:
+        """Calls upon member and returns edited info on member"""
         return self
 
-#Books
-    def registerBook(self)-> Book:
-        '''Calls upon book and returns a newly registered book'''
+    # Books
+    def registerBook(self, book) -> Book:
+        """Calls upon book and returns a newly registered book"""
+        savedBook = self.bookData.saveBook(book)
+        return savedBook
+
+    def listBooks(self) -> list[Book]:
+        """Calls upon book and returns a list of all books"""
         return self
 
-    def listBooks(self)-> list[Book]:
-        '''Calls upon book and returns a list of all books'''
+    def infoBook(self) -> Book:
+        """Calls upon book and returns info about said book"""
         return self
 
-    def infoBook(self)-> Book:
-        '''Calls upon book and returns info about said book'''
+    def editBook(self) -> Book:
+        """Calls upon book and returns modified book"""
         return self
 
-    def editBook(self)-> Book:
-        '''Calls upon book and returns modified book'''
-        return self
-
-#Copies
-    def registerCopy(self)-> PhysicalCopy:
-        '''Calls upon PhysicalCopy and returns a newly registered copy'''
+    # Copies
+    def registerCopy(self) -> PhysicalCopy:
+        """Calls upon PhysicalCopy and returns a newly registered copy"""
         return copyright
 
-    def infoCopy(self)-> PhysicalCopy:
-        '''Calls upon PhysicalCopy and returns info about said copy'''
+    def infoCopy(self) -> PhysicalCopy:
+        """Calls upon PhysicalCopy and returns info about said copy"""
         return self
 
-    def listBookCopies(self)-> list[PhysicalCopy]:
-        '''Calls upon PhysicalCopy and returns a list of all copies of a book'''
+    def listBookCopies(self) -> list[PhysicalCopy]:
+        """Calls upon PhysicalCopy and returns a list of all copies of a book"""
         return self
 
-#Loans
-    def registerLoan(self)-> Loan:
-        '''Calls upon loan and returns a newly registered loan'''
+    # Loans
+    def registerLoan(self) -> Loan:
+        """Calls upon loan and returns a newly registered loan"""
         return self
 
-    def listLoans(self)-> list[Loan]:
-        '''Calls upon loan and returns a list of loans'''
+    def listLoans(self) -> list[Loan]:
+        """Calls upon loan and returns a list of loans"""
         return [self]
 
-    def listLoanMember(self)-> list[Loan]:
-        '''Calls upon loan and returns a list of loans for a member'''
+    def listLoanMember(self) -> list[Loan]:
+        """Calls upon loan and returns a list of loans for a member"""
         return self
     
     def listLoanHistoryMember(self,memberID) -> list[Loan]:
@@ -90,95 +95,94 @@ class DataWrapper:
         unpaidFine = Loan(memberLoaned=memberID, copyLoaned="Harry Potter:2", loanDate=120, loanDueDate=150, returnDate=160)
         return [fine, unpaidFine]
 
-    def infoLoanCopy(self)-> Loan:
-        '''Calls upon loan and returns info on loaned copy'''
+    def infoLoanCopy(self) -> Loan:
+        """Calls upon loan and returns info on loaned copy"""
         return self
 
-    def listLoanCopyHistory(self)-> list[Loan]:
-        '''Calls upon loan and returns a list of copy's loan history'''
+    def listLoanCopyHistory(self) -> list[Loan]:
+        """Calls upon loan and returns a list of copy's loan history"""
         return self
 
-    def registerReturnCopy(self)-> Loan:
-        '''Calls upon loan and returns a newly registered return'''
+    def registerReturnCopy(self) -> Loan:
+        """Calls upon loan and returns a newly registered return"""
         return self
 
-#Reservations
-    def registerReserve(self)-> Reservation:
-        '''Calls upon reservation and returns a newly registered reservation'''
+    # Reservations
+    def registerReserve(self) -> Reservation:
+        """Calls upon reservation and returns a newly registered reservation"""
         return self
 
-    def listBookReserve(self)-> list[Reservation]:
-        '''Calls upon reservation and returns a list of reservations for a book'''
+    def listBookReserve(self) -> list[Reservation]:
+        """Calls upon reservation and returns a list of reservations for a book"""
         return self
 
-    def listMemberReserve(self)-> list[Reservation]:
-        '''Calls upon reservation and returns a list of reservations attatched to a member'''
+    def listMemberReserve(self) -> list[Reservation]:
+        """Calls upon reservation and returns a list of reservations attatched to a member"""
         return self
 
-    def cancelReserve(self)-> Reservation:
-        '''Calls upon reservation and cancels out a reservation'''
+    def cancelReserve(self) -> Reservation:
+        """Calls upon reservation and cancels out a reservation"""
         return self
 
-#Fines
-    def listCurrentOverdues(self)-> list[Fine]:
-        '''Calls upon fines and lists all overdue loans'''
+    # Fines
+    def listCurrentOverdues(self) -> list[Fine]:
+        """Calls upon fines and lists all overdue loans"""
         return self
 
     def listFinesMember(self, memberID:int)-> list[Fine]:
         '''Calls upon fines and lists all fines attatched to a member'''
         return self.fineData.loadFinesMember(memberID)
 
-    def calcFine(self)-> Fine:
-        '''Calls upon fines and calculates fines from day of overdue'''
+    def calcFine(self) -> Fine:
+        """Calls upon fines and calculates fines from day of overdue"""
         return self
 
-    def registerFine(self)-> Fine:
-        '''Calls upon fines and registers a fine in the system'''
+    def registerFine(self) -> Fine:
+        """Calls upon fines and registers a fine in the system"""
         return self
 
-    def listPaidFines(self)-> list[Fine]:
-        '''Calls upon fines and lists all paid fines'''
+    def listPaidFines(self) -> list[Fine]:
+        """Calls upon fines and lists all paid fines"""
         return self
 
-    def payFines(self)-> Fine:
-        '''Calls upon fines and registers a paid fine into the data layer'''
+    def payFines(self) -> Fine:
+        """Calls upon fines and registers a paid fine into the data layer"""
         return self
 
-#Branches
-    def registerBranch(self, branch)-> Branch:
-        """Calls upon branch and registers a new branch""" # wrong now
+    # Branches
+    def registerBranch(self, branch) -> Branch:
+        """Calls upon branch and registers a new branch"""  # wrong now
         return self.BranchData.saveBranch(branch)
 
-    def listBranches(self)-> list[Branch]:
-        '''Calls upon branch and lists all branches'''
+    def listBranches(self) -> list[Branch]:
+        """Calls upon branch and lists all branches"""
+        return self.BranchData.loadBranches()
+
+    def infoBranch(self) -> Branch:
+        """Calls upon branch and returns info on said branches"""
+        return self.BranchData.loadBranchInfo()
+
+    def editBranches(self, branchID, branch) -> Branch:
+        """Calls upon branch and returns modified info on branch"""
+        return self.BranchData.updateBranch(branchID, branch)
+
+    def listCopiesInBranch(self, branchID) -> list[Branch]:
+        """Calls upon branch and lists all copies of a book in a given branch"""
+        return self.BranchData.loadCopiesInBranch(branchID)
+
+    # Author & Category
+    def registerAuthor(self) -> Author:
+        """Calls upon author and returns a newly registered author"""
         return self
 
-    def infoBranches(self)-> Branch:
-        '''Calls upon branch and returns info on said branches'''
+    def editAuthor(self) -> Author:
+        """Calls upon author and returns modified info on author"""
         return self
 
-    def editBranches(self)-> Branch:
-        '''Calls upon branch and returns modified info on branch'''
+    def registerCategory(self) -> Category:
+        """Calls upon category and returns a newly registered category"""
         return self
 
-    def listCopiesInBranch(self)-> list[Branch]:
-        '''Calls upon branch and lists all copies of a book in a given branch'''
+    def editCategory(self) -> Category:
+        """Calls upon category and returns modified info on category"""
         return self
-
-#Author & Category
-    def registerAuthor(self)-> Author:
-        '''Calls upon author and returns a newly registered author'''
-        return self
-
-    def editAuthor(self)-> Author:
-        '''Calls upon author and returns modified info on author'''
-        return self
-
-    def registerCategory(self)-> Category:
-        '''Calls upon category and returns a newly registered category'''
-        return self
-
-    def editCategory(self)-> Category:
-        '''Calls upon category and returns modified info on category'''
-        return self
-    
