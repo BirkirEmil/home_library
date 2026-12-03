@@ -130,27 +130,23 @@ class LogicWrapper:
     def registerBranch(self, branch)-> Branch:
         '''Calls branch and returns a newly registered branch'''
         
-        return self.BranchLogic.registerBranch(branchName, branchAddress, branchZip, branchID)
+        return self.BranchLogic.registerBranch(branch)
        
-
-        
-
-
-    def listBranches(branch)-> list[Branch]:
+    def listBranches()-> list[Branch]:
         '''Calls branch and returns a list of branches'''
-        return branch
+        return self.BranchLogic.listBranches()
 
-    def infoBranch(branch)-> Branch:
+    def infoBranch(branchID)-> Branch:
         '''Calls branch and returns information on said branch'''
-        return branch
+        return self.BranchLogic.infoBranch(branchID)
 
-    def editBranch(branch)-> Branch:
+    def editBranch(branchID)-> Branch:
         '''Calls branch and returns a modified branch'''
-        return branch
+        return self.BranchLogic.editBranch(branchID)
     
-    def listCopiesInBranch(branch)-> list[Branch]:
+    def listCopiesInBranch(branchID)-> list[Branch]:
         '''Calls upon copy and returns a list of physicalCopies in a given branch'''
-        return [branch]
+        return self.BranchLogic.listCopiesInBranch(branchID)
 
 #Categories & Authors
     def registerCategory(category)-> Category:
