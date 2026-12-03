@@ -1,22 +1,24 @@
 from models.book import Book
+from logic.LogicWrapper import LogicWrapper
+
 
 class BookUI:
-    def __init__(self, logicWrapper):
+    def __init__(self, logicWrapper: LogicWrapper) -> None:
         self.logicWrapper = logicWrapper
         pass
 
     def menuBook(self):
         while True:
             print(
-            "Book:\n"
-            "[1] Register New Book:\n"
-            "[2] List of all Books:\n"
-            "[3] Register New Physical-Copy:\n"
-            "[4] View Physical Copies of a Book:\n"
-            "[5] Register New Author:\n"
-            "[6] Modify a Author:\n"
-            "[7] Register New Catagory:\n"
-            "[8] Modify a Catagory:\n"
+                "Book:\n"
+                "[1] Register New Book:\n"
+                "[2] List of all Books:\n"
+                "[3] Register New Physical-Copy:\n"
+                "[4] View Physical Copies of a Book:\n"
+                "[5] Register New Author:\n"
+                "[6] Modify a Author:\n"
+                "[7] Register New Catagory:\n"
+                "[8] Modify a Catagory:\n"
             )
 
             choice = input("Please choose an action [1-8]:\t")
@@ -25,15 +27,15 @@ class BookUI:
             if choice == "1":
                 self.registerNewBook()
                 break
-            
+
             elif choice == "2":
                 self.listAllBooks()
                 break
-            
+
             elif choice == "3":
                 self.registerNewPhysicalCopy()
                 break
-            
+
             elif choice == "4":
                 self.viewPhysicalCopiesofBook()
                 break
@@ -49,7 +51,7 @@ class BookUI:
             elif choice == "7":
                 self.registerNewCategory()
                 break
-            
+
             elif choice == "8":
                 self.modifyCategory()
                 break
@@ -62,18 +64,20 @@ class BookUI:
         Gets information about the new book and sends it to the wrapper."""
         print("Register New Book: ")
         bookTitle = input("Enter Book Title: ").strip()
-        bookISBN  = input("Enter ISBN: ").strip()
+        bookISBN = input("Enter ISBN: ").strip()
         if not bookISBN.isdigit():
             print("Please enter an ISBN using digits only.")
             return
         bookAuthor = input("Enter Author: ").strip()
         bookCategory = input("Enter Category: ").strip()
-        try: 
+        try:
             bookPublicationYear = int(input("Enter Publication Year: "))
         except ValueError:
             print("Please enter a valid publication year.")
             return
-        confirmation = input("Do You Want To Register This Book? (Y/N): ").strip().upper()
+        confirmation = (
+            input("Do You Want To Register This Book? (Y/N): ").strip().upper()
+        )
         if confirmation != "Y":
             return
 
@@ -86,7 +90,7 @@ class BookUI:
         )
 
         print("\nBook Registered Successfully!\n")
-        print(f"Book ID: {bookID}")
+        print(f"Book ID: {savedBook.bookID}")
         print(f"Title: {bookTitle}")
         print(f"Author: {bookAuthor}")
         print(f"Publication Year: {bookPublicationYear}")
@@ -94,8 +98,9 @@ class BookUI:
         print(f"ISBN: {bookISBN}")
 
     def listAllBooks(self, books):
-        """ Staff can see lists of all registered books,
-        they can see the book ID, book category, the year it was published and the books category"""
+        """Staff can see lists of all registered books,
+        they can see the book ID, book category, the year it was published and the books category
+        """
         print("List of all Books:")
         print("ID | Title | Author | Year | Category | ISBN")
 
@@ -107,29 +112,29 @@ class BookUI:
 
         print("Search for a Book: ")
         print(
-        "Book:\n"
-        "[1] Search by ID:\n"
-        "[2] Search by Title:\n"
-        "[3] Search by Author: \n"
-        "[4] Search by Category:\n"
-        "[5] Search by ISBN:\n"
+            "Book:\n"
+            "[1] Search by ID:\n"
+            "[2] Search by Title:\n"
+            "[3] Search by Author: \n"
+            "[4] Search by Category:\n"
+            "[5] Search by ISBN:\n"
         )
         choice = input("Please choose an action [1-5]").strip
 
     def registerNewPhysicalCopy(self):
-        """ Staff can register a new physical copy of a book"""
+        """Staff can register a new physical copy of a book"""
         print("Register New Physical Copy: ")
         bookid = int(input("Enter Book ID: ")).strip().upper()
 
         selectedBook = None
 
-       #VANTAR BOOK ID
+    # VANTAR BOOK ID
 
     def viewPhysicalCopiesofBook(self):
-        """Staff can view all physical copies of """
+        """Staff can view all physical copies of"""
         print("View Physical Copies of a Book: ")
         bookID = input("Enter Book ID: ").strip().upper()
-         #VANTAR BOOK ID
+        # VANTAR BOOK ID
 
     def registerNewAuthor(self):
         print("Register New Author: ")
@@ -139,8 +144,8 @@ class BookUI:
             print("Please enter Authors name: ")
             return
 
-        #þurfum að savea the author id til að geta séð hvort hann sé nokkuð ekki til nú þegar
-        #annars savea hann
+        # þurfum að savea the author id til að geta séð hvort hann sé nokkuð ekki til nú þegar
+        # annars savea hann
 
     def modifyAuthor(self, authors):
         """Modify Author info"""
@@ -173,7 +178,7 @@ class BookUI:
             return
 
         return newCategoryName
-        
+
     def modifyCategory(self):
         """Modify Category Info"""
         print("Modify Category:")
@@ -192,6 +197,3 @@ class BookUI:
             return
 
         return currentCategoryName, newCategoryName
-
-
-        
