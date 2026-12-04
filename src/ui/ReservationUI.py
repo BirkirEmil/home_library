@@ -3,12 +3,14 @@ from logic.LogicWrapper import LogicWrapper
 
 class ReservationUI:
 
-    def __init__(self, logicWrapper: LogicWrapper):
+    def __init__(self, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper):
+        self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper
     
     def menuReservation(self):
 
         while True:
+            self.fancyTerminal.topBanner()
             print("Reservations:\n"
             "[1] Register New Reservation\n"
             "[2] View Reservations for a Book\n"
@@ -59,6 +61,7 @@ class ReservationUI:
         book = self.logicWrapper.infoBook(bookID)
         queue = self.logicWrapper.listBookReserve(bookID)
 
+        self.fancyTerminal.topBanner()
         print("Reservation made successfully.") #vantar eitthvað ef unsuccessful
         print(f"Book: {book.bookName}\nBook ID: {bookID}\n"
               f"Member: {member.memberName} ({memberID})\n"
@@ -70,8 +73,8 @@ class ReservationUI:
         reservations = self.logicWrapper.listBookReserve(bookID)
         no = 1
         for reservation in reservations: #fyrir hvert reservation í listanum af reservationsForBook
-            member = self.logicWrapper.infoMember(reservation.reservationMember)
-            print(f"{no}    | {reservation.reservationMember} | {member.memberName} | {reservation.reservationDate} ")
+            member = self.logicWrapper.infoMember(reservation.memberID)
+            print(f"{no}    | {reservation.memberID} | {member.memberName} | {reservation.startDate} ")
             no += 1
 
 
@@ -90,8 +93,8 @@ class ReservationUI:
             print("NO. | MEMBER ID | MEMBER NAME\t| RESERVED ON")
             no = 1
             for reservation in reservations: #fyrir hvert reservation í listanum af reservationsForBook
-                member = self.logicWrapper.infoMember(reservation.reservationMember)
-                print(f"{no}    | {reservation.reservationMember} | {member.memberName} | {reservation.reservationDate} ")
+                member = self.logicWrapper.infoMember(reservation.memberID)
+                print(f"{no}    | {reservation.memberID} | {member.memberName} | {reservation.startDate} ")
                 no += 1
             #vantar örugglega að laga spacing í print
         
@@ -111,8 +114,8 @@ class ReservationUI:
             print(f"Active reservations for member ID {memberID}:")
             print("BOOK ID | TITLE | RESERVED ON")
             for reservation in reservations:
-                book = self.logicWrapper.infoBook(reservation.reservedBook)
-                print(f"{reservation.reservedBook} | {book.bookName} | {reservation.reservationDate}")
+                book = self.logicWrapper.infoBook(reservation.bookID)
+                print(f"{reservation.bookID} | {book.bookName} | {reservation.startDate}")
 
          
     def cancelReserve(self):
@@ -130,8 +133,8 @@ class ReservationUI:
             print("No.   |   BOOK ID   |   TITLE   |   RESERVED ON   |   STATUS")
             no = 1
             for reservation in reservations:
-                book = self.logicWrapper.infoBook(reservation.reservedBook)
-                print(f"{no} | {reservation.reservedBook} | {book.bookName} | {reservation.reservationDate} | {reservation.reservationStatus}")
+                book = self.logicWrapper.infoBook(reservation.bookID)
+                print(f"{no} | {reservation.bookID} | {book.bookName} | {reservation.startDate} | {reservation.status}")
                 no += 1
 
             bookID = input("Please enter the book ID of the reservation to cancel: ").strip() #bookID : int
