@@ -170,23 +170,23 @@ class DataWrapper:
     # Branches
     def registerBranch(self, branch) -> Branch:
         """Calls upon branch and registers a new branch"""  # wrong now
-        return self.BranchData.saveNewBranch(branch)
+        return self.branchData.saveNewBranch(branch)
 
     def listBranches(self) -> list[Branch]:
         """Calls upon branch and lists all branches"""
-        return self.BranchData.loadBranches()
+        return self.branchData.loadBranches()
 
     def infoBranch(self, branchID) -> Branch:
         """Calls upon branch and returns info on said branches"""
-        return self.BranchData.loadBranchInfo(branchID)
+        return self.branchData.loadBranchInfo(branchID)
 
     def editBranch(self, branch) -> Branch:
         """Calls upon branch and returns modified info on branch"""
-        return self.BranchData.updateBranch(branch)
+        return self.branchData.updateBranch(branch)
 
     def listCopiesInBranch(self, branchID) -> list[Branch]:
         """Calls upon branch and lists all copies of a book in a given branch"""
-        return self.BranchData.loadCopiesInBranch(branchID)
+        return self.branchData.loadCopiesInBranch(branchID)
 
     # Author & Category
     def registerAuthor(self) -> Author:

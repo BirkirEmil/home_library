@@ -5,7 +5,6 @@ class BranchUI:
     def __init__(self, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
         self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper #TA approved
-        self.branch = Branch #TA approved
 
     def menuBranch(self):
         while True:
