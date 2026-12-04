@@ -1,0 +1,51 @@
+id,title,isbn,author,category,year
+1,1984,9780451524935,George Orwell,Classic,1949
+2,Animal Farm,9780451526342,George Orwell,Classic,1945
+3,Pride and Prejudice,9780141439518,Jane Austen,Romance,1813
+4,To Kill a Mockingbird,9780061120084,Harper Lee,Classic,1960
+5,The Great Gatsby,9780743273565,F. Scott Fitzgerald,Classic,1925
+6,Brave New World,9780060850524,Aldous Huxley,Science Fiction,1932
+7,Fahrenheit 451,9781451673319,Ray Bradbury,Science Fiction,1953
+8,The Catcher in the Rye,9780316769488,J. D. Salinger,Classic,1951
+9,Frankenstein,9780141439471,Mary Shelley,Horror,1818
+10,Rebecca,9780380730407,Daphne du Maurier,Mystery,1938
+11,The Hobbit,9780547928227,J. R. R. Tolkien,Fantasy,1937
+12,The Fellowship of the Ring,9780547928210,J. R. R. Tolkien,Fantasy,1954
+13,Harry Potter and the Philosopher's Stone,9781408855652,J. K. Rowling,Children,1997
+14,Harry Potter and the Chamber of Secrets,9781408855669,J. K. Rowling,Children,1998
+15,Dune,9780441172719,Frank Herbert,Science Fiction,1965
+16,The Hitchhiker's Guide to the Galaxy,9780345391803,Douglas Adams,Science Fiction,1979
+17,The Name of the Wind,9780756404741,Patrick Rothfuss,Fantasy,2007
+18,Project Hail Mary,9780593135204,Andy Weir,Science Fiction,2021
+19,The Martian,9780553418026,Andy Weir,Science Fiction,2011
+20,A Game of Thrones,9780553593716,George R. R. Martin,Fantasy,1996
+21,The Girl with the Dragon Tattoo,9780307454546,Stieg Larsson,Thriller,2005
+22,Gone Girl,9780307588371,Gillian Flynn,Thriller,2012
+23,The Da Vinci Code,9780307474278,Dan Brown,Thriller,2003
+24,Murder on the Orient Express,9780062693662,Agatha Christie,Mystery,1934
+25,Jar City,9780099541837,Arnaldur Indriðason,Mystery,2000
+26,Silence of the Grave,9780312427320,Arnaldur Indriðason,Mystery,2001
+27,Independent People,9780679767923,Halldór Laxness,Fiction,1934
+28,Iceland's Bell,9781400034253,Halldór Laxness,Fiction,1943
+29,Sapiens: A Brief History of Humankind,9780062316097,Yuval Noah Harari,History,2011
+30,SPQR: A History of Ancient Rome,9781631492228,Mary Beard,History,2015
+31,Cosmos,9780345539434,Carl Sagan,Science,1980
+32,A Brief History of Time,9780553380163,Stephen Hawking,Science,1988
+33,Atomic Habits,9780735211292,James Clear,Self-help,2018
+34,Educated,9780399590504,Tara Westover,Biography,2018
+35,The Diary of a Young Girl,9780553296983,Anne Frank,Biography,1947
+36,Clean Code,9780132350884,Robert C. Martin,Computer Science,2008
+37,Code Complete,9780735619678,Steve McConnell,Computer Science,1993
+38,Working Effectively with Legacy Code,9780131177055,Michael Feathers,Computer Science,2004
+39,Refactoring,9780134757599,Martin Fowler,Computer Science,1999
+40,Grokking Algorithms,9781617292231,Aditya Bhargava,Computer Science,2016
+41,Python Crash Course,9781718502703,Eric Matthes,Computer Science,2015
+42,Automate the Boring Stuff with Python,9781593279929,Al Sweigart,Computer Science,2015
+43,Fluent Python,9781492056355,Luciano Ramalho,Computer Science,2015
+44,The Little Prince,9780156012195,Antoine de Saint-Exupéry,Children,1943
+45,Matilda,9780142410370,Roald Dahl,Children,1988
+46,Charlotte's Web,9780064400558,E. B. White,Children,1952
+47,The Very Hungry Caterpillar,9780399226908,Eric Carle,Children,1969
+48,The Alchemist,9780062315007,Paulo Coelho,Fiction,1988
+49,Where the Crawdads Sing,9780735219090,Delia Owens,Fiction,2018
+50,The Midnight Library,9780525559474,Matt Haig,Fiction,2020

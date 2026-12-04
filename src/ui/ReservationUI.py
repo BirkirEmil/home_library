@@ -49,18 +49,20 @@ class ReservationUI:
         Gets the member's and the book's IDs and sends to the LogicWrapper"""
         print("Register New Reservation:")
 
-        memberID = input("Please enter Member ID: ").strip()
-        bookID = input("Please enter Book ID that the member wants to reserve: ").strip()
+        memberID: int = input("Please enter Member ID: ").strip()
+        bookID: int = input("Please enter Book ID that the member wants to reserve: ").strip()
 
         #sending info to logicWrapper
-        reservation = self.logicWrapper.registerReserve(Reservation(memberID, bookID))
+        self.logicWrapper.registerReserve(memberID, bookID)
         #Getting information on the member and the book to print memberName and bookName
         member = self.logicWrapper.infoMember(memberID)
         book = self.logicWrapper.infoBook(bookID)
+        queue = self.logicWrapper.listBookReserve(bookID)
 
         print("Reservation made successfully.") #vantar eitthvað ef unsuccessful
         print(f"Book: {book.bookName}\nBook ID: {bookID}\n"
-              f"Member: {member.memberName} ({memberID})\nQueue position: {reservation.reservationQueue}")
+              f"Member: {member.memberName} ({memberID})\n"
+              f"Queue position: {len(queue)}")
         print()
         print("Reservation queue")
         #showing the reservations for the book in order
@@ -112,8 +114,7 @@ class ReservationUI:
                 book = self.logicWrapper.infoBook(reservation.reservedBook)
                 print(f"{reservation.reservedBook} | {book.bookName} | {reservation.reservationDate}")
 
-            #vantar print reservations, fer eftir hvernig gögnin koma til baka
-
+         
     def cancelReserve(self):
         """Cancels a particular active reservation of a particular member"""
         print("Cancel Reservation:")

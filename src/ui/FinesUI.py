@@ -6,7 +6,7 @@ class FinesUI:
     def __init__(self, logicWrapper: LogicWrapper)-> None:
         self.logicWrapper = logicWrapper
         
-    def menuFiles(self):
+    def menuFines(self):
         while True:
             print("Fines: \n"
             "[1] Member Fines \n"
@@ -29,13 +29,13 @@ class FinesUI:
         ''''Á að skila lista'''
         memberID = int(input("Please enter member's ID: "))
 
-        #getLoanMember = self.logicWrapper.listFinesMember(memberID)
-        #print(getLoanMember)
-        le = self.logicWrapper.calcFine(memberID)
-        print(le)
+        getLoanInfo = self.logicWrapper.calcFine(memberID)
 
-    def recordFine(self):
-        memberID = int(input("Please enter member's ID: "))
+        #print(f"|{getLoanInfo.memberLoaned}|{getLoanInfo.copyLoaned}|{getLoanInfo.loanDate}|{getLoanInfo.loanDueDate}|{getLoanInfo.returnDate}|")
+        print(getLoanInfo)
 
-        getLoanMember = self.logicWrapper.listFinesMember(memberID)
-        print(getLoanMember)
+    #def recordFine(self):
+    #    memberID = int(input("Please enter member's ID: "))
+    #
+    #    getLoanMember = self.logicWrapper.listFinesMember(memberID)
+    #    print(getLoanMember)

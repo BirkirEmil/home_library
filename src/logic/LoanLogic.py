@@ -1,19 +1,50 @@
-from src.models.loan import Loan
+from models.loan import Loan
+from data.DataWrapper import DataWrapper
+from datetime import date, timedelta
 
 class LoanLogic:
-    def __init__(self):
-        raise
-    def regLoan(self):
-        raise
+    def __init__(self, dataWrapper: DataWrapper):
+        self.dataWrapper = dataWrapper
+    def registerLoan(self, copyID, memberID):
+
+        loanDate = date.today()
+        loanDueDate = loanDate + timedelta(days=30)
+
+        loan = Loan(
+            memberLoaned = memberID,
+            copyLoaned = copyID,
+            loanDate = loanDate,
+            loanDueDate = loanDueDate
+        )
+
+        return self.dataWrapper.registerLoan(loan)
+
+#-----------------------------------------------------------------------------------------------------
+    
     def listLoans(self):
-        raise
-    def listLoanMember(self):
-        raise
-    def listLoanHistoryMember(self):
-        raise
-    def infoLoanCopy(self):
-        raise
-    def listLoanCopyHistory(self):
-        raise
-    def regReturnCopy(self):
-        raise
+        return self.dataWrapper.listLoans()
+
+#-----------------------------------------------------------------------------------------------------
+
+    def listLoanMember(self, memberID):
+        return self.dataWrapper.listLoanMember(memberID)
+
+#-----------------------------------------------------------------------------------------------------
+
+    def listLoanHistoryMember(self, memberID):
+        return self.dataWrapper.listLoanHistoryMember(memberID)
+
+#-----------------------------------------------------------------------------------------------------
+    
+    def infoLoanCopy(self, copyID):
+        return self.dataWrapper.infoLoanCopy(copyID)
+
+#-----------------------------------------------------------------------------------------------------
+    
+    def listLoanCopyHistory(self, copyID):
+        return self.dataWrapper.listLoanCopyHistory(copyID)
+
+#-----------------------------------------------------------------------------------------------------
+    
+    def registerReturnCopy(self, copyID):
+        return self.dataWrapper.registerReturnCopy(copyID)
