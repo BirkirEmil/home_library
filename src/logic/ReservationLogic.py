@@ -7,8 +7,14 @@ class ReservationLogic:
         self.dataWrapper = dataWrapper
 
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
-        """Registers a member's reservation for a book"""
+        self.dataWrapper.infoMember(memberID) #ehv if not found
+        self.dataWrapper.infoBook(bookID)
+
         queue = self.listBookReserve(bookID)
+        for r in queue:
+            if r.memberID == memberID:
+                raise SomeError("Member already has an active reservation for this book.")
+
         reservation = Reservation(memberID, bookID, date.today(), len(queue)+1, True)
 
         self.dataWrapper.registerReserve(reservation)
@@ -22,9 +28,13 @@ class ReservationLogic:
         """Lists active reservations for a member"""
         return self.dataWrapper.listMemberReserve(memberID)
     
-    def cancelReserve(self, memberID: int, bookID: int) -> None:
-        """Cancels a member's active reservation for a book"""
-        #stuuuffff
-        #CANCELLED ætti að vera status option
-        reservation.status = Reservation.CANCELLED
-        self.dataWrapper.cancelReserve(memberID, bookID)
+    def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
+        for reservation in self.listMemberReserve(memberID):
+            if reservation.bookID == bookID:
+                reservation.status = Reservation.CANCELLED
+                self.dataWrapper.cancelReserve(reservation)
+                return reservation
+        raise SomeError("No active reservation found for that member and book")
+    
+
+
