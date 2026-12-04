@@ -1,6 +1,7 @@
 from models.book import Book
 from ui.Terminal import FancyTerminal
 from models.category import Category
+from models.author import Author
 
 
 class BookUI:
@@ -282,7 +283,7 @@ class BookUI:
         print("Modify an Author:\n")
         authorIDModify = input("Enter the author’s ID: ").strip()
 
-        authors = self.logicWrapper.lsitAuthors()
+        authors = self.logicWrapper.listAuthors()
         selectedAuthor = None
 
         for author in authors:
@@ -290,17 +291,17 @@ class BookUI:
                 selectedAuthor = author
                 break
 
-            if selectedAuthor is None:
-                print("Author not found.")
-                return
+        if selectedAuthor is None:
+            print("Author not found.")
+            return
 
-            print(f"Modifying Author with the ID {authorIDModify}:")
-            print(f"Current author name: {author.authorName}")
-            newAuthorName = input("Enter the updated name or pen name: ").strip()
+        print(f"Modifying Author with the ID {authorIDModify}:")
+        print(f"Current author name: {selectedAuthor.authorName}")
+        newAuthorName = input("Enter the updated name or pen name: ").strip()
 
-            if not newAuthorName:
-                print("Please enter an author name. ")
-                return
+        if not newAuthorName:
+            print("Please enter an author name. ")
+            return
 
         selectedAuthor.authorName = newAuthorName
         self.logicWrapper.editAuthor(selectedAuthor)
