@@ -1,0 +1,32 @@
+{
+    "Miðbær": {
+        "branchID": 1,
+        "address": "Laugavegur 77",
+        "zip": 101
+    },
+    "Vesturbær": {
+        "branchID": 2,
+        "address": "Hringbraut 119",
+        "zip": 107
+    },
+    "Breiðholt": {
+        "branchID": 3,
+        "address": "Arnarbakki 2",
+        "zip": 109
+    },
+    "Grafarvogur": {
+        "branchID": 4,
+        "address": "Fjallkonuvegur 1",
+        "zip": 112
+    },
+    "Kópavogur": {
+        "branchID": 5,
+        "address": "Smáratorg 3",
+        "zip": 201
+    },
+    "Úlfarsárdalur": {
+        "branchID": 6,
+        "address": "Úlfarsbraut 40",
+        "zip": 113
+    }
+}

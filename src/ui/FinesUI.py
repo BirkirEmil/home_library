@@ -6,7 +6,7 @@ class FinesUI:
     def __init__(self, logicWrapper: LogicWrapper)-> None:
         self.logicWrapper = logicWrapper
         
-    def menuFiles(self):
+    def menuFines(self):
         while True:
             print("Fines: \n"
             "[1] Member Fines \n"

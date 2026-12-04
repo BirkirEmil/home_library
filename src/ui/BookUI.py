@@ -1,14 +1,17 @@
 from models.book import Book
+from ui.Terminal import FancyTerminal
 
 class BookUI:
-    def __init__(self, logicWrapper):
+    def __init__(self, fancyTerminal: FancyTerminal, logicWrapper):
+        self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper
         pass
 
     def menuBook(self):
         while True:
+            self.fancyTerminal.topBanner()
             print(
-            "Book:\n"
+            "Book:\n\n"
             "[1] Register New Book:\n"
             "[2] List of all Books:\n"
             "[3] Register New Physical-Copy:\n"
@@ -60,43 +63,70 @@ class BookUI:
     def registerNewBook(self):
         """Register New Book.
         Gets information about the new book and sends it to the wrapper."""
-        print("Register New Book: ")
+        self.fancyTerminal.topBanner()
+        print("Register New Book:\n")
         bookTitle = input("Enter Book Title: ").strip()
         bookISBN  = input("Enter ISBN: ").strip()
         if not bookISBN.isdigit():
             print("Please enter an ISBN using digits only.")
             return
         bookAuthor = input("Enter Author: ").strip()
-        bookCategory = input("Enter Category: ").strip()
         try: 
+            authorID = int(input("Enter Author ID: ").strip())
+        except ValueError:
+            print("Please enter a number for Author ID.")
+            return
+
+        bookCategory = input("Enter Category: ").strip()
+
+
+        try:
+            categoryID = int(input("Enter Category ID: ").strip())
+        except ValueError:
+            print("Please enter a number for Category ID.")
+            return
+        
+        try:
             bookPublicationYear = int(input("Enter Publication Year: "))
         except ValueError:
             print("Please enter a valid publication year.")
             return
+        
         confirmation = input("Do You Want To Register This Book? (Y/N): ").strip().upper()
         if confirmation != "Y":
             return
 
-        savedBook = self.logicWrapper.registerBook(
-            bookTitle,
-            bookISBN,
-            bookAuthor,
-            bookCategory,
-            bookPublicationYear,
+        book = Book(
+            bookName = bookTitle,
+            bookYear = bookPublicationYear,
+            bookAuthor = bookAuthor,
+            bookISBN = bookISBN,
+            bookCategory = bookCategory,
+            categoryID = categoryID,
+            authorID = authorID
         )
+        savedBook = self.logicWrapper.registerBook(book)
+
 
         print("\nBook Registered Successfully!\n")
-        print(f"Book ID: {bookID}")
+        print(f"Book ID: {savedBook.bookID}")
         print(f"Title: {bookTitle}")
         print(f"Author: {bookAuthor}")
         print(f"Publication Year: {bookPublicationYear}")
         print(f"Category: {bookCategory}")
         print(f"ISBN: {bookISBN}")
 
-    def listAllBooks(self, books):
+    def listAllBooks(self):
         """ Staff can see lists of all registered books,
         they can see the book ID, book category, the year it was published and the books category"""
-        print("List of all Books:")
+        
+        self.fancyTerminal.topBanner()
+        books = self.logicWrapper.listBook()
+        if not books:
+            print("No books registered.")
+            return
+        
+        print("List of all Books:\n")
         print("ID | Title | Author | Year | Category | ISBN")
 
         for book in books:
@@ -114,25 +144,114 @@ class BookUI:
         "[4] Search by Category:\n"
         "[5] Search by ISBN:\n"
         )
-        choice = input("Please choose an action [1-5]").strip
+        choice = input("Please choose an action [1-5]").strip()
 
+        if choice not in ["1", "2", "3", "4", "5"]:
+            print("Invalid choice.")
+            return
+
+        if choice == "1":
+            search = input("Please enter book ID: ").strip()
+            matchingBooks = [book for book in books if str(book.bookID) == search]
+
+        elif choice == "2":
+            search = input("Please enter book title: ").strip().casefold()
+            matchingBooks = [book for book in books if search in book.bookName.casefold()]
+
+        elif choice == "3":
+            search = input("Please enter book author: ").strip().casefold()
+            matchingBooks = [book for book in books if search in str(book.bookAuthor).casefold()]
+
+        elif choice == "4":
+            search = input("Please enter book category: ").strip().casefold()
+            matchingBooks = [book for book in books if search in book.bookCategory.casefold()]
+
+        elif choice == "5":
+            search = input("Please enter book ISBN").strip()
+            matchingBooks = [book for book in books if str(book.bookISBN) == search]
+
+        else: 
+            print("Invalid choice: ")
+            return 
+
+        if not search or not matchingBooks:
+            print("No books found.")
+            return
+
+        for book in matchingBooks:
+            print(f"\nBook ID: {book.bookID}")
+            print(f"\n Title: {book.bookName}")
+            print(f"\n ISBN: {book.bookISBN}")
+            print(f"\n Author: {book.bookAuthor}")
+            print(f"\n Category: {book.bookCategory}")
+            print(f"\n Publication Year:{book.bookYear}")
+    
     def registerNewPhysicalCopy(self):
         """ Staff can register a new physical copy of a book"""
-        print("Register New Physical Copy: ")
-        bookid = int(input("Enter Book ID: ")).strip().upper()
-
+        
+        self.fancyTerminal.topBanner()
+        print("Register New Physical Copy:\n")
+        bookID = input("Enter Book ID: ").strip()
+        books = self.logicWrapper.listBook()
         selectedBook = None
 
-       #VANTAR BOOK ID
+        for book in books:
+            if str(book.bookID) == bookID:
+                selectedBook = book
+                break
+
+        if selectedBook is None:
+            print("Book not found.")
+            return
+
+        print(f"Title: {selectedBook.bookName}")
 
     def viewPhysicalCopiesofBook(self):
         """Staff can view all physical copies of """
+
+        self.fancyTerminal.topBanner()
         print("View Physical Copies of a Book: ")
-        bookID = input("Enter Book ID: ").strip().upper()
-         #VANTAR BOOK ID
+        bookID = input("Enter Book ID: ").strip()
+
+        if not bookID.isdecimal():
+            print("Please enter a number for the Book ID: ")
+            return
+
+        bookID = int(bookID)
+        books = self.logicWrapper.listBook()
+        selectedBook = None
+
+        for book in books:
+            if book.bookID == bookID:
+                selectedBook = book
+                break
+
+        if selectedBook is None:
+            print("Book not found.")
+            return
+
+        print("\nBook found:")
+        print(f"Title: {selectedBook.bookName}")
+        print(f"Author: {selectedBook.bookAuthor}")
+
+        copies = self.logicWrapper.listBookCopies(bookID)
+        if not copies:
+            print("No physical copies found.")
+            return
+
+        print("\nCopy ID | Branch ID")
+        for copy in copies:
+            print(f"{copy.copyID} | {copy.copyLoc}")
+
+
+
+
 
     def registerNewAuthor(self):
-        print("Register New Author: ")
+        """"""
+
+        self.fancyTerminal.topBanner()
+        print("Register New Author: \n")
         newAuthorName = input("Enter Authors name or pen name: ").strip()
 
         if not newAuthorName:
@@ -144,7 +263,9 @@ class BookUI:
 
     def modifyAuthor(self, authors):
         """Modify Author info"""
-        print("Modify an Author: ")
+
+        self.fancyTerminal.topBanner()
+        print("Modify an Author:\n")
         authorIDModify = input("Enter the author’s ID: ").strip().upper()
 
         for author in authors:
@@ -165,7 +286,10 @@ class BookUI:
             return authorIDModify, newAuthorName
 
     def registerNewCategory(self):
-        print("Register New Category: ")
+        """"""
+
+        self.fancyTerminal.topBanner()
+        print("Register New Category:\n")
         newCategoryName = input("Enter category name: ").strip()
 
         if newCategoryName == "":
@@ -176,7 +300,9 @@ class BookUI:
         
     def modifyCategory(self):
         """Modify Category Info"""
-        print("Modify Category:")
+
+        self.fancyTerminal.topBanner()
+        print("Modify Category:\n")
         currentCategoryName = input("Enter the current category name: ").strip()
 
         if currentCategoryName == "":

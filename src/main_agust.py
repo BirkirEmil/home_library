@@ -7,4 +7,4 @@ myLogicWrapper = LogicWrapper()
 myDataWrapper = DataWrapper()
 
 fines = FinesUI(myLogicWrapper)
-fines.menuFiles()
+fines.menuFines()
