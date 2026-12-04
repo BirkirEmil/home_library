@@ -18,7 +18,7 @@ class MainMenuUI:
         self.memberMenu = MemberUI(self.fancyTerminal, self.logicWrapper)
         self.bookMenu = BookUI(self.fancyTerminal, self.logicWrapper)
         self.loanMenu = LoanUI(self.fancyTerminal, self.logicWrapper)
-        self.reservationMenu = ReservationUI(elf.fancyTerminal, self.logicWrapper)
+        self.reservationMenu = ReservationUI(self.fancyTerminal, self.logicWrapper)
         self.branchMenu = BranchUI(self.fancyTerminal, self.logicWrapper)
         self.fineMenu = FinesUI(self.fancyTerminal, self.logicWrapper)
 
