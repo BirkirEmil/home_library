@@ -8,17 +8,17 @@ class Reservation:
     RESERVATION_PERIOD: int = 7  #þegar copy verður available hefur member 7 daga til að pikka upp
     def __init__(
             self, 
-            reservationMember: int, #memberID 
-            reservedBook: int, #bookID 
-            reservationDate: date | None,
-            reservationQueue: int | None = None, #indexið í listanum +1? óviss með þetta
-            reservationStatus: bool = False,
+            memberID: int, #memberID 
+            bookID: int, #bookID 
+            startDate: date | None,
+            inQueue: int | None = None, #indexið í listanum +1? óviss með þetta
+            status: str = None, #hafa þetta sem function?
             expirationDate: date = None,
     ) -> None:
-        self.reservationMember = reservationMember
-        self.reservedBook = reservedBook
-        self.reservationDate = reservationDate
-        self.reservationQueue = reservationQueue
-        self.reservationStatus = reservationStatus
+        self.memberID = memberID
+        self.bookID = bookID
+        self.startDate = startDate
+        self.inQueue = inQueue
+        self.status = status #hafa þetta sem function?
         self.expirationDate = expirationDate
 
