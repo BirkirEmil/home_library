@@ -15,13 +15,13 @@ class MainMenuUI:
         self.fancyTerminal = FancyTerminal()
         self.logicWrapper = LogicWrapper()
 
-        self.memberMenu = MemberUI()
-        self.bookMenu = BookUI()
-        self.loanMenu = LoanUI()
-        self.reservationMenu = ReservationUI()
-        self.branchMenu = BranchUI()
-        self.fineMenu = FinesUI()
-        # initialize all classes here that are gonna be used 
+        self.memberMenu = MemberUI(elf.fancyTerminal, self.logicWrapper)
+        self.bookMenu = BookUI(elf.fancyTerminal, self.logicWrapper)
+        self.loanMenu = LoanUI(elf.fancyTerminal, self.logicWrapper)
+        self.reservationMenu = ReservationUI(elf.fancyTerminal, self.logicWrapper)
+        self.branchMenu = BranchUI(self.fancyTerminal, self.logicWrapper)
+        self.fineMenu = FinesUI(elf.fancyTerminal, self.logicWrapper)
+
     def menuMainMenu(self):
         while True:
             self.fancyTerminal.topBanner()
@@ -39,27 +39,27 @@ class MainMenuUI:
             print()
 
             if choice == "1":
-                MemberUI(self.logicWrapper).menuMember()
+                self.memberMenu.menuMember()
                 break
 
             elif choice == "2":
-                BookUI(self.fancyTerminal, self.logicWrapper).menuBook()
+                self.bookMenu.menuBook()
                 break
 
             elif choice == "3":
-                LoanUI(self.logicWrapper).menuLoan()
+                self.loanMenu.menuLoan()
                 break
 
             elif choice == "4":
-                ReservationUI(self.logicWrapper).menuReservation()
+                self.reservationMenu.menuReservation()
                 break
 
             elif choice == "5":
-                BranchUI(self.fancyTerminal, self.logicWrapper).menuBranch()
+                self.branchMenu.menuBranch()
                 break
 
             elif choice == "6":
-                FinesUI(self.logicWrapper).memberFines()
+                self.fineMenu.memberFines()
                 break
 
             else:
