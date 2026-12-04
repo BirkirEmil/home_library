@@ -16,27 +16,35 @@ with open(copies, "r", newline="", encoding="utf-8")as f:
 
 
 branchDict = {}
+listiAfIDs = []
 
-for i in branchData:
+for bookID in copies:
+    #print(bookID["book_id"],bookID["branch_id"])
+    listiAfIDs.append(float(bookID["book_id"] + "." + bookID["branch_id"]))
+
+
+counter = 0
+
+for info in branchData:
     emptyList = []
-
-    for j in bookData:
-        for l in copies:
-            if j["id"] == l["book_id"] and l["branch_id"] == i["id"]:
+    for book in bookData:
+        for copy in copies:
+            if book["id"] == copy["book_id"] and copy["branch_id"] == info["id"]:
+                counter += 1
                 emptyList.append({
-                    "Title": j["title"],
-                    "Author": j["author"],
-                    "ISBN": int(j["isbn"]),
-                    "Category": j["category"],
-                    "Year": int(j["year"]),
-                    "bookID": int(l["book_id"]),
-                    "branchID": int(l["branch_id"])
+                    "Title": book["title"],
+                    "Author": book["author"],
+                    "ISBN": int(book["isbn"]),
+                    "Category": book["category"],
+                    "Year": int(book["year"]),
+                    "bookID": int(copy["book_id"]),
+                    "copyID": int(copy["id"])
                 })
 
-            branchDict[i["name"]] = {
-                "branchID": int(i["id"]),
-                "address": i["address"],
-                "zip": int(i["zip_code"]),
+            branchDict[info["name"]] = {
+                "branchID": int(info["id"]),
+                "address": info["address"],
+                "zip": int(info["zip_code"]),
                 "books": [emptyList]
             }
 
