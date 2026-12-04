@@ -28,7 +28,9 @@ class BranchLogic:
 
 
     def infoBranch(self, branchID):
-        """Gets information about a specific branch"""
+        """Gets information about a specific branch.
+        Does not need to touch the information being passed along.
+        """
 
         return self.dataWrapper.infoBranch(branchID)
 

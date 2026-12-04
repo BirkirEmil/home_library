@@ -49,7 +49,7 @@ class BranchUI:
         """Lists all branches.
         Shows their ID, name and address as well as a modification prompt"""
         
-        branchlist: list[branches] = self.logicWrapper.listBranches()
+        branchlist: list[Branches] = self.logicWrapper.listBranches()
         self.fancyTerminal.topBanner()
         print("List of all branches: \n")
         print(f"|Branch ID |Branch name{" "*9}|Branch address{" "*6}|")
@@ -84,7 +84,7 @@ class BranchUI:
         branchID = input("Please enter branch ID: ")
         
         branch: Branch = self.logicWrapper.infoBranch(branchID)
-        branchCopies: list[physicalCopy] = self.logicWrapper.listCopiesInBranch(branchID)
+        branchCopies: list[PhysicalCopy] = self.logicWrapper.listCopiesInBranch(branchID)
 
         self.fancyTerminal.topBanner()
         print(f"All physical copies at: {branch.branchName}\n")
