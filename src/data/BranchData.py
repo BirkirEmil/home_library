@@ -1,10 +1,16 @@
 from models.branch import Branch
 from models.physicalCopy import PhysicalCopy
+import json
 
 class BranchData:
+        
     def __init__(self):
         self.branch = Branch
 
+    def readFile(self):
+        with open("jsonData/branchData.json", "r", newline="", encoding="utf-8")as read_file:
+            branchDataJSON = json.load(read_file)
+        return branchDataJSON
 
     def saveNewBranch(self,branch): # load info on branch from a json file
         """Saves the information about a new branch into a file"""
@@ -18,41 +24,38 @@ class BranchData:
 
     def loadBranches(self): # load info on branch from a json file
         """Reads and returns information about all branches"""
-        branchlist = []
-
-        branch1 = Branch(branchName = "name1",
-                    branchAddress = "address1",
-                    branchZip = "zip1",
-                    branchID = "1"
-                    )
-        branch2 = Branch(branchName = "name2",
-                    branchAddress = "address2, hint: I work",
-                    branchZip = "zip2",
-                    branchID = "2"
-                    )
-        branch3 = Branch(branchName = "name3",
-                    branchAddress = "address3",
-                    branchZip = "zip3",
-                    branchID = "3"
-                    )
         
-        branchlist.append(branch1)
-        branchlist.append(branch2)
-        branchlist.append(branch3)
+        branchList = []
+        branches = self.readFile()
 
-        return branchlist 
+        for branchName, branchInfo in branches.items():
+            branch = Branch(
+                    branchName = branchName,
+                    branchAddress = branchInfo["address"],
+                    branchZip = branchInfo["zip"],
+                    branchID = branchInfo["branchID"]
+                )
+            branchList.append(branch)
+
+        return branchList 
 
 
     def loadBranchInfo(self, branchID): # load info on branch from a json file
         """Reads and returns information about a specific branch"""
         branchID = branchID
-        branch2 = Branch(branchName = "name2",
-                    branchAddress = "address2",
-                    branchZip = "zip2",
-                    branchID = "2"
-                    )
-        if branchID == "2": # like if it exists in the file
-            return branch2
+
+        branchInfo = self.readFile()
+        for branchName, branch in branchInfo.items():
+            if branch["branchID"] == branchID:
+                branch = Branch(
+                    branchName = branchName,
+                    branchAddress = branch["address"],
+                    branchZip = branch["zip"],
+                    branchID = branch["branchID"]
+                )
+                return branch
+            else:
+                continue
         else:
             return "ID does not exist"
 
@@ -68,8 +71,19 @@ class BranchData:
 
     def loadCopiesInBranch(self, branchID):
         """Reads and returns information about all copies in a specific branch"""
-
-        # load copies in branch from a json file
+        branchID = branchID
+        copyList = []
+        copiesInAllBranches = self.readFile
+        
+        for branchName, branch, branchCopies in copiesInAllBranches.items():
+            if branch["branchID"] == branchID:
+                copy = PhysicalCopy(
+                    copyID = branchName,
+                    copyTitle = branch["address"],
+                    copyStatus = branch["zip"]
+                )
+                copyList.append(copy)
+                return branch
 
 
 
