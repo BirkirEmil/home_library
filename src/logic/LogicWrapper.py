@@ -2,8 +2,11 @@ from logic.BranchLogic import BranchLogic
 from data.DataWrapper import DataWrapper
 from logic.FineLogic import FineLogic
 from logic.ReservationLogic import ReservationLogic
+from logic.ReservationLogic import ReservationLogic
 
 from models import *
+from models.book import Book
+
 from models.book import Book
 
 
@@ -11,16 +14,18 @@ class LogicWrapper:
     """The single entry point to the logic layer.
 
     Gives the UI layer access to the systems logic.
+
+    Gives the UI layer access to the systems logic.
     Each method hands the work to a specific logic class that handles the operations,
     so the UI does not need to know how it is done.
     """
 
-    def __init__(self) -> None:
-        self.Datawrapper = DataWrapper()
 
-        self.BranchLogic = BranchLogic(self.Datawrapper)
-        self.fineLogic = FineLogic(self.Datawrapper)
-        self.reservationLogic = ReservationLogic(self.Datawrapper)
+    def __init__(self) -> None:
+        self.datawrapper = DataWrapper()
+        self.branchLogic = BranchLogic(self.datawrapper)
+        self.fineLogic = FineLogic(self.datawrapper)
+        self.reservationLogic = ReservationLogic(self.datawrapper)
         # logic classes hér
 
     # Members
@@ -45,7 +50,7 @@ class LogicWrapper:
         """Calls upon book and returns newly made book data"""
         from logic.BookLogic import BookLogic
 
-        bookLogic = BookLogic(self.Datawrapper)
+        bookLogic = BookLogic(self.datawrapper)
         savedBook = bookLogic.registerBook(book)
         return savedBook
 
@@ -53,7 +58,7 @@ class LogicWrapper:
         """Calls upon book and returns list of books"""
         from logic.BookLogic import BookLogic
 
-        bookLogic = BookLogic(self.Datawrapper)
+        bookLogic = BookLogic(self.datawrapper)
         return bookLogic.listBooks()
 
     def infoBook(book) -> Book:
@@ -79,6 +84,7 @@ class LogicWrapper:
 
     def listLoans(loan) -> list[Loan]:
         """Calls upon loan and returns a list of all current loans"""
+        """Calls upon loan and returns a list of all current loans"""
         return [loan]
 
     def listLoanMember(loan) -> list[Loan]:
@@ -103,20 +109,16 @@ class LogicWrapper:
 
     # Reservations
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
-        """Calls reservation and registers new reservation for book"""
         return self.reservationLogic.registerReserve(memberID, bookID)
 
-    def listBookReserve(reservation) -> list[Reservation]:
-        """Calls reservation and returns a list of reservations made for a book"""
-        return [Reservation]
+    def listBookReserve(self, bookID: int) -> list[Reservation]:
+        return self.reservationLogic.listBookReserve(bookID)
 
-    def listMemberReserve(reservation) -> list[Reservation]:
-        """Calls reservation and returns a list of reservation for a member"""
-        return reservation
+    def listMemberReserve(self, memberID: int) -> list[Reservation]:
+        return self.reservationLogic.listMemberReserve(memberID)
 
-    def cancelReserve(reservation) -> Reservation:
-        """Calls reservation and cancels reservation for a member"""
-        return reservation
+    def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
+        return self.reservationLogic.cancelReserve(memberID, bookID)
 
     # Fines
     def listCurrentOverdues(fine) -> list[Fine]:
@@ -131,8 +133,8 @@ class LogicWrapper:
         """Calls fine and returns a list of all paid fines"""
         return [fine]
 
-    def calcFine(self) -> int:
-        return self
+    def calcFine(self,memberID)-> int:
+        return self.fineLogic.calcFine(memberID)
 
     def payFines(fine) -> Fine:
         """Calls fine and returns a paid fine"""
@@ -142,23 +144,23 @@ class LogicWrapper:
     def registerBranch(self, branch) -> Branch:
         """Calls branch and returns a newly registered branch"""
 
-        return self.BranchLogic.registerBranch(branch)
+        return self.branchLogic.registerBranch(branch)
 
     def listBranches(self) -> list[Branch]:
         """Calls branch and returns a list of branches"""
-        return self.BranchLogic.listBranches()
+        return self.branchLogic.listBranches()
 
     def infoBranch(self, branchID) -> Branch:
         """Calls branch and returns information on said branch"""
-        return self.BranchLogic.infoBranch(branchID)
+        return self.branchLogic.infoBranch(branchID)
 
     def editBranch(self, branch) -> Branch:
         """Calls branch and returns a modified branch"""
-        return self.BranchLogic.editBranch(branch)
+        return self.branchLogic.editBranch(branch)
 
     def listCopiesInBranch(self, branchID) -> list[Branch]:
         """Calls upon copy and returns a list of physicalCopies in a given branch"""
-        return self.BranchLogic.listCopiesInBranch(branchID)
+        return self.branchLogic.listCopiesInBranch(branchID)
 
     # Categories & Authors
     def registerCategory(category) -> Category:
@@ -179,3 +181,4 @@ class LogicWrapper:
 
     def expentions(exceptions) -> Exceptions:
         return exceptions
+

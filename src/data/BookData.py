@@ -6,6 +6,7 @@ class BookData:
         pass
     
     def saveBook(self, book):
+        """Assign a book ID and save the new book to the JSON file."""
         books = self.loadBooks()
 
         highestNumber = 0
@@ -50,6 +51,7 @@ class BookData:
 
 
     def loadBooks(self):
+        """Load all books from JSON file and returning them as a list."""
         try:
             with open("data_files/books.json", encoding="utf-8") as file:
                 savedBooks = json.load(file)
@@ -62,7 +64,35 @@ class BookData:
             books.append(book)
 
         return books
-    def loadBookInfo(self):
-        pass
-    def updateBook(self):
-        pass
+    
+    def loadBookInfo(self, bookID):
+        """Find a saved book book by its ID."""
+        for book in self.loadBooks():
+            if book.bookID == bookID:
+                return book
+        return None
+
+    def updateBook(self, book):
+        """Save changes to an existing book."""
+        books = self.loadBooks()
+        booksToSave = []
+        bookFound = False
+
+        for savedBooks in books:
+            if savedBooks.bookID == book.bookID:
+                booksToSave.append(vars(book))
+                bookFound = True
+            else:
+                booksToSave.append(vars(savedBooks))
+
+        if not bookFound:
+            return False
+
+        with open("data_files/books.json", "w", encoding="utf-8") as file:
+            json.dump(booksToSave, file)
+
+        return True
+
+
+
+

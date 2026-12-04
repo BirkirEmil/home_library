@@ -5,7 +5,6 @@ class BranchUI:
     def __init__(self, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
         self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper #TA approved
-        self.branch = Branch #TA approved
 
     def menuBranch(self):
         while True:
@@ -50,7 +49,7 @@ class BranchUI:
         """Lists all branches.
         Shows their ID, name and address as well as a modification prompt"""
         
-        branchlist: list[branches] = self.logicWrapper.listBranches()
+        branchlist: list[Branches] = self.logicWrapper.listBranches()
         self.fancyTerminal.topBanner()
         print("List of all branches: \n")
         print(f"|Branch ID |Branch name{" "*9}|Branch address{" "*6}|")
@@ -62,16 +61,16 @@ class BranchUI:
     def infoBranch(self):
         """Get information about a specific branch"""
         self.listBranches()
-        branchID = input("Please enter branch ID for more information: ")
+        branchID = int(input("Please enter branch ID for more information: "))
         branch_info = self.logicWrapper.infoBranch(branchID)
 
-        if branch_info == "ID does not exist": # implement error system?
+        if branch_info == "ID does not exist": # does not show that it failed because of the terminal wipe
             print("ID does not exist, please try again")
             self.infoBranch()
         else:
             self.fancyTerminal.topBanner()
             print(
-                f"Information for branch with the ID {branch_info.branchID}: \n\n"
+                f"Information for branch with the ID: {branch_info.branchID} \n\n"
                 f"|ID:      |{branch_info.branchID: <20}|\n"
                 f"|Name:    |{branch_info.branchName: <20}|\n"
                 f"|Address: |{branch_info.branchAddress: <20}|\n"
@@ -85,7 +84,7 @@ class BranchUI:
         branchID = input("Please enter branch ID: ")
         
         branch: Branch = self.logicWrapper.infoBranch(branchID)
-        branchCopies: list[physicalCopy] = self.logicWrapper.listCopiesInBranch(branchID)
+        branchCopies: list[PhysicalCopy] = self.logicWrapper.listCopiesInBranch(branchID)
 
         self.fancyTerminal.topBanner()
         print(f"All physical copies at: {branch.branchName}\n")
@@ -108,7 +107,7 @@ class BranchUI:
      
         newBranch = self.logicWrapper.registerBranch(branch)
 
-        if newBranch is not None:
+        if newBranch.branchID is not None:
             self.fancyTerminal.topBanner()
             print("Branch successfully added!\n")
             print(

@@ -20,3 +20,6 @@ class Loan:
         self.loanDueDate = loanDueDate
         self.returnDate = returnDate
         self.status = status
+
+    def __repr__(self):
+        return f"Loan info: {self.memberLoaned},{self.copyLoaned},{self.loanDate},{self.loanDueDate},{self.returnDate}"

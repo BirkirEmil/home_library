@@ -26,5 +26,5 @@ class ReservationLogic:
         """Cancels a member's active reservation for a book"""
         #stuuuffff
         #CANCELLED ætti að vera status option
-        reservation.reservationStatus = Reservation.CANCELLED
+        reservation.status = Reservation.CANCELLED
         self.dataWrapper.cancelReserve(memberID, bookID)
