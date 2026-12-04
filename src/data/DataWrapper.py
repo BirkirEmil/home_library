@@ -39,13 +39,7 @@ class DataWrapper:
 
     def infoMember(self, memberID) -> Member:
         """Calls upon member and returns info about said member"""
-        mandarinuMember = Member(
-            memberName="Mandarína",
-            memberPhone="58-12345",
-            memberEmail="mandarina@dominos.is",
-            memberID=memberID,
-        )
-        return mandarinuMember
+        return memberID
 
     def editMember(self) -> Member:
         """Calls upon member and returns edited info on member"""
@@ -97,21 +91,7 @@ class DataWrapper:
 
     def listLoanHistoryMember(self, memberID) -> list[Loan]:
         """Calls upon loan and returns a list of member's loan history"""
-        fine = Loan(
-            memberLoaned=memberID,
-            copyLoaned="Harry Potter",
-            loanDate=120,
-            loanDueDate=150,
-            returnDate=145,
-        )
-        unpaidFine = Loan(
-            memberLoaned=memberID,
-            copyLoaned="Harry Potter:2",
-            loanDate=120,
-            loanDueDate=150,
-            returnDate=160,
-        )
-        return [fine, unpaidFine]
+        return self.dataWrapper.load
 
     def infoLoanCopy(self) -> Loan:
         """Calls upon loan and returns info on loaned copy"""

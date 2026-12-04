@@ -6,14 +6,17 @@ class Reservation:
     or the reservation expires, the reservation is cancelled.
     """
     RESERVATION_PERIOD: int = 7  #þegar copy verður available hefur member 7 daga til að pikka upp
+    ACTIVE = "active"
+    CANCELLED = "cancelled"
+    FULFILLED = "fulfilled"
     def __init__(
             self, 
             memberID: int, #memberID 
             bookID: int, #bookID 
-            startDate: date | None,
-            inQueue: int | None = None, #indexið í listanum +1? óviss með þetta
-            status: str = None, #hafa þetta sem function?
-            expirationDate: date = None,
+            startDate: date,
+            inQueue: int | None = None, #indexið í listanum +1
+            status: str = ACTIVE, #hafa þetta sem function?
+            expirationDate: date | None = None,
     ) -> None:
         self.memberID = memberID
         self.bookID = bookID
