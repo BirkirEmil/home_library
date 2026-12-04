@@ -240,6 +240,5 @@ class LogicWrapper:
         return author
 
     def expentions(exceptions) -> Exceptions:
-    def expentions(exceptions) -> Exceptions:
         return exceptions
 
