@@ -3,7 +3,8 @@ from models.physicalCopy import PhysicalCopy
 
 class BranchData:
     def __init__(self):
-        pass
+        self.branch = Branch
+
 
     def saveNewBranch(self,branch): # load info on branch from a json file
         """Saves the information about a new branch into a file"""

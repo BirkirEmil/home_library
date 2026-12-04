@@ -12,6 +12,7 @@ from logic.LogicWrapper import LogicWrapper
 class MainMenuUI:
     def __init__(self):
         self.fancyTerminal = FancyTerminal()
+        self.fancyTerminal = FancyTerminal()
         self.logicWrapper = LogicWrapper()
 
         self.memberMenu = MemberUI()
