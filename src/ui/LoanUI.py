@@ -2,11 +2,13 @@ from models.loan import Loan
 from logic.LogicWrapper import LogicWrapper
 
 class LoanUI:
-    def __init__(self, logicWrapper: LogicWrapper):
+    def __init__(self, logicWrapper: LogicWrapper, fancyTerminal: FancyTerminal) -> None:
         self.logicWrapper = logicWrapper
+        self.fancyTerminal = fancyTerminal
 
     def menuLoan(self):
         while True:
+            self.fancyTerminal.topBanner()
             # difrent for ADDMIN
             print(
                 "Loans: \n"
@@ -43,23 +45,25 @@ class LoanUI:
         print()
 
         savedLoanInfo = self.logicWrapper.registerLoan(memberID, copyID)
+        # Not sure if using listBookCopies is right?
+        book = self.logicWrapper.listBookCopies(copyID)
 
         if savedLoanInfo is not None:
-            print(f"Member with ID of {savedLoanInfo.memberID} is loaning copy of {savedLoanInfo.copyID}?")
+            print(f"Member with ID of {savedLoanInfo.memberID} is loaning copy of {book.copyTitle}?")
             confermation = input("Please enter (Y/N):\t")
             print()
 
             if confermation.lower() == "y":
-                # missing / If sucsesful
-                print("Loan successfully added!")
-                print()
+                if savedLoanInfo is not None:
+                    print("Loan successfully added!")
+                    print()
 
-                print(savedLoanInfo)
-                # Need to add date
-                print(
-                    f"Loan Date: {}\n"
-                    f"Due Date: {}"
-                )
+                    print(savedLoanInfo)
+                    # Need to add date
+                    print(
+                        f"Loan Date: {}\n"
+                        f"Due Date: {}"
+                    )
             elif confermation.lower() == "n":
                 return # IDK if corect
             else:
