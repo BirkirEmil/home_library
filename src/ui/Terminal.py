@@ -17,7 +17,7 @@ class FancyTerminal:
         print(
             f"{"-"*56}\n"
             f"|   {" /-/|": <15} {" "*35}|\n"
-            f"|   {"/_/ |": <15} THE LIBRARY SYSTEM {" "*16}|\n"
+            f"|   {"/_/ |": <15} GLibS {" "*29}|\n"
             f"|   {"| |/|": <15} {" "*35}|\n"
             f"|   {"|^| |": <15} {" "*35}|\n"
             f"|   {"|_|/": <14}  BREADCRUMBS COME HERE {" "*13}|\n"
