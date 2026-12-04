@@ -12,7 +12,7 @@ class FancyTerminal:
                 os.system("clear")
 
     def topBanner(self) -> None:
-        """Clears the screan and shows the banner and breadcrumbs on top"""
+        """Clears the screen and shows the banner and breadcrumbs on top"""
         self.clearScreen()
         print(
             f"{"-"*56}\n"
