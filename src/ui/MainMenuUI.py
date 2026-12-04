@@ -2,8 +2,8 @@ from ui.Terminal import FancyTerminal
 
 from ui.BookUI import BookUI
 from ui.BranchUI import BranchUI
-# from ui.FinesUI import FinesUI # gives and error when run
-# from ui.LoanUI import LoanUI # gives and error when run
+from ui.FinesUI import FinesUI # gives and error when run
+from ui.LoanUI import LoanUI # gives and error when run
 from ui.MemberUI import MemberUI
 from ui.ReservationUI import ReservationUI
 
@@ -12,8 +12,16 @@ from logic.LogicWrapper import LogicWrapper
 class MainMenuUI:
     def __init__(self):
         self.fancyTerminal = FancyTerminal()
+        self.fancyTerminal = FancyTerminal()
         self.logicWrapper = LogicWrapper()
-        # initialize all classes here that are gonna be used 
+
+        self.memberMenu = MemberUI(self.fancyTerminal, self.logicWrapper)
+        self.bookMenu = BookUI(self.fancyTerminal, self.logicWrapper)
+        self.loanMenu = LoanUI(self.fancyTerminal, self.logicWrapper)
+        self.reservationMenu = ReservationUI(self.fancyTerminal, self.logicWrapper)
+        self.branchMenu = BranchUI(self.fancyTerminal, self.logicWrapper)
+        self.fineMenu = FinesUI(self.fancyTerminal, self.logicWrapper)
+
     def menuMainMenu(self):
         while True:
             self.fancyTerminal.topBanner()
@@ -31,27 +39,27 @@ class MainMenuUI:
             print()
 
             if choice == "1":
-                MemberUI(self.logicWrapper).menuMember()
+                self.memberMenu.menuMember()
                 break
 
             elif choice == "2":
-                BookUI(self.fancyTerminal, self.logicWrapper).menuBook()
+                self.bookMenu.menuBook()
                 break
 
             elif choice == "3":
-                LoanUI(self.logicWrapper).menuLoan()
+                self.loanMenu.menuLoan()
                 break
 
             elif choice == "4":
-                ReservationUI(self.logicWrapper).menuReservation()
+                self.reservationMenu.menuReservation()
                 break
 
             elif choice == "5":
-                BranchUI(self.fancyTerminal, self.logicWrapper).menuBranch()
+                self.branchMenu.menuBranch()
                 break
 
             elif choice == "6":
-                FinesUI(self.logicWrapper).memberFines()
+                self.fineMenu.memberFines()
                 break
 
             else:
