@@ -7,16 +7,16 @@ class Fine:
     """
     def __init__(
         self,
-        fineMemberID: int,
-        fineMemberData: Member,
-        fineDate: date,
-        fineDatePaid: date,
+        memberID: int,
+        memberData: Member,
+        date: date,
+        datePaid: date,
         fineStatus: str
     ) -> None:
-        self.fineMember = fineMemberID
-        self.fineMemberData = fineMemberData
-        self.fineDate = fineDate
-        self.fineDatePaid = fineDatePaid
+        self.fineMember = memberID
+        self.fineMemberData = memberData
+        self.fineDate = date
+        self.fineDatePaid = datePaid
         self.fineStatus = fineStatus
 
     def __repr__(self):
