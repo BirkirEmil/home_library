@@ -14,7 +14,8 @@ class LoanLogic:
             memberLoaned = memberID,
             copyLoaned = copyID,
             loanDate = loanDate,
-            loanDueDate = loanDueDate
+            loanDueDate = loanDueDate,
+            status = "Active"
         )
 
         return self.dataWrapper.registerLoan(loan)
@@ -26,25 +27,28 @@ class LoanLogic:
 
 #-----------------------------------------------------------------------------------------------------
 
+    # Combined infoLoanMember and listLoanMemberHistory to one
     def listLoanMember(self, memberID):
         return self.dataWrapper.listLoanMember(memberID)
 
 #-----------------------------------------------------------------------------------------------------
-
-    def listLoanHistoryMember(self, memberID):
-        return self.dataWrapper.listLoanHistoryMember(memberID)
-
-#-----------------------------------------------------------------------------------------------------
     
+    # Combined infoLoanCopy and listLoanCopyHistory to one
     def infoLoanCopy(self, copyID):
         return self.dataWrapper.infoLoanCopy(copyID)
 
 #-----------------------------------------------------------------------------------------------------
     
-    def listLoanCopyHistory(self, copyID):
-        return self.dataWrapper.listLoanCopyHistory(copyID)
-
-#-----------------------------------------------------------------------------------------------------
-    
     def registerReturnCopy(self, copyID):
         return self.dataWrapper.registerReturnCopy(copyID)
+
+#-----------------------------------------------------------------------------------------------------
+
+    def updateLoanStatus(self, loan):
+        if loan.status != "Returned":
+            if date.today() > loan.loanDueDate:
+                loan.status = "Late"
+            else:
+                loan.status = "Active"
+
+        return loan
