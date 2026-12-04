@@ -91,7 +91,7 @@ class DataWrapper:
 
     def listLoanHistoryMember(self, memberID) -> list[Loan]:
         """Calls upon loan and returns a list of member's loan history"""
-        return self.dataWrapper.load
+        return
 
     def infoLoanCopy(self) -> Loan:
         """Calls upon loan and returns info on loaned copy"""

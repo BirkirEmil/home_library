@@ -28,7 +28,6 @@ class FinesUI:
     def memberFines(self):
         ''''Á að skila lista'''
         memberID = int(input("Please enter member's ID: "))
-
         getLoanInfo = self.logicWrapper.calcFine(memberID)
         #print(f"|{getLoanInfo.memberLoaned}|{getLoanInfo.copyLoaned}|{getLoanInfo.loanDate}|{getLoanInfo.loanDueDate}|{getLoanInfo.returnDate}|")
         print(getLoanInfo)

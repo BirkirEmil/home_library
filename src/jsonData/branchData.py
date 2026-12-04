@@ -22,9 +22,6 @@ for bookID in copies:
     #print(bookID["book_id"],bookID["branch_id"])
     listiAfIDs.append(float(bookID["book_id"] + "." + bookID["branch_id"]))
 
-
-counter = 0
-
 for info in branchData:
     emptyList = []
     for book in bookData:

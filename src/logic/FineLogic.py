@@ -29,8 +29,6 @@ class FineLogic:
         else:
             return "Þú skuldar 0"
 
-        return getInfo
-
     def regFine(self):
         raise
 
