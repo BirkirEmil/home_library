@@ -86,8 +86,7 @@ class DataWrapper:
     
     def listLoanHistoryMember(self,memberID)-> Loan:
         '''Calls upon loan and returns a list of member's loan history'''
-        loan = Loan(memberLoaned=memberID, copyLoaned="Harry Potter", loanDate=120, loanDueDate=150, returnDate=145)
-        #unpaidFine = Loan(memberLoaned=memberID, copyLoaned="Harry Potter 2", loanDate=120, loanDueDate=150, returnDate=160)
+        loan = Loan(memberLoaned=memberID, copyLoaned="Harry Potter", loanDate=120, loanDueDate=150, returnDate=155)
         return loan
 
     def infoLoanCopy(self)-> Loan:
