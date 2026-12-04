@@ -1,0 +1,1512 @@
+[
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "1984",
+        "Author": "George Orwell",
+        "ISBN": 9780451524935,
+        "Category": "Classic",
+        "Year": 1949,
+        "bookID": 1
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Animal Farm",
+        "Author": "George Orwell",
+        "ISBN": 9780451526342,
+        "Category": "Classic",
+        "Year": 1945,
+        "bookID": 2
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "To Kill a Mockingbird",
+        "Author": "Harper Lee",
+        "ISBN": 9780061120084,
+        "Category": "Classic",
+        "Year": 1960,
+        "bookID": 4
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "The Great Gatsby",
+        "Author": "F. Scott Fitzgerald",
+        "ISBN": 9780743273565,
+        "Category": "Classic",
+        "Year": 1925,
+        "bookID": 5
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Brave New World",
+        "Author": "Aldous Huxley",
+        "ISBN": 9780060850524,
+        "Category": "Science Fiction",
+        "Year": 1932,
+        "bookID": 6
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "The Hobbit",
+        "Author": "J. R. R. Tolkien",
+        "ISBN": 9780547928227,
+        "Category": "Fantasy",
+        "Year": 1937,
+        "bookID": 11
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "The Fellowship of the Ring",
+        "Author": "J. R. R. Tolkien",
+        "ISBN": 9780547928210,
+        "Category": "Fantasy",
+        "Year": 1954,
+        "bookID": 12
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Harry Potter and the Philosopher's Stone",
+        "Author": "J. K. Rowling",
+        "ISBN": 9781408855652,
+        "Category": "Children",
+        "Year": 1997,
+        "bookID": 13
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Harry Potter and the Chamber of Secrets",
+        "Author": "J. K. Rowling",
+        "ISBN": 9781408855669,
+        "Category": "Children",
+        "Year": 1998,
+        "bookID": 14
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Dune",
+        "Author": "Frank Herbert",
+        "ISBN": 9780441172719,
+        "Category": "Science Fiction",
+        "Year": 1965,
+        "bookID": 15
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "The Hitchhiker's Guide to the Galaxy",
+        "Author": "Douglas Adams",
+        "ISBN": 9780345391803,
+        "Category": "Science Fiction",
+        "Year": 1979,
+        "bookID": 16
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Project Hail Mary",
+        "Author": "Andy Weir",
+        "ISBN": 9780593135204,
+        "Category": "Science Fiction",
+        "Year": 2021,
+        "bookID": 18
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "The Girl with the Dragon Tattoo",
+        "Author": "Stieg Larsson",
+        "ISBN": 9780307454546,
+        "Category": "Thriller",
+        "Year": 2005,
+        "bookID": 21
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Gone Girl",
+        "Author": "Gillian Flynn",
+        "ISBN": 9780307588371,
+        "Category": "Thriller",
+        "Year": 2012,
+        "bookID": 22
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Murder on the Orient Express",
+        "Author": "Agatha Christie",
+        "ISBN": 9780062693662,
+        "Category": "Mystery",
+        "Year": 1934,
+        "bookID": 24
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Jar City",
+        "Author": "Arnaldur Indriðason",
+        "ISBN": 9780099541837,
+        "Category": "Mystery",
+        "Year": 2000,
+        "bookID": 25
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Silence of the Grave",
+        "Author": "Arnaldur Indriðason",
+        "ISBN": 9780312427320,
+        "Category": "Mystery",
+        "Year": 2001,
+        "bookID": 26
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Independent People",
+        "Author": "Halldór Laxness",
+        "ISBN": 9780679767923,
+        "Category": "Fiction",
+        "Year": 1934,
+        "bookID": 27
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "A Brief History of Time",
+        "Author": "Stephen Hawking",
+        "ISBN": 9780553380163,
+        "Category": "Science",
+        "Year": 1988,
+        "bookID": 32
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Atomic Habits",
+        "Author": "James Clear",
+        "ISBN": 9780735211292,
+        "Category": "Self-help",
+        "Year": 2018,
+        "bookID": 33
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Educated",
+        "Author": "Tara Westover",
+        "ISBN": 9780399590504,
+        "Category": "Biography",
+        "Year": 2018,
+        "bookID": 34
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Clean Code",
+        "Author": "Robert C. Martin",
+        "ISBN": 9780132350884,
+        "Category": "Computer Science",
+        "Year": 2008,
+        "bookID": 36
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Code Complete",
+        "Author": "Steve McConnell",
+        "ISBN": 9780735619678,
+        "Category": "Computer Science",
+        "Year": 1993,
+        "bookID": 37
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Working Effectively with Legacy Code",
+        "Author": "Michael Feathers",
+        "ISBN": 9780131177055,
+        "Category": "Computer Science",
+        "Year": 2004,
+        "bookID": 38
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Refactoring",
+        "Author": "Martin Fowler",
+        "ISBN": 9780134757599,
+        "Category": "Computer Science",
+        "Year": 1999,
+        "bookID": 39
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Grokking Algorithms",
+        "Author": "Aditya Bhargava",
+        "ISBN": 9781617292231,
+        "Category": "Computer Science",
+        "Year": 2016,
+        "bookID": 40
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Python Crash Course",
+        "Author": "Eric Matthes",
+        "ISBN": 9781718502703,
+        "Category": "Computer Science",
+        "Year": 2015,
+        "bookID": 41
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Automate the Boring Stuff with Python",
+        "Author": "Al Sweigart",
+        "ISBN": 9781593279929,
+        "Category": "Computer Science",
+        "Year": 2015,
+        "bookID": 42
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Fluent Python",
+        "Author": "Luciano Ramalho",
+        "ISBN": 9781492056355,
+        "Category": "Computer Science",
+        "Year": 2015,
+        "bookID": 43
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Matilda",
+        "Author": "Roald Dahl",
+        "ISBN": 9780142410370,
+        "Category": "Children",
+        "Year": 1988,
+        "bookID": 45
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Charlotte's Web",
+        "Author": "E. B. White",
+        "ISBN": 9780064400558,
+        "Category": "Children",
+        "Year": 1952,
+        "bookID": 46
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "The Very Hungry Caterpillar",
+        "Author": "Eric Carle",
+        "ISBN": 9780399226908,
+        "Category": "Children",
+        "Year": 1969,
+        "bookID": 47
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "Where the Crawdads Sing",
+        "Author": "Delia Owens",
+        "ISBN": 9780735219090,
+        "Category": "Fiction",
+        "Year": 2018,
+        "bookID": 49
+    },
+    {
+        "address": "Laugavegur 77",
+        "zip": 101,
+        "Title": "The Midnight Library",
+        "Author": "Matt Haig",
+        "ISBN": 9780525559474,
+        "Category": "Fiction",
+        "Year": 2020,
+        "bookID": 50
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "1984",
+        "Author": "George Orwell",
+        "ISBN": 9780451524935,
+        "Category": "Classic",
+        "Year": 1949,
+        "bookID": 1
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Pride and Prejudice",
+        "Author": "Jane Austen",
+        "ISBN": 9780141439518,
+        "Category": "Romance",
+        "Year": 1813,
+        "bookID": 3
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Frankenstein",
+        "Author": "Mary Shelley",
+        "ISBN": 9780141439471,
+        "Category": "Horror",
+        "Year": 1818,
+        "bookID": 9
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Rebecca",
+        "Author": "Daphne du Maurier",
+        "ISBN": 9780380730407,
+        "Category": "Mystery",
+        "Year": 1938,
+        "bookID": 10
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "The Hobbit",
+        "Author": "J. R. R. Tolkien",
+        "ISBN": 9780547928227,
+        "Category": "Fantasy",
+        "Year": 1937,
+        "bookID": 11
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Harry Potter and the Philosopher's Stone",
+        "Author": "J. K. Rowling",
+        "ISBN": 9781408855652,
+        "Category": "Children",
+        "Year": 1997,
+        "bookID": 13
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Harry Potter and the Chamber of Secrets",
+        "Author": "J. K. Rowling",
+        "ISBN": 9781408855669,
+        "Category": "Children",
+        "Year": 1998,
+        "bookID": 14
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "The Hitchhiker's Guide to the Galaxy",
+        "Author": "Douglas Adams",
+        "ISBN": 9780345391803,
+        "Category": "Science Fiction",
+        "Year": 1979,
+        "bookID": 16
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Project Hail Mary",
+        "Author": "Andy Weir",
+        "ISBN": 9780593135204,
+        "Category": "Science Fiction",
+        "Year": 2021,
+        "bookID": 18
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "The Martian",
+        "Author": "Andy Weir",
+        "ISBN": 9780553418026,
+        "Category": "Science Fiction",
+        "Year": 2011,
+        "bookID": 19
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "A Game of Thrones",
+        "Author": "George R. R. Martin",
+        "ISBN": 9780553593716,
+        "Category": "Fantasy",
+        "Year": 1996,
+        "bookID": 20
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "The Girl with the Dragon Tattoo",
+        "Author": "Stieg Larsson",
+        "ISBN": 9780307454546,
+        "Category": "Thriller",
+        "Year": 2005,
+        "bookID": 21
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Gone Girl",
+        "Author": "Gillian Flynn",
+        "ISBN": 9780307588371,
+        "Category": "Thriller",
+        "Year": 2012,
+        "bookID": 22
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "The Da Vinci Code",
+        "Author": "Dan Brown",
+        "ISBN": 9780307474278,
+        "Category": "Thriller",
+        "Year": 2003,
+        "bookID": 23
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Murder on the Orient Express",
+        "Author": "Agatha Christie",
+        "ISBN": 9780062693662,
+        "Category": "Mystery",
+        "Year": 1934,
+        "bookID": 24
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Jar City",
+        "Author": "Arnaldur Indriðason",
+        "ISBN": 9780099541837,
+        "Category": "Mystery",
+        "Year": 2000,
+        "bookID": 25
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Silence of the Grave",
+        "Author": "Arnaldur Indriðason",
+        "ISBN": 9780312427320,
+        "Category": "Mystery",
+        "Year": 2001,
+        "bookID": 26
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Independent People",
+        "Author": "Halldór Laxness",
+        "ISBN": 9780679767923,
+        "Category": "Fiction",
+        "Year": 1934,
+        "bookID": 27
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Sapiens: A Brief History of Humankind",
+        "Author": "Yuval Noah Harari",
+        "ISBN": 9780062316097,
+        "Category": "History",
+        "Year": 2011,
+        "bookID": 29
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "SPQR: A History of Ancient Rome",
+        "Author": "Mary Beard",
+        "ISBN": 9781631492228,
+        "Category": "History",
+        "Year": 2015,
+        "bookID": 30
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Atomic Habits",
+        "Author": "James Clear",
+        "ISBN": 9780735211292,
+        "Category": "Self-help",
+        "Year": 2018,
+        "bookID": 33
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Educated",
+        "Author": "Tara Westover",
+        "ISBN": 9780399590504,
+        "Category": "Biography",
+        "Year": 2018,
+        "bookID": 34
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "The Diary of a Young Girl",
+        "Author": "Anne Frank",
+        "ISBN": 9780553296983,
+        "Category": "Biography",
+        "Year": 1947,
+        "bookID": 35
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Automate the Boring Stuff with Python",
+        "Author": "Al Sweigart",
+        "ISBN": 9781593279929,
+        "Category": "Computer Science",
+        "Year": 2015,
+        "bookID": 42
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Charlotte's Web",
+        "Author": "E. B. White",
+        "ISBN": 9780064400558,
+        "Category": "Children",
+        "Year": 1952,
+        "bookID": 46
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "The Very Hungry Caterpillar",
+        "Author": "Eric Carle",
+        "ISBN": 9780399226908,
+        "Category": "Children",
+        "Year": 1969,
+        "bookID": 47
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "The Alchemist",
+        "Author": "Paulo Coelho",
+        "ISBN": 9780062315007,
+        "Category": "Fiction",
+        "Year": 1988,
+        "bookID": 48
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "Where the Crawdads Sing",
+        "Author": "Delia Owens",
+        "ISBN": 9780735219090,
+        "Category": "Fiction",
+        "Year": 2018,
+        "bookID": 49
+    },
+    {
+        "address": "Hringbraut 119",
+        "zip": 107,
+        "Title": "The Midnight Library",
+        "Author": "Matt Haig",
+        "ISBN": 9780525559474,
+        "Category": "Fiction",
+        "Year": 2020,
+        "bookID": 50
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "1984",
+        "Author": "George Orwell",
+        "ISBN": 9780451524935,
+        "Category": "Classic",
+        "Year": 1949,
+        "bookID": 1
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Animal Farm",
+        "Author": "George Orwell",
+        "ISBN": 9780451526342,
+        "Category": "Classic",
+        "Year": 1945,
+        "bookID": 2
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "To Kill a Mockingbird",
+        "Author": "Harper Lee",
+        "ISBN": 9780061120084,
+        "Category": "Classic",
+        "Year": 1960,
+        "bookID": 4
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Brave New World",
+        "Author": "Aldous Huxley",
+        "ISBN": 9780060850524,
+        "Category": "Science Fiction",
+        "Year": 1932,
+        "bookID": 6
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "The Catcher in the Rye",
+        "Author": "J. D. Salinger",
+        "ISBN": 9780316769488,
+        "Category": "Classic",
+        "Year": 1951,
+        "bookID": 8
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Frankenstein",
+        "Author": "Mary Shelley",
+        "ISBN": 9780141439471,
+        "Category": "Horror",
+        "Year": 1818,
+        "bookID": 9
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "The Fellowship of the Ring",
+        "Author": "J. R. R. Tolkien",
+        "ISBN": 9780547928210,
+        "Category": "Fantasy",
+        "Year": 1954,
+        "bookID": 12
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Harry Potter and the Philosopher's Stone",
+        "Author": "J. K. Rowling",
+        "ISBN": 9781408855652,
+        "Category": "Children",
+        "Year": 1997,
+        "bookID": 13
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Project Hail Mary",
+        "Author": "Andy Weir",
+        "ISBN": 9780593135204,
+        "Category": "Science Fiction",
+        "Year": 2021,
+        "bookID": 18
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "The Martian",
+        "Author": "Andy Weir",
+        "ISBN": 9780553418026,
+        "Category": "Science Fiction",
+        "Year": 2011,
+        "bookID": 19
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "A Game of Thrones",
+        "Author": "George R. R. Martin",
+        "ISBN": 9780553593716,
+        "Category": "Fantasy",
+        "Year": 1996,
+        "bookID": 20
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "The Girl with the Dragon Tattoo",
+        "Author": "Stieg Larsson",
+        "ISBN": 9780307454546,
+        "Category": "Thriller",
+        "Year": 2005,
+        "bookID": 21
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Gone Girl",
+        "Author": "Gillian Flynn",
+        "ISBN": 9780307588371,
+        "Category": "Thriller",
+        "Year": 2012,
+        "bookID": 22
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "The Da Vinci Code",
+        "Author": "Dan Brown",
+        "ISBN": 9780307474278,
+        "Category": "Thriller",
+        "Year": 2003,
+        "bookID": 23
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Murder on the Orient Express",
+        "Author": "Agatha Christie",
+        "ISBN": 9780062693662,
+        "Category": "Mystery",
+        "Year": 1934,
+        "bookID": 24
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Jar City",
+        "Author": "Arnaldur Indriðason",
+        "ISBN": 9780099541837,
+        "Category": "Mystery",
+        "Year": 2000,
+        "bookID": 25
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Iceland's Bell",
+        "Author": "Halldór Laxness",
+        "ISBN": 9781400034253,
+        "Category": "Fiction",
+        "Year": 1943,
+        "bookID": 28
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Sapiens: A Brief History of Humankind",
+        "Author": "Yuval Noah Harari",
+        "ISBN": 9780062316097,
+        "Category": "History",
+        "Year": 2011,
+        "bookID": 29
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Atomic Habits",
+        "Author": "James Clear",
+        "ISBN": 9780735211292,
+        "Category": "Self-help",
+        "Year": 2018,
+        "bookID": 33
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "The Diary of a Young Girl",
+        "Author": "Anne Frank",
+        "ISBN": 9780553296983,
+        "Category": "Biography",
+        "Year": 1947,
+        "bookID": 35
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Code Complete",
+        "Author": "Steve McConnell",
+        "ISBN": 9780735619678,
+        "Category": "Computer Science",
+        "Year": 1993,
+        "bookID": 37
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Grokking Algorithms",
+        "Author": "Aditya Bhargava",
+        "ISBN": 9781617292231,
+        "Category": "Computer Science",
+        "Year": 2016,
+        "bookID": 40
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Python Crash Course",
+        "Author": "Eric Matthes",
+        "ISBN": 9781718502703,
+        "Category": "Computer Science",
+        "Year": 2015,
+        "bookID": 41
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "The Little Prince",
+        "Author": "Antoine de Saint-Exupéry",
+        "ISBN": 9780156012195,
+        "Category": "Children",
+        "Year": 1943,
+        "bookID": 44
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "The Very Hungry Caterpillar",
+        "Author": "Eric Carle",
+        "ISBN": 9780399226908,
+        "Category": "Children",
+        "Year": 1969,
+        "bookID": 47
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "The Alchemist",
+        "Author": "Paulo Coelho",
+        "ISBN": 9780062315007,
+        "Category": "Fiction",
+        "Year": 1988,
+        "bookID": 48
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "Where the Crawdads Sing",
+        "Author": "Delia Owens",
+        "ISBN": 9780735219090,
+        "Category": "Fiction",
+        "Year": 2018,
+        "bookID": 49
+    },
+    {
+        "address": "Arnarbakki 2",
+        "zip": 109,
+        "Title": "The Midnight Library",
+        "Author": "Matt Haig",
+        "ISBN": 9780525559474,
+        "Category": "Fiction",
+        "Year": 2020,
+        "bookID": 50
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "Pride and Prejudice",
+        "Author": "Jane Austen",
+        "ISBN": 9780141439518,
+        "Category": "Romance",
+        "Year": 1813,
+        "bookID": 3
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "To Kill a Mockingbird",
+        "Author": "Harper Lee",
+        "ISBN": 9780061120084,
+        "Category": "Classic",
+        "Year": 1960,
+        "bookID": 4
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "Fahrenheit 451",
+        "Author": "Ray Bradbury",
+        "ISBN": 9781451673319,
+        "Category": "Science Fiction",
+        "Year": 1953,
+        "bookID": 7
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "The Hobbit",
+        "Author": "J. R. R. Tolkien",
+        "ISBN": 9780547928227,
+        "Category": "Fantasy",
+        "Year": 1937,
+        "bookID": 11
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "Harry Potter and the Philosopher's Stone",
+        "Author": "J. K. Rowling",
+        "ISBN": 9781408855652,
+        "Category": "Children",
+        "Year": 1997,
+        "bookID": 13
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "Harry Potter and the Chamber of Secrets",
+        "Author": "J. K. Rowling",
+        "ISBN": 9781408855669,
+        "Category": "Children",
+        "Year": 1998,
+        "bookID": 14
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "Dune",
+        "Author": "Frank Herbert",
+        "ISBN": 9780441172719,
+        "Category": "Science Fiction",
+        "Year": 1965,
+        "bookID": 15
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "The Hitchhiker's Guide to the Galaxy",
+        "Author": "Douglas Adams",
+        "ISBN": 9780345391803,
+        "Category": "Science Fiction",
+        "Year": 1979,
+        "bookID": 16
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "The Name of the Wind",
+        "Author": "Patrick Rothfuss",
+        "ISBN": 9780756404741,
+        "Category": "Fantasy",
+        "Year": 2007,
+        "bookID": 17
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "Project Hail Mary",
+        "Author": "Andy Weir",
+        "ISBN": 9780593135204,
+        "Category": "Science Fiction",
+        "Year": 2021,
+        "bookID": 18
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "A Game of Thrones",
+        "Author": "George R. R. Martin",
+        "ISBN": 9780553593716,
+        "Category": "Fantasy",
+        "Year": 1996,
+        "bookID": 20
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "The Da Vinci Code",
+        "Author": "Dan Brown",
+        "ISBN": 9780307474278,
+        "Category": "Thriller",
+        "Year": 2003,
+        "bookID": 23
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "Independent People",
+        "Author": "Halldór Laxness",
+        "ISBN": 9780679767923,
+        "Category": "Fiction",
+        "Year": 1934,
+        "bookID": 27
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "Sapiens: A Brief History of Humankind",
+        "Author": "Yuval Noah Harari",
+        "ISBN": 9780062316097,
+        "Category": "History",
+        "Year": 2011,
+        "bookID": 29
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "Cosmos",
+        "Author": "Carl Sagan",
+        "ISBN": 9780345539434,
+        "Category": "Science",
+        "Year": 1980,
+        "bookID": 31
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "Atomic Habits",
+        "Author": "James Clear",
+        "ISBN": 9780735211292,
+        "Category": "Self-help",
+        "Year": 2018,
+        "bookID": 33
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "Educated",
+        "Author": "Tara Westover",
+        "ISBN": 9780399590504,
+        "Category": "Biography",
+        "Year": 2018,
+        "bookID": 34
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "Refactoring",
+        "Author": "Martin Fowler",
+        "ISBN": 9780134757599,
+        "Category": "Computer Science",
+        "Year": 1999,
+        "bookID": 39
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "The Little Prince",
+        "Author": "Antoine de Saint-Exupéry",
+        "ISBN": 9780156012195,
+        "Category": "Children",
+        "Year": 1943,
+        "bookID": 44
+    },
+    {
+        "address": "Fjallkonuvegur 1",
+        "zip": 112,
+        "Title": "The Very Hungry Caterpillar",
+        "Author": "Eric Carle",
+        "ISBN": 9780399226908,
+        "Category": "Children",
+        "Year": 1969,
+        "bookID": 47
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "1984",
+        "Author": "George Orwell",
+        "ISBN": 9780451524935,
+        "Category": "Classic",
+        "Year": 1949,
+        "bookID": 1
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Animal Farm",
+        "Author": "George Orwell",
+        "ISBN": 9780451526342,
+        "Category": "Classic",
+        "Year": 1945,
+        "bookID": 2
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Fahrenheit 451",
+        "Author": "Ray Bradbury",
+        "ISBN": 9781451673319,
+        "Category": "Science Fiction",
+        "Year": 1953,
+        "bookID": 7
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "The Catcher in the Rye",
+        "Author": "J. D. Salinger",
+        "ISBN": 9780316769488,
+        "Category": "Classic",
+        "Year": 1951,
+        "bookID": 8
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Rebecca",
+        "Author": "Daphne du Maurier",
+        "ISBN": 9780380730407,
+        "Category": "Mystery",
+        "Year": 1938,
+        "bookID": 10
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "The Hobbit",
+        "Author": "J. R. R. Tolkien",
+        "ISBN": 9780547928227,
+        "Category": "Fantasy",
+        "Year": 1937,
+        "bookID": 11
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Harry Potter and the Philosopher's Stone",
+        "Author": "J. K. Rowling",
+        "ISBN": 9781408855652,
+        "Category": "Children",
+        "Year": 1997,
+        "bookID": 13
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Dune",
+        "Author": "Frank Herbert",
+        "ISBN": 9780441172719,
+        "Category": "Science Fiction",
+        "Year": 1965,
+        "bookID": 15
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "The Name of the Wind",
+        "Author": "Patrick Rothfuss",
+        "ISBN": 9780756404741,
+        "Category": "Fantasy",
+        "Year": 2007,
+        "bookID": 17
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "The Martian",
+        "Author": "Andy Weir",
+        "ISBN": 9780553418026,
+        "Category": "Science Fiction",
+        "Year": 2011,
+        "bookID": 19
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Gone Girl",
+        "Author": "Gillian Flynn",
+        "ISBN": 9780307588371,
+        "Category": "Thriller",
+        "Year": 2012,
+        "bookID": 22
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Jar City",
+        "Author": "Arnaldur Indriðason",
+        "ISBN": 9780099541837,
+        "Category": "Mystery",
+        "Year": 2000,
+        "bookID": 25
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Silence of the Grave",
+        "Author": "Arnaldur Indriðason",
+        "ISBN": 9780312427320,
+        "Category": "Mystery",
+        "Year": 2001,
+        "bookID": 26
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Independent People",
+        "Author": "Halldór Laxness",
+        "ISBN": 9780679767923,
+        "Category": "Fiction",
+        "Year": 1934,
+        "bookID": 27
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Sapiens: A Brief History of Humankind",
+        "Author": "Yuval Noah Harari",
+        "ISBN": 9780062316097,
+        "Category": "History",
+        "Year": 2011,
+        "bookID": 29
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "SPQR: A History of Ancient Rome",
+        "Author": "Mary Beard",
+        "ISBN": 9781631492228,
+        "Category": "History",
+        "Year": 2015,
+        "bookID": 30
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "A Brief History of Time",
+        "Author": "Stephen Hawking",
+        "ISBN": 9780553380163,
+        "Category": "Science",
+        "Year": 1988,
+        "bookID": 32
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Atomic Habits",
+        "Author": "James Clear",
+        "ISBN": 9780735211292,
+        "Category": "Self-help",
+        "Year": 2018,
+        "bookID": 33
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "The Little Prince",
+        "Author": "Antoine de Saint-Exupéry",
+        "ISBN": 9780156012195,
+        "Category": "Children",
+        "Year": 1943,
+        "bookID": 44
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Matilda",
+        "Author": "Roald Dahl",
+        "ISBN": 9780142410370,
+        "Category": "Children",
+        "Year": 1988,
+        "bookID": 45
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "The Alchemist",
+        "Author": "Paulo Coelho",
+        "ISBN": 9780062315007,
+        "Category": "Fiction",
+        "Year": 1988,
+        "bookID": 48
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "Where the Crawdads Sing",
+        "Author": "Delia Owens",
+        "ISBN": 9780735219090,
+        "Category": "Fiction",
+        "Year": 2018,
+        "bookID": 49
+    },
+    {
+        "address": "Smáratorg 3",
+        "zip": 201,
+        "Title": "The Midnight Library",
+        "Author": "Matt Haig",
+        "ISBN": 9780525559474,
+        "Category": "Fiction",
+        "Year": 2020,
+        "bookID": 50
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Pride and Prejudice",
+        "Author": "Jane Austen",
+        "ISBN": 9780141439518,
+        "Category": "Romance",
+        "Year": 1813,
+        "bookID": 3
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "The Great Gatsby",
+        "Author": "F. Scott Fitzgerald",
+        "ISBN": 9780743273565,
+        "Category": "Classic",
+        "Year": 1925,
+        "bookID": 5
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "The Hobbit",
+        "Author": "J. R. R. Tolkien",
+        "ISBN": 9780547928227,
+        "Category": "Fantasy",
+        "Year": 1937,
+        "bookID": 11
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "The Fellowship of the Ring",
+        "Author": "J. R. R. Tolkien",
+        "ISBN": 9780547928210,
+        "Category": "Fantasy",
+        "Year": 1954,
+        "bookID": 12
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Harry Potter and the Philosopher's Stone",
+        "Author": "J. K. Rowling",
+        "ISBN": 9781408855652,
+        "Category": "Children",
+        "Year": 1997,
+        "bookID": 13
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Harry Potter and the Chamber of Secrets",
+        "Author": "J. K. Rowling",
+        "ISBN": 9781408855669,
+        "Category": "Children",
+        "Year": 1998,
+        "bookID": 14
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Project Hail Mary",
+        "Author": "Andy Weir",
+        "ISBN": 9780593135204,
+        "Category": "Science Fiction",
+        "Year": 2021,
+        "bookID": 18
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Jar City",
+        "Author": "Arnaldur Indriðason",
+        "ISBN": 9780099541837,
+        "Category": "Mystery",
+        "Year": 2000,
+        "bookID": 25
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Silence of the Grave",
+        "Author": "Arnaldur Indriðason",
+        "ISBN": 9780312427320,
+        "Category": "Mystery",
+        "Year": 2001,
+        "bookID": 26
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Iceland's Bell",
+        "Author": "Halldór Laxness",
+        "ISBN": 9781400034253,
+        "Category": "Fiction",
+        "Year": 1943,
+        "bookID": 28
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Cosmos",
+        "Author": "Carl Sagan",
+        "ISBN": 9780345539434,
+        "Category": "Science",
+        "Year": 1980,
+        "bookID": 31
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Clean Code",
+        "Author": "Robert C. Martin",
+        "ISBN": 9780132350884,
+        "Category": "Computer Science",
+        "Year": 2008,
+        "bookID": 36
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Python Crash Course",
+        "Author": "Eric Matthes",
+        "ISBN": 9781718502703,
+        "Category": "Computer Science",
+        "Year": 2015,
+        "bookID": 41
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "The Little Prince",
+        "Author": "Antoine de Saint-Exupéry",
+        "ISBN": 9780156012195,
+        "Category": "Children",
+        "Year": 1943,
+        "bookID": 44
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Matilda",
+        "Author": "Roald Dahl",
+        "ISBN": 9780142410370,
+        "Category": "Children",
+        "Year": 1988,
+        "bookID": 45
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Charlotte's Web",
+        "Author": "E. B. White",
+        "ISBN": 9780064400558,
+        "Category": "Children",
+        "Year": 1952,
+        "bookID": 46
+    },
+    {
+        "address": "Úlfarsbraut 40",
+        "zip": 113,
+        "Title": "Where the Crawdads Sing",
+        "Author": "Delia Owens",
+        "ISBN": 9780735219090,
+        "Category": "Fiction",
+        "Year": 2018,
+        "bookID": 49
+    }
+]
