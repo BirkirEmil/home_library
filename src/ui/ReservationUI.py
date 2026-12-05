@@ -44,7 +44,7 @@ class ReservationUI:
 
     #pæling að hafa function sem tékkar á id inputtum svo við þurfum ekki að gera error handling í hvert skipti
 
-    def askID(self, prompt: str) -> int | None:
+    def _askID(self, prompt: str) -> int | None:
         """Asks for an ID, returns it as an int if a number, None if not"""
         try:
             return int(input(prompt).strip())
@@ -146,7 +146,7 @@ class ReservationUI:
             return
         print(f"The reservation for {book.bookName} has been cancelled")
 
-    def printBookQueue(self, reservations) -> None:
+    def _printBookQueue(self, reservations) -> None:
         """Prints the reservation queue for a book"""
         print("NO. | MEMBER ID | MEMBER NAME | RESERVED ON")
         print("-" * 54)
@@ -155,7 +155,7 @@ class ReservationUI:
             member = self.logicWrapper.infoMember(reservation, memberID)
             print(f"{num} | {reservation.memberID} | {member.memberName} | {reservation.startDate}")
             num += 1
-    def printMemberReservations(self, reservations) -> None:
+    def _printMemberReservations(self, reservations) -> None:
         print("BOOK ID | TITLE | RESERVED ON | STATUS")
         print("-" * 54)
         num = 1
