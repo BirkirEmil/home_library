@@ -15,12 +15,9 @@ for memberData in data:
         "Name": memberData["name"],
         "Phone": memberData["phone"],
         "Email": memberData["email"],
-        "ID": memberData["id"],
+        "ID": int(memberData["id"]),
         "Loans": [] 
     })
-    
-
-print(memberList)
 
 with open(membersJSON, "w", newline="", encoding="utf-8")as f:
     json.dump(memberList, f, indent=4, ensure_ascii=False)

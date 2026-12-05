@@ -90,9 +90,9 @@ class DataWrapper:
         """Calls upon loan and returns a list of loans for a member"""
         return self
 
-    def listLoanHistoryMember(self, memberID) -> list[Loan]:
+    def listLoanHistoryMember(self, memberID) -> Loan:
         """Calls upon loan and returns a list of member's loan history"""
-        return
+        return self.fineData.loadFinesMember(memberID)
 
     def infoLoanCopy(self) -> Loan:
         """Calls upon loan and returns info on loaned copy"""
