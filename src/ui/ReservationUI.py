@@ -86,7 +86,7 @@ class ReservationUI:
         
         reservations = self.logicWrapper.listBookReserve(bookID)
 
-        if reservations == None: 
+        if not reservations: 
             print(f"No active reservations for {book.bookName}")
         else:
             print(f"All reservations for {book.bookName}:")
@@ -108,7 +108,7 @@ class ReservationUI:
         #Fá lista af member's reservations
         reservations = self.logicWrapper.listMemberReserve(memberID)
 
-        if reservations == None:
+        if not reservations:
             print(f"No active reservations for {memberID}")
         else:
             print(f"Active reservations for member ID {memberID}:")
@@ -126,7 +126,7 @@ class ReservationUI:
         #Fá lista af member's reservations
         reservations = self.logicWrapper.listMemberReserve(memberID)
 
-        if reservations == None:
+        if not reservations:
             print(f"No active reservations for {memberID}")
         else:
             print(f"Current Active Reservations with member ID {memberID}:")
@@ -139,4 +139,5 @@ class ReservationUI:
 
             bookID = input("Please enter the book ID of the reservation to cancel: ").strip() #bookID : int
             self.logicWrapper.cancelReserve(memberID, bookID)
+            book = self.logicWrapper.infoBook(reservation.bookID)
             print(f"The reservation for {book.bookName} has been cancelled")
