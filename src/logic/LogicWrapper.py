@@ -136,34 +136,21 @@ class LogicWrapper:
 
     # Reservations
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
-        """Calls reservation and registers new reservation for book"""
-        return self.reservationLogic.registerReserve(memberID, bookID)
-    # Reservations
-    def registerReserve(self, memberID: int, bookID: int) -> Reservation:
-        """Calls reservation and registers new reservation for book"""
+        '''Calls reservation and registers new reservation for book'''
         return self.reservationLogic.registerReserve(memberID, bookID)
 
-    def listBookReserve(reservation) -> list[Reservation]:
-        """Calls reservation and returns a list of reservations made for a book"""
-    def listBookReserve(reservation) -> list[Reservation]:
-        """Calls reservation and returns a list of reservations made for a book"""
-        return [Reservation]
+    def listBookReserve(self, bookID: int) -> list[Reservation]:
+        '''Calls reservation and returns a list of reservations made for a book'''
+        return self.reservationLogic.listBookReserve(bookID)
 
-    def listMemberReserve(reservation) -> list[Reservation]:
-        """Calls reservation and returns a list of reservation for a member"""
-    def listMemberReserve(reservation) -> list[Reservation]:
-        """Calls reservation and returns a list of reservation for a member"""
-        return reservation
+    def listMemberReserve(self, memberID: int) -> list[Reservation]:
+        '''Calls reservation and returns a list of reservation for a member'''
+        return self.reservationLogic.listMemberReserve(memberID)
 
-    def cancelReserve(reservation) -> Reservation:
-        """Calls reservation and cancels reservation for a member"""
-    def cancelReserve(reservation) -> Reservation:
-        """Calls reservation and cancels reservation for a member"""
-        return reservation
+    def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
+        '''Calls reservation and cancels reservation for a member'''
+        return self.reservationLogic.cancelReserve(memberID, bookID)
 
-    # Fines
-    def listCurrentOverdues(fine) -> list[Fine]:
-        """Calls fine and returns a list of all current overdue's and fines"""
     # Fines
     def listCurrentOverdues(fine) -> list[Fine]:
         """Calls fine and returns a list of all current overdue's and fines"""

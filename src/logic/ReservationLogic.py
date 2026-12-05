@@ -7,6 +7,7 @@ class ReservationLogic:
         self.dataWrapper = dataWrapper
 
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
+        '''Registers a member's new reservation for book'''
         self.dataWrapper.infoMember(memberID) #ehv if not found
         self.dataWrapper.infoBook(bookID)
 
@@ -29,6 +30,7 @@ class ReservationLogic:
         return self.dataWrapper.listMemberReserve(memberID)
     
     def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
+        '''Cancels a member's active reservation for a book'''
         for reservation in self.listMemberReserve(memberID):
             if reservation.bookID == bookID:
                 reservation.status = Reservation.CANCELLED

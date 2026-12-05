@@ -16,18 +16,13 @@ with open(copies, "r", newline="", encoding="utf-8")as f:
 
 
 branchDict = {}
-listiAfIDs = []
 
-for bookID in copies:
-    #print(bookID["book_id"],bookID["branch_id"])
-    listiAfIDs.append(float(bookID["book_id"] + "." + bookID["branch_id"]))
 
 for info in branchData:
     emptyList = []
     for book in bookData:
         for copy in copies:
             if book["id"] == copy["book_id"] and copy["branch_id"] == info["id"]:
-                counter += 1
                 emptyList.append({
                     "Title": book["title"],
                     "Author": book["author"],
@@ -38,12 +33,12 @@ for info in branchData:
                     "copyID": int(copy["id"])
                 })
 
-            branchDict[info["name"]] = {
-                "branchID": int(info["id"]),
-                "address": info["address"],
-                "zip": int(info["zip_code"]),
-                "books": [emptyList]
-            }
+    branchDict[info["name"]] = {
+        "branchID": int(info["id"]),
+        "address": info["address"],
+        "zip": int(info["zip_code"]),
+        "books": emptyList
+    }
 
 branchDataJSON = "branchData.json"
 
