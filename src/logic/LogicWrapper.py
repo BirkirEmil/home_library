@@ -109,15 +109,19 @@ class LogicWrapper:
 
     # Reservations
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
+        '''Calls reservation and registers new reservation for book'''
         return self.reservationLogic.registerReserve(memberID, bookID)
 
     def listBookReserve(self, bookID: int) -> list[Reservation]:
+        '''Calls reservation and returns a list of reservations made for a book'''
         return self.reservationLogic.listBookReserve(bookID)
 
     def listMemberReserve(self, memberID: int) -> list[Reservation]:
+        '''Calls reservation and returns a list of reservation for a member'''
         return self.reservationLogic.listMemberReserve(memberID)
 
     def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
+        '''Calls reservation and cancels reservation for a member'''
         return self.reservationLogic.cancelReserve(memberID, bookID)
 
     # Fines
