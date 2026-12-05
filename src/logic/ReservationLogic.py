@@ -1,6 +1,7 @@
 from models.reservation import Reservation
 from data.DataWrapper import DataWrapper
 from datetime import date, timedelta
+from models.exceptions import Exceptions
 
 class ReservationLogic:
     def __init__(self, dataWrapper : DataWrapper) -> None:
@@ -14,7 +15,7 @@ class ReservationLogic:
         queue = self.listBookReserve(bookID)
         for r in queue:
             if r.memberID == memberID:
-                raise SomeError("Member already has an active reservation for this book.")
+                raise MemberAlreadyInQueueError()
 
         reservation = Reservation(memberID, bookID, date.today(), len(queue)+1, True)
 
