@@ -3,6 +3,8 @@ from data.DataWrapper import DataWrapper
 from logic.FineLogic import FineLogic
 from logic.ReservationLogic import ReservationLogic
 from logic.ReservationLogic import ReservationLogic
+from logic.LoanLogic import LoanLogic
+from logic.MemberLogic import MemberLogic
 
 from models import *
 from models.book import Book
@@ -26,6 +28,8 @@ class LogicWrapper:
         self.branchLogic = BranchLogic(self.datawrapper)
         self.fineLogic = FineLogic(self.datawrapper)
         self.reservationLogic = ReservationLogic(self.datawrapper)
+        self.loanLogic = LoanLogic(self.datawrapper)
+        self.memberLogic = MemberLogic(self.datawrapper)
         # logic classes hér
 
     # Members
@@ -78,34 +82,31 @@ class LogicWrapper:
         return [copy]
 
     # Loans
-    def registerLoan(loan) -> Loan:
+    def registerLoan(self, loan) -> Loan:
         """Calls upon loan and registers a new loan"""
-        return loan
+        return self.loanLogic.registerLoan(loan)
 
-    def listLoans(loan) -> list[Loan]:
+    def listLoans(self) -> list[Loan]:
         """Calls upon loan and returns a list of all current loans"""
-        """Calls upon loan and returns a list of all current loans"""
-        return [loan]
+        return self.loanLogic.listLoans()
 
-    def listLoanMember(loan) -> list[Loan]:
+    def listLoanMember(self, memberID: int) -> list[Loan]:
         """Calls upon loan and returns a list of all member's current loan"""
-        return [loan]
+        return self.loanLogic.listLoanMember(memberID)
 
-    def listLoanHistoryMember(loan) -> list[Loan]:
-        """Calls upon loan and returns a list of member's loan history"""
-        return [loan]
-
-    def infoLoanCopy(loan) -> Loan:
+    def infoLoanCopy(self, copyID: int) -> Loan:
         """Calls upon loan and returns info loaned copy"""
-        return loan
+        return self.loanLogic.infoLoanCopy(copyID)
 
-    def listLoanCopyHistory(loan) -> list[Loan]:
-        """Calls upon loan and returns copy's loan history"""
-        return loan
-
-    def registerReturnCopy(loan) -> Loan:
+    def registerReturnCopy(self, copyID: int) -> Loan:
         """Calls upon loan and registers new return for copy"""
-        return loan
+        return self.loanLogic.registerReturnCopy(copyID)
+
+    def existsMemberIDLoan(self, memberID: int):
+        return self.loanLogic.existsMemberIDLoan(memberID)
+
+    def existsCopyIDLoan(self, copyID: int):
+        return self.loanLogic.existsCopyIDLoan(copyID)
 
     # Reservations
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
