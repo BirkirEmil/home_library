@@ -6,8 +6,6 @@ books = "books.csv"
 with open(books, "r", newline="", encoding="utf-8") as file:
     data = list(csv.DictReader(file))
 
-booksJSON = "books.json"
-
 
 resDict = {}
 
