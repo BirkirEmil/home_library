@@ -1,14 +1,30 @@
 from models.loan import Loan
 from logic.LogicWrapper import LogicWrapper
+from UI.Terminal import FancyTerminal
 
 class LoanUI:
     def __init__(self, logicWrapper: LogicWrapper, fancyTerminal: FancyTerminal) -> None:
         self.logicWrapper = logicWrapper
         self.fancyTerminal = fancyTerminal
 
+#-----------------------------------------------------------------------------------------------------
+
+    def validID(self, inputs: str) -> int | None:
+        try:
+            inputID = int(input(inputs).strip())
+
+            if inputID > 0:
+                return inputID
+            else:
+                print("IDs are greater then 0")
+        except ValueError:
+            print("Please enter a valid ID (must be a number)")
+
+#-----------------------------------------------------------------------------------------------------
+
     def menuLoan(self):
         while True:
-            self.fancyTerminal.topBanner()
+            #self.fancyTerminal.topBanner()
             # difrent for ADDMIN
             print("Loans: \n"
                   "[1] Register Loan\n"
@@ -36,46 +52,46 @@ class LoanUI:
 #-----------------------------------------------------------------------------------------------------
         
     def registerLoan(self):
-        self.fancyTerminal.topBanner()
+        #self.fancyTerminal.topBanner()
 
         print("Register New Loan:")
-        loan = Loan(memberID = input("Enter Member ID:\t").strip(),
-                    copyID = input("Enter Copy ID:\t").strip())
+        memberID = self.validID("Enter Member ID:\t")
+        copyID = self.validID("Enter Copy ID:\t")
         print()
 
-        newLoan = self.logicWrapper.registerLoan(loan)
-        # Not sure if using listBookCopies is right?
-        book = self.logicWrapper.listBookCopies(loan.copyID)
+        if not self.logicWrapper.existsMemberIDLoan(memberID):
+            print("This member ID does not exist!")
+        if not self.logicWrapper.existsCopyIDLoan(copyID):
+            print("This copy ID does not exist!")
 
-        if newLoan is not None:
-            self.fancyTerminal.topBanner()                                   # IDK if this is corect book.copyTitle
-            print(f"Member with ID of {newLoan.memberID} is loaning copy of {book.copyTitle}?")
-            confermation = input("Please enter (Y/N):\t")
+        copyT = self.logicWrapper.infoCopy(copyID)
+
+        print(f"Member with ID of {memberID} is loaning copy of {copyT.copyTitle}?")
+        confermation = input("Please enter (Y/N):\t")
+
+        if confermation.lower() == "y":
+            loan = Loan(memberID = memberID, copyID = copyID)
+            newLoan = self.logicWrapper.registerLoan(loan)
+
+            print("Loan successfully added!")
             print()
 
-            if confermation.lower() == "y":
-                print("Loan successfully added!")
-                print()
-
-                print(f"|Loan Date: {newLoan.loanDate}\n",
-                      f"|Due Date: {newLoan.loanDueDate}")
-                      # Should i add status?
-            elif confermation.lower() == "n":
-                return # IDK if corect
-            else:
-                print("PLease chose ether Y for Yes and N for No")
+            print(f"|Loan Date: {newLoan.loanDate}\n",
+                  f"|Due Date: {newLoan.loanDueDate}")
+                  # Should i add status?
+        elif confermation.lower() == "n":
+            print("Loan registration cancelled!")
         else:
-            print()
+            print("PLease chose ether Y for Yes and N for No")
+
         # posible errors
         # member already has max loned
-        # member id does not exist
         # copy in alrady loned out
-        # copy id does not exists
 
 #-----------------------------------------------------------------------------------------------------
 
     def listLoans(self): #ADDMIN
-        self.fancyTerminal.topBanner()
+        #self.fancyTerminal.topBanner()
         print("View all Current Loans:")
         loanList: list[Loan] = self.logicWrapper.listLoans()
 
@@ -93,10 +109,14 @@ class LoanUI:
 #-----------------------------------------------------------------------------------------------------
 
     def listLoanMember(self):
+        #self.fancyTerminal.topBanner()
         print("Member with Loan:")
         # May need to add more search option such as name
-        memberID = int(input("Please enter Member ID:\t")).strip()
+        memberID = self.validID("Please enter Member ID:\t")
         print() 
+
+        if not self.logicWrapper.existsMemberIDLoan(memberID):
+            print("This member ID does not exist!")
 
         loanMember: list[Loan] = self.logicWrapper.listLoanMember(memberID)
 
@@ -109,27 +129,28 @@ class LoanUI:
                 book = self.logicWrapper.infoBook(copy.bookID)
                 print(f"{loanedMembers.copyID}\t\t{book.bookName}\t\t{book.bookAuthor}\t|\t{loanedMembers.loanDate}\t|\t{loanedMembers.status}")
         else:
-            print("Member ID does not exist, please try again")
-            self.listLoanMember()
+            print("This member has no loans curently")
 
 #-----------------------------------------------------------------------------------------------------
 
     def infoLoanCopy(self):
+        #self.fancyTerminal.topBanner()
         print("Information of Loaned Copy:")
         # May need to add more search option such as name
-        copyID = int(input("Please enter Copy ID:\t")).strip()
+        copyID = self.validID("Please enter Copy ID:\t")
         print() 
+
+        if not self.logicWrapper.existsCopyIDLoan(copyID):
+            print("This copy ID does not exist!")
 
         loanCopy: Loan = self.logicWrapper.infoLoanCopy(copyID)
 
         if loanCopy is not None:
             print(f"Info for the Copy with the ID of {loanCopy.copyID}:")
-            # Most likly wrong info
             copy = self.logicWrapper.infoCopy(loanCopy.copyID)
-            book = self.logicWrapper.infoBook(copy.bookID)
             branch = self.logicWrapper.infoBranch(copy.copyLoc)
             print(f"Copy ID: {loanCopy.copyID}\n"
-                  f"Title: {book.bookName}\n"
+                  f"Title: {copy.copyTitle}\n"
                   f"Branch: {branch.branchName}")
             print()
 
@@ -139,16 +160,21 @@ class LoanUI:
                 member = self.logicWrapper.infoMember(loanedCopys.memberID)
                 print(f"{loanedCopys.memberID}\t\t{member.memberName}\t|\t{loanedCopys.loanDate}\t|\t{loanedCopys.status}")
         else:
-            print("This copy ID does not exist!")
+            print("This copy has not been loned")
 
 #-----------------------------------------------------------------------------------------------------
 
     def registerReturnCopy(self):
+        #self.fancyTerminal.topBanner()
         print("Register Return:")
-        copyID = int(input("Please enter Copy ID:\t")).strip()
+        copyID = self.validID("Please enter Copy ID:\t")
         print()
 
+        if not self.logicWrapper.existsCopyIDLoan(copyID):
+            print("This copy ID does not exist!")
+
         loanCopy: Loan = self.logicWrapper.infoLoanCopy(copyID)
+
         copy = self.logicWrapper.infoCopy(loanCopy.copyID)
         book = self.logicWrapper.infoBook(copy.bookID)
         member = self.logicWrapper.infoMember(loanCopy.memberID)
@@ -162,9 +188,13 @@ class LoanUI:
             
             print("Returned successfully!")
 
+        # WHat if th book is not loned out
+        # might add (y/n)
 
+#-----------------------------------------------------------------------------------------------------
 
     def listCurrentOverdues(self): #ADDMIN
+        #self.fancyTerminal.topBanner()
         print("All Overdue Loans:")
         # Missing
 
@@ -172,7 +202,7 @@ class LoanUI:
 
         # May want to do the print below bold if time alowes
         print("COPY ID\t\tBOOK TITLE\t|\tMEMBER ID\t|\tMEMBER NAME\t|\tDUE DATE\t|\tDAYS OVERDUE")
-        for ... in ...:
+        #for ... in ...:
             # Missing info in print
-            print(f"{}\t\t{}\t|\t{}\t\t{}\t|\t{}\t|\t{}")
+            #print(f"{}\t\t{}\t|\t{}\t\t{}\t|\t{}\t|\t{}")
 

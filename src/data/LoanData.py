@@ -1,19 +1,28 @@
 from models.loan import Loan
+import json
 
 class LoanData:
     def __init__(self):
         pass
-    def saveLoan(self):
+
+    def readFile(self):
+        with open("jsonData/loanData.json", "r", newline="", encoding="utf-8") as read_file:
+            loanDataJSON = json.load(read_file)
+
+        return loanDataJSON
+    
+    def saveLoan(self, loan):
         pass
+
     def loadLoans(self):
+        loanList = []
+        loans = self.readFile()
+
+    def loadLoanMember(self, memberID: int):
         pass
-    def loadLoanMember(self):
+
+    def loadLoanCopy(self, copyID: int):
         pass
-    def loadLoanHistoryMember(self):
-        pass
-    def loadLoanCopy(self):
-        pass
-    def loadLoanCopyHistory(self):
-        pass
-    def saveReturnCopy(self):
+
+    def saveReturnCopy(self, loan):
         pass
