@@ -16,7 +16,7 @@ class Reservation:
             startDate: date,
             inQueue: int | None = None, #indexið í listanum +1
             status: str = ACTIVE, #hafa þetta sem function?
-            expirationDate: date | None = None,
+            expirationDate: date | None = None
     ) -> None:
         self.memberID = memberID
         self.bookID = bookID
