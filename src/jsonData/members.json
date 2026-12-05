@@ -1,362 +1,422 @@
 [
     {
-        "id": "1",
-        "name": "Helga Þorsteinsdóttir",
-        "phone": "5551780",
-        "email": "helga.thorsteinsdottir@example.com"
+        "Name": "Helga Þorsteinsdóttir",
+        "Phone": "5551780",
+        "Email": "helga.thorsteinsdottir@example.com",
+        "ID": "1",
+        "Loans": []
     },
     {
-        "id": "2",
-        "name": "Þórður Þórðarson",
-        "phone": "5558290",
-        "email": "thordur.thordarson@example.net"
+        "Name": "Þórður Þórðarson",
+        "Phone": "5558290",
+        "Email": "thordur.thordarson@example.net",
+        "ID": "2",
+        "Loans": []
     },
     {
-        "id": "3",
-        "name": "Þórður Þorsteinsson",
-        "phone": "5554949",
-        "email": "thordur.thorsteinsson@example.org"
+        "Name": "Þórður Þorsteinsson",
+        "Phone": "5554949",
+        "Email": "thordur.thorsteinsson@example.org",
+        "ID": "3",
+        "Loans": []
     },
     {
-        "id": "4",
-        "name": "Kristján Guðmundsson",
-        "phone": "5554734",
-        "email": "kristjan.gudmundsson@example.com"
+        "Name": "Kristján Guðmundsson",
+        "Phone": "5554734",
+        "Email": "kristjan.gudmundsson@example.com",
+        "ID": "4",
+        "Loans": []
     },
     {
-        "id": "5",
-        "name": "Stefán Einarsson",
-        "phone": "5552627",
-        "email": "stefan.einarsson@example.net"
+        "Name": "Stefán Einarsson",
+        "Phone": "5552627",
+        "Email": "stefan.einarsson@example.net",
+        "ID": "5",
+        "Loans": []
     },
     {
-        "id": "6",
-        "name": "Ragnheiður Björnsdóttir",
-        "phone": "5552544",
-        "email": "ragnheidur.bjornsdottir@example.org"
+        "Name": "Ragnheiður Björnsdóttir",
+        "Phone": "5552544",
+        "Email": "ragnheidur.bjornsdottir@example.org",
+        "ID": "6",
+        "Loans": []
     },
     {
-        "id": "7",
-        "name": "Edda Jónsdóttir",
-        "phone": "5554928",
-        "email": "edda.jonsdottir@example.com"
+        "Name": "Edda Jónsdóttir",
+        "Phone": "5554928",
+        "Email": "edda.jonsdottir@example.com",
+        "ID": "7",
+        "Loans": []
     },
     {
-        "id": "8",
-        "name": "Sigurður Pálsson",
-        "phone": "5558004",
-        "email": "sigurdur.palsson@example.net"
+        "Name": "Sigurður Pálsson",
+        "Phone": "5558004",
+        "Email": "sigurdur.palsson@example.net",
+        "ID": "8",
+        "Loans": []
     },
     {
-        "id": "9",
-        "name": "Jón Þorsteinsson",
-        "phone": "5554616",
-        "email": "jon.thorsteinsson@example.org"
+        "Name": "Jón Þorsteinsson",
+        "Phone": "5554616",
+        "Email": "jon.thorsteinsson@example.org",
+        "ID": "9",
+        "Loans": []
     },
     {
-        "id": "10",
-        "name": "Sigríður Ólafsdóttir",
-        "phone": "5555973",
-        "email": "sigridur.olafsdottir@example.com"
+        "Name": "Sigríður Ólafsdóttir",
+        "Phone": "5555973",
+        "Email": "sigridur.olafsdottir@example.com",
+        "ID": "10",
+        "Loans": []
     },
     {
-        "id": "11",
-        "name": "Hildur Snorradóttir",
-        "phone": "5550120",
-        "email": "hildur.snorradottir@example.net"
+        "Name": "Hildur Snorradóttir",
+        "Phone": "5550120",
+        "Email": "hildur.snorradottir@example.net",
+        "ID": "11",
+        "Loans": []
     },
     {
-        "id": "12",
-        "name": "Egill Ragnarsson",
-        "phone": "5554364",
-        "email": "egill.ragnarsson@example.org"
+        "Name": "Egill Ragnarsson",
+        "Phone": "5554364",
+        "Email": "egill.ragnarsson@example.org",
+        "ID": "12",
+        "Loans": []
     },
     {
-        "id": "13",
-        "name": "Guðmundur Einarsson",
-        "phone": "5555956",
-        "email": "gudmundur.einarsson@example.com"
+        "Name": "Guðmundur Einarsson",
+        "Phone": "5555956",
+        "Email": "gudmundur.einarsson@example.com",
+        "ID": "13",
+        "Loans": []
     },
     {
-        "id": "14",
-        "name": "Hildur Pálsdóttir",
-        "phone": "5555257",
-        "email": "hildur.palsdottir@example.net"
+        "Name": "Hildur Pálsdóttir",
+        "Phone": "5555257",
+        "Email": "hildur.palsdottir@example.net",
+        "ID": "14",
+        "Loans": []
     },
     {
-        "id": "15",
-        "name": "María Pálsdóttir",
-        "phone": "5556961",
-        "email": "maria.palsdottir@example.org"
+        "Name": "María Pálsdóttir",
+        "Phone": "5556961",
+        "Email": "maria.palsdottir@example.org",
+        "ID": "15",
+        "Loans": []
     },
     {
-        "id": "16",
-        "name": "Sigurður Jónsson",
-        "phone": "5558949",
-        "email": "sigurdur.jonsson@example.com"
+        "Name": "Sigurður Jónsson",
+        "Phone": "5558949",
+        "Email": "sigurdur.jonsson@example.com",
+        "ID": "16",
+        "Loans": []
     },
     {
-        "id": "17",
-        "name": "Guðrún Guðmundsdóttir",
-        "phone": "5556947",
-        "email": "gudrun.gudmundsdottir@example.net"
+        "Name": "Guðrún Guðmundsdóttir",
+        "Phone": "5556947",
+        "Email": "gudrun.gudmundsdottir@example.net",
+        "ID": "17",
+        "Loans": []
     },
     {
-        "id": "18",
-        "name": "Þórður Guðmundsson",
-        "phone": "5554487",
-        "email": "thordur.gudmundsson@example.org"
+        "Name": "Þórður Guðmundsson",
+        "Phone": "5554487",
+        "Email": "thordur.gudmundsson@example.org",
+        "ID": "18",
+        "Loans": []
     },
     {
-        "id": "19",
-        "name": "Magnús Hauksson",
-        "phone": "5553877",
-        "email": "magnus.hauksson@example.com"
+        "Name": "Magnús Hauksson",
+        "Phone": "5553877",
+        "Email": "magnus.hauksson@example.com",
+        "ID": "19",
+        "Loans": []
     },
     {
-        "id": "20",
-        "name": "Gunnar Jónsson",
-        "phone": "5558455",
-        "email": "gunnar.jonsson@example.net"
+        "Name": "Gunnar Jónsson",
+        "Phone": "5558455",
+        "Email": "gunnar.jonsson@example.net",
+        "ID": "20",
+        "Loans": []
     },
     {
-        "id": "21",
-        "name": "Ragnheiður Þórðardóttir",
-        "phone": "5557315",
-        "email": "ragnheidur.thordardottir@example.org"
+        "Name": "Ragnheiður Þórðardóttir",
+        "Phone": "5557315",
+        "Email": "ragnheidur.thordardottir@example.org",
+        "ID": "21",
+        "Loans": []
     },
     {
-        "id": "22",
-        "name": "Sigrún Björnsdóttir",
-        "phone": "5556624",
-        "email": "sigrun.bjornsdottir@example.com"
+        "Name": "Sigrún Björnsdóttir",
+        "Phone": "5556624",
+        "Email": "sigrun.bjornsdottir@example.com",
+        "ID": "22",
+        "Loans": []
     },
     {
-        "id": "23",
-        "name": "Hildur Ragnarsdóttir",
-        "phone": "5556513",
-        "email": "hildur.ragnarsdottir@example.net"
+        "Name": "Hildur Ragnarsdóttir",
+        "Phone": "5556513",
+        "Email": "hildur.ragnarsdottir@example.net",
+        "ID": "23",
+        "Loans": []
     },
     {
-        "id": "24",
-        "name": "Ari Snorrason",
-        "phone": "5558721",
-        "email": "ari.snorrason@example.org"
+        "Name": "Ari Snorrason",
+        "Phone": "5558721",
+        "Email": "ari.snorrason@example.org",
+        "ID": "24",
+        "Loans": []
     },
     {
-        "id": "25",
-        "name": "Ásta Þórðardóttir",
-        "phone": "5555896",
-        "email": "asta.thordardottir@example.com"
+        "Name": "Ásta Þórðardóttir",
+        "Phone": "5555896",
+        "Email": "asta.thordardottir@example.com",
+        "ID": "25",
+        "Loans": []
     },
     {
-        "id": "26",
-        "name": "Ari Jónsson",
-        "phone": "5559784",
-        "email": "ari.jonsson@example.net"
+        "Name": "Ari Jónsson",
+        "Phone": "5559784",
+        "Email": "ari.jonsson@example.net",
+        "ID": "26",
+        "Loans": []
     },
     {
-        "id": "27",
-        "name": "Sofia Lindqvist",
-        "phone": "5554215",
-        "email": "sofia.lindqvist@example.org"
+        "Name": "Sofia Lindqvist",
+        "Phone": "5554215",
+        "Email": "sofia.lindqvist@example.org",
+        "ID": "27",
+        "Loans": []
     },
     {
-        "id": "28",
-        "name": "Haukur Hallgrímsson",
-        "phone": "5552274",
-        "email": "haukur.hallgrimsson@example.com"
+        "Name": "Haukur Hallgrímsson",
+        "Phone": "5552274",
+        "Email": "haukur.hallgrimsson@example.com",
+        "ID": "28",
+        "Loans": []
     },
     {
-        "id": "29",
-        "name": "Edda Sigurðardóttir",
-        "phone": "5550847",
-        "email": "edda.sigurdardottir@example.net"
+        "Name": "Edda Sigurðardóttir",
+        "Phone": "5550847",
+        "Email": "edda.sigurdardottir@example.net",
+        "ID": "29",
+        "Loans": []
     },
     {
-        "id": "30",
-        "name": "Egill Snorrason",
-        "phone": "5557775",
-        "email": "egill.snorrason@example.org"
+        "Name": "Egill Snorrason",
+        "Phone": "5557775",
+        "Email": "egill.snorrason@example.org",
+        "ID": "30",
+        "Loans": []
     },
     {
-        "id": "31",
-        "name": "Ásta Gunnarsdóttir",
-        "phone": "5550557",
-        "email": "asta.gunnarsdottir@example.com"
+        "Name": "Ásta Gunnarsdóttir",
+        "Phone": "5550557",
+        "Email": "asta.gunnarsdottir@example.com",
+        "ID": "31",
+        "Loans": []
     },
     {
-        "id": "32",
-        "name": "Anna Guðmundsdóttir",
-        "phone": "5558601",
-        "email": "anna.gudmundsdottir@example.net"
+        "Name": "Anna Guðmundsdóttir",
+        "Phone": "5558601",
+        "Email": "anna.gudmundsdottir@example.net",
+        "ID": "32",
+        "Loans": []
     },
     {
-        "id": "33",
-        "name": "Ari Kristjánsson",
-        "phone": "5551363",
-        "email": "ari.kristjansson@example.org"
+        "Name": "Ari Kristjánsson",
+        "Phone": "5551363",
+        "Email": "ari.kristjansson@example.org",
+        "ID": "33",
+        "Loans": []
     },
     {
-        "id": "34",
-        "name": "Jón Ragnarsson",
-        "phone": "5559358",
-        "email": "jon.ragnarsson@example.com"
+        "Name": "Jón Ragnarsson",
+        "Phone": "5559358",
+        "Email": "jon.ragnarsson@example.com",
+        "ID": "34",
+        "Loans": []
     },
     {
-        "id": "35",
-        "name": "Helgi Sigurðarson",
-        "phone": "5551672",
-        "email": "helgi.sigurdarson@example.net"
+        "Name": "Helgi Sigurðarson",
+        "Phone": "5551672",
+        "Email": "helgi.sigurdarson@example.net",
+        "ID": "35",
+        "Loans": []
     },
     {
-        "id": "36",
-        "name": "Liam Murphy",
-        "phone": "5559713",
-        "email": "liam.murphy@example.org"
+        "Name": "Liam Murphy",
+        "Phone": "5559713",
+        "Email": "liam.murphy@example.org",
+        "ID": "36",
+        "Loans": []
     },
     {
-        "id": "37",
-        "name": "Helga Hallgrímsdóttir",
-        "phone": "5551656",
-        "email": "helga.hallgrimsdottir@example.com"
+        "Name": "Helga Hallgrímsdóttir",
+        "Phone": "5551656",
+        "Email": "helga.hallgrimsdottir@example.com",
+        "ID": "37",
+        "Loans": []
     },
     {
-        "id": "38",
-        "name": "Haukur Magnússon",
-        "phone": "5554213",
-        "email": "haukur.magnusson@example.net"
+        "Name": "Haukur Magnússon",
+        "Phone": "5554213",
+        "Email": "haukur.magnusson@example.net",
+        "ID": "38",
+        "Loans": []
     },
     {
-        "id": "39",
-        "name": "Helgi Gunnarsson",
-        "phone": "5556837",
-        "email": "helgi.gunnarsson@example.org"
+        "Name": "Helgi Gunnarsson",
+        "Phone": "5556837",
+        "Email": "helgi.gunnarsson@example.org",
+        "ID": "39",
+        "Loans": []
     },
     {
-        "id": "40",
-        "name": "Katrín Kristjánsdóttir",
-        "phone": "5558234",
-        "email": "katrin.kristjansdottir@example.com"
+        "Name": "Katrín Kristjánsdóttir",
+        "Phone": "5558234",
+        "Email": "katrin.kristjansdottir@example.com",
+        "ID": "40",
+        "Loans": []
     },
     {
-        "id": "41",
-        "name": "Katrín Aradóttir",
-        "phone": "5550731",
-        "email": "katrin.aradottir@example.net"
+        "Name": "Katrín Aradóttir",
+        "Phone": "5550731",
+        "Email": "katrin.aradottir@example.net",
+        "ID": "41",
+        "Loans": []
     },
     {
-        "id": "42",
-        "name": "Marta Kowalska",
-        "phone": "5554344",
-        "email": "marta.kowalska@example.org"
+        "Name": "Marta Kowalska",
+        "Phone": "5554344",
+        "Email": "marta.kowalska@example.org",
+        "ID": "42",
+        "Loans": []
     },
     {
-        "id": "43",
-        "name": "María Björnsdóttir",
-        "phone": "5554757",
-        "email": "maria.bjornsdottir@example.com"
+        "Name": "María Björnsdóttir",
+        "Phone": "5554757",
+        "Email": "maria.bjornsdottir@example.com",
+        "ID": "43",
+        "Loans": []
     },
     {
-        "id": "44",
-        "name": "Kristín Sigurðardóttir",
-        "phone": "5557155",
-        "email": "kristin.sigurdardottir@example.net"
+        "Name": "Kristín Sigurðardóttir",
+        "Phone": "5557155",
+        "Email": "kristin.sigurdardottir@example.net",
+        "ID": "44",
+        "Loans": []
     },
     {
-        "id": "45",
-        "name": "Jóhanna Sigurðardóttir",
-        "phone": "5556268",
-        "email": "johanna.sigurdardottir@example.org"
+        "Name": "Jóhanna Sigurðardóttir",
+        "Phone": "5556268",
+        "Email": "johanna.sigurdardottir@example.org",
+        "ID": "45",
+        "Loans": []
     },
     {
-        "id": "46",
-        "name": "Elín Þorsteinsdóttir",
-        "phone": "5550855",
-        "email": "elin.thorsteinsdottir@example.com"
+        "Name": "Elín Þorsteinsdóttir",
+        "Phone": "5550855",
+        "Email": "elin.thorsteinsdottir@example.com",
+        "ID": "46",
+        "Loans": []
     },
     {
-        "id": "47",
-        "name": "Sólveig Kristjánsdóttir",
-        "phone": "5550168",
-        "email": "solveig.kristjansdottir@example.net"
+        "Name": "Sólveig Kristjánsdóttir",
+        "Phone": "5550168",
+        "Email": "solveig.kristjansdottir@example.net",
+        "ID": "47",
+        "Loans": []
     },
     {
-        "id": "48",
-        "name": "Helgi Björnsson",
-        "phone": "5553964",
-        "email": "helgi.bjornsson@example.org"
+        "Name": "Helgi Björnsson",
+        "Phone": "5553964",
+        "Email": "helgi.bjornsson@example.org",
+        "ID": "48",
+        "Loans": []
     },
     {
-        "id": "49",
-        "name": "Ingibjörg Kristjánsdóttir",
-        "phone": "5557013",
-        "email": "ingibjorg.kristjansdottir@example.com"
+        "Name": "Ingibjörg Kristjánsdóttir",
+        "Phone": "5557013",
+        "Email": "ingibjorg.kristjansdottir@example.com",
+        "ID": "49",
+        "Loans": []
     },
     {
-        "id": "50",
-        "name": "Sigurður Hauksson",
-        "phone": "5557577",
-        "email": "sigurdur.hauksson@example.net"
+        "Name": "Sigurður Hauksson",
+        "Phone": "5557577",
+        "Email": "sigurdur.hauksson@example.net",
+        "ID": "50",
+        "Loans": []
     },
     {
-        "id": "51",
-        "name": "Guðmundur Þórðarson",
-        "phone": "5556821",
-        "email": "gudmundur.thordarson@example.org"
+        "Name": "Guðmundur Þórðarson",
+        "Phone": "5556821",
+        "Email": "gudmundur.thordarson@example.org",
+        "ID": "51",
+        "Loans": []
     },
     {
-        "id": "52",
-        "name": "Guðrún Þorsteinsdóttir",
-        "phone": "5557250",
-        "email": "gudrun.thorsteinsdottir@example.com"
+        "Name": "Guðrún Þorsteinsdóttir",
+        "Phone": "5557250",
+        "Email": "gudrun.thorsteinsdottir@example.com",
+        "ID": "52",
+        "Loans": []
     },
     {
-        "id": "53",
-        "name": "Ana Silva",
-        "phone": "5554982",
-        "email": "ana.silva@example.net"
+        "Name": "Ana Silva",
+        "Phone": "5554982",
+        "Email": "ana.silva@example.net",
+        "ID": "53",
+        "Loans": []
     },
     {
-        "id": "54",
-        "name": "Björn Þorsteinsson",
-        "phone": "5552300",
-        "email": "bjorn.thorsteinsson@example.org"
+        "Name": "Björn Þorsteinsson",
+        "Phone": "5552300",
+        "Email": "bjorn.thorsteinsson@example.org",
+        "ID": "54",
+        "Loans": []
     },
     {
-        "id": "55",
-        "name": "María Guðmundsdóttir",
-        "phone": "5554841",
-        "email": "maria.gudmundsdottir@example.com"
+        "Name": "María Guðmundsdóttir",
+        "Phone": "5554841",
+        "Email": "maria.gudmundsdottir@example.com",
+        "ID": "55",
+        "Loans": []
     },
     {
-        "id": "56",
-        "name": "Katrín Árnadóttir",
-        "phone": "5554298",
-        "email": "katrin.arnadottir@example.net"
+        "Name": "Katrín Árnadóttir",
+        "Phone": "5554298",
+        "Email": "katrin.arnadottir@example.net",
+        "ID": "56",
+        "Loans": []
     },
     {
-        "id": "57",
-        "name": "Tomasz Nowak",
-        "phone": "5555047",
-        "email": "tomasz.nowak@example.org"
+        "Name": "Tomasz Nowak",
+        "Phone": "5555047",
+        "Email": "tomasz.nowak@example.org",
+        "ID": "57",
+        "Loans": []
     },
     {
-        "id": "58",
-        "name": "Helgi Einarsson",
-        "phone": "5557166",
-        "email": "helgi.einarsson@example.com"
+        "Name": "Helgi Einarsson",
+        "Phone": "5557166",
+        "Email": "helgi.einarsson@example.com",
+        "ID": "58",
+        "Loans": []
     },
     {
-        "id": "59",
-        "name": "Guðmundur Gunnarsson",
-        "phone": "5557942",
-        "email": "gudmundur.gunnarsson@example.net"
+        "Name": "Guðmundur Gunnarsson",
+        "Phone": "5557942",
+        "Email": "gudmundur.gunnarsson@example.net",
+        "ID": "59",
+        "Loans": []
     },
     {
-        "id": "60",
-        "name": "Stefán Hauksson",
-        "phone": "5558787",
-        "email": "stefan.hauksson@example.org"
+        "Name": "Stefán Hauksson",
+        "Phone": "5558787",
+        "Email": "stefan.hauksson@example.org",
+        "ID": "60",
+        "Loans": []
     }
 ]

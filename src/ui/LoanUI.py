@@ -2,13 +2,13 @@ from models.loan import Loan
 from logic.LogicWrapper import LogicWrapper
 
 class LoanUI:
-    def __init__(self, logicWrapper: LogicWrapper, fancyTerminal: FancyTerminal) -> None:
+    def __init__(self, logicWrapper: LogicWrapper) -> None:
         self.logicWrapper = logicWrapper
-        self.fancyTerminal = fancyTerminal
+        #self.fancyTerminal = fancyTerminal
 
     def menuLoan(self):
         while True:
-            self.fancyTerminal.topBanner()
+            #self.fancyTerminal.topBanner()
             # difrent for ADDMIN
             print("Loans: \n"
                   "[1] Register Loan\n"
@@ -36,7 +36,7 @@ class LoanUI:
 #-----------------------------------------------------------------------------------------------------
         
     def registerLoan(self):
-        self.fancyTerminal.topBanner()
+        #self.fancyTerminal.topBanner()
 
         print("Register New Loan:")
         loan = Loan(memberID = input("Enter Member ID:\t").strip(),
@@ -172,7 +172,7 @@ class LoanUI:
 
         # May want to do the print below bold if time alowes
         print("COPY ID\t\tBOOK TITLE\t|\tMEMBER ID\t|\tMEMBER NAME\t|\tDUE DATE\t|\tDAYS OVERDUE")
-        for ... in ...:
-            # Missing info in print
-            print(f"{}\t\t{}\t|\t{}\t\t{}\t|\t{}\t|\t{}")
+        #for ... in ...:
+        #    # Missing info in print
+        #    print(f"{}\t\t{}\t|\t{}\t\t{}\t|\t{}\t|\t{}")
 

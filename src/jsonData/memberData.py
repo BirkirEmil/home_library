@@ -8,5 +8,19 @@ with open(members, "r", newline="", encoding="utf-8")as f:
 
 membersJSON = "members.json"
 
+
+memberList = []
+for memberData in data:
+    memberList.append({
+        "Name": memberData["name"],
+        "Phone": memberData["phone"],
+        "Email": memberData["email"],
+        "ID": memberData["id"],
+        "Loans": [] 
+    })
+    
+
+print(memberList)
+
 with open(membersJSON, "w", newline="", encoding="utf-8")as f:
-    json.dump(data, f, indent=4, ensure_ascii=False)
+    json.dump(memberList, f, indent=4, ensure_ascii=False)

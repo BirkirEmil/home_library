@@ -17,18 +17,18 @@ class FineLogic:
     
     def calcFine(self,memberID):
         '''Calculates the fine for a member'''
-        FINE_RATE = 100
         getInfo = self.dataWrapper.listLoanHistoryMember(memberID)
 
-        dateToday = date.today()
-        dueDate = dateToday + timedelta(days=30)
+        FINE_RATE = 100
 
+        dateToday = date.today()
+        dueDate = dateToday - timedelta(days=30)
         fine = dateToday - dueDate
 
         if dateToday > dueDate:
-            return "Þú skuldar:",fine * FINE_RATE,".kr"
+            return(f"{memberID} skuldar: {fine.days * FINE_RATE}.kr")
         else:
-            return "Þú skuldar 0"
+            return(f"{memberID} skuldar 0kr")
 
     def regFine(self):
         raise

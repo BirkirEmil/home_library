@@ -1,27 +1,14 @@
 from ui.FinesUI import FinesUI
 from datetime import date, timedelta
-
+from ui.LoanUI import LoanUI
 from logic.LogicWrapper import LogicWrapper
 from data.DataWrapper import DataWrapper
 
 myLogicWrapper = LogicWrapper()
 myDataWrapper = DataWrapper()
 
+#fines = FinesUI(myLogicWrapper)
+#fines.menuFines()
 
-FINE_RATE = 100
-
-dateToday = date.today()
-dueDate = dateToday - timedelta(days=30)
-fine = dateToday - dueDate
-print(fine.days)
-
-print("Day today:",dateToday, "Due Date:",dueDate)
-
-if dateToday > dueDate:
-    print(f"Þú skuldar: {fine.days * FINE_RATE}.kr")
-else:
-    print("Þú skuldar 0")
-
-
-fines = FinesUI(myLogicWrapper)
-fines.menuFines()
+registerLoans = LoanUI(myLogicWrapper)
+registerLoans.registerLoan()
