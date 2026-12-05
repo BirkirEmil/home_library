@@ -27,6 +27,7 @@ class DataWrapper:
         self.branchData = BranchData()
         self.fineData = FineData()
         self.bookData = BookData()
+        self.reservationData = ReservationData()
 
     # Members
     def registerMember(self) -> Member:
@@ -106,21 +107,21 @@ class DataWrapper:
         return self
 
     # Reservations
-    def registerReserve(self) -> Reservation:
+    def registerReserve(self, reservation) -> Reservation:
         """Calls upon reservation and returns a newly registered reservation"""
-        return self
+        return self.reservationData.saveReserve(reservation)
 
-    def listBookReserve(self) -> list[Reservation]:
+    def listBookReserve(self, bookID) -> list[Reservation]:
         """Calls upon reservation and returns a list of reservations for a book"""
-        return self
+        return self.reservationData.loadBookReserve(bookID)
 
-    def listMemberReserve(self) -> list[Reservation]:
+    def listMemberReserve(self, memberID) -> list[Reservation]:
         """Calls upon reservation and returns a list of reservations attatched to a member"""
-        return self
+        return self.reservationData.loadMemberReserve(memberID)
 
-    def cancelReserve(self) -> Reservation:
+    def cancelReserve(self, reservation) -> Reservation:
         """Calls upon reservation and cancels out a reservation"""
-        return self
+        return self.reservationData.updateReserve(reservation)
 
     # Fines
     def listCurrentOverdues(self) -> list[Fine]:

@@ -51,8 +51,12 @@ class ReservationUI:
         Gets the member's and the book's IDs and sends to the LogicWrapper"""
         print("Register New Reservation:")
 
-        memberID: int = input("Please enter Member ID: ").strip()
-        bookID: int = input("Please enter Book ID that the member wants to reserve: ").strip()
+        try:
+            memberID: int = input("Please enter Member ID: ").strip()
+            bookID: int = input("Please enter Book ID: ").strip()
+        except ValueError:
+            print("ID must be numbers")
+            return
 
         #sending info to logicWrapper
         self.logicWrapper.registerReserve(memberID, bookID)
@@ -81,7 +85,11 @@ class ReservationUI:
     def listBookReserve(self):
         """Displays active reservations of a particular book"""
         print("View Reservations For a Book:")
-        bookID = input("Enter Book ID: ").strip()
+        try:
+            bookID = int(input("Enter Book ID: ")).strip()
+        except ValueError:
+            print("ID must be numbers")
+            return
         book = self.logicWrapper.infoBook(bookID)
         
         reservations = self.logicWrapper.listBookReserve(bookID)
@@ -103,8 +111,11 @@ class ReservationUI:
     def listMemberReserve(self):
         """Displays active reservations of a particular member"""
         print("View Reservations for a Member:")
-        memberID = input("Enter member ID: ").strip()
-
+        try:
+            memberID = input("Enter member ID: ").strip()
+        except ValueError:
+            print("ID must be numbers")
+            return
         #Fá lista af member's reservations
         reservations = self.logicWrapper.listMemberReserve(memberID)
 
@@ -121,8 +132,11 @@ class ReservationUI:
     def cancelReserve(self):
         """Cancels a particular active reservation of a particular member"""
         print("Cancel Reservation:")
-        memberID = input("Please enter Member ID: ").strip()
-
+        try:
+            memberID = input("Please enter Member ID: ").strip()
+        except ValueError:
+            print("ID must be numbers")
+            return
         #Fá lista af member's reservations
         reservations = self.logicWrapper.listMemberReserve(memberID)
 
