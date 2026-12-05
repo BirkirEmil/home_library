@@ -1,0 +1,402 @@
+[
+    {
+        "id": "1",
+        "title": "1984",
+        "isbn": "9780451524935",
+        "author": "George Orwell",
+        "category": "Classic",
+        "year": "1949"
+    },
+    {
+        "id": "2",
+        "title": "Animal Farm",
+        "isbn": "9780451526342",
+        "author": "George Orwell",
+        "category": "Classic",
+        "year": "1945"
+    },
+    {
+        "id": "3",
+        "title": "Pride and Prejudice",
+        "isbn": "9780141439518",
+        "author": "Jane Austen",
+        "category": "Romance",
+        "year": "1813"
+    },
+    {
+        "id": "4",
+        "title": "To Kill a Mockingbird",
+        "isbn": "9780061120084",
+        "author": "Harper Lee",
+        "category": "Classic",
+        "year": "1960"
+    },
+    {
+        "id": "5",
+        "title": "The Great Gatsby",
+        "isbn": "9780743273565",
+        "author": "F. Scott Fitzgerald",
+        "category": "Classic",
+        "year": "1925"
+    },
+    {
+        "id": "6",
+        "title": "Brave New World",
+        "isbn": "9780060850524",
+        "author": "Aldous Huxley",
+        "category": "Science Fiction",
+        "year": "1932"
+    },
+    {
+        "id": "7",
+        "title": "Fahrenheit 451",
+        "isbn": "9781451673319",
+        "author": "Ray Bradbury",
+        "category": "Science Fiction",
+        "year": "1953"
+    },
+    {
+        "id": "8",
+        "title": "The Catcher in the Rye",
+        "isbn": "9780316769488",
+        "author": "J. D. Salinger",
+        "category": "Classic",
+        "year": "1951"
+    },
+    {
+        "id": "9",
+        "title": "Frankenstein",
+        "isbn": "9780141439471",
+        "author": "Mary Shelley",
+        "category": "Horror",
+        "year": "1818"
+    },
+    {
+        "id": "10",
+        "title": "Rebecca",
+        "isbn": "9780380730407",
+        "author": "Daphne du Maurier",
+        "category": "Mystery",
+        "year": "1938"
+    },
+    {
+        "id": "11",
+        "title": "The Hobbit",
+        "isbn": "9780547928227",
+        "author": "J. R. R. Tolkien",
+        "category": "Fantasy",
+        "year": "1937"
+    },
+    {
+        "id": "12",
+        "title": "The Fellowship of the Ring",
+        "isbn": "9780547928210",
+        "author": "J. R. R. Tolkien",
+        "category": "Fantasy",
+        "year": "1954"
+    },
+    {
+        "id": "13",
+        "title": "Harry Potter and the Philosopher's Stone",
+        "isbn": "9781408855652",
+        "author": "J. K. Rowling",
+        "category": "Children",
+        "year": "1997"
+    },
+    {
+        "id": "14",
+        "title": "Harry Potter and the Chamber of Secrets",
+        "isbn": "9781408855669",
+        "author": "J. K. Rowling",
+        "category": "Children",
+        "year": "1998"
+    },
+    {
+        "id": "15",
+        "title": "Dune",
+        "isbn": "9780441172719",
+        "author": "Frank Herbert",
+        "category": "Science Fiction",
+        "year": "1965"
+    },
+    {
+        "id": "16",
+        "title": "The Hitchhiker's Guide to the Galaxy",
+        "isbn": "9780345391803",
+        "author": "Douglas Adams",
+        "category": "Science Fiction",
+        "year": "1979"
+    },
+    {
+        "id": "17",
+        "title": "The Name of the Wind",
+        "isbn": "9780756404741",
+        "author": "Patrick Rothfuss",
+        "category": "Fantasy",
+        "year": "2007"
+    },
+    {
+        "id": "18",
+        "title": "Project Hail Mary",
+        "isbn": "9780593135204",
+        "author": "Andy Weir",
+        "category": "Science Fiction",
+        "year": "2021"
+    },
+    {
+        "id": "19",
+        "title": "The Martian",
+        "isbn": "9780553418026",
+        "author": "Andy Weir",
+        "category": "Science Fiction",
+        "year": "2011"
+    },
+    {
+        "id": "20",
+        "title": "A Game of Thrones",
+        "isbn": "9780553593716",
+        "author": "George R. R. Martin",
+        "category": "Fantasy",
+        "year": "1996"
+    },
+    {
+        "id": "21",
+        "title": "The Girl with the Dragon Tattoo",
+        "isbn": "9780307454546",
+        "author": "Stieg Larsson",
+        "category": "Thriller",
+        "year": "2005"
+    },
+    {
+        "id": "22",
+        "title": "Gone Girl",
+        "isbn": "9780307588371",
+        "author": "Gillian Flynn",
+        "category": "Thriller",
+        "year": "2012"
+    },
+    {
+        "id": "23",
+        "title": "The Da Vinci Code",
+        "isbn": "9780307474278",
+        "author": "Dan Brown",
+        "category": "Thriller",
+        "year": "2003"
+    },
+    {
+        "id": "24",
+        "title": "Murder on the Orient Express",
+        "isbn": "9780062693662",
+        "author": "Agatha Christie",
+        "category": "Mystery",
+        "year": "1934"
+    },
+    {
+        "id": "25",
+        "title": "Jar City",
+        "isbn": "9780099541837",
+        "author": "Arnaldur Indriðason",
+        "category": "Mystery",
+        "year": "2000"
+    },
+    {
+        "id": "26",
+        "title": "Silence of the Grave",
+        "isbn": "9780312427320",
+        "author": "Arnaldur Indriðason",
+        "category": "Mystery",
+        "year": "2001"
+    },
+    {
+        "id": "27",
+        "title": "Independent People",
+        "isbn": "9780679767923",
+        "author": "Halldór Laxness",
+        "category": "Fiction",
+        "year": "1934"
+    },
+    {
+        "id": "28",
+        "title": "Iceland's Bell",
+        "isbn": "9781400034253",
+        "author": "Halldór Laxness",
+        "category": "Fiction",
+        "year": "1943"
+    },
+    {
+        "id": "29",
+        "title": "Sapiens: A Brief History of Humankind",
+        "isbn": "9780062316097",
+        "author": "Yuval Noah Harari",
+        "category": "History",
+        "year": "2011"
+    },
+    {
+        "id": "30",
+        "title": "SPQR: A History of Ancient Rome",
+        "isbn": "9781631492228",
+        "author": "Mary Beard",
+        "category": "History",
+        "year": "2015"
+    },
+    {
+        "id": "31",
+        "title": "Cosmos",
+        "isbn": "9780345539434",
+        "author": "Carl Sagan",
+        "category": "Science",
+        "year": "1980"
+    },
+    {
+        "id": "32",
+        "title": "A Brief History of Time",
+        "isbn": "9780553380163",
+        "author": "Stephen Hawking",
+        "category": "Science",
+        "year": "1988"
+    },
+    {
+        "id": "33",
+        "title": "Atomic Habits",
+        "isbn": "9780735211292",
+        "author": "James Clear",
+        "category": "Self-help",
+        "year": "2018"
+    },
+    {
+        "id": "34",
+        "title": "Educated",
+        "isbn": "9780399590504",
+        "author": "Tara Westover",
+        "category": "Biography",
+        "year": "2018"
+    },
+    {
+        "id": "35",
+        "title": "The Diary of a Young Girl",
+        "isbn": "9780553296983",
+        "author": "Anne Frank",
+        "category": "Biography",
+        "year": "1947"
+    },
+    {
+        "id": "36",
+        "title": "Clean Code",
+        "isbn": "9780132350884",
+        "author": "Robert C. Martin",
+        "category": "Computer Science",
+        "year": "2008"
+    },
+    {
+        "id": "37",
+        "title": "Code Complete",
+        "isbn": "9780735619678",
+        "author": "Steve McConnell",
+        "category": "Computer Science",
+        "year": "1993"
+    },
+    {
+        "id": "38",
+        "title": "Working Effectively with Legacy Code",
+        "isbn": "9780131177055",
+        "author": "Michael Feathers",
+        "category": "Computer Science",
+        "year": "2004"
+    },
+    {
+        "id": "39",
+        "title": "Refactoring",
+        "isbn": "9780134757599",
+        "author": "Martin Fowler",
+        "category": "Computer Science",
+        "year": "1999"
+    },
+    {
+        "id": "40",
+        "title": "Grokking Algorithms",
+        "isbn": "9781617292231",
+        "author": "Aditya Bhargava",
+        "category": "Computer Science",
+        "year": "2016"
+    },
+    {
+        "id": "41",
+        "title": "Python Crash Course",
+        "isbn": "9781718502703",
+        "author": "Eric Matthes",
+        "category": "Computer Science",
+        "year": "2015"
+    },
+    {
+        "id": "42",
+        "title": "Automate the Boring Stuff with Python",
+        "isbn": "9781593279929",
+        "author": "Al Sweigart",
+        "category": "Computer Science",
+        "year": "2015"
+    },
+    {
+        "id": "43",
+        "title": "Fluent Python",
+        "isbn": "9781492056355",
+        "author": "Luciano Ramalho",
+        "category": "Computer Science",
+        "year": "2015"
+    },
+    {
+        "id": "44",
+        "title": "The Little Prince",
+        "isbn": "9780156012195",
+        "author": "Antoine de Saint-Exupéry",
+        "category": "Children",
+        "year": "1943"
+    },
+    {
+        "id": "45",
+        "title": "Matilda",
+        "isbn": "9780142410370",
+        "author": "Roald Dahl",
+        "category": "Children",
+        "year": "1988"
+    },
+    {
+        "id": "46",
+        "title": "Charlotte's Web",
+        "isbn": "9780064400558",
+        "author": "E. B. White",
+        "category": "Children",
+        "year": "1952"
+    },
+    {
+        "id": "47",
+        "title": "The Very Hungry Caterpillar",
+        "isbn": "9780399226908",
+        "author": "Eric Carle",
+        "category": "Children",
+        "year": "1969"
+    },
+    {
+        "id": "48",
+        "title": "The Alchemist",
+        "isbn": "9780062315007",
+        "author": "Paulo Coelho",
+        "category": "Fiction",
+        "year": "1988"
+    },
+    {
+        "id": "49",
+        "title": "Where the Crawdads Sing",
+        "isbn": "9780735219090",
+        "author": "Delia Owens",
+        "category": "Fiction",
+        "year": "2018"
+    },
+    {
+        "id": "50",
+        "title": "The Midnight Library",
+        "isbn": "9780525559474",
+        "author": "Matt Haig",
+        "category": "Fiction",
+        "year": "2020"
+    }
+]
