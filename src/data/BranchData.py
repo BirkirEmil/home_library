@@ -8,7 +8,7 @@ class BranchData:
         self.branch = Branch
 
 
-    def readFile(self):
+    def readFile(self) -> dict:
         with open("jsonData/branchData.json", "r", newline="", encoding="utf-8")as read_file:
             branchDataJSON = json.load(read_file)
         return branchDataJSON
@@ -22,7 +22,7 @@ class BranchData:
         for branchName in existingBranches.items():
 
 
-        branchID: int = 2 # THIS IS A FUCKING DUMMY SHIT FUCK REPLACE FUCKING LATER PLEASE DONT FUCKING FORGET OR ILL CRY
+            branchID: int = 2 # THIS IS A FUCKING DUMMY SHIT FUCK REPLACE FUCKING LATER PLEASE DONT FUCKING FORGET OR ILL CRY
 
         newBranch.branchID = branchID
         return branch
@@ -47,11 +47,10 @@ class BranchData:
 
     def loadBranchInfo(self, branchID):
         """Reads and returns information about a specific branch"""
-        branchID = branchID
-
+        
         branchInfo = self.readFile()
         for branchName, branch in branchInfo.items():
-            if branch["branchID"] == branchID:
+            if branch["branchID"] == int(branchID):
                 branch = Branch(
                     branchName = branchName,
                     branchAddress = branch["address"],
@@ -67,21 +66,20 @@ class BranchData:
 
     def updateBranch(self, newBranchInfo): # load and update info on branch into a json file
         """Updates a specific branch with new information""" 
-        newBranchInfo = newBranchInfo
-        branches = self.readFile
+        branches = self.readFile()
 
         for branchName, branch in branches.items():
-            if branch["branchID"] == newBranchInfo.branchID:
-                notUpdatedFile = self.readFile()
+            if branch["branchID"] == int(newBranchInfo.branchID):
+                notUpdatedBranches = self.readFile()
                 oldBranchInfo = Branch(
                         branchName = branchName,
                         branchAddress = branch["address"],
                         branchZip = branch["zip"],
                         branchID = branch["branchID"]
                         )
-                newBranchInfoFile = notUpdatedFile.replace(oldBranchInfo, newBranchInfo) # am i replacing the whole file?
+                newBranchInfoFile = notUpdatedBranches.replace(oldBranchInfo, newBranchInfo) # am i replacing the whole file?
                 with open("jsonData/branchData.json", "w", newline="", encoding="utf-8")as read_file:
-                    json.write(newBranchInfoFile)
+                    json.dump(newBranchInfoFile)
                 return newBranchInfo
             else:
                 continue
@@ -91,19 +89,22 @@ class BranchData:
         """Reads and returns information about all copies in a specific branch"""
         branchID = branchID
         copyList = []
-        copiesInAllBranches = self.readFile
+        copiesInAllBranches = self.readFile()
         
-        for branchName, branch, branchCopies in copiesInAllBranches.items():
-            if branch["branchID"] == branchID:
-                copy = PhysicalCopy(
-                    copyID = branchCopies,
-                    copyTitle = branchCopies["Title"],
-                    copyStatus = "unknown" #branchCopies["Status"]
-                )
-                copyList.append(copy)
+        for branchName, branch in copiesInAllBranches.items():
+            if branch["branchID"] == int(branchID):
+                for bookList in branch["books"]:
+                    for book in bookList:
+                        copy = PhysicalCopy(
+                            copyID = book["copyID"],
+                            copyTitle = book["Title"],
+                            copyStatus = "Available", #branchCopies["Status"]?
+                            
+                            # not needed for the copies but needed for the model
+                            copyOfBookID = book["copyID"],
+                            copyLoc = book["copyID"]
+                        )
+                        copyList.append(copy)
             else:
                 continue
-        if len(copyList) > 0:
-            return copyList
-        else:
-            return "ID does not exist"
+        return copyList
