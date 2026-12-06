@@ -28,6 +28,7 @@ class DataWrapper:
         self.fineData = FineData()
         self.bookData = BookData()
         self.reservationData = ReservationData()
+        self.loanData = LoanData()
 
     # Members
     def registerMember(self) -> Member:
@@ -78,33 +79,25 @@ class DataWrapper:
         return self
 
     # Loans
-    def registerLoan(self) -> Loan:
+    def registerLoan(self, loan) -> Loan:
         """Calls upon loan and returns a newly registered loan"""
-        return self
+        return self.loanData.saveLoan(loan)
 
     def listLoans(self) -> list[Loan]:
         """Calls upon loan and returns a list of loans"""
-        return [self]
+        return self.loanData.loadLoans()
 
-    def listLoanMember(self) -> list[Loan]:
+    def listLoanMember(self, memberID: int) -> list[Loan]:
         """Calls upon loan and returns a list of loans for a member"""
-        return self
+        return self.loanData.loadLoanMember(memberID)
 
-    def listLoanHistoryMember(self, memberID) -> Loan:
-        """Calls upon loan and returns a list of member's loan history"""
-        return self.fineData.loadFinesMember(memberID)
-
-    def infoLoanCopy(self) -> Loan:
+    def infoLoanCopy(self, copyID: int) -> list[Loan]:
         """Calls upon loan and returns info on loaned copy"""
-        return self
+        return self.loanData.loadLoanCopy(copyID)
 
-    def listLoanCopyHistory(self) -> list[Loan]:
-        """Calls upon loan and returns a list of copy's loan history"""
-        return self
-
-    def registerReturnCopy(self) -> Loan:
+    def registerReturnCopy(self, loan) -> Loan:
         """Calls upon loan and returns a newly registered return"""
-        return self
+        return self.loanData.saveReturnCopy(loan)
 
     # Reservations
     def registerReserve(self, reservation) -> Reservation:

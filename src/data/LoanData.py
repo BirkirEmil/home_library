@@ -1,6 +1,7 @@
 import json
 
 from models.loan import Loan
+import json
 
 class LoanData:
     def __init__(self):
@@ -17,19 +18,14 @@ class LoanData:
 
 
     def loadLoans(self):
+        loanList = []
+        loans = self.readFile()
+
+    def loadLoanMember(self, memberID: int):
         pass
 
-    def loadLoanMember(self):
+    def loadLoanCopy(self, copyID: int):
         pass
 
-    def loadLoanHistoryMember(self):
-        pass
-
-    def loadLoanCopy(self):
-        pass
-
-    def loadLoanCopyHistory(self):
-        pass
-
-    def saveReturnCopy(self):
+    def saveReturnCopy(self, loan):
         pass

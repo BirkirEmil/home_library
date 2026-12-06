@@ -23,24 +23,44 @@ class LoanLogic:
 #-----------------------------------------------------------------------------------------------------
     
     def listLoans(self):
-        return self.dataWrapper.listLoans()
+        loans = self.dataWrapper.listLoans()
+
+        for loan in loans:
+            self.updateLoanStatus(loan)
+
+        return loans
 
 #-----------------------------------------------------------------------------------------------------
 
     # Combined infoLoanMember and listLoanMemberHistory to one
     def listLoanMember(self, memberID):
-        return self.dataWrapper.listLoanMember(memberID)
+        loans = self.dataWrapper.listLoanMember(memberID)
+
+        for loan in loans:
+            self.updateLoanStatus(loan)
+
+        return loans
 
 #-----------------------------------------------------------------------------------------------------
     
     # Combined infoLoanCopy and listLoanCopyHistory to one
     def infoLoanCopy(self, copyID):
-        return self.dataWrapper.infoLoanCopy(copyID)
+        loans = self.dataWrapper.infoLoanCopy(copyID)
+
+        for loan in loans:
+            self.updateLoanStatus(loan)
+
+        return loans
 
 #-----------------------------------------------------------------------------------------------------
     
     def registerReturnCopy(self, copyID):
-        return self.dataWrapper.registerReturnCopy(copyID)
+        loans = self.dataWrapper.registerReturnCopy(copyID)
+
+        for loan in loans:
+            self.updateLoanStatus(loan)
+
+    # Missing
 
 #-----------------------------------------------------------------------------------------------------
 
@@ -52,3 +72,26 @@ class LoanLogic:
                 loan.status = "Active"
 
         return loan
+    # is this suposed to be here?
+
+#-----------------------------------------------------------------------------------------------------
+
+    def existsMemberIDLoan(self, memberID):
+        member = self.dataWrapper.infoMember(memberID)
+
+        if member is not None:
+            return True
+        return False
+    
+    """Asks the dataWrapper whether the ID exists."""
+
+#-----------------------------------------------------------------------------------------------------
+
+    def existsCopyIDLoan(self, copyID):
+        copy = self.dataWrapper.infoCopy(copyID)
+
+        if copy is not None:
+            return True
+        return False
+    
+    """Asks the dataWrapper whether the ID exists."""

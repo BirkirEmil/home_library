@@ -19,12 +19,12 @@ class MainMenuUI:
 #        self.bookMenu = BookUI(self.fancyTerminal, self.logicWrapper)
 #        self.loanMenu = LoanUI(self.fancyTerminal, self.logicWrapper)
 #        self.reservationMenu = ReservationUI(self.fancyTerminal, self.logicWrapper)
-        self.branchMenu = BranchUI(self.fancyTerminal, self.logicWrapper)
+        self.branchMenu = BranchUI(self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
 #        self.fineMenu = FinesUI(self.fancyTerminal, self.logicWrapper)
 
     def menuMainMenu(self):
+        self.fancyTerminal.bannerClear()
         while True:
-            self.fancyTerminal.topBanner()
             print(
                 "Welcome NAME, what do you want to do:\n\n"
                 "[1] Member\n"
@@ -36,7 +36,7 @@ class MainMenuUI:
             )
 
             choice = input("Please choose an action [1-6]:\t")
-            print()
+            
 
             if choice == "1":
                 self.memberMenu.menuMember()
@@ -61,6 +61,11 @@ class MainMenuUI:
             elif choice == "6":
                 self.fineMenu.memberFines()
                 break
-
+            
+            elif choice == "q":
+                raise SystemExit
+                
+            
             else:
-                print("Invalid input, Please try again")
+                self.fancyTerminal.bannerClear()
+                print("Invalid input, Please try again \n")

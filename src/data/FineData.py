@@ -29,9 +29,7 @@ class FineData:
             else:
                 print("Neipp")
                 
-            return returnData
-
-        return memberID
+        return returnData
 
     def updateFine(self):
         pass
