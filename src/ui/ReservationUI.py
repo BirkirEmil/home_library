@@ -42,7 +42,7 @@ class ReservationUI:
             else:
                 print("Invalid input, Please try again")        
 
-    #pæling að hafa function sem tékkar á id inputtum svo við þurfum ekki að gera error handling í hvert skipti
+    #pæling að hafa function sem tékkar á id inputs svo við þurfum ekki að gera error handling í hvert skipti
 
     def _askID(self, prompt: str) -> int | None:
         """Asks for an ID, returns it as an int if a number, None if not"""
@@ -51,8 +51,6 @@ class ReservationUI:
         except ValueError:
             print("ID must be a number")
             return None
-
-    #function fyrir að prenta lista?
 
     def registerReserve(self):
         """Gets the member's and the book's IDs and registers a reservation"""
