@@ -13,3 +13,12 @@ class MemberLogic:
         raise
     def editMember(self):
         raise
+
+#-----------------------------------------------------------------------------------------------------
+
+    def existsMemberIDLoan(self, memberID: int):
+        member = self.dataWrapper.infoMember(memberID)
+
+        if member is not None:
+            return True
+        return False

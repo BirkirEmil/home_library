@@ -1,17 +1,34 @@
 from models.member import Member
 from logic.LogicWrapper import LogicWrapper
+from UI.Terminal import FancyTerminal
 
 class MemberUI:
-    def __init__(self, logicWrapper: LogicWrapper) -> None:
+    def __init__(self, logicWrapper: LogicWrapper, fancyTerminal: FancyTerminal) -> None:
         self.logicWrapper = logicWrapper
+        self.fancyTerminal = fancyTerminal
+
+#-----------------------------------------------------------------------------------------------------
+
+    def validID(self, inputs: str) -> int | None:
+        try:
+            inputID = int(input(inputs).strip())
+
+            if inputID > 0:
+                return inputID
+            else:
+                print("IDs are greater then 0")
+        except ValueError:
+            print("Please enter a valid ID (must be a number)")
+
+#-----------------------------------------------------------------------------------------------------
 
     def menuMember(self):
         while True:
-            print(
-                "Member:\n"
-                "[1] Register New Member\n"
-                "[2] Find and View Member"
-            )
+            #self.fancyTerminal.topBanner()
+
+            print("Member:\n"
+                  "[1] Register New Member\n"
+                  "[2] Find and View Member")
             choice = input("Please choose an action [1-2]:\t").strip()
             print()
 
@@ -27,7 +44,10 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
 
     def registerMember(self):
+        #self.fancyTerminal.topBanner()
+
         print("Register New Member:")
+        
         member = Member(memberName = input("Name of Member:\t").strip(),
                         memberPhone = input("Phone Number:\t").strip(),
                         memberEmail = input("Email Address:\t").strip())
@@ -35,27 +55,27 @@ class MemberUI:
 
         member = self.logicWrapper.registerMember(member)
 
-        if member is not None:
-            print("Member successfully added!")
-            print()
-
-            print(
-                f"ID: {member.memberID}\n"
-                f"Name: {member.memberName}\n"
-                f"Phone Number: {member.memberPhone}\n"
-                f"Email Address: {member.memberEmail}\n"
-            ) 
         # not sure if works? / the logicwraper sould do this?
-        elif member == "phone":
+        if member == "phone":
             print("ERROR: Phone Number enterd already exists!")
         elif member == "email":
             print("ERROR: Email enterd already exists!")
+        elif member is not None:
+            print("Member successfully added!")
+            print()
+
+            print(f"ID: {member.memberID}\n"
+                  f"Name: {member.memberName}\n"
+                  f"Phone Number: {member.memberPhone}\n"
+                  f"Email Address: {member.memberEmail}")
         else:
             print("ERROR: Member already exists!")
 
 #-----------------------------------------------------------------------------------------------------
         
     def listMembers(self): #Addmin
+        #self.fancyTerminal.topBanner()
+
         print("All Members:")
         members = self.logicWrapper.listMembers()
 
@@ -70,9 +90,11 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
 
     def findAndViewMember(self):
+        #self.fancyTerminal.topBanner()
+
         print("Find and View Member:")
         # May need to add more search option such as name
-        memberID = int(input("Please enter Member ID:\t"))
+        memberID = self.validID("Please enter Member ID:\t")
         print() 
 
         member = self.logicWrapper.infoMember(memberID)
