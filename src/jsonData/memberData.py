@@ -21,10 +21,7 @@ for memberData in data:
         "Phone": memberData["phone"],
         "Email": memberData["email"],
         "ID": int(memberData["id"]),
-        "Loans": {
-            "loanInfo": []
-        }
-    
+        "Loans": []
     })
 
 with open(membersJSON, "w", newline="", encoding="utf-8")as f:

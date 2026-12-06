@@ -93,16 +93,18 @@ class LoanUI:
     def listLoans(self): #ADDMIN
         #self.fancyTerminal.topBanner()
         print("View all Current Loans:")
-        loanList: list[Loan] = self.logicWrapper.listLoans()
+        loan = Loan()
+        loanList: list[Loan] = self.logicWrapper.listLoans(loan)
 
         if loanList is not None:
         # May want to do the print below bold if time alowes
             print("COPY ID\t\tBOOK TITLE\t\tAUTHOR/S\t|\tDATE LOANED\t|\tMEMBER ID\t\tMEMBER NAME\t|\tSTATUS")
+
             for loan in loanList:
-                copy = self.logicWrapper.infoCopy(loan.copyID)
-                book = self.logicWrapper.infoBook(copy.bookID)
-                member = self.logicWrapper.infoMember(loan.memberID)
-                print(f"{loan.copyID}\t\t{book.bookName}\t\t{book.bookAuthor}\t|\t{loan.loanDate}\t|\t{loan.memberID}\t\t{member.memberName}\t|\t{loan.status}")
+                if loan["Loans"] != []:
+                    print(f"{loan["Loans"]}")
+                else:
+                    continue
         else:
             print("There are no loans registered!")
 

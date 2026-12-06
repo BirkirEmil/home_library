@@ -1,16 +1,16 @@
 import json
 
 from models.loan import Loan
-import json
 
 class LoanData:
     def __init__(self):
         pass
 
-    def readFile(self, memberID):
-        memberData = "jsonData/memberData.json"
+    def readFile(self):
+        memberData = "jsonData/members.json"
         with open(memberData, "r", newline="", encoding="utf-8")as memberFile:
             memberDataJSON = json.load(memberFile)
+            return memberDataJSON
     def saveLoan(self, memberID):
         newLoanMember = self.readFile(memberID)
         if newLoanMember == memberID:
@@ -18,8 +18,10 @@ class LoanData:
 
 
     def loadLoans(self):
-        loanList = []
         loans = self.readFile()
+        return loans
+
+        
 
     def loadLoanMember(self, memberID: int):
         pass

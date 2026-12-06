@@ -27,15 +27,12 @@ class FineData:
         
         for info in memberInfo:
             if memberID == info["ID"]:
-                id = info["ID"]
-                name = info["Name"]
-                loans = info["Loans"]["loanInfo"]
-                returnData = [
-                    id,
-                    name,
-                    loans,
-                ]
-                return returnData
+                fine = Fine(
+                    memberID = info["ID"],
+                    name = info["Name"],
+                    returnDate = info["Loans"]
+                )
+                return fine
 
     def updateFine(self):
         pass

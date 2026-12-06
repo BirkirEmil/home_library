@@ -85,9 +85,9 @@ class LogicWrapper:
         """Calls upon loan and registers a new loan"""
         return self.loanLogic.registerLoan(loan)
 
-    def listLoans(self) -> list[Loan]:
+    def listLoans(self, loan) -> list[Loan]:
         """Calls upon loan and returns a list of all current loans"""
-        return self.loanLogic.listLoans()
+        return self.loanLogic.listLoans(loan)
 
     def listLoanMember(self, memberID: int) -> list[Loan]:
         """Calls upon loan and returns a list of all member's current loan"""

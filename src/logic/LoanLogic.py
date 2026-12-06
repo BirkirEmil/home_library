@@ -22,11 +22,8 @@ class LoanLogic:
 
 #-----------------------------------------------------------------------------------------------------
     
-    def listLoans(self):
+    def listLoans(self, loan):
         loans = self.dataWrapper.listLoans()
-
-        for loan in loans:
-            self.updateLoanStatus(loan)
 
         return loans
 
