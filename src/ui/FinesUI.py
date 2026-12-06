@@ -28,8 +28,11 @@ class FinesUI:
     def memberFines(self):
         ''''Á að skila lista af fines fyrir ákveðin member'''
         memberID = int(input("Please enter member's ID: "))
-        getLoanInfo = self.logicWrapper.calcFine(memberID)
-        print(getLoanInfo)
+        getLoanInfo = self.logicWrapper.listFinesMember(memberID)
+
+        for memberFine in getLoanInfo:
+            print(f"{memberFine.id} {memberFine.name} {memberFine.loans}")
+        #print(f"{getLoanInfo[0]} {getLoanInfo[1]} {getLoanInfo[2]}")
 
     #def recordFine(self):
     #    memberID = int(input("Please enter member's ID: "))

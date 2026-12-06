@@ -121,9 +121,9 @@ class DataWrapper:
         """Calls upon fines and lists all overdue loans"""
         return self
 
-    def listFinesMember(self, memberID: int) -> list[Fine]:
+    def listFinesMember(self, memberFineData: int) -> list[Fine]:
         """Calls upon fines and lists all fines attatched to a member"""
-        return self.fineData.loadFinesMember(memberID)
+        return self.fineData.loadFinesMember(memberFineData)
 
     def calcFine(self) -> Fine:
         """Calls upon fines and calculates fines from day of overdue"""

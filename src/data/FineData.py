@@ -1,5 +1,7 @@
-from models.fine import Fine
 import json
+from datetime import date, timedelta
+from models.fine import Fine
+
 
 
 class FineData:
@@ -12,24 +14,28 @@ class FineData:
             memberData = json.load(memberFile)
         return memberData
 
+    def saveFile(self,data):
+        memberData = "jsonData/members.json"
+        with open(memberData, "w", newline="", encoding="utf-8")as f:
+            json.dump(data)
+
     def loadCurrentOverdues(self):
         pass
 
     def loadFinesMember(self,memberID):
         memberInfo = self.readFile()
+        
         for info in memberInfo:
-            print(memberID)
-            if info["ID"] == memberID:
-                print("Já", memberID)
+            if memberID == info["ID"]:
+                id = info["ID"]
+                name = info["Name"]
+                loans = info["Loans"]["loanInfo"]
                 returnData = [
-                    info["ID"],
-                    info["Name"],
-                    info["Loans"]
+                    id,
+                    name,
+                    loans,
                 ]
-            else:
-                print("Neipp")
-                
-        return returnData
+                return returnData
 
     def updateFine(self):
         pass

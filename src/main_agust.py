@@ -1,6 +1,4 @@
 from ui.FinesUI import FinesUI
-from datetime import date, timedelta
-from ui.LoanUI import LoanUI
 from logic.LogicWrapper import LogicWrapper
 from data.DataWrapper import DataWrapper
 
