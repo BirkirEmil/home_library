@@ -1,6 +1,6 @@
 import csv
 import json
-
+#DON'T RUN, IT WILL WIPE RESERVATIONS IN BOOKDATA.JSON
 books = "books.csv"
 
 with open(books, "r", newline="", encoding="utf-8") as file:
@@ -10,13 +10,12 @@ with open(books, "r", newline="", encoding="utf-8") as file:
 resDict = {}
 
 for book in data:
-    emptyList = ['']
+    emptyList = []
     resDict[book["id"]] = {
         "Title": book["title"],
         "ISBN": int(book["isbn"]),
         "Category": book["category"],
         "Author": book["author"],
-
         "Year": int(book["year"]),
         "reservations": emptyList
     }
