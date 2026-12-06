@@ -1,5 +1,5 @@
 from ui.Terminal import FancyTerminal
-
+from models.exceptions import LibraryError, QuitInput
 #from ui.BookUI import BookUI
 from ui.BranchUI import BranchUI
 #from ui.FinesUI import FinesUI # gives and error when run
@@ -19,10 +19,16 @@ class MainMenuUI:
 #        self.bookMenu = BookUI(self.fancyTerminal, self.logicWrapper)
 #        self.loanMenu = LoanUI(self.fancyTerminal, self.logicWrapper)
 #        self.reservationMenu = ReservationUI(self.fancyTerminal, self.logicWrapper)
-        self.branchMenu = BranchUI(self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
+        self.branchMenu = BranchUI(self._promt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
 #        self.fineMenu = FinesUI(self.fancyTerminal, self.logicWrapper)
 
-    def menuMainMenu(self):
+    def _promt(self, question: any) -> None:
+        answer = input(f"{question}").strip()
+        if answer.lower() == "q":
+            raise QuitInput
+        return answer
+
+    def menuMainMenu(self) -> None:
         self.fancyTerminal.bannerClear()
         while True:
             print(

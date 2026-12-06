@@ -6,7 +6,7 @@ from logic.ReservationLogic import ReservationLogic
 from logic.LoanLogic import LoanLogic
 from logic.MemberLogic import MemberLogic
 
-from models import *
+#from models import *
 from models.book import Book
 
 from models.book import Book

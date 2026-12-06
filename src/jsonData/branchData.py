@@ -33,8 +33,8 @@ for info in branchData:
                     "copyID": int(copy["id"])
                 })
 
-    branchDict[info["name"]] = {
-        "branchID": int(info["id"]),
+    branchDict[info["id"]] = {
+        "name": info["name"],
         "address": info["address"],
         "zip": int(info["zip_code"]),
         "books": emptyList
