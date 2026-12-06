@@ -4,8 +4,11 @@ These exceptions are a part of the logic layer,
 they are raised when when the UI catches them
 and shows a message to the user.
 """
-class LibraryError():
+class LibraryError(Exception):
         """Base class for unique errors that the logic layer raises"""
+
+class QuitInput(Exception):
+        """Happens when the user has entered 'q' to go back"""
 
 class ValidationError(LibraryError):
         """A input value breaks one of the set rules"""
