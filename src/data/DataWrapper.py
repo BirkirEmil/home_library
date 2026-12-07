@@ -1,18 +1,27 @@
-from data.BookData import BookData
+# models
+from models.author import Author
 from models.book import Book
-from data.BranchData import BranchData
-from data.FineData import FineData
+from models.branch import Branch
+from models.category import Category
+from models.fine import Fine
+from models.loan import Loan
+from models.member import Member
+from models.physicalCopy import PhysicalCopy
+from models.reservation import Reservation
+
+# data layer
 from data.AuthorData import AuthorData
 from data.BookData import BookData
+from data.BranchData import BranchData
 from data.CategoryData import CategoryData
+from data.FineData import FineData
 from data.LoanData import LoanData
 from data.MemberData import MemberData
 from data.PhysicalCopyData import PhysicalCopyData
 from data.ReservationData import ReservationData
-
 # from data.UserIDData import
 
-from models import *  # Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
+#from models import *  # Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
 
 
 class DataWrapper:
@@ -27,29 +36,26 @@ class DataWrapper:
         self.branchData = BranchData()
         self.fineData = FineData()
         self.bookData = BookData()
+        self.reservationData = ReservationData()
+        self.loanData = LoanData()
+        self.memberData = MemberData()
 
     # Members
-    def registerMember(self) -> Member:
+    def registerMember(self, member: Member) -> Member:
         """Calls upon member and returns a newly registered member"""
-        return self
+        return self.memberData.saveMember(member)
 
     def listMembers(self) -> list[Member]:
         """Calls upon member and returns a list of registered members"""
-        return self
+        return self.memberData.loadMember()
 
-    def infoMember(self, memberID) -> Member:
+    def infoMember(self, memberID: int) -> Member:
         """Calls upon member and returns info about said member"""
-        mandarinuMember = Member(
-            memberName="Mandarína",
-            memberPhone="58-12345",
-            memberEmail="mandarina@dominos.is",
-            memberID=memberID,
-        )
-        return mandarinuMember
+        return self.memberData.loadMember(memberID)
 
-    def editMember(self) -> Member:
+    def editMember(self, member: Member) -> Member:
         """Calls upon member and returns edited info on member"""
-        return self
+        return self.memberData.updateMember(member)
 
     # Books
     def registerBook(self, book) -> Book:
@@ -83,73 +89,51 @@ class DataWrapper:
         return self
 
     # Loans
-    def registerLoan(self) -> Loan:
+    def registerLoan(self, loan) -> Loan:
         """Calls upon loan and returns a newly registered loan"""
-        return self
+        return self.loanData.saveLoan(loan)
 
     def listLoans(self) -> list[Loan]:
         """Calls upon loan and returns a list of loans"""
-        return [self]
+        return self.loanData.loadLoans()
 
-    def listLoanMember(self) -> list[Loan]:
+    def listLoanMember(self, memberID: int) -> list[Loan]:
         """Calls upon loan and returns a list of loans for a member"""
-        return self
+        return self.loanData.loadLoanMember(memberID)
 
-    def listLoanHistoryMember(self, memberID) -> list[Loan]:
-        """Calls upon loan and returns a list of member's loan history"""
-        fine = Loan(
-            memberLoaned=memberID,
-            copyLoaned="Harry Potter",
-            loanDate=120,
-            loanDueDate=150,
-            returnDate=145,
-        )
-        unpaidFine = Loan(
-            memberLoaned=memberID,
-            copyLoaned="Harry Potter:2",
-            loanDate=120,
-            loanDueDate=150,
-            returnDate=160,
-        )
-        return [fine, unpaidFine]
-
-    def infoLoanCopy(self) -> Loan:
+    def infoLoanCopy(self, copyID: int) -> list[Loan]:
         """Calls upon loan and returns info on loaned copy"""
-        return self
+        return self.loanData.loadLoanCopy(copyID)
 
-    def listLoanCopyHistory(self) -> list[Loan]:
-        """Calls upon loan and returns a list of copy's loan history"""
-        return self
-
-    def registerReturnCopy(self) -> Loan:
+    def registerReturnCopy(self, loan) -> Loan:
         """Calls upon loan and returns a newly registered return"""
-        return self
+        return self.loanData.saveReturnCopy(loan)
 
     # Reservations
-    def registerReserve(self) -> Reservation:
+    def registerReserve(self, reservation) -> Reservation:
         """Calls upon reservation and returns a newly registered reservation"""
-        return self
+        return self.reservationData.saveReserve(reservation)
 
-    def listBookReserve(self) -> list[Reservation]:
+    def listBookReserve(self, bookID) -> list[Reservation]:
         """Calls upon reservation and returns a list of reservations for a book"""
-        return self
+        return self.reservationData.loadBookReserve(bookID)
 
-    def listMemberReserve(self) -> list[Reservation]:
+    def listMemberReserve(self, memberID) -> list[Reservation]:
         """Calls upon reservation and returns a list of reservations attatched to a member"""
-        return self
+        return self.reservationData.loadMemberReserve(memberID)
 
-    def cancelReserve(self) -> Reservation:
+    def cancelReserve(self, reservation) -> Reservation:
         """Calls upon reservation and cancels out a reservation"""
-        return self
+        return self.reservationData.updateReserve(reservation)
 
     # Fines
     def listCurrentOverdues(self) -> list[Fine]:
         """Calls upon fines and lists all overdue loans"""
         return self
 
-    def listFinesMember(self, memberID: int) -> list[Fine]:
+    def listFinesMember(self, memberFineData: int) -> list[Fine]:
         """Calls upon fines and lists all fines attatched to a member"""
-        return self.fineData.loadFinesMember(memberID)
+        return self.fineData.loadFinesMember(memberFineData)
 
     def calcFine(self) -> Fine:
         """Calls upon fines and calculates fines from day of overdue"""

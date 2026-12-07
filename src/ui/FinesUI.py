@@ -26,13 +26,13 @@ class FinesUI:
                 print("Invalid input, Please try again")
 
     def memberFines(self):
-        ''''Á að skila lista'''
+        ''''Á að skila lista af fines fyrir ákveðin member'''
         memberID = int(input("Please enter member's ID: "))
+        getLoanInfo = self.logicWrapper.listFinesMember(memberID)
 
-        getLoanInfo = self.logicWrapper.calcFine(memberID)
-
-        #print(f"|{getLoanInfo.memberLoaned}|{getLoanInfo.copyLoaned}|{getLoanInfo.loanDate}|{getLoanInfo.loanDueDate}|{getLoanInfo.returnDate}|")
-        print(getLoanInfo)
+        for memberFine in getLoanInfo:
+            print(f"{memberFine.id} {memberFine.name} {memberFine.loans}")
+        #print(f"{getLoanInfo[0]} {getLoanInfo[1]} {getLoanInfo[2]}")
 
     #def recordFine(self):
     #    memberID = int(input("Please enter member's ID: "))

@@ -1,32 +1,1403 @@
 {
-    "Miðbær": {
-        "branchID": 1,
+    "1": {
+        "name": "Miðbær",
         "address": "Laugavegur 77",
-        "zip": 101
+        "zip": 101,
+        "books": [
+            {
+                "Title": "1984",
+                "Author": "George Orwell",
+                "ISBN": 9780451524935,
+                "Category": "Classic",
+                "Year": 1949,
+                "bookID": 1,
+                "copyID": 1
+            },
+            {
+                "Title": "Animal Farm",
+                "Author": "George Orwell",
+                "ISBN": 9780451526342,
+                "Category": "Classic",
+                "Year": 1945,
+                "bookID": 2,
+                "copyID": 5
+            },
+            {
+                "Title": "To Kill a Mockingbird",
+                "Author": "Harper Lee",
+                "ISBN": 9780061120084,
+                "Category": "Classic",
+                "Year": 1960,
+                "bookID": 4,
+                "copyID": 11
+            },
+            {
+                "Title": "The Great Gatsby",
+                "Author": "F. Scott Fitzgerald",
+                "ISBN": 9780743273565,
+                "Category": "Classic",
+                "Year": 1925,
+                "bookID": 5,
+                "copyID": 14
+            },
+            {
+                "Title": "Brave New World",
+                "Author": "Aldous Huxley",
+                "ISBN": 9780060850524,
+                "Category": "Science Fiction",
+                "Year": 1932,
+                "bookID": 6,
+                "copyID": 16
+            },
+            {
+                "Title": "The Hobbit",
+                "Author": "J. R. R. Tolkien",
+                "ISBN": 9780547928227,
+                "Category": "Fantasy",
+                "Year": 1937,
+                "bookID": 11,
+                "copyID": 26
+            },
+            {
+                "Title": "The Fellowship of the Ring",
+                "Author": "J. R. R. Tolkien",
+                "ISBN": 9780547928210,
+                "Category": "Fantasy",
+                "Year": 1954,
+                "bookID": 12,
+                "copyID": 31
+            },
+            {
+                "Title": "Harry Potter and the Philosopher's Stone",
+                "Author": "J. K. Rowling",
+                "ISBN": 9781408855652,
+                "Category": "Children",
+                "Year": 1997,
+                "bookID": 13,
+                "copyID": 34
+            },
+            {
+                "Title": "Harry Potter and the Chamber of Secrets",
+                "Author": "J. K. Rowling",
+                "ISBN": 9781408855669,
+                "Category": "Children",
+                "Year": 1998,
+                "bookID": 14,
+                "copyID": 40
+            },
+            {
+                "Title": "Dune",
+                "Author": "Frank Herbert",
+                "ISBN": 9780441172719,
+                "Category": "Science Fiction",
+                "Year": 1965,
+                "bookID": 15,
+                "copyID": 44
+            },
+            {
+                "Title": "The Hitchhiker's Guide to the Galaxy",
+                "Author": "Douglas Adams",
+                "ISBN": 9780345391803,
+                "Category": "Science Fiction",
+                "Year": 1979,
+                "bookID": 16,
+                "copyID": 47
+            },
+            {
+                "Title": "Project Hail Mary",
+                "Author": "Andy Weir",
+                "ISBN": 9780593135204,
+                "Category": "Science Fiction",
+                "Year": 2021,
+                "bookID": 18,
+                "copyID": 52
+            },
+            {
+                "Title": "The Girl with the Dragon Tattoo",
+                "Author": "Stieg Larsson",
+                "ISBN": 9780307454546,
+                "Category": "Thriller",
+                "Year": 2005,
+                "bookID": 21,
+                "copyID": 63
+            },
+            {
+                "Title": "Gone Girl",
+                "Author": "Gillian Flynn",
+                "ISBN": 9780307588371,
+                "Category": "Thriller",
+                "Year": 2012,
+                "bookID": 22,
+                "copyID": 66
+            },
+            {
+                "Title": "Murder on the Orient Express",
+                "Author": "Agatha Christie",
+                "ISBN": 9780062693662,
+                "Category": "Mystery",
+                "Year": 1934,
+                "bookID": 24,
+                "copyID": 73
+            },
+            {
+                "Title": "Jar City",
+                "Author": "Arnaldur Indriðason",
+                "ISBN": 9780099541837,
+                "Category": "Mystery",
+                "Year": 2000,
+                "bookID": 25,
+                "copyID": 76
+            },
+            {
+                "Title": "Silence of the Grave",
+                "Author": "Arnaldur Indriðason",
+                "ISBN": 9780312427320,
+                "Category": "Mystery",
+                "Year": 2001,
+                "bookID": 26,
+                "copyID": 81
+            },
+            {
+                "Title": "Independent People",
+                "Author": "Halldór Laxness",
+                "ISBN": 9780679767923,
+                "Category": "Fiction",
+                "Year": 1934,
+                "bookID": 27,
+                "copyID": 85
+            },
+            {
+                "Title": "A Brief History of Time",
+                "Author": "Stephen Hawking",
+                "ISBN": 9780553380163,
+                "Category": "Science",
+                "Year": 1988,
+                "bookID": 32,
+                "copyID": 99
+            },
+            {
+                "Title": "Atomic Habits",
+                "Author": "James Clear",
+                "ISBN": 9780735211292,
+                "Category": "Self-help",
+                "Year": 2018,
+                "bookID": 33,
+                "copyID": 101
+            },
+            {
+                "Title": "Educated",
+                "Author": "Tara Westover",
+                "ISBN": 9780399590504,
+                "Category": "Biography",
+                "Year": 2018,
+                "bookID": 34,
+                "copyID": 106
+            },
+            {
+                "Title": "Clean Code",
+                "Author": "Robert C. Martin",
+                "ISBN": 9780132350884,
+                "Category": "Computer Science",
+                "Year": 2008,
+                "bookID": 36,
+                "copyID": 111
+            },
+            {
+                "Title": "Code Complete",
+                "Author": "Steve McConnell",
+                "ISBN": 9780735619678,
+                "Category": "Computer Science",
+                "Year": 1993,
+                "bookID": 37,
+                "copyID": 113
+            },
+            {
+                "Title": "Working Effectively with Legacy Code",
+                "Author": "Michael Feathers",
+                "ISBN": 9780131177055,
+                "Category": "Computer Science",
+                "Year": 2004,
+                "bookID": 38,
+                "copyID": 115
+            },
+            {
+                "Title": "Refactoring",
+                "Author": "Martin Fowler",
+                "ISBN": 9780134757599,
+                "Category": "Computer Science",
+                "Year": 1999,
+                "bookID": 39,
+                "copyID": 116
+            },
+            {
+                "Title": "Grokking Algorithms",
+                "Author": "Aditya Bhargava",
+                "ISBN": 9781617292231,
+                "Category": "Computer Science",
+                "Year": 2016,
+                "bookID": 40,
+                "copyID": 118
+            },
+            {
+                "Title": "Python Crash Course",
+                "Author": "Eric Matthes",
+                "ISBN": 9781718502703,
+                "Category": "Computer Science",
+                "Year": 2015,
+                "bookID": 41,
+                "copyID": 120
+            },
+            {
+                "Title": "Automate the Boring Stuff with Python",
+                "Author": "Al Sweigart",
+                "ISBN": 9781593279929,
+                "Category": "Computer Science",
+                "Year": 2015,
+                "bookID": 42,
+                "copyID": 123
+            },
+            {
+                "Title": "Fluent Python",
+                "Author": "Luciano Ramalho",
+                "ISBN": 9781492056355,
+                "Category": "Computer Science",
+                "Year": 2015,
+                "bookID": 43,
+                "copyID": 125
+            },
+            {
+                "Title": "Matilda",
+                "Author": "Roald Dahl",
+                "ISBN": 9780142410370,
+                "Category": "Children",
+                "Year": 1988,
+                "bookID": 45,
+                "copyID": 130
+            },
+            {
+                "Title": "Charlotte's Web",
+                "Author": "E. B. White",
+                "ISBN": 9780064400558,
+                "Category": "Children",
+                "Year": 1952,
+                "bookID": 46,
+                "copyID": 133
+            },
+            {
+                "Title": "The Very Hungry Caterpillar",
+                "Author": "Eric Carle",
+                "ISBN": 9780399226908,
+                "Category": "Children",
+                "Year": 1969,
+                "bookID": 47,
+                "copyID": 136
+            },
+            {
+                "Title": "Where the Crawdads Sing",
+                "Author": "Delia Owens",
+                "ISBN": 9780735219090,
+                "Category": "Fiction",
+                "Year": 2018,
+                "bookID": 49,
+                "copyID": 143
+            },
+            {
+                "Title": "The Midnight Library",
+                "Author": "Matt Haig",
+                "ISBN": 9780525559474,
+                "Category": "Fiction",
+                "Year": 2020,
+                "bookID": 50,
+                "copyID": 148
+            }
+        ]
     },
-    "Vesturbær": {
-        "branchID": 2,
+    "2": {
+        "name": "Vesturbær",
         "address": "Hringbraut 119",
-        "zip": 107
+        "zip": 107,
+        "books": [
+            {
+                "Title": "1984",
+                "Author": "George Orwell",
+                "ISBN": 9780451524935,
+                "Category": "Classic",
+                "Year": 1949,
+                "bookID": 1,
+                "copyID": 2
+            },
+            {
+                "Title": "Pride and Prejudice",
+                "Author": "Jane Austen",
+                "ISBN": 9780141439518,
+                "Category": "Romance",
+                "Year": 1813,
+                "bookID": 3,
+                "copyID": 8
+            },
+            {
+                "Title": "Frankenstein",
+                "Author": "Mary Shelley",
+                "ISBN": 9780141439471,
+                "Category": "Horror",
+                "Year": 1818,
+                "bookID": 9,
+                "copyID": 22
+            },
+            {
+                "Title": "Rebecca",
+                "Author": "Daphne du Maurier",
+                "ISBN": 9780380730407,
+                "Category": "Mystery",
+                "Year": 1938,
+                "bookID": 10,
+                "copyID": 24
+            },
+            {
+                "Title": "The Hobbit",
+                "Author": "J. R. R. Tolkien",
+                "ISBN": 9780547928227,
+                "Category": "Fantasy",
+                "Year": 1937,
+                "bookID": 11,
+                "copyID": 27
+            },
+            {
+                "Title": "Harry Potter and the Philosopher's Stone",
+                "Author": "J. K. Rowling",
+                "ISBN": 9781408855652,
+                "Category": "Children",
+                "Year": 1997,
+                "bookID": 13,
+                "copyID": 35
+            },
+            {
+                "Title": "Harry Potter and the Chamber of Secrets",
+                "Author": "J. K. Rowling",
+                "ISBN": 9781408855669,
+                "Category": "Children",
+                "Year": 1998,
+                "bookID": 14,
+                "copyID": 41
+            },
+            {
+                "Title": "The Hitchhiker's Guide to the Galaxy",
+                "Author": "Douglas Adams",
+                "ISBN": 9780345391803,
+                "Category": "Science Fiction",
+                "Year": 1979,
+                "bookID": 16,
+                "copyID": 48
+            },
+            {
+                "Title": "Project Hail Mary",
+                "Author": "Andy Weir",
+                "ISBN": 9780593135204,
+                "Category": "Science Fiction",
+                "Year": 2021,
+                "bookID": 18,
+                "copyID": 53
+            },
+            {
+                "Title": "The Martian",
+                "Author": "Andy Weir",
+                "ISBN": 9780553418026,
+                "Category": "Science Fiction",
+                "Year": 2011,
+                "bookID": 19,
+                "copyID": 57
+            },
+            {
+                "Title": "A Game of Thrones",
+                "Author": "George R. R. Martin",
+                "ISBN": 9780553593716,
+                "Category": "Fantasy",
+                "Year": 1996,
+                "bookID": 20,
+                "copyID": 60
+            },
+            {
+                "Title": "The Girl with the Dragon Tattoo",
+                "Author": "Stieg Larsson",
+                "ISBN": 9780307454546,
+                "Category": "Thriller",
+                "Year": 2005,
+                "bookID": 21,
+                "copyID": 64
+            },
+            {
+                "Title": "Gone Girl",
+                "Author": "Gillian Flynn",
+                "ISBN": 9780307588371,
+                "Category": "Thriller",
+                "Year": 2012,
+                "bookID": 22,
+                "copyID": 67
+            },
+            {
+                "Title": "The Da Vinci Code",
+                "Author": "Dan Brown",
+                "ISBN": 9780307474278,
+                "Category": "Thriller",
+                "Year": 2003,
+                "bookID": 23,
+                "copyID": 70
+            },
+            {
+                "Title": "Murder on the Orient Express",
+                "Author": "Agatha Christie",
+                "ISBN": 9780062693662,
+                "Category": "Mystery",
+                "Year": 1934,
+                "bookID": 24,
+                "copyID": 74
+            },
+            {
+                "Title": "Jar City",
+                "Author": "Arnaldur Indriðason",
+                "ISBN": 9780099541837,
+                "Category": "Mystery",
+                "Year": 2000,
+                "bookID": 25,
+                "copyID": 77
+            },
+            {
+                "Title": "Silence of the Grave",
+                "Author": "Arnaldur Indriðason",
+                "ISBN": 9780312427320,
+                "Category": "Mystery",
+                "Year": 2001,
+                "bookID": 26,
+                "copyID": 82
+            },
+            {
+                "Title": "Independent People",
+                "Author": "Halldór Laxness",
+                "ISBN": 9780679767923,
+                "Category": "Fiction",
+                "Year": 1934,
+                "bookID": 27,
+                "copyID": 86
+            },
+            {
+                "Title": "Sapiens: A Brief History of Humankind",
+                "Author": "Yuval Noah Harari",
+                "ISBN": 9780062316097,
+                "Category": "History",
+                "Year": 2011,
+                "bookID": 29,
+                "copyID": 91
+            },
+            {
+                "Title": "SPQR: A History of Ancient Rome",
+                "Author": "Mary Beard",
+                "ISBN": 9781631492228,
+                "Category": "History",
+                "Year": 2015,
+                "bookID": 30,
+                "copyID": 95
+            },
+            {
+                "Title": "Atomic Habits",
+                "Author": "James Clear",
+                "ISBN": 9780735211292,
+                "Category": "Self-help",
+                "Year": 2018,
+                "bookID": 33,
+                "copyID": 102
+            },
+            {
+                "Title": "Educated",
+                "Author": "Tara Westover",
+                "ISBN": 9780399590504,
+                "Category": "Biography",
+                "Year": 2018,
+                "bookID": 34,
+                "copyID": 107
+            },
+            {
+                "Title": "The Diary of a Young Girl",
+                "Author": "Anne Frank",
+                "ISBN": 9780553296983,
+                "Category": "Biography",
+                "Year": 1947,
+                "bookID": 35,
+                "copyID": 109
+            },
+            {
+                "Title": "Automate the Boring Stuff with Python",
+                "Author": "Al Sweigart",
+                "ISBN": 9781593279929,
+                "Category": "Computer Science",
+                "Year": 2015,
+                "bookID": 42,
+                "copyID": 124
+            },
+            {
+                "Title": "Charlotte's Web",
+                "Author": "E. B. White",
+                "ISBN": 9780064400558,
+                "Category": "Children",
+                "Year": 1952,
+                "bookID": 46,
+                "copyID": 134
+            },
+            {
+                "Title": "The Very Hungry Caterpillar",
+                "Author": "Eric Carle",
+                "ISBN": 9780399226908,
+                "Category": "Children",
+                "Year": 1969,
+                "bookID": 47,
+                "copyID": 137
+            },
+            {
+                "Title": "The Alchemist",
+                "Author": "Paulo Coelho",
+                "ISBN": 9780062315007,
+                "Category": "Fiction",
+                "Year": 1988,
+                "bookID": 48,
+                "copyID": 140
+            },
+            {
+                "Title": "Where the Crawdads Sing",
+                "Author": "Delia Owens",
+                "ISBN": 9780735219090,
+                "Category": "Fiction",
+                "Year": 2018,
+                "bookID": 49,
+                "copyID": 144
+            },
+            {
+                "Title": "The Midnight Library",
+                "Author": "Matt Haig",
+                "ISBN": 9780525559474,
+                "Category": "Fiction",
+                "Year": 2020,
+                "bookID": 50,
+                "copyID": 149
+            }
+        ]
     },
-    "Breiðholt": {
-        "branchID": 3,
+    "3": {
+        "name": "Breiðholt",
         "address": "Arnarbakki 2",
-        "zip": 109
+        "zip": 109,
+        "books": [
+            {
+                "Title": "1984",
+                "Author": "George Orwell",
+                "ISBN": 9780451524935,
+                "Category": "Classic",
+                "Year": 1949,
+                "bookID": 1,
+                "copyID": 3
+            },
+            {
+                "Title": "Animal Farm",
+                "Author": "George Orwell",
+                "ISBN": 9780451526342,
+                "Category": "Classic",
+                "Year": 1945,
+                "bookID": 2,
+                "copyID": 6
+            },
+            {
+                "Title": "To Kill a Mockingbird",
+                "Author": "Harper Lee",
+                "ISBN": 9780061120084,
+                "Category": "Classic",
+                "Year": 1960,
+                "bookID": 4,
+                "copyID": 12
+            },
+            {
+                "Title": "Brave New World",
+                "Author": "Aldous Huxley",
+                "ISBN": 9780060850524,
+                "Category": "Science Fiction",
+                "Year": 1932,
+                "bookID": 6,
+                "copyID": 17
+            },
+            {
+                "Title": "The Catcher in the Rye",
+                "Author": "J. D. Salinger",
+                "ISBN": 9780316769488,
+                "Category": "Classic",
+                "Year": 1951,
+                "bookID": 8,
+                "copyID": 20
+            },
+            {
+                "Title": "Frankenstein",
+                "Author": "Mary Shelley",
+                "ISBN": 9780141439471,
+                "Category": "Horror",
+                "Year": 1818,
+                "bookID": 9,
+                "copyID": 23
+            },
+            {
+                "Title": "The Fellowship of the Ring",
+                "Author": "J. R. R. Tolkien",
+                "ISBN": 9780547928210,
+                "Category": "Fantasy",
+                "Year": 1954,
+                "bookID": 12,
+                "copyID": 32
+            },
+            {
+                "Title": "Harry Potter and the Philosopher's Stone",
+                "Author": "J. K. Rowling",
+                "ISBN": 9781408855652,
+                "Category": "Children",
+                "Year": 1997,
+                "bookID": 13,
+                "copyID": 36
+            },
+            {
+                "Title": "Project Hail Mary",
+                "Author": "Andy Weir",
+                "ISBN": 9780593135204,
+                "Category": "Science Fiction",
+                "Year": 2021,
+                "bookID": 18,
+                "copyID": 54
+            },
+            {
+                "Title": "The Martian",
+                "Author": "Andy Weir",
+                "ISBN": 9780553418026,
+                "Category": "Science Fiction",
+                "Year": 2011,
+                "bookID": 19,
+                "copyID": 58
+            },
+            {
+                "Title": "A Game of Thrones",
+                "Author": "George R. R. Martin",
+                "ISBN": 9780553593716,
+                "Category": "Fantasy",
+                "Year": 1996,
+                "bookID": 20,
+                "copyID": 61
+            },
+            {
+                "Title": "The Girl with the Dragon Tattoo",
+                "Author": "Stieg Larsson",
+                "ISBN": 9780307454546,
+                "Category": "Thriller",
+                "Year": 2005,
+                "bookID": 21,
+                "copyID": 65
+            },
+            {
+                "Title": "Gone Girl",
+                "Author": "Gillian Flynn",
+                "ISBN": 9780307588371,
+                "Category": "Thriller",
+                "Year": 2012,
+                "bookID": 22,
+                "copyID": 68
+            },
+            {
+                "Title": "The Da Vinci Code",
+                "Author": "Dan Brown",
+                "ISBN": 9780307474278,
+                "Category": "Thriller",
+                "Year": 2003,
+                "bookID": 23,
+                "copyID": 71
+            },
+            {
+                "Title": "Murder on the Orient Express",
+                "Author": "Agatha Christie",
+                "ISBN": 9780062693662,
+                "Category": "Mystery",
+                "Year": 1934,
+                "bookID": 24,
+                "copyID": 75
+            },
+            {
+                "Title": "Jar City",
+                "Author": "Arnaldur Indriðason",
+                "ISBN": 9780099541837,
+                "Category": "Mystery",
+                "Year": 2000,
+                "bookID": 25,
+                "copyID": 78
+            },
+            {
+                "Title": "Iceland's Bell",
+                "Author": "Halldór Laxness",
+                "ISBN": 9781400034253,
+                "Category": "Fiction",
+                "Year": 1943,
+                "bookID": 28,
+                "copyID": 89
+            },
+            {
+                "Title": "Sapiens: A Brief History of Humankind",
+                "Author": "Yuval Noah Harari",
+                "ISBN": 9780062316097,
+                "Category": "History",
+                "Year": 2011,
+                "bookID": 29,
+                "copyID": 92
+            },
+            {
+                "Title": "Atomic Habits",
+                "Author": "James Clear",
+                "ISBN": 9780735211292,
+                "Category": "Self-help",
+                "Year": 2018,
+                "bookID": 33,
+                "copyID": 103
+            },
+            {
+                "Title": "The Diary of a Young Girl",
+                "Author": "Anne Frank",
+                "ISBN": 9780553296983,
+                "Category": "Biography",
+                "Year": 1947,
+                "bookID": 35,
+                "copyID": 110
+            },
+            {
+                "Title": "Code Complete",
+                "Author": "Steve McConnell",
+                "ISBN": 9780735619678,
+                "Category": "Computer Science",
+                "Year": 1993,
+                "bookID": 37,
+                "copyID": 114
+            },
+            {
+                "Title": "Grokking Algorithms",
+                "Author": "Aditya Bhargava",
+                "ISBN": 9781617292231,
+                "Category": "Computer Science",
+                "Year": 2016,
+                "bookID": 40,
+                "copyID": 119
+            },
+            {
+                "Title": "Python Crash Course",
+                "Author": "Eric Matthes",
+                "ISBN": 9781718502703,
+                "Category": "Computer Science",
+                "Year": 2015,
+                "bookID": 41,
+                "copyID": 121
+            },
+            {
+                "Title": "The Little Prince",
+                "Author": "Antoine de Saint-Exupéry",
+                "ISBN": 9780156012195,
+                "Category": "Children",
+                "Year": 1943,
+                "bookID": 44,
+                "copyID": 126
+            },
+            {
+                "Title": "The Very Hungry Caterpillar",
+                "Author": "Eric Carle",
+                "ISBN": 9780399226908,
+                "Category": "Children",
+                "Year": 1969,
+                "bookID": 47,
+                "copyID": 138
+            },
+            {
+                "Title": "The Alchemist",
+                "Author": "Paulo Coelho",
+                "ISBN": 9780062315007,
+                "Category": "Fiction",
+                "Year": 1988,
+                "bookID": 48,
+                "copyID": 141
+            },
+            {
+                "Title": "Where the Crawdads Sing",
+                "Author": "Delia Owens",
+                "ISBN": 9780735219090,
+                "Category": "Fiction",
+                "Year": 2018,
+                "bookID": 49,
+                "copyID": 145
+            },
+            {
+                "Title": "The Midnight Library",
+                "Author": "Matt Haig",
+                "ISBN": 9780525559474,
+                "Category": "Fiction",
+                "Year": 2020,
+                "bookID": 50,
+                "copyID": 150
+            }
+        ]
     },
-    "Grafarvogur": {
-        "branchID": 4,
+    "4": {
+        "name": "Grafarvogur",
         "address": "Fjallkonuvegur 1",
-        "zip": 112
+        "zip": 112,
+        "books": [
+            {
+                "Title": "Pride and Prejudice",
+                "Author": "Jane Austen",
+                "ISBN": 9780141439518,
+                "Category": "Romance",
+                "Year": 1813,
+                "bookID": 3,
+                "copyID": 9
+            },
+            {
+                "Title": "To Kill a Mockingbird",
+                "Author": "Harper Lee",
+                "ISBN": 9780061120084,
+                "Category": "Classic",
+                "Year": 1960,
+                "bookID": 4,
+                "copyID": 13
+            },
+            {
+                "Title": "Fahrenheit 451",
+                "Author": "Ray Bradbury",
+                "ISBN": 9781451673319,
+                "Category": "Science Fiction",
+                "Year": 1953,
+                "bookID": 7,
+                "copyID": 18
+            },
+            {
+                "Title": "The Hobbit",
+                "Author": "J. R. R. Tolkien",
+                "ISBN": 9780547928227,
+                "Category": "Fantasy",
+                "Year": 1937,
+                "bookID": 11,
+                "copyID": 28
+            },
+            {
+                "Title": "Harry Potter and the Philosopher's Stone",
+                "Author": "J. K. Rowling",
+                "ISBN": 9781408855652,
+                "Category": "Children",
+                "Year": 1997,
+                "bookID": 13,
+                "copyID": 37
+            },
+            {
+                "Title": "Harry Potter and the Chamber of Secrets",
+                "Author": "J. K. Rowling",
+                "ISBN": 9781408855669,
+                "Category": "Children",
+                "Year": 1998,
+                "bookID": 14,
+                "copyID": 42
+            },
+            {
+                "Title": "Dune",
+                "Author": "Frank Herbert",
+                "ISBN": 9780441172719,
+                "Category": "Science Fiction",
+                "Year": 1965,
+                "bookID": 15,
+                "copyID": 45
+            },
+            {
+                "Title": "The Hitchhiker's Guide to the Galaxy",
+                "Author": "Douglas Adams",
+                "ISBN": 9780345391803,
+                "Category": "Science Fiction",
+                "Year": 1979,
+                "bookID": 16,
+                "copyID": 49
+            },
+            {
+                "Title": "The Name of the Wind",
+                "Author": "Patrick Rothfuss",
+                "ISBN": 9780756404741,
+                "Category": "Fantasy",
+                "Year": 2007,
+                "bookID": 17,
+                "copyID": 50
+            },
+            {
+                "Title": "Project Hail Mary",
+                "Author": "Andy Weir",
+                "ISBN": 9780593135204,
+                "Category": "Science Fiction",
+                "Year": 2021,
+                "bookID": 18,
+                "copyID": 55
+            },
+            {
+                "Title": "A Game of Thrones",
+                "Author": "George R. R. Martin",
+                "ISBN": 9780553593716,
+                "Category": "Fantasy",
+                "Year": 1996,
+                "bookID": 20,
+                "copyID": 62
+            },
+            {
+                "Title": "The Da Vinci Code",
+                "Author": "Dan Brown",
+                "ISBN": 9780307474278,
+                "Category": "Thriller",
+                "Year": 2003,
+                "bookID": 23,
+                "copyID": 72
+            },
+            {
+                "Title": "Independent People",
+                "Author": "Halldór Laxness",
+                "ISBN": 9780679767923,
+                "Category": "Fiction",
+                "Year": 1934,
+                "bookID": 27,
+                "copyID": 87
+            },
+            {
+                "Title": "Sapiens: A Brief History of Humankind",
+                "Author": "Yuval Noah Harari",
+                "ISBN": 9780062316097,
+                "Category": "History",
+                "Year": 2011,
+                "bookID": 29,
+                "copyID": 93
+            },
+            {
+                "Title": "Cosmos",
+                "Author": "Carl Sagan",
+                "ISBN": 9780345539434,
+                "Category": "Science",
+                "Year": 1980,
+                "bookID": 31,
+                "copyID": 97
+            },
+            {
+                "Title": "Atomic Habits",
+                "Author": "James Clear",
+                "ISBN": 9780735211292,
+                "Category": "Self-help",
+                "Year": 2018,
+                "bookID": 33,
+                "copyID": 104
+            },
+            {
+                "Title": "Educated",
+                "Author": "Tara Westover",
+                "ISBN": 9780399590504,
+                "Category": "Biography",
+                "Year": 2018,
+                "bookID": 34,
+                "copyID": 108
+            },
+            {
+                "Title": "Refactoring",
+                "Author": "Martin Fowler",
+                "ISBN": 9780134757599,
+                "Category": "Computer Science",
+                "Year": 1999,
+                "bookID": 39,
+                "copyID": 117
+            },
+            {
+                "Title": "The Little Prince",
+                "Author": "Antoine de Saint-Exupéry",
+                "ISBN": 9780156012195,
+                "Category": "Children",
+                "Year": 1943,
+                "bookID": 44,
+                "copyID": 127
+            },
+            {
+                "Title": "The Very Hungry Caterpillar",
+                "Author": "Eric Carle",
+                "ISBN": 9780399226908,
+                "Category": "Children",
+                "Year": 1969,
+                "bookID": 47,
+                "copyID": 139
+            }
+        ]
     },
-    "Kópavogur": {
-        "branchID": 5,
+    "5": {
+        "name": "Kópavogur",
         "address": "Smáratorg 3",
-        "zip": 201
+        "zip": 201,
+        "books": [
+            {
+                "Title": "1984",
+                "Author": "George Orwell",
+                "ISBN": 9780451524935,
+                "Category": "Classic",
+                "Year": 1949,
+                "bookID": 1,
+                "copyID": 4
+            },
+            {
+                "Title": "Animal Farm",
+                "Author": "George Orwell",
+                "ISBN": 9780451526342,
+                "Category": "Classic",
+                "Year": 1945,
+                "bookID": 2,
+                "copyID": 7
+            },
+            {
+                "Title": "Fahrenheit 451",
+                "Author": "Ray Bradbury",
+                "ISBN": 9781451673319,
+                "Category": "Science Fiction",
+                "Year": 1953,
+                "bookID": 7,
+                "copyID": 19
+            },
+            {
+                "Title": "The Catcher in the Rye",
+                "Author": "J. D. Salinger",
+                "ISBN": 9780316769488,
+                "Category": "Classic",
+                "Year": 1951,
+                "bookID": 8,
+                "copyID": 21
+            },
+            {
+                "Title": "Rebecca",
+                "Author": "Daphne du Maurier",
+                "ISBN": 9780380730407,
+                "Category": "Mystery",
+                "Year": 1938,
+                "bookID": 10,
+                "copyID": 25
+            },
+            {
+                "Title": "The Hobbit",
+                "Author": "J. R. R. Tolkien",
+                "ISBN": 9780547928227,
+                "Category": "Fantasy",
+                "Year": 1937,
+                "bookID": 11,
+                "copyID": 29
+            },
+            {
+                "Title": "Harry Potter and the Philosopher's Stone",
+                "Author": "J. K. Rowling",
+                "ISBN": 9781408855652,
+                "Category": "Children",
+                "Year": 1997,
+                "bookID": 13,
+                "copyID": 38
+            },
+            {
+                "Title": "Dune",
+                "Author": "Frank Herbert",
+                "ISBN": 9780441172719,
+                "Category": "Science Fiction",
+                "Year": 1965,
+                "bookID": 15,
+                "copyID": 46
+            },
+            {
+                "Title": "The Name of the Wind",
+                "Author": "Patrick Rothfuss",
+                "ISBN": 9780756404741,
+                "Category": "Fantasy",
+                "Year": 2007,
+                "bookID": 17,
+                "copyID": 51
+            },
+            {
+                "Title": "The Martian",
+                "Author": "Andy Weir",
+                "ISBN": 9780553418026,
+                "Category": "Science Fiction",
+                "Year": 2011,
+                "bookID": 19,
+                "copyID": 59
+            },
+            {
+                "Title": "Gone Girl",
+                "Author": "Gillian Flynn",
+                "ISBN": 9780307588371,
+                "Category": "Thriller",
+                "Year": 2012,
+                "bookID": 22,
+                "copyID": 69
+            },
+            {
+                "Title": "Jar City",
+                "Author": "Arnaldur Indriðason",
+                "ISBN": 9780099541837,
+                "Category": "Mystery",
+                "Year": 2000,
+                "bookID": 25,
+                "copyID": 79
+            },
+            {
+                "Title": "Silence of the Grave",
+                "Author": "Arnaldur Indriðason",
+                "ISBN": 9780312427320,
+                "Category": "Mystery",
+                "Year": 2001,
+                "bookID": 26,
+                "copyID": 83
+            },
+            {
+                "Title": "Independent People",
+                "Author": "Halldór Laxness",
+                "ISBN": 9780679767923,
+                "Category": "Fiction",
+                "Year": 1934,
+                "bookID": 27,
+                "copyID": 88
+            },
+            {
+                "Title": "Sapiens: A Brief History of Humankind",
+                "Author": "Yuval Noah Harari",
+                "ISBN": 9780062316097,
+                "Category": "History",
+                "Year": 2011,
+                "bookID": 29,
+                "copyID": 94
+            },
+            {
+                "Title": "SPQR: A History of Ancient Rome",
+                "Author": "Mary Beard",
+                "ISBN": 9781631492228,
+                "Category": "History",
+                "Year": 2015,
+                "bookID": 30,
+                "copyID": 96
+            },
+            {
+                "Title": "A Brief History of Time",
+                "Author": "Stephen Hawking",
+                "ISBN": 9780553380163,
+                "Category": "Science",
+                "Year": 1988,
+                "bookID": 32,
+                "copyID": 100
+            },
+            {
+                "Title": "Atomic Habits",
+                "Author": "James Clear",
+                "ISBN": 9780735211292,
+                "Category": "Self-help",
+                "Year": 2018,
+                "bookID": 33,
+                "copyID": 105
+            },
+            {
+                "Title": "The Little Prince",
+                "Author": "Antoine de Saint-Exupéry",
+                "ISBN": 9780156012195,
+                "Category": "Children",
+                "Year": 1943,
+                "bookID": 44,
+                "copyID": 128
+            },
+            {
+                "Title": "Matilda",
+                "Author": "Roald Dahl",
+                "ISBN": 9780142410370,
+                "Category": "Children",
+                "Year": 1988,
+                "bookID": 45,
+                "copyID": 131
+            },
+            {
+                "Title": "The Alchemist",
+                "Author": "Paulo Coelho",
+                "ISBN": 9780062315007,
+                "Category": "Fiction",
+                "Year": 1988,
+                "bookID": 48,
+                "copyID": 142
+            },
+            {
+                "Title": "Where the Crawdads Sing",
+                "Author": "Delia Owens",
+                "ISBN": 9780735219090,
+                "Category": "Fiction",
+                "Year": 2018,
+                "bookID": 49,
+                "copyID": 146
+            },
+            {
+                "Title": "The Midnight Library",
+                "Author": "Matt Haig",
+                "ISBN": 9780525559474,
+                "Category": "Fiction",
+                "Year": 2020,
+                "bookID": 50,
+                "copyID": 151
+            }
+        ]
     },
-    "Úlfarsárdalur": {
-        "branchID": 6,
+    "6": {
+        "name": "Úlfarsárdalur",
         "address": "Úlfarsbraut 40",
-        "zip": 113
+        "zip": 113,
+        "books": [
+            {
+                "Title": "Pride and Prejudice",
+                "Author": "Jane Austen",
+                "ISBN": 9780141439518,
+                "Category": "Romance",
+                "Year": 1813,
+                "bookID": 3,
+                "copyID": 10
+            },
+            {
+                "Title": "The Great Gatsby",
+                "Author": "F. Scott Fitzgerald",
+                "ISBN": 9780743273565,
+                "Category": "Classic",
+                "Year": 1925,
+                "bookID": 5,
+                "copyID": 15
+            },
+            {
+                "Title": "The Hobbit",
+                "Author": "J. R. R. Tolkien",
+                "ISBN": 9780547928227,
+                "Category": "Fantasy",
+                "Year": 1937,
+                "bookID": 11,
+                "copyID": 30
+            },
+            {
+                "Title": "The Fellowship of the Ring",
+                "Author": "J. R. R. Tolkien",
+                "ISBN": 9780547928210,
+                "Category": "Fantasy",
+                "Year": 1954,
+                "bookID": 12,
+                "copyID": 33
+            },
+            {
+                "Title": "Harry Potter and the Philosopher's Stone",
+                "Author": "J. K. Rowling",
+                "ISBN": 9781408855652,
+                "Category": "Children",
+                "Year": 1997,
+                "bookID": 13,
+                "copyID": 39
+            },
+            {
+                "Title": "Harry Potter and the Chamber of Secrets",
+                "Author": "J. K. Rowling",
+                "ISBN": 9781408855669,
+                "Category": "Children",
+                "Year": 1998,
+                "bookID": 14,
+                "copyID": 43
+            },
+            {
+                "Title": "Project Hail Mary",
+                "Author": "Andy Weir",
+                "ISBN": 9780593135204,
+                "Category": "Science Fiction",
+                "Year": 2021,
+                "bookID": 18,
+                "copyID": 56
+            },
+            {
+                "Title": "Jar City",
+                "Author": "Arnaldur Indriðason",
+                "ISBN": 9780099541837,
+                "Category": "Mystery",
+                "Year": 2000,
+                "bookID": 25,
+                "copyID": 80
+            },
+            {
+                "Title": "Silence of the Grave",
+                "Author": "Arnaldur Indriðason",
+                "ISBN": 9780312427320,
+                "Category": "Mystery",
+                "Year": 2001,
+                "bookID": 26,
+                "copyID": 84
+            },
+            {
+                "Title": "Iceland's Bell",
+                "Author": "Halldór Laxness",
+                "ISBN": 9781400034253,
+                "Category": "Fiction",
+                "Year": 1943,
+                "bookID": 28,
+                "copyID": 90
+            },
+            {
+                "Title": "Cosmos",
+                "Author": "Carl Sagan",
+                "ISBN": 9780345539434,
+                "Category": "Science",
+                "Year": 1980,
+                "bookID": 31,
+                "copyID": 98
+            },
+            {
+                "Title": "Clean Code",
+                "Author": "Robert C. Martin",
+                "ISBN": 9780132350884,
+                "Category": "Computer Science",
+                "Year": 2008,
+                "bookID": 36,
+                "copyID": 112
+            },
+            {
+                "Title": "Python Crash Course",
+                "Author": "Eric Matthes",
+                "ISBN": 9781718502703,
+                "Category": "Computer Science",
+                "Year": 2015,
+                "bookID": 41,
+                "copyID": 122
+            },
+            {
+                "Title": "The Little Prince",
+                "Author": "Antoine de Saint-Exupéry",
+                "ISBN": 9780156012195,
+                "Category": "Children",
+                "Year": 1943,
+                "bookID": 44,
+                "copyID": 129
+            },
+            {
+                "Title": "Matilda",
+                "Author": "Roald Dahl",
+                "ISBN": 9780142410370,
+                "Category": "Children",
+                "Year": 1988,
+                "bookID": 45,
+                "copyID": 132
+            },
+            {
+                "Title": "Charlotte's Web",
+                "Author": "E. B. White",
+                "ISBN": 9780064400558,
+                "Category": "Children",
+                "Year": 1952,
+                "bookID": 46,
+                "copyID": 135
+            },
+            {
+                "Title": "Where the Crawdads Sing",
+                "Author": "Delia Owens",
+                "ISBN": 9780735219090,
+                "Category": "Fiction",
+                "Year": 2018,
+                "bookID": 49,
+                "copyID": 147
+            }
+        ]
     }
 }

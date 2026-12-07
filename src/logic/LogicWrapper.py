@@ -1,13 +1,30 @@
+# Models, only for typing
+from models.author import Author
+from models.book import Book
+from models.branch import Branch
+from models.category import Category
+from models.exceptions import LibraryError, QuitInput
+from models.fine import Fine
+from models.loan import Loan
+from models.member import Member
+from models.physicalCopy import PhysicalCopy
+from models.reservation import Reservation
+
+
+# Logic Layer
+from logic.BookLogic import BookLogic
 from logic.BranchLogic import BranchLogic
-from data.DataWrapper import DataWrapper
+from logic.CategoryLogic import CategoryLogic
 from logic.FineLogic import FineLogic
+from logic.LoanLogic import LoanLogic
+from logic.MemberLogic import MemberLogic
+from logic.PhysicalCopyLogic import PhysicalCopyLogic
 from logic.ReservationLogic import ReservationLogic
-from logic.ReservationLogic import ReservationLogic
+# from logic.UserIDLogic import ...
 
-from models import *
-from models.book import Book
+# DataWrapper
+from data.DataWrapper import DataWrapper
 
-from models.book import Book
 
 
 class LogicWrapper:
@@ -26,31 +43,29 @@ class LogicWrapper:
         self.branchLogic = BranchLogic(self.datawrapper)
         self.fineLogic = FineLogic(self.datawrapper)
         self.reservationLogic = ReservationLogic(self.datawrapper)
+        self.loanLogic = LoanLogic(self.datawrapper)
+        self.memberLogic = MemberLogic(self.datawrapper)
         # logic classes hér
 
     # Members
-    def registerMember(member: Member) -> Member:
+    def registerMember(self, member: Member) -> Member:
         """Calls upon member data and returns newly made member data"""
-        return member
+        return self.memberLogic.registerMember(member)
 
-    def listMembers(member: list) -> list[Member]:
+    def listMembers(self) -> list[Member]:
         """Calls upon all members and returns a list"""
-        return [member]  # should be list
-    def listMembers(member: list) -> list[Member]:
-        """Calls upon all members and returns a list"""
-        return [member]  # should be list
+        return self.memberLogic.listMembers()
 
-    def infoMember(member: Member) -> Member:
+    def infoMember(self, memberID: int) -> Member:
         """Calls upon the given member and returns appropriate info"""
-    def infoMember(member: Member) -> Member:
-        """Calls upon the given member and returns appropriate info"""
-        return member
+        return self.memberLogic.infoMember(memberID)
 
-    def editMember(member) -> Member:
+    def editMember(self, member: Member) -> Member:
         """Calls upon member and returns newly modified member data"""
-    def editMember(member) -> Member:
-        """Calls upon member and returns newly modified member data"""
-        return member
+        return self.memberLogic.editMember(member)
+
+    def existsMemberIDMember(self, memberID: int):
+        return self.loanLogic.existsMemberIDLoan(memberID)
 
     # Books
     def registerBook(self, book):
@@ -70,125 +85,81 @@ class LogicWrapper:
 
     def infoBook(book) -> Book:
         """Calls upon book and returns info about said book"""
-    def infoBook(book) -> Book:
-        """Calls upon book and returns info about said book"""
         return book
 
     def editBook(book) -> Book:
         """Calls upon book and returns newly modified book data"""
-    def editBook(book) -> Book:
-        """Calls upon book and returns newly modified book data"""
         return book
-
-    def registerCopy(copy) -> PhysicalCopy:
-        """Calls upon physicalCopy and returns a newly registered physical copy"""
+    
     def registerCopy(copy) -> PhysicalCopy:
         """Calls upon physicalCopy and returns a newly registered physical copy"""
         return copy
 
     def listBookCopies(copy) -> list[PhysicalCopy]:
         """Calls upon copy and returns a list of copy of a book"""
-    def listBookCopies(copy) -> list[PhysicalCopy]:
-        """Calls upon copy and returns a list of copy of a book"""
         return [copy]
 
     # Loans
-    def registerLoan(loan) -> Loan:
+    def registerLoan(self, loan) -> Loan:
         """Calls upon loan and registers a new loan"""
-    # Loans
-    def registerLoan(loan) -> Loan:
-        """Calls upon loan and registers a new loan"""
-        return loan
+        return self.loanLogic.registerLoan(loan)
 
-    def listLoans(loan) -> list[Loan]:
+    def listLoans(self) -> list[Loan]:
         """Calls upon loan and returns a list of all current loans"""
-        """Calls upon loan and returns a list of all current loans"""
-        return [loan]
+        return self.loanLogic.listLoans()
 
-    def listLoanMember(loan) -> list[Loan]:
+    def listLoanMember(self, memberID: int) -> list[Loan]:
         """Calls upon loan and returns a list of all member's current loan"""
-    def listLoanMember(loan) -> list[Loan]:
-        """Calls upon loan and returns a list of all member's current loan"""
-        return [loan]
+        return self.loanLogic.listLoanMember(memberID)
 
-    def listLoanHistoryMember(loan) -> list[Loan]:
-        """Calls upon loan and returns a list of member's loan history"""
-    def listLoanHistoryMember(loan) -> list[Loan]:
-        """Calls upon loan and returns a list of member's loan history"""
-        return [loan]
-
-    def infoLoanCopy(loan) -> Loan:
+    def infoLoanCopy(self, copyID: int) -> Loan:
         """Calls upon loan and returns info loaned copy"""
-    def infoLoanCopy(loan) -> Loan:
-        """Calls upon loan and returns info loaned copy"""
-        return loan
+        return self.loanLogic.infoLoanCopy(copyID)
 
-    def listLoanCopyHistory(loan) -> list[Loan]:
-        """Calls upon loan and returns copy's loan history"""
-    def listLoanCopyHistory(loan) -> list[Loan]:
-        """Calls upon loan and returns copy's loan history"""
-        return loan
+    def registerReturnCopy(self, copyID: int) -> Loan:
+        """Calls upon loan and registers new return for copy"""
+        return self.loanLogic.registerReturnCopy(copyID)
 
-    def registerReturnCopy(loan) -> Loan:
-        """Calls upon loan and registers new return for copy"""
-    def registerReturnCopy(loan) -> Loan:
-        """Calls upon loan and registers new return for copy"""
-        return loan
+    def existsMemberIDLoan(self, memberID: int):
+        return self.loanLogic.existsMemberIDLoan(memberID)
+
+    def existsCopyIDLoan(self, copyID: int):
+        return self.loanLogic.existsCopyIDLoan(copyID)
 
     # Reservations
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
-        """Calls reservation and registers new reservation for book"""
-        return self.reservationLogic.registerReserve(memberID, bookID)
-    # Reservations
-    def registerReserve(self, memberID: int, bookID: int) -> Reservation:
-        """Calls reservation and registers new reservation for book"""
+        '''Calls reservation and registers new reservation for book'''
         return self.reservationLogic.registerReserve(memberID, bookID)
 
-    def listBookReserve(reservation) -> list[Reservation]:
-        """Calls reservation and returns a list of reservations made for a book"""
-    def listBookReserve(reservation) -> list[Reservation]:
-        """Calls reservation and returns a list of reservations made for a book"""
-        return [Reservation]
+    def listBookReserve(self, bookID: int) -> list[Reservation]:
+        '''Calls reservation and returns a list of reservations made for a book'''
+        return self.reservationLogic.listBookReserve(bookID)
 
-    def listMemberReserve(reservation) -> list[Reservation]:
-        """Calls reservation and returns a list of reservation for a member"""
-    def listMemberReserve(reservation) -> list[Reservation]:
-        """Calls reservation and returns a list of reservation for a member"""
-        return reservation
+    def listMemberReserve(self, memberID: int) -> list[Reservation]:
+        '''Calls reservation and returns a list of reservation for a member'''
+        return self.reservationLogic.listMemberReserve(memberID)
 
-    def cancelReserve(reservation) -> Reservation:
-        """Calls reservation and cancels reservation for a member"""
-    def cancelReserve(reservation) -> Reservation:
-        """Calls reservation and cancels reservation for a member"""
-        return reservation
+    def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
+        '''Calls reservation and cancels reservation for a member'''
+        return self.reservationLogic.cancelReserve(memberID, bookID)
 
-    # Fines
-    def listCurrentOverdues(fine) -> list[Fine]:
-        """Calls fine and returns a list of all current overdue's and fines"""
     # Fines
     def listCurrentOverdues(fine) -> list[Fine]:
         """Calls fine and returns a list of all current overdue's and fines"""
         return [fine]
 
-    def listFinesMember(self, memberID: int) -> list[Fine]:
-        """Calls fine and returns a list of fines for a member"""
     def listFinesMember(self, memberID: int) -> list[Fine]:
         """Calls fine and returns a list of fines for a member"""
         return self.fineLogic.listFinesMember(memberID)
 
     def listPaidFines(fine) -> list[Fine]:
         """Calls fine and returns a list of all paid fines"""
-    def listPaidFines(fine) -> list[Fine]:
-        """Calls fine and returns a list of all paid fines"""
         return [fine]
 
     def calcFine(self,memberID)-> int:
-        return memberID
+        return self.fineLogic.calcFine(memberID)
 
     def payFines(fine) -> Fine:
-        """Calls fine and returns a paid fine"""
-    def payFines(fine) -> Fine:
-        """Calls fine and returns a paid fine"""
         return fine
 
     # Branches

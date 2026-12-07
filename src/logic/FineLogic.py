@@ -1,3 +1,5 @@
+from datetime import date, timedelta
+
 from models.fine import Fine
 from data.DataWrapper import DataWrapper
 
@@ -10,18 +12,20 @@ class FineLogic:
 
     def listFinesMember(self, memberID:int)-> list[Fine]:
         '''Calls fine and returns a list of fines for a member'''
-        getMember = self.dataWrapper.listLoanHistoryMember(memberID)
-        for i in getMember:
-            print(i)
-
-        return [getMember]
+        getMember = self.dataWrapper.listFinesMember(memberID)
+        if getMember == []:
+            return("Member has no outstanding loans")
+        else:
+            return getMember
     
     def calcFine(self,memberID):
         '''Calculates the fine for a member'''
-        getLoanInfo = self.dataWrapper.listLoanHistoryMember(memberID)
-        for i in getLoanInfo:
-            print(i)
-        print(getLoanInfo)
+        getInfo = self.dataWrapper.listFinesMember(memberID)
+
+        FINE_RATE = 100
+
+
+
 
     def regFine(self):
         raise

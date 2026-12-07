@@ -1,34 +1,25 @@
-import json
 import csv
-
+import json
+#DON'T RUN, IT WILL WIPE RESERVATIONS IN BOOKDATA.JSON
 books = "books.csv"
-copies = "copies.csv"
 
-jsonBookData = "bookData.json"
-jsonActualData = "branchData.json"
-
-
-with open(books, "r", newline="", encoding="utf-8")as f:
-    bookData = list(csv.DictReader(f))
-
-with open(copies, "r", newline="", encoding="utf-8")as f:
-    copies = list(csv.DictReader(f))
+with open(books, "r", newline="", encoding="utf-8") as file:
+    data = list(csv.DictReader(file))
 
 
-emptyList = []
+resDict = {}
 
-for i in bookData:
-    for j in copies:
-        if i["id"] == j["book_id"]:
-            emptyList.append({
-                "Title":i["title"],
-                "Author":i["author"],
-                "ISBN":int(i["isbn"]),
-                "Category":i["category"],
-                "Year":int(i["year"]),
-                "bookID":int(j["book_id"]),
-                "branchID":int(j["branch_id"])
-                })
+for book in data:
+    emptyList = []
+    resDict[book["id"]] = {
+        "Title": book["title"],
+        "ISBN": int(book["isbn"]),
+        "Category": book["category"],
+        "Author": book["author"],
+        "Year": int(book["year"]),
+        "reservations": emptyList
+    }
 
-with open(jsonBookData, "w", newline="", encoding="utf-8")as f:
-    json.dump(emptyList, f, ensure_ascii=False, indent=4)
+bookDataJSON = "bookData.json"
+with open(bookDataJSON, "w", newline="", encoding="utf-8")as file:
+    json.dump([resDict], file, indent=4, ensure_ascii=False)
