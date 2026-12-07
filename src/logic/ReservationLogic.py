@@ -1,10 +1,6 @@
 from models.reservation import Reservation
 from data.DataWrapper import DataWrapper
-<<<<<<< HEAD
-from datetime import date, timedelta
-=======
 from datetime import date
->>>>>>> reservation
 from models.exceptions import LibraryError
 
 class ReservationLogic:
