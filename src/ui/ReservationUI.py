@@ -1,13 +1,13 @@
-from models.reservation import Reservation
-#from logic.LogicWrapper import LogicWrapper 
-#from ui.Terminal import FancyTerminal
+#from models.reservation import Reservation
+from logic.LogicWrapper import LogicWrapper 
+from ui.Terminal import FancyTerminal
 from models.exceptions import LibraryError, QuitInput
 
 class ReservationUI:
 
     def __init__(self, _promt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None:
-        self.menuMainMenu: Callable = menuMainMenu
         self._promt: Callable = _promt
+        self.menuMainMenu: Callable = menuMainMenu
         self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper
     
@@ -25,22 +25,18 @@ class ReservationUI:
                 choice = input("Please choose an action [1-4]:\t").strip()
                 print()
                 if choice == "1":
-                    #RegisterNewReservation
                     self.fancyTerminal.bannerClear()
                     self.registerReserve()
                     break        
                 elif choice == "2":
-                    #ViewReservationsForaBook
                     self.fancyTerminal.bannerClear()
                     self.listBookReserve()
                     break
                 elif choice == "3":
-                    #ViewReservationsforaMember
                     self.fancyTerminal.bannerClear()
                     self.listMemberReserve()
                     break
                 elif choice == "4":
-                    #CancelReservation
                     self.fancyTerminal.bannerClear()
                     self.cancelReserve()
                     break
@@ -75,9 +71,10 @@ class ReservationUI:
             member = self.logicWrapper.infoMember(memberID)
             book = self.logicWrapper.infoBook(bookID)
             queue = self.logicWrapper.listBookReserve(bookID)
-        except LibraryError:
-            print("LibraryError þarf örugglega string")
-            return
+        except LibraryError as error:
+            self.fancyTerminal.resetAfterError(error)
+            self.registerReserve()
+
         self.fancyTerminal.topBanner()
         print("Reservation made successfully.")
         print(f"Book: {book.bookName}\nBook ID: {bookID}\n"
@@ -96,9 +93,9 @@ class ReservationUI:
         try:
             book = self.logicWrapper.infoBook(bookID)
             reservations = self.logicWrapper.listBookReserve(bookID)
-        except LibraryError:
-            print("eitthvað")
-            return
+        except LibraryError as error:
+            self.fancyTerminal.resetAfterError(error)
+            self.listBookReserve()
         
         if not reservations: 
             print(f"No active reservations for {book.bookName}")
@@ -116,9 +113,9 @@ class ReservationUI:
         try:
             self.logicWrapper.infoMember(memberID) #logic ætti að raise ef memberid ekki til
             reservations = self.logicWrapper.listMemberReserve(memberID)
-        except LibraryError:
-            print("eitthvað")
-            return
+        except LibraryError as error:
+            self.fancyTerminal.resetAfterError(error)
+            self.listMemberReserve
         if not reservations:
             print(f"No active reservations for {memberID}")
         else:
@@ -146,9 +143,9 @@ class ReservationUI:
                 return
             self.logicWrapper.cancelReserve(memberID, bookID)
             book = self.logicWrapper.infoBook(bookID)
-        except LibraryError:
-            print("eitthvað")
-            return
+        except LibraryError as error:
+            self.fancyTerminal.resetAfterError(error)
+            self.cancelReserve()
         print(f"The reservation for {book.bookName} has been cancelled")
 
     def _printBookQueue(self, reservations) -> None:
