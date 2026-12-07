@@ -31,7 +31,6 @@ class BookData:
             bookInfo = {
                 "bookID": savedBook.bookID,
                 "bookNumber": savedBook.bookNumber,
-                "categoryID": savedBook.categoryID,
                 "bookName": savedBook.bookName,
                 "bookYear": savedBook.bookYear,
                 "bookAuthor": savedBook.bookAuthor,
