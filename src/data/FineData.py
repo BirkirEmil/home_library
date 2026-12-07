@@ -38,12 +38,11 @@ class FineData:
                 name = info["Name"]
                 loans = info["Loans"]
                 returnMemberData = [id,name,loans]
-                
+
         bookInfo = self.bookFile()
         
         for book in bookInfo:
             print(book["ID"], book["Title"])
-            #if copyID == book:
         
         return returnMemberData
 
