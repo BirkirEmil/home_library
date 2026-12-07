@@ -19,10 +19,10 @@ class MainMenuUI:
 #        self.bookMenu = BookUI(self.fancyTerminal, self.logicWrapper)
 #        self.loanMenu = LoanUI(self.fancyTerminal, self.logicWrapper)
 #        self.reservationMenu = ReservationUI(self.fancyTerminal, self.logicWrapper)
-        self.branchMenu = BranchUI(self._promt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
+        self.branchMenu = BranchUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
 #        self.fineMenu = FinesUI(self.fancyTerminal, self.logicWrapper)
 
-    def _promt(self, question: any) -> None:
+    def _prompt(self, question: any) -> str:
         answer = input(f"{question}").strip()
         if answer.lower() == "q":
             raise QuitInput
@@ -57,7 +57,7 @@ class MainMenuUI:
                 break
 
             elif choice == "4":
-                self.reservationMenu.menuReservation(self.logicWrapper)
+                self.reservationMenu.menuReservation()
                 break
 
             elif choice == "5":

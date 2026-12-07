@@ -1,3 +1,4 @@
+from models.exceptions import NotFoundError
 from models.branch import Branch
 from models.physicalCopy import PhysicalCopy
 import json
@@ -71,7 +72,7 @@ class BranchData:
                 )
                 return branch
         else:
-            return "ID does not exist"
+            raise NotFoundError("ID does not exist, please try again")
 
 
     def updateBranch(self, newBranchInfo):
