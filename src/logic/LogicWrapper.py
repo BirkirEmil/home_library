@@ -32,21 +32,24 @@ class LogicWrapper:
         # logic classes hér
 
     # Members
-    def registerMember(member: Member) -> Member:
+    def registerMember(self, member: Member) -> Member:
         """Calls upon member data and returns newly made member data"""
-        return member
+        return self.memberLogic.registerMember(member)
 
-    def listMembers(member: list) -> list[Member]:
+    def listMembers(self) -> list[Member]:
         """Calls upon all members and returns a list"""
-        return [member]  # should be list
+        return self.memberLogic.listMembers()
 
-    def infoMember(member: Member) -> Member:
+    def infoMember(self, memberID: int) -> Member:
         """Calls upon the given member and returns appropriate info"""
-        return member
+        return self.memberLogic.infoMember(memberID)
 
-    def editMember(member) -> Member:
+    def editMember(self, member: Member) -> Member:
         """Calls upon member and returns newly modified member data"""
-        return member
+        return self.memberLogic.editMember(member)
+
+    def existsMemberIDMember(self, memberID: int):
+        return self.loanLogic.existsMemberIDLoan(memberID)
 
     # Books
     def registerBook(self, book):
