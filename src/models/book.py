@@ -7,8 +7,7 @@ class Book:
         bookISBN: str, 
         bookCategory: str, #categoryName
         bookAuthor: str,
-        bookID: int | None = None,
-        reservations : list | None = None
+        bookID: int | None = None
         #bookData.json er með author name, bæta við authorID?    
     ) -> None:
         self.bookName = bookName
@@ -17,6 +16,6 @@ class Book:
         self.bookCategory = bookCategory #categoryName
         self.bookAuthor = bookAuthor
         self.bookID = bookID
-        self.reservations = reservations
+
 
 

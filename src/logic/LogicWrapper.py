@@ -209,7 +209,7 @@ class LogicWrapper:
     def editAuthor(self, author: Author) -> bool:
         return self.datawrapper.editAuthor(author)
 
-    def expentions(exceptions) -> Exceptions:
-        return exceptions
+    # def expentions(exceptions) -> Exceptions:
+    #     return exceptions
 
     
