@@ -5,8 +5,11 @@
         "Email": "helga.thorsteinsdottir@example.com",
         "ID": 1,
         "Loans": [
-            {"copyID": 1, "loanDate": 30, "loanMonth": 3, "loanYear": 2026, "status": "paid"},
-            {"copyID": 5, "loanDate": 30, "loanMonth": 5, "loanYear": 2026, "status": "unpaid"}
+            {
+                "CopyID": 10,
+                "Date": "06-01-27",
+                "fineStatus": null
+            }
         ]
     },
     {

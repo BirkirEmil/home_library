@@ -6,8 +6,11 @@ from data.DataWrapper import DataWrapper
 myLogicWrapper = LogicWrapper()
 myDataWrapper = DataWrapper()
     
-fines = FinesUI(myLogicWrapper)
-fines.menuFines()
+#fines = FinesUI(myLogicWrapper)
+#fines.menuFines()
 
-registerLoans = LoanUI(myLogicWrapper)
-registerLoans.listLoans()
+
+
+loan = LoanUI(myLogicWrapper)
+#loan.registerLoan()
+loan.listLoans()

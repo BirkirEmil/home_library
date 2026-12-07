@@ -99,13 +99,13 @@ class LogicWrapper:
         return [copy]
 
     # Loans
-    def registerLoan(self, loan) -> Loan:
+    def registerLoan(self, memberID: int, copyID:int) -> Loan:
         """Calls upon loan and registers a new loan"""
-        return self.loanLogic.registerLoan(loan)
+        return self.loanLogic.registerLoan(memberID, copyID)
 
-    def listLoans(self, loan) -> list[Loan]:
+    def listLoans(self) -> list[Loan]:
         """Calls upon loan and returns a list of all current loans"""
-        return self.loanLogic.listLoans(loan)
+        return self.loanLogic.listLoans()
 
     def listLoanMember(self, memberID) -> list[Loan]:
         """Calls upon loan and returns a list of all member's current loan"""

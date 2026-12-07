@@ -90,9 +90,9 @@ class DataWrapper:
         return self
 
     # Loans
-    def registerLoan(self, loan) -> Loan:
+    def registerLoan(self, memberID: int, copyID:int) -> Loan:
         """Calls upon loan and returns a newly registered loan"""
-        return self.loanData.saveLoan(loan)
+        return self.loanData.saveLoan(memberID, copyID)
 
     def listLoans(self) -> list[Loan]:
         """Calls upon loan and returns a list of loans"""
