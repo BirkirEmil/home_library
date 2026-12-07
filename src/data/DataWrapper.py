@@ -41,6 +41,7 @@ class DataWrapper:
         self.loanData = LoanData()
         self.memberData = MemberData()
         self.authorData = AuthorData()
+        self.categoryData = CategoryData()
 
     # Members
     def registerMember(self, member: Member) -> Member:
@@ -187,10 +188,15 @@ class DataWrapper:
         """Update an existing author and return whether it succeeded."""
         return self.authorData.updateAuthor(author)
 
-    def registerCategory(self) -> Category:
+    def registerCategory(self, category: Category) -> Category:
         """Calls upon category and returns a newly registered category"""
-        return self
+        return self.categoryData.saveCategory(category)
 
-    def editCategory(self) -> Category:
+
+    def listCategories(self) -> list[Category]:
+        return self.categoryData.loadCategory()
+
+    def editCategory(self, currentCategoryName: str, newCategoryName: str) -> bool:
         """Calls upon category and returns modified info on category"""
-        return self
+        return self.categoryData.updateCategory(currentCategoryName, newCategoryName)
+    

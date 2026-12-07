@@ -1,13 +1,61 @@
 from models.category import Category
 import json
 
+
 class CategoryData:
     def __init__(self):
         pass
-    def saveCategory(self, category):
-        
-        pass
-    def updateCategory(self):
-        pass
+
     def loadCategory(self):
-        pass
+        try:
+            with open("data_files/categories.json", encoding="utf-8") as file:
+                savedCategories = json.load(file)
+        except FileNotFoundError:
+            return []
+
+        categories = []
+        for savedCategory in savedCategories:
+            category = Category(categoryName=savedCategory["categoryName"])
+            categories.append(category)
+
+        return categories
+
+    def saveCategory(self, category):
+        categories = self.loadCategory()
+
+        for savedCategory in categories:
+            if (
+                savedCategory.categoryName.casefold()
+                == category.categoryName.casefold()
+            ):
+                raise ValueError("This Category alredy exists.")
+
+        categories.append(category)
+        self.writeCategories(categories)
+        return category
+
+    def updateCategory(self, currentCategoryName, newCategoryName):
+        categories = self.loadCategory()
+        selectedCategory = None
+
+        for category in categories:
+            if category.categoryName.casefold() == currentCategoryName.casefold():
+                selectedCategory = category
+
+            elif category.categoryName.casefold() == newCategoryName.casefold():
+                return False
+
+        if selectedCategory is None:
+            return False
+
+        selectedCategory.categoryName = newCategoryName
+        self.writeCategories(categories)
+        return True
+
+    def writeCategories(self, categories):
+        categoriesToSave = []
+        for category in categories:
+            categoriesToSave.append({"categoryName": category.categoryName})
+
+        with open("data_files/categories.json", "w", encoding="utf-8") as file:
+            json.dump(categoriesToSave, file, indent=4, ensure_ascii=False)
