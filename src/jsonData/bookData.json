@@ -6,9 +6,7 @@
             "Category": "Classic",
             "Author": "George Orwell",
             "Year": 1949,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "2": {
             "Title": "Animal Farm",
@@ -16,9 +14,7 @@
             "Category": "Classic",
             "Author": "George Orwell",
             "Year": 1945,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "3": {
             "Title": "Pride and Prejudice",
@@ -26,9 +22,7 @@
             "Category": "Romance",
             "Author": "Jane Austen",
             "Year": 1813,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "4": {
             "Title": "To Kill a Mockingbird",
@@ -36,9 +30,7 @@
             "Category": "Classic",
             "Author": "Harper Lee",
             "Year": 1960,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "5": {
             "Title": "The Great Gatsby",
@@ -46,9 +38,7 @@
             "Category": "Classic",
             "Author": "F. Scott Fitzgerald",
             "Year": 1925,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "6": {
             "Title": "Brave New World",
@@ -56,9 +46,7 @@
             "Category": "Science Fiction",
             "Author": "Aldous Huxley",
             "Year": 1932,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "7": {
             "Title": "Fahrenheit 451",
@@ -66,9 +54,7 @@
             "Category": "Science Fiction",
             "Author": "Ray Bradbury",
             "Year": 1953,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "8": {
             "Title": "The Catcher in the Rye",
@@ -76,9 +62,7 @@
             "Category": "Classic",
             "Author": "J. D. Salinger",
             "Year": 1951,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "9": {
             "Title": "Frankenstein",
@@ -86,9 +70,7 @@
             "Category": "Horror",
             "Author": "Mary Shelley",
             "Year": 1818,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "10": {
             "Title": "Rebecca",
@@ -96,9 +78,7 @@
             "Category": "Mystery",
             "Author": "Daphne du Maurier",
             "Year": 1938,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "11": {
             "Title": "The Hobbit",
@@ -106,9 +86,7 @@
             "Category": "Fantasy",
             "Author": "J. R. R. Tolkien",
             "Year": 1937,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "12": {
             "Title": "The Fellowship of the Ring",
@@ -116,9 +94,7 @@
             "Category": "Fantasy",
             "Author": "J. R. R. Tolkien",
             "Year": 1954,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "13": {
             "Title": "Harry Potter and the Philosopher's Stone",
@@ -126,9 +102,7 @@
             "Category": "Children",
             "Author": "J. K. Rowling",
             "Year": 1997,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "14": {
             "Title": "Harry Potter and the Chamber of Secrets",
@@ -136,9 +110,7 @@
             "Category": "Children",
             "Author": "J. K. Rowling",
             "Year": 1998,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "15": {
             "Title": "Dune",
@@ -146,9 +118,7 @@
             "Category": "Science Fiction",
             "Author": "Frank Herbert",
             "Year": 1965,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "16": {
             "Title": "The Hitchhiker's Guide to the Galaxy",
@@ -156,9 +126,7 @@
             "Category": "Science Fiction",
             "Author": "Douglas Adams",
             "Year": 1979,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "17": {
             "Title": "The Name of the Wind",
@@ -166,9 +134,7 @@
             "Category": "Fantasy",
             "Author": "Patrick Rothfuss",
             "Year": 2007,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "18": {
             "Title": "Project Hail Mary",
@@ -176,9 +142,7 @@
             "Category": "Science Fiction",
             "Author": "Andy Weir",
             "Year": 2021,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "19": {
             "Title": "The Martian",
@@ -186,9 +150,7 @@
             "Category": "Science Fiction",
             "Author": "Andy Weir",
             "Year": 2011,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "20": {
             "Title": "A Game of Thrones",
@@ -196,9 +158,7 @@
             "Category": "Fantasy",
             "Author": "George R. R. Martin",
             "Year": 1996,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "21": {
             "Title": "The Girl with the Dragon Tattoo",
@@ -206,9 +166,7 @@
             "Category": "Thriller",
             "Author": "Stieg Larsson",
             "Year": 2005,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "22": {
             "Title": "Gone Girl",
@@ -216,9 +174,7 @@
             "Category": "Thriller",
             "Author": "Gillian Flynn",
             "Year": 2012,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "23": {
             "Title": "The Da Vinci Code",
@@ -226,9 +182,7 @@
             "Category": "Thriller",
             "Author": "Dan Brown",
             "Year": 2003,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "24": {
             "Title": "Murder on the Orient Express",
@@ -236,9 +190,7 @@
             "Category": "Mystery",
             "Author": "Agatha Christie",
             "Year": 1934,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "25": {
             "Title": "Jar City",
@@ -246,9 +198,7 @@
             "Category": "Mystery",
             "Author": "Arnaldur Indriðason",
             "Year": 2000,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "26": {
             "Title": "Silence of the Grave",
@@ -256,9 +206,7 @@
             "Category": "Mystery",
             "Author": "Arnaldur Indriðason",
             "Year": 2001,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "27": {
             "Title": "Independent People",
@@ -266,9 +214,7 @@
             "Category": "Fiction",
             "Author": "Halldór Laxness",
             "Year": 1934,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "28": {
             "Title": "Iceland's Bell",
@@ -276,9 +222,7 @@
             "Category": "Fiction",
             "Author": "Halldór Laxness",
             "Year": 1943,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "29": {
             "Title": "Sapiens: A Brief History of Humankind",
@@ -286,9 +230,7 @@
             "Category": "History",
             "Author": "Yuval Noah Harari",
             "Year": 2011,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "30": {
             "Title": "SPQR: A History of Ancient Rome",
@@ -296,9 +238,7 @@
             "Category": "History",
             "Author": "Mary Beard",
             "Year": 2015,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "31": {
             "Title": "Cosmos",
@@ -306,9 +246,7 @@
             "Category": "Science",
             "Author": "Carl Sagan",
             "Year": 1980,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "32": {
             "Title": "A Brief History of Time",
@@ -316,9 +254,7 @@
             "Category": "Science",
             "Author": "Stephen Hawking",
             "Year": 1988,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "33": {
             "Title": "Atomic Habits",
@@ -326,9 +262,7 @@
             "Category": "Self-help",
             "Author": "James Clear",
             "Year": 2018,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "34": {
             "Title": "Educated",
@@ -336,9 +270,7 @@
             "Category": "Biography",
             "Author": "Tara Westover",
             "Year": 2018,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "35": {
             "Title": "The Diary of a Young Girl",
@@ -346,9 +278,7 @@
             "Category": "Biography",
             "Author": "Anne Frank",
             "Year": 1947,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "36": {
             "Title": "Clean Code",
@@ -356,9 +286,7 @@
             "Category": "Computer Science",
             "Author": "Robert C. Martin",
             "Year": 2008,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "37": {
             "Title": "Code Complete",
@@ -366,9 +294,7 @@
             "Category": "Computer Science",
             "Author": "Steve McConnell",
             "Year": 1993,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "38": {
             "Title": "Working Effectively with Legacy Code",
@@ -376,9 +302,7 @@
             "Category": "Computer Science",
             "Author": "Michael Feathers",
             "Year": 2004,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "39": {
             "Title": "Refactoring",
@@ -386,9 +310,7 @@
             "Category": "Computer Science",
             "Author": "Martin Fowler",
             "Year": 1999,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "40": {
             "Title": "Grokking Algorithms",
@@ -396,9 +318,7 @@
             "Category": "Computer Science",
             "Author": "Aditya Bhargava",
             "Year": 2016,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "41": {
             "Title": "Python Crash Course",
@@ -406,9 +326,7 @@
             "Category": "Computer Science",
             "Author": "Eric Matthes",
             "Year": 2015,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "42": {
             "Title": "Automate the Boring Stuff with Python",
@@ -416,9 +334,7 @@
             "Category": "Computer Science",
             "Author": "Al Sweigart",
             "Year": 2015,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "43": {
             "Title": "Fluent Python",
@@ -426,9 +342,7 @@
             "Category": "Computer Science",
             "Author": "Luciano Ramalho",
             "Year": 2015,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "44": {
             "Title": "The Little Prince",
@@ -436,9 +350,7 @@
             "Category": "Children",
             "Author": "Antoine de Saint-Exupéry",
             "Year": 1943,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "45": {
             "Title": "Matilda",
@@ -446,9 +358,7 @@
             "Category": "Children",
             "Author": "Roald Dahl",
             "Year": 1988,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "46": {
             "Title": "Charlotte's Web",
@@ -456,9 +366,7 @@
             "Category": "Children",
             "Author": "E. B. White",
             "Year": 1952,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "47": {
             "Title": "The Very Hungry Caterpillar",
@@ -466,9 +374,7 @@
             "Category": "Children",
             "Author": "Eric Carle",
             "Year": 1969,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "48": {
             "Title": "The Alchemist",
@@ -476,9 +382,7 @@
             "Category": "Fiction",
             "Author": "Paulo Coelho",
             "Year": 1988,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "49": {
             "Title": "Where the Crawdads Sing",
@@ -486,9 +390,7 @@
             "Category": "Fiction",
             "Author": "Delia Owens",
             "Year": 2018,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         },
         "50": {
             "Title": "The Midnight Library",
@@ -496,9 +398,7 @@
             "Category": "Fiction",
             "Author": "Matt Haig",
             "Year": 2020,
-            "reservations": [
-                ""
-            ]
+            "reservations": []
         }
     }
 ]

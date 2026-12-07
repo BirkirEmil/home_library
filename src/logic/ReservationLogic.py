@@ -1,6 +1,10 @@
 from models.reservation import Reservation
 from data.DataWrapper import DataWrapper
+<<<<<<< HEAD
 from datetime import date, timedelta
+=======
+from datetime import date
+>>>>>>> reservation
 from models.exceptions import LibraryError
 
 class ReservationLogic:
@@ -13,12 +17,16 @@ class ReservationLogic:
         self.dataWrapper.infoBook(bookID)
 
         queue = self.listBookReserve(bookID)
-        for r in queue:
-            if r.memberID == memberID:
-                raise MemberAlreadyInQueueError()
+        for res in queue:
+            if res.memberID == memberID:
+                raise LibraryError()
 
-        reservation = Reservation(memberID, bookID, date.today(), len(queue)+1, True)
-
+        reservation = Reservation(
+            memberID= memberID,
+            bookID= bookID,
+            startDate= date.today(),
+            inQueue= len(queue)+1
+        )
         self.dataWrapper.registerReserve(reservation)
         return reservation
 
@@ -37,7 +45,4 @@ class ReservationLogic:
                 reservation.status = Reservation.CANCELLED
                 self.dataWrapper.cancelReserve(reservation)
                 return reservation
-        raise SomeError("No active reservation found for that member and book")
-    
-
-
+        raise LibraryError
