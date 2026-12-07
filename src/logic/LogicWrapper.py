@@ -83,14 +83,21 @@ class LogicWrapper:
         bookLogic = BookLogic(self.datawrapper)
         return bookLogic.listBooks()
 
-    def infoBook(book) -> Book:
+    def infoBook(self, bookID: int) -> Book | None:
         """Calls upon book and returns info about said book"""
-        return book
+        from logic.BookLogic import BookLogic
 
-    def editBook(book) -> Book:
+        bookLogic = BookLogic(self.datawrapper)
+        return bookLogic.infoBook(bookID)
+
+    def editBook(self, book: Book) -> bool:
         """Calls upon book and returns newly modified book data"""
-        return book
-    
+        from logic.BookLogic import BookLogic
+
+        bookLogic = BookLogic(self.datawrapper)
+        return bookLogic.editBook(book)
+
+
     def registerCopy(copy) -> PhysicalCopy:
         """Calls upon physicalCopy and returns a newly registered physical copy"""
         return copy

@@ -19,6 +19,7 @@ from data.LoanData import LoanData
 from data.MemberData import MemberData
 from data.PhysicalCopyData import PhysicalCopyData
 from data.ReservationData import ReservationData
+
 # from data.UserIDData import
 
 from models import *  # Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
@@ -68,13 +69,13 @@ class DataWrapper:
         """Calls upon book and returns a list of all books"""
         return self.bookData.loadBooks()
 
-    def infoBook(self) -> Book:
-        """Calls upon book and returns info about said book"""
-        return self
+    def infoBook(self, bookID: int) -> Book | None:
+        """Return the book with this ID, if it exists."""
+        return self.bookData.loadBookInfo(bookID)
 
-    def editBook(self) -> Book:
-        """Calls upon book and returns modified book"""
-        return self
+    def editBook(self, book: Book) -> bool:
+        """Save changes to an existing book."""
+        return self.bookData.updateBook(book)
 
     # Copies
     def registerCopy(self) -> PhysicalCopy:
@@ -185,7 +186,6 @@ class DataWrapper:
     def editAuthor(self, author: Author) -> bool:
         """Update an existing author and return whether it succeeded."""
         return self.authorData.updateAuthor(author)
-
 
     def registerCategory(self) -> Category:
         """Calls upon category and returns a newly registered category"""
