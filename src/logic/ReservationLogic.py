@@ -1,7 +1,7 @@
 from models.reservation import Reservation
 from data.DataWrapper import DataWrapper
 from datetime import date
-from models.exceptions import LibraryError
+from models.exceptions import LibraryError, NotFoundError, MemberAlreadyInQueue
 
 class ReservationLogic:
     def __init__(self, dataWrapper : DataWrapper) -> None:
@@ -9,12 +9,14 @@ class ReservationLogic:
 
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
         '''Registers a member's new reservation for book'''
-        self.dataWrapper.infoMember(memberID) #ehv if not found
-        self.dataWrapper.infoBook(bookID)
+        if self.dataWrapper.infoMember(memberID) is None: #ehv if not found
+            raise NotFoundError(f"No member with ID {memberID}")
+        if self.dataWrapper.infoBook(bookID) is None:
+            raise NotFoundError(f"No book with ID {bookID}")
 
         queue = self.listBookReserve(bookID)
         for res in queue:
-            if res.memberID == memberID and res.status == Reservation.ACTIVE:
+            if res.memberID == memberID:
                 raise LibraryError("Member already has an active reservation for this book")
 
         reservation = Reservation(
