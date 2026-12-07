@@ -1,11 +1,11 @@
 from ui.Terminal import FancyTerminal
 from models.exceptions import LibraryError, QuitInput
-#from ui.BookUI import BookUI
+from ui.BookUI import BookUI
 from ui.BranchUI import BranchUI
 #from ui.FinesUI import FinesUI # gives and error when run
 #from ui.LoanUI import LoanUI # gives and error when run
-#from ui.MemberUI import MemberUI
-#from ui.ReservationUI import ReservationUI
+from ui.MemberUI import MemberUI
+from ui.ReservationUI import ReservationUI
 
 from logic.LogicWrapper import LogicWrapper
 
@@ -15,10 +15,10 @@ class MainMenuUI:
         self.fancyTerminal = FancyTerminal()
         self.logicWrapper = LogicWrapper()
 
-#        self.memberMenu = MemberUI(self.fancyTerminal, self.logicWrapper)
-#        self.bookMenu = BookUI(self.fancyTerminal, self.logicWrapper)
+        self.memberMenu = MemberUI(self.fancyTerminal, self.logicWrapper)
+        self.bookMenu = BookUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
 #        self.loanMenu = LoanUI(self.fancyTerminal, self.logicWrapper)
-#        self.reservationMenu = ReservationUI(self.fancyTerminal, self.logicWrapper)
+        self.reservationMenu = ReservationUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
         self.branchMenu = BranchUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
 #        self.fineMenu = FinesUI(self.fancyTerminal, self.logicWrapper)
 
