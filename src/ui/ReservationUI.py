@@ -53,8 +53,6 @@ class ReservationUI:
             print("ID must be a number")
             return None
 
-    #function fyrir að prenta lista?
-
     def registerReserve(self):
         """Gets the member's and the book's IDs and registers a reservation"""
         print("Register New Reservation:")
