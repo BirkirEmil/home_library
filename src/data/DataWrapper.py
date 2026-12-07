@@ -29,23 +29,24 @@ class DataWrapper:
         self.bookData = BookData()
         self.reservationData = ReservationData()
         self.loanData = LoanData()
+        self.memberData = MemberData()
 
     # Members
-    def registerMember(self) -> Member:
+    def registerMember(self, member: Member) -> Member:
         """Calls upon member and returns a newly registered member"""
-        return self
+        return self.memberData.saveMember(member)
 
     def listMembers(self) -> list[Member]:
         """Calls upon member and returns a list of registered members"""
-        return self
+        return self.memberData.loadMember()
 
-    def infoMember(self, memberID) -> Member:
+    def infoMember(self, memberID: int) -> Member:
         """Calls upon member and returns info about said member"""
-        return memberID
+        return self.memberData.loadMember(memberID)
 
-    def editMember(self) -> Member:
+    def editMember(self, member: Member) -> Member:
         """Calls upon member and returns edited info on member"""
-        return self
+        return self.memberData.updateMember(member)
 
     # Books
     def registerBook(self, book) -> Book:
