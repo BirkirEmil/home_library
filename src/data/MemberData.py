@@ -33,7 +33,7 @@ class MemberData:
 
         # I am lost / not complete
         if memberID in members:
-            member = 
+            member = ""
             memberinfo = Member(memberName = member.memberName,
                                 memberPhone = member.memberPhone,
                                 memberEmail = member.memberEmail,
