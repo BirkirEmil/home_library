@@ -10,8 +10,8 @@ class BookLogic:
         books = self.dataWrapper.listBooks()
         return books
 
-    def infoBook(self):
-        raise
+    def infoBook(self, bookID):
+        return self.dataWrapper.infoBook(bookID)
 
-    def editBook(self):
-        raise
+    def editBook(self, book):
+        return self.dataWrapper.editBook(book)
