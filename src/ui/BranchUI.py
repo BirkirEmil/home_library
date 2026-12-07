@@ -132,7 +132,7 @@ class BranchUI:
                             for copy in branchCopies:
                                 print(f"│ {copy.copyID:<9}│ {copy.copyTitle:<44}│ {copy.copyStatus:<10}│")
                             print()
-                            choice: any = input("Press anything to go back: ")
+                            input("Press anything to go back: ")
                             self.fancyTerminal.bannerClear()
                             self.menuBranch()
                     except NotFoundError as error:
@@ -150,8 +150,8 @@ class BranchUI:
         print("Add a new branch: ")
         try:
             branch: Branch = Branch(branchName = self._prompt("Name of branch: "), #TA approved
-                branchAddress = self._prompt("Address of branch: ").strip(), #TA approved
-                branchZip = self._prompt("Branch zip code: ").strip()) #TA approved
+                branchAddress = self._prompt("Address of branch: "), #TA approved
+                branchZip = self._prompt("Branch zip code: ")) #TA approved
             try:
                 newBranch: Branch = self.logicWrapper.registerBranch(branch)
                 if newBranch.branchID is not None:
