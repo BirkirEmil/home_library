@@ -36,7 +36,6 @@ class BookData:
                 "bookAuthor": savedBook.bookAuthor,
                 "bookISBN": savedBook.bookISBN,
                 "bookCategory": savedBook.bookCategory,
-                "bookSubCategory": savedBook.bookSubCategory,
                 "authorID": savedBook.authorID
             }
             booksToSave.append(bookInfo)
