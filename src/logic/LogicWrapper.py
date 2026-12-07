@@ -3,7 +3,7 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
-from models.exceptions import LibraryError, QuitInput
+from models.exceptions import Exception
 from models.fine import Fine
 from models.loan import Loan
 from models.member import Member
@@ -40,6 +40,7 @@ class LogicWrapper:
 
     def __init__(self) -> None:
         self.datawrapper = DataWrapper()
+        self.bookLogic = BookLogic(self.datawrapper)
         self.branchLogic = BranchLogic(self.datawrapper)
         self.fineLogic = FineLogic(self.datawrapper)
         self.reservationLogic = ReservationLogic(self.datawrapper)
@@ -78,17 +79,12 @@ class LogicWrapper:
 
     def listBook(self) -> list[Book]:
         """Calls upon book and returns list of books"""
-        from logic.BookLogic import BookLogic
 
-        bookLogic = BookLogic(self.datawrapper)
-        return bookLogic.listBooks()
+        return self.bookLogic.listBooks()
 
-    def infoBook(self, bookID: int) -> Book | None:
+    def infoBook(self,book) -> Book:
         """Calls upon book and returns info about said book"""
-        from logic.BookLogic import BookLogic
-
-        bookLogic = BookLogic(self.datawrapper)
-        return bookLogic.infoBook(bookID)
+        return self.bookLogic.infoBook(book)
 
     def editBook(self, book: Book) -> bool:
         """Calls upon book and returns newly modified book data"""
@@ -107,15 +103,15 @@ class LogicWrapper:
         return [copy]
 
     # Loans
-    def registerLoan(self, loan) -> Loan:
+    def registerLoan(self, memberID: int, copyID:int) -> Loan:
         """Calls upon loan and registers a new loan"""
-        return self.loanLogic.registerLoan(loan)
+        return self.loanLogic.registerLoan(memberID, copyID)
 
     def listLoans(self) -> list[Loan]:
         """Calls upon loan and returns a list of all current loans"""
         return self.loanLogic.listLoans()
 
-    def listLoanMember(self, memberID: int) -> list[Loan]:
+    def listLoanMember(self, memberID) -> list[Loan]:
         """Calls upon loan and returns a list of all member's current loan"""
         return self.loanLogic.listLoanMember(memberID)
 
@@ -134,9 +130,9 @@ class LogicWrapper:
         return self.loanLogic.existsCopyIDLoan(copyID)
 
     # Reservations
-    def registerReserve(self, memberID: int, bookID: int) -> Reservation:
+    def registerReserve(self, memberID: int) -> Reservation:
         '''Calls reservation and registers new reservation for book'''
-        return self.reservationLogic.registerReserve(memberID, bookID)
+        return self.reservationLogic.registerReserve(memberID)
 
     def listBookReserve(self, bookID: int) -> list[Reservation]:
         '''Calls reservation and returns a list of reservations made for a book'''
@@ -209,7 +205,7 @@ class LogicWrapper:
     def editAuthor(self, author: Author) -> bool:
         return self.datawrapper.editAuthor(author)
 
-    # def expentions(exceptions) -> Exceptions:
-    #     return exceptions
+    def expentions(exceptions) -> Exception:
+        return exceptions
 
     

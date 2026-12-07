@@ -5,40 +5,37 @@ from datetime import date, timedelta
 class LoanLogic:
     def __init__(self, dataWrapper: DataWrapper):
         self.dataWrapper = dataWrapper
-    def registerLoan(self, copyID, memberID):
+
+    def registerLoan(self, memberID, copyID):
 
         loanDate = date.today()
         loanDueDate = loanDate + timedelta(days=30)
 
         loan = Loan(
-            memberLoaned = memberID,
-            copyLoaned = copyID,
+            memberID = memberID,
+            copyID = copyID,
             loanDate = loanDate,
             loanDueDate = loanDueDate,
             status = "Active"
         )
 
-        return self.dataWrapper.registerLoan(loan)
+        result = self.dataWrapper.registerLoan(memberID, copyID)
 
+        if result is True:
+            return loan
+        return result
 #-----------------------------------------------------------------------------------------------------
     
     def listLoans(self):
         loans = self.dataWrapper.listLoans()
-
-        for loan in loans:
-            self.updateLoanStatus(loan)
-
         return loans
 
 #-----------------------------------------------------------------------------------------------------
 
     # Combined infoLoanMember and listLoanMemberHistory to one
     def listLoanMember(self, memberID):
-        loans = self.dataWrapper.listLoanMember(memberID)
-
-        for loan in loans:
-            self.updateLoanStatus(loan)
-
+        member = memberID
+        loans = self.dataWrapper.listLoanMember(member)
         return loans
 
 #-----------------------------------------------------------------------------------------------------
@@ -88,7 +85,7 @@ class LoanLogic:
 #-----------------------------------------------------------------------------------------------------
 
     def existsCopyIDLoan(self, copyID):
-        copy = self.dataWrapper.infoCopy(copyID)
+        copy = self.dataWrapper.infoCopy()
 
         if copy is not None:
             return True
