@@ -1,6 +1,6 @@
 from models.member import Member
 from logic.LogicWrapper import LogicWrapper
-from UI.Terminal import FancyTerminal
+from ui.Terminal import FancyTerminal
 
 class MemberUI:
     def __init__(self, logicWrapper: LogicWrapper, fancyTerminal: FancyTerminal) -> None:
