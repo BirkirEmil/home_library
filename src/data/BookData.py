@@ -29,14 +29,12 @@ class BookData:
         booksToSave = []
         for savedBook in books:
             bookInfo = {
-                "bookID": savedBook.bookID,
-                "bookNumber": savedBook.bookNumber,
                 "bookName": savedBook.bookName,
+                "bookID": savedBook.bookID,
                 "bookYear": savedBook.bookYear,
                 "bookAuthor": savedBook.bookAuthor,
                 "bookISBN": savedBook.bookISBN,
-                "bookCategory": savedBook.bookCategory,
-                "authorID": savedBook.authorID
+                "bookCategory": savedBook.bookCategory
             }
             booksToSave.append(bookInfo)
 
