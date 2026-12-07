@@ -1,6 +1,6 @@
 {
-    "Miðbær": {
-        "branchID": 1,
+    "1": {
+        "name": "Miðbær",
         "address": "Laugavegur 77",
         "zip": 101,
         "books": [
@@ -312,8 +312,8 @@
             }
         ]
     },
-    "Vesturbær": {
-        "branchID": 2,
+    "2": {
+        "name": "Vesturbær",
         "address": "Hringbraut 119",
         "zip": 107,
         "books": [
@@ -580,8 +580,8 @@
             }
         ]
     },
-    "Breiðholt": {
-        "branchID": 3,
+    "3": {
+        "name": "Breiðholt",
         "address": "Arnarbakki 2",
         "zip": 109,
         "books": [
@@ -839,8 +839,8 @@
             }
         ]
     },
-    "Grafarvogur": {
-        "branchID": 4,
+    "4": {
+        "name": "Grafarvogur",
         "address": "Fjallkonuvegur 1",
         "zip": 112,
         "books": [
@@ -1026,8 +1026,8 @@
             }
         ]
     },
-    "Kópavogur": {
-        "branchID": 5,
+    "5": {
+        "name": "Kópavogur",
         "address": "Smáratorg 3",
         "zip": 201,
         "books": [
@@ -1240,8 +1240,8 @@
             }
         ]
     },
-    "Úlfarsárdalur": {
-        "branchID": 6,
+    "6": {
+        "name": "Úlfarsárdalur",
         "address": "Úlfarsbraut 40",
         "zip": 113,
         "books": [

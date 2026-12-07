@@ -1,18 +1,20 @@
-from data.BookData import BookData
+# models
 from models.book import Book
-from data.BranchData import BranchData
-from data.FineData import FineData
+
+
+# data layer
 from data.AuthorData import AuthorData
 from data.BookData import BookData
+from data.BranchData import BranchData
 from data.CategoryData import CategoryData
+from data.FineData import FineData
 from data.LoanData import LoanData
 from data.MemberData import MemberData
 from data.PhysicalCopyData import PhysicalCopyData
 from data.ReservationData import ReservationData
-
 # from data.UserIDData import
 
-from models import *  # Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
+#from models import *  # Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
 
 
 class DataWrapper:
@@ -122,9 +124,9 @@ class DataWrapper:
         """Calls upon fines and lists all overdue loans"""
         return self
 
-    def listFinesMember(self, memberID: int) -> list[Fine]:
+    def listFinesMember(self, memberFineData: int) -> list[Fine]:
         """Calls upon fines and lists all fines attatched to a member"""
-        return self.fineData.loadFinesMember(memberID)
+        return self.fineData.loadFinesMember(memberFineData)
 
     def calcFine(self) -> Fine:
         """Calls upon fines and calculates fines from day of overdue"""

@@ -8,23 +8,35 @@ class BranchData:
         self.branch = Branch
 
 
-    def readFile(self) -> dict:
-        with open("jsonData/branchData.json", "r", newline="", encoding="utf-8")as read_file:
-            branchDataJSON = json.load(read_file)
-        return branchDataJSON
+    def _readFile(self) -> dict:
+        try:
+            with open("jsonData/branchData.json", "r", newline="", encoding="utf-8")as read_file:
+                branchDataJSON = json.load(read_file)
+            return branchDataJSON
+        except FileNotFoundError:
+            raise FileNotFoundError("Json file is missing")
 
 
-    def saveNewBranch(self,branch): # load info on branch from a json file
+    def _writeFile(self, writeData: dict) -> None:
+        with open("jsonData/branchData.json", "w", newline="", encoding="utf-8")as write_file:
+            json.dump(writeData, write_file, indent=4, ensure_ascii=False)
+
+
+    def saveNewBranch(self,branch):
         """Saves the information about a new branch into a file"""
-        newBranch = branch
-        existingBranches = self.readFile()
-        
+        existingBranches = self._readFile()
+
+        newBranchID = 0
         for branchName in existingBranches.items():
-
-
-            branchID: int = 2 # THIS IS A FUCKING DUMMY SHIT FUCK REPLACE FUCKING LATER PLEASE DONT FUCKING FORGET OR ILL CRY
-
-        newBranch.branchID = branchID
+            newBranchID += 1
+        branch.branchID = newBranchID + 1
+        existingBranches[branch.branchID] = {
+            "name": branch.branchName,
+            "address": branch.branchAddress,
+            "zip": int(branch.branchZip),
+            "books": []
+        }
+        self._writeFile(existingBranches)
         return branch
 
 
@@ -32,14 +44,14 @@ class BranchData:
         """Reads and returns information about all branches"""
         
         branchList = []
-        branches = self.readFile()
+        branches = self._readFile()
 
-        for branchName, branchInfo in branches.items():
+        for branchID, branchInfo in branches.items():
             branch = Branch(
-                    branchName = branchName,
+                    branchID = branchID,
+                    branchName = branchInfo["name"],
                     branchAddress = branchInfo["address"],
                     branchZip = branchInfo["zip"],
-                    branchID = branchInfo["branchID"]
                 )
             branchList.append(branch)
         return branchList 
@@ -48,63 +60,52 @@ class BranchData:
     def loadBranchInfo(self, branchID):
         """Reads and returns information about a specific branch"""
         
-        branchInfo = self.readFile()
-        for branchName, branch in branchInfo.items():
-            if branch["branchID"] == int(branchID):
+        branchInfo = self._readFile()
+        for branchIdentifier, branch in branchInfo.items():
+            if branchIdentifier == branchID:
                 branch = Branch(
-                    branchName = branchName,
+                    branchID = branchIdentifier,
+                    branchName = branch["name"],
                     branchAddress = branch["address"],
                     branchZip = branch["zip"],
-                    branchID = branch["branchID"]
                 )
                 return branch
-            else:
-                continue
         else:
             return "ID does not exist"
 
 
-    def updateBranch(self, newBranchInfo): # load and update info on branch into a json file
+    def updateBranch(self, newBranchInfo):
         """Updates a specific branch with new information""" 
-        branches = self.readFile()
+        branches = self._readFile()
 
-        for branchName, branch in branches.items():
-            if branch["branchID"] == int(newBranchInfo.branchID):
-                notUpdatedBranches = self.readFile()
-                oldBranchInfo = Branch(
-                        branchName = branchName,
-                        branchAddress = branch["address"],
-                        branchZip = branch["zip"],
-                        branchID = branch["branchID"]
-                        )
-                newBranchInfoFile = notUpdatedBranches.replace(oldBranchInfo, newBranchInfo) # am i replacing the whole file?
-                with open("jsonData/branchData.json", "w", newline="", encoding="utf-8")as read_file:
-                    json.dump(newBranchInfoFile)
+        for branchIdentifier, branch in branches.items():
+            if branchIdentifier == str(newBranchInfo.branchID):
+                
+                branch["name"] = newBranchInfo.branchName
+                branch["address"] = newBranchInfo.branchAddress
+                branch["zip"] = int(newBranchInfo.branchZip)
+                
+                self._writeFile(branches)
                 return newBranchInfo
-            else:
-                continue
 
 
     def loadCopiesInBranch(self, branchID):
         """Reads and returns information about all copies in a specific branch"""
         branchID = branchID
         copyList = []
-        copiesInAllBranches = self.readFile()
+        copiesInAllBranches = self._readFile()
         
-        for branchName, branch in copiesInAllBranches.items():
-            if branch["branchID"] == int(branchID):
-                for bookList in branch["books"]:
-                    for book in bookList:
-                        copy = PhysicalCopy(
-                            copyID = book["copyID"],
-                            copyTitle = book["Title"],
-                            copyStatus = "Available", #branchCopies["Status"]?
-                            
-                            # not needed for the copies but needed for the model
-                            copyOfBookID = book["copyID"],
-                            copyLoc = book["copyID"]
-                        )
-                        copyList.append(copy)
-            else:
-                continue
-        return copyList
+        for branchIdentifier, branch in copiesInAllBranches.items():
+            if branchIdentifier == branchID:
+                for book in branch["books"]:
+                    copy = PhysicalCopy(
+                        copyID = book["copyID"],
+                        copyTitle = book["Title"],
+                        copyStatus = "Available", #branchCopies["Status"]?
+                        
+                        # not needed for the copies but needed for the model
+                        copyOfBookID = book["copyID"],
+                        copyLoc = book["copyID"]
+                    )
+                    copyList.append(copy)
+                return copyList

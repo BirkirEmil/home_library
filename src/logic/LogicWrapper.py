@@ -6,11 +6,10 @@ from logic.ReservationLogic import ReservationLogic
 from logic.LoanLogic import LoanLogic
 from logic.MemberLogic import MemberLogic
 
-from models import *
+#from models import *
 from models.book import Book
 
 from models.book import Book
-
 
 class LogicWrapper:
     """The single entry point to the logic layer.
@@ -75,7 +74,7 @@ class LogicWrapper:
     def editBook(book) -> Book:
         """Calls upon book and returns newly modified book data"""
         return book
-
+    
     def registerCopy(copy) -> PhysicalCopy:
         """Calls upon physicalCopy and returns a newly registered physical copy"""
         return copy
@@ -145,7 +144,6 @@ class LogicWrapper:
         return self.fineLogic.calcFine(memberID)
 
     def payFines(fine) -> Fine:
-        """Calls fine and returns a paid fine"""
         return fine
 
     # Branches
@@ -173,16 +171,25 @@ class LogicWrapper:
     # Categories & Authors
     def registerCategory(category) -> Category:
         """Calls category and returns a newly registered category"""
+    # Categories & Authors
+    def registerCategory(category) -> Category:
+        """Calls category and returns a newly registered category"""
         return category
 
+    def editCategory(category) -> Category:
+        """Calls category and returns a modified category"""
     def editCategory(category) -> Category:
         """Calls category and returns a modified category"""
         return category
 
     def registerAuthor(author) -> Author:
         """Calls author and returns a newly registered author"""
+    def registerAuthor(author) -> Author:
+        """Calls author and returns a newly registered author"""
         return author
 
+    def editAuthor(author) -> Author:
+        """Calls author and returns a modified author"""
     def editAuthor(author) -> Author:
         """Calls author and returns a modified author"""
         return author

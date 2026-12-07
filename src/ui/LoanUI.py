@@ -1,11 +1,11 @@
 from models.loan import Loan
 from logic.LogicWrapper import LogicWrapper
-from UI.Terminal import FancyTerminal
+from ui.Terminal import FancyTerminal
 
 class LoanUI:
-    def __init__(self, logicWrapper: LogicWrapper, fancyTerminal: FancyTerminal) -> None:
+    def __init__(self, logicWrapper: LogicWrapper) -> None:
         self.logicWrapper = logicWrapper
-        self.fancyTerminal = fancyTerminal
+        #self.fancyTerminal = fancyTerminal
 
 #-----------------------------------------------------------------------------------------------------
 
