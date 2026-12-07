@@ -1,4 +1,4 @@
-from datetime import date, timedelta
+from datetime import date
 
 from models.fine import Fine
 from data.DataWrapper import DataWrapper
@@ -8,25 +8,72 @@ class FineLogic:
         self.dataWrapper = dataWrapper
               
     def listCurrentOverdues(self):
-        raise
+        pass
 
     def listFinesMember(self, memberID:int)-> list[Fine]:
         '''Calls fine and returns a list of fines for a member'''
         getMember = self.dataWrapper.listFinesMember(memberID)
-        if getMember == []:
-            return("Member has no outstanding loans")
-        else:
-            return getMember
-    
-    def calcFine(self,memberID):
-        '''Calculates the fine for a member'''
-        getInfo = self.dataWrapper.listFinesMember(memberID)
 
+        if not getMember[2]:
+            return("Member does not have any loans")
+        else:
+            calcFine = self.calcFine(memberID)
+
+            return(f"{getMember[1]} owes {calcFine}")
+        
+
+    def calcFine(self, memberID):
+        '''Calculates the fine for a member'''
         FINE_RATE = 100
 
+        getInfo = self.dataWrapper.listFinesMember(memberID)
+        loanList = []
 
+        for i in getInfo[2]:
+            loanList.append(i)
 
+        totalOwed = 0
+        for i in loanList:
+            if i["status"] == "paid":
+                continue
 
+            loanDays = self.dayLogic(i["loanDate"], i["loanMonth"], i["loanYear"])
+
+            today = date.today().day
+            month = date.today().month
+            year = date.today().year
+
+            currentDay = self.dayLogic(today, month, year)
+            dayDifference = currentDay - loanDays
+
+            if dayDifference >= 30:
+                totalOwed += dayDifference * FINE_RATE
+        return totalOwed
+
+    def dayLogic(self,d,m,y):
+        '''Date logic'''
+
+        totalDays = 0
+        if y % 4 != 0:
+            for i in range(1,m):
+                if i == 1 or i == 3 or i == 5 or i == 7 or i == 8 or i == 10 or i ==12:
+                    totalDays += 31
+                elif i == 2:
+                    totalDays += 28
+                elif i == 4 or i == 6 or i == 9 or i == 11:
+                    totalDays += 30
+            return totalDays + d
+
+        elif y % 4 == 0 or y % 400 == 0:
+            for i in range(1,m):
+                if i == 1 or i == 3 or i == 5 or i == 7 or i == 8 or i == 10 or i ==12:
+                    totalDays += 31
+                elif i == 2:
+                    totalDays += 29
+                elif i == 4 or i == 6 or i == 9 or i == 11:
+                    totalDays += 30
+            return totalDays + d
+    
     def regFine(self):
         raise
 

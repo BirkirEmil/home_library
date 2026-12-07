@@ -1,48 +1,49 @@
-from models.reservation import Reservation
+#from models.reservation import Reservation
 from logic.LogicWrapper import LogicWrapper 
 from ui.Terminal import FancyTerminal
-from models.exceptions import LibraryError
+from models.exceptions import LibraryError, QuitInput
 
 class ReservationUI:
 
-    def __init__(self, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper):
+    def __init__(self, _promt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None:
+        self._promt: Callable = _promt
+        self.menuMainMenu: Callable = menuMainMenu
         self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper
     
-    def menuReservation(self):
+    def menuReservation(self) -> None:
 
         while True:
-            self.fancyTerminal.topBanner()
-            print("Reservations:\n"
+            self.fancyTerminal.bannerClear()
+            print("Reservations:\n\n"
             "[1] Register New Reservation\n"
             "[2] View Reservations for a Book\n"
             "[3] View Reservations for a Member\n"
             "[4] Cancel Reservation\n"
         )
-
-            choice = input("Please choose an action [1-4]:\t").strip()
-            print()
-
-            if choice == "1":
-                #RegisterNewReservation
-                self.registerReserve()
-                break        
-            elif choice == "2":
-                #ViewReservationsForaBook
-                self.listBookReserve()
-                break
-            elif choice == "3":
-                #ViewReservationsforaMember
-                self.listMemberReserve()
-                break
-            elif choice == "4":
-                #CancelReservation
-                self.cancelReserve()
-                break
-            else:
-                print("Invalid input, Please try again")        
-
-    #pæling að hafa function sem tékkar á id inputtum svo við þurfum ekki að gera error handling í hvert skipti
+            try:
+                choice = input("Please choose an action [1-4]:\t").strip()
+                print()
+                if choice == "1":
+                    self.fancyTerminal.bannerClear()
+                    self.registerReserve()
+                    break        
+                elif choice == "2":
+                    self.fancyTerminal.bannerClear()
+                    self.listBookReserve()
+                    break
+                elif choice == "3":
+                    self.fancyTerminal.bannerClear()
+                    self.listMemberReserve()
+                    break
+                elif choice == "4":
+                    self.fancyTerminal.bannerClear()
+                    self.cancelReserve()
+                    break
+                else:
+                    print("Invalid input, Please try again")
+            except QuitInput:
+                self.menuMainMenu()        
 
     def _askID(self, prompt: str) -> int | None:
         """Asks for an ID, returns it as an int if a number, None if not"""
@@ -52,15 +53,13 @@ class ReservationUI:
             print("ID must be a number")
             return None
 
-    #function fyrir að prenta lista?
-
     def registerReserve(self):
         """Gets the member's and the book's IDs and registers a reservation"""
         print("Register New Reservation:")
-        memberID = self.askID("Please enter Member ID: ")
+        memberID = self._askID("Please enter Member ID: ")
         if memberID is None:
             return
-        bookID = self.askID("Please enter Book ID: ")
+        bookID = self._askID("Please enter Book ID: ")
         if bookID is None:
             return
         #sending info to logicWrapper
@@ -70,9 +69,10 @@ class ReservationUI:
             member = self.logicWrapper.infoMember(memberID)
             book = self.logicWrapper.infoBook(bookID)
             queue = self.logicWrapper.listBookReserve(bookID)
-        except LibraryError:
-            print("LibraryError þarf örugglega string")
-            return
+        except LibraryError as error:
+            self.fancyTerminal.resetAfterError(error)
+            self.registerReserve()
+
         self.fancyTerminal.topBanner()
         print("Reservation made successfully.")
         print(f"Book: {book.bookName}\nBook ID: {bookID}\n"
@@ -80,51 +80,51 @@ class ReservationUI:
               f"Queue position: {reservation.inQueue}\n")
         print("Reservation queue")
         #showing the reservations for the book in order
-        self.printBookQueue(queue)
+        self._printBookQueue(queue)
 
     def listBookReserve(self):
         """Displays active reservations of a particular book"""
         print("View Reservations For a Book:")
-        bookID = self.askID("Enter Book ID: ")
+        bookID = self._askID("Enter Book ID: ")
         if bookID is None:
             return
         try:
             book = self.logicWrapper.infoBook(bookID)
             reservations = self.logicWrapper.listBookReserve(bookID)
-        except LibraryError:
-            print("eitthvað")
-            return
+        except LibraryError as error:
+            self.fancyTerminal.resetAfterError(error)
+            self.listBookReserve()
         
         if not reservations: 
             print(f"No active reservations for {book.bookName}")
         else:
             print(f"All reservations for {book.bookName}:")
-            self.printBookQueue(reservations)
+            self._printBookQueue(reservations)
 
     def listMemberReserve(self):
         """Displays active reservations of a particular member"""
         print("View Reservations for a Member:")
-        memberID = self.askID("Enter member ID: ")
+        memberID = self._askID("Enter member ID: ")
         if memberID is None:
             return
 
         try:
             self.logicWrapper.infoMember(memberID) #logic ætti að raise ef memberid ekki til
             reservations = self.logicWrapper.listMemberReserve(memberID)
-        except LibraryError:
-            print("eitthvað")
-            return
+        except LibraryError as error:
+            self.fancyTerminal.resetAfterError(error)
+            self.listMemberReserve
         if not reservations:
             print(f"No active reservations for {memberID}")
         else:
             print(f"Active reservations for member ID {memberID}:")
-            self.printMemberReservations(reservations)
+            self._printMemberReservations(reservations)
 
          
     def cancelReserve(self):
         """Cancels a particular active reservation of a particular member"""
         print("Cancel Reservation:")
-        memberID = self.askID("Please enter Member ID: ")
+        memberID = self._askID("Please enter Member ID: ")
         if memberID is None:
             return
         #Fá lista af member's reservations
@@ -134,16 +134,16 @@ class ReservationUI:
                 print(f"No active reservations for {memberID}")
                 return
             print(f"Current active reservations with member ID {memberID}:")
-            self.printMemberReservations(reservations)
+            self._printMemberReservations(reservations)
 
-            bookID = self.askID("Please enter the book ID of the reservation to cancel: ")
+            bookID = self._askID("Please enter the book ID of the reservation to cancel: ")
             if bookID is None:
                 return
             self.logicWrapper.cancelReserve(memberID, bookID)
             book = self.logicWrapper.infoBook(bookID)
-        except LibraryError:
-            print("eitthvað")
-            return
+        except LibraryError as error:
+            self.fancyTerminal.resetAfterError(error)
+            self.cancelReserve()
         print(f"The reservation for {book.bookName} has been cancelled")
 
     def _printBookQueue(self, reservations) -> None:
@@ -152,7 +152,7 @@ class ReservationUI:
         print("-" * 54)
         num = 1
         for reservation in reservations:
-            member = self.logicWrapper.infoMember(reservation, memberID)
+            member = self.logicWrapper.infoMember(reservation.memberID)
             print(f"{num} | {reservation.memberID} | {member.memberName} | {reservation.startDate}")
             num += 1
     def _printMemberReservations(self, reservations) -> None:
@@ -160,6 +160,6 @@ class ReservationUI:
         print("-" * 54)
         num = 1
         for reservation in reservations:
-            book = self.logicWrapper.infoBook(reservation, bookID)
+            book = self.logicWrapper.infoBook(reservation.bookID)
             print(f"{book.bookID} | {book.bookName} | {reservation.startDate} | {reservation.status}")
             num += 1

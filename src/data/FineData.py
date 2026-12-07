@@ -1,4 +1,5 @@
 import json
+
 from datetime import date, timedelta
 from models.fine import Fine
 
@@ -7,6 +8,12 @@ from models.fine import Fine
 class FineData:
     def __init__(self)->None:
         pass
+
+    def bookFile(self):
+        bookDataFile = "jsonData/bookData.json"
+        with open(bookDataFile, "r", newline="", encoding="utf-8")as bookFile:
+            bookData = json.load(bookFile)
+        return bookData
 
     def readFile(self):
         memberDataFile = "jsonData/members.json"
@@ -29,13 +36,16 @@ class FineData:
             if memberID == info["ID"]:
                 id = info["ID"]
                 name = info["Name"]
-                loans = info["Loans"]["loanInfo"]
-                returnData = [
-                    id,
-                    name,
-                    loans,
-                ]
-                return returnData
+                loans = info["Loans"]
+                returnMemberData = [id,name,loans]
+
+        bookInfo = self.bookFile()
+        
+        for book in bookInfo:
+            print(book["ID"], book["Title"])
+        
+        return returnMemberData
+
 
     def updateFine(self):
         pass

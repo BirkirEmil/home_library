@@ -11,16 +11,14 @@ class BookData:
 
         highestNumber = 0
         for savedBook in books:
-            number = savedBook.bookNumber
-            if number is None:
-                number = savedBook.bookID
+            for number in (savedBook.bookNumber, savedBook.bookID):
+                if number is not None and number > highestNumber:
+                    highestNumber = number
 
-            if number is not None and number > highestNumber:
-                highestNumber = number
-
-        book.bookNumber = highestNumber + 1
                 
-        book.bookID = int(f"{book.bookNumber}{book.authorID}{book.categoryID}")
+        book.bookNumber = highestNumber + 1
+        book.bookId = book.bookNumber
+
 
         for savedBook in books:
             if savedBook.bookID == book.bookID:
@@ -33,13 +31,11 @@ class BookData:
             bookInfo = {
                 "bookID": savedBook.bookID,
                 "bookNumber": savedBook.bookNumber,
-                "categoryID": savedBook.categoryID,
                 "bookName": savedBook.bookName,
                 "bookYear": savedBook.bookYear,
                 "bookAuthor": savedBook.bookAuthor,
                 "bookISBN": savedBook.bookISBN,
                 "bookCategory": savedBook.bookCategory,
-                "bookSubCategory": savedBook.bookSubCategory,
                 "authorID": savedBook.authorID
             }
             booksToSave.append(bookInfo)

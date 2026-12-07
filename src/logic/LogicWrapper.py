@@ -83,14 +83,21 @@ class LogicWrapper:
         bookLogic = BookLogic(self.datawrapper)
         return bookLogic.listBooks()
 
-    def infoBook(book) -> Book:
+    def infoBook(self, bookID: int) -> Book | None:
         """Calls upon book and returns info about said book"""
-        return book
+        from logic.BookLogic import BookLogic
 
-    def editBook(book) -> Book:
+        bookLogic = BookLogic(self.datawrapper)
+        return bookLogic.infoBook(bookID)
+
+    def editBook(self, book: Book) -> bool:
         """Calls upon book and returns newly modified book data"""
-        return book
-    
+        from logic.BookLogic import BookLogic
+
+        bookLogic = BookLogic(self.datawrapper)
+        return bookLogic.editBook(book)
+
+
     def registerCopy(copy) -> PhysicalCopy:
         """Calls upon physicalCopy and returns a newly registered physical copy"""
         return copy
@@ -146,7 +153,7 @@ class LogicWrapper:
     # Fines
     def listCurrentOverdues(fine) -> list[Fine]:
         """Calls fine and returns a list of all current overdue's and fines"""
-        return [fine]
+        return fine
 
     def listFinesMember(self, memberID: int) -> list[Fine]:
         """Calls fine and returns a list of fines for a member"""
@@ -154,7 +161,7 @@ class LogicWrapper:
 
     def listPaidFines(fine) -> list[Fine]:
         """Calls fine and returns a list of all paid fines"""
-        return [fine]
+        return fine
 
     def calcFine(self,memberID)-> int:
         return self.fineLogic.calcFine(memberID)
@@ -185,31 +192,24 @@ class LogicWrapper:
         return self.branchLogic.listCopiesInBranch(branchID)
 
     # Categories & Authors
-    def registerCategory(category) -> Category:
-        """Calls category and returns a newly registered category"""
-    # Categories & Authors
-    def registerCategory(category) -> Category:
+    def registerCategory(self, category: Category) -> Category:
         """Calls category and returns a newly registered category"""
         return category
 
-    def editCategory(category) -> Category:
-        """Calls category and returns a modified category"""
-    def editCategory(category) -> Category:
+    def editCategory(self, category: Category) -> Category:
         """Calls category and returns a modified category"""
         return category
+    
+    def registerAuthor(self, author: Author) -> Author:
+        return self.datawrapper.registerAuthor(author)
 
-    def registerAuthor(author) -> Author:
-        """Calls author and returns a newly registered author"""
-    def registerAuthor(author) -> Author:
-        """Calls author and returns a newly registered author"""
-        return author
+    def listAuthors(self) -> list[Author]:
+        return self.datawrapper.listAuthors()
 
-    def editAuthor(author) -> Author:
-        """Calls author and returns a modified author"""
-    def editAuthor(author) -> Author:
-        """Calls author and returns a modified author"""
-        return author
+    def editAuthor(self, author: Author) -> bool:
+        return self.datawrapper.editAuthor(author)
 
     def expentions(exceptions) -> Exceptions:
         return exceptions
 
+    

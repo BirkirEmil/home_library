@@ -1,404 +1,703 @@
 [
     {
-        "1": {
-            "Title": "1984",
-            "ISBN": 9780451524935,
-            "Category": "Classic",
-            "Author": "George Orwell",
-            "Year": 1949,
-            "reservations": []
-        },
-        "2": {
-            "Title": "Animal Farm",
-            "ISBN": 9780451526342,
-            "Category": "Classic",
-            "Author": "George Orwell",
-            "Year": 1945,
-            "reservations": []
-        },
-        "3": {
-            "Title": "Pride and Prejudice",
-            "ISBN": 9780141439518,
-            "Category": "Romance",
-            "Author": "Jane Austen",
-            "Year": 1813,
-            "reservations": []
-        },
-        "4": {
-            "Title": "To Kill a Mockingbird",
-            "ISBN": 9780061120084,
-            "Category": "Classic",
-            "Author": "Harper Lee",
-            "Year": 1960,
-            "reservations": []
-        },
-        "5": {
-            "Title": "The Great Gatsby",
-            "ISBN": 9780743273565,
-            "Category": "Classic",
-            "Author": "F. Scott Fitzgerald",
-            "Year": 1925,
-            "reservations": []
-        },
-        "6": {
-            "Title": "Brave New World",
-            "ISBN": 9780060850524,
-            "Category": "Science Fiction",
-            "Author": "Aldous Huxley",
-            "Year": 1932,
-            "reservations": []
-        },
-        "7": {
-            "Title": "Fahrenheit 451",
-            "ISBN": 9781451673319,
-            "Category": "Science Fiction",
-            "Author": "Ray Bradbury",
-            "Year": 1953,
-            "reservations": []
-        },
-        "8": {
-            "Title": "The Catcher in the Rye",
-            "ISBN": 9780316769488,
-            "Category": "Classic",
-            "Author": "J. D. Salinger",
-            "Year": 1951,
-            "reservations": []
-        },
-        "9": {
-            "Title": "Frankenstein",
-            "ISBN": 9780141439471,
-            "Category": "Horror",
-            "Author": "Mary Shelley",
-            "Year": 1818,
-            "reservations": []
-        },
-        "10": {
-            "Title": "Rebecca",
-            "ISBN": 9780380730407,
-            "Category": "Mystery",
-            "Author": "Daphne du Maurier",
-            "Year": 1938,
-            "reservations": []
-        },
-        "11": {
-            "Title": "The Hobbit",
-            "ISBN": 9780547928227,
-            "Category": "Fantasy",
-            "Author": "J. R. R. Tolkien",
-            "Year": 1937,
-            "reservations": []
-        },
-        "12": {
-            "Title": "The Fellowship of the Ring",
-            "ISBN": 9780547928210,
-            "Category": "Fantasy",
-            "Author": "J. R. R. Tolkien",
-            "Year": 1954,
-            "reservations": []
-        },
-        "13": {
-            "Title": "Harry Potter and the Philosopher's Stone",
-            "ISBN": 9781408855652,
-            "Category": "Children",
-            "Author": "J. K. Rowling",
-            "Year": 1997,
-            "reservations": []
-        },
-        "14": {
-            "Title": "Harry Potter and the Chamber of Secrets",
-            "ISBN": 9781408855669,
-            "Category": "Children",
-            "Author": "J. K. Rowling",
-            "Year": 1998,
-            "reservations": []
-        },
-        "15": {
-            "Title": "Dune",
-            "ISBN": 9780441172719,
-            "Category": "Science Fiction",
-            "Author": "Frank Herbert",
-            "Year": 1965,
-            "reservations": []
-        },
-        "16": {
-            "Title": "The Hitchhiker's Guide to the Galaxy",
-            "ISBN": 9780345391803,
-            "Category": "Science Fiction",
-            "Author": "Douglas Adams",
-            "Year": 1979,
-            "reservations": []
-        },
-        "17": {
-            "Title": "The Name of the Wind",
-            "ISBN": 9780756404741,
-            "Category": "Fantasy",
-            "Author": "Patrick Rothfuss",
-            "Year": 2007,
-            "reservations": []
-        },
-        "18": {
-            "Title": "Project Hail Mary",
-            "ISBN": 9780593135204,
-            "Category": "Science Fiction",
-            "Author": "Andy Weir",
-            "Year": 2021,
-            "reservations": []
-        },
-        "19": {
-            "Title": "The Martian",
-            "ISBN": 9780553418026,
-            "Category": "Science Fiction",
-            "Author": "Andy Weir",
-            "Year": 2011,
-            "reservations": []
-        },
-        "20": {
-            "Title": "A Game of Thrones",
-            "ISBN": 9780553593716,
-            "Category": "Fantasy",
-            "Author": "George R. R. Martin",
-            "Year": 1996,
-            "reservations": []
-        },
-        "21": {
-            "Title": "The Girl with the Dragon Tattoo",
-            "ISBN": 9780307454546,
-            "Category": "Thriller",
-            "Author": "Stieg Larsson",
-            "Year": 2005,
-            "reservations": []
-        },
-        "22": {
-            "Title": "Gone Girl",
-            "ISBN": 9780307588371,
-            "Category": "Thriller",
-            "Author": "Gillian Flynn",
-            "Year": 2012,
-            "reservations": []
-        },
-        "23": {
-            "Title": "The Da Vinci Code",
-            "ISBN": 9780307474278,
-            "Category": "Thriller",
-            "Author": "Dan Brown",
-            "Year": 2003,
-            "reservations": []
-        },
-        "24": {
-            "Title": "Murder on the Orient Express",
-            "ISBN": 9780062693662,
-            "Category": "Mystery",
-            "Author": "Agatha Christie",
-            "Year": 1934,
-            "reservations": []
-        },
-        "25": {
-            "Title": "Jar City",
-            "ISBN": 9780099541837,
-            "Category": "Mystery",
-            "Author": "Arnaldur Indriðason",
-            "Year": 2000,
-            "reservations": []
-        },
-        "26": {
-            "Title": "Silence of the Grave",
-            "ISBN": 9780312427320,
-            "Category": "Mystery",
-            "Author": "Arnaldur Indriðason",
-            "Year": 2001,
-            "reservations": []
-        },
-        "27": {
-            "Title": "Independent People",
-            "ISBN": 9780679767923,
-            "Category": "Fiction",
-            "Author": "Halldór Laxness",
-            "Year": 1934,
-            "reservations": []
-        },
-        "28": {
-            "Title": "Iceland's Bell",
-            "ISBN": 9781400034253,
-            "Category": "Fiction",
-            "Author": "Halldór Laxness",
-            "Year": 1943,
-            "reservations": []
-        },
-        "29": {
-            "Title": "Sapiens: A Brief History of Humankind",
-            "ISBN": 9780062316097,
-            "Category": "History",
-            "Author": "Yuval Noah Harari",
-            "Year": 2011,
-            "reservations": []
-        },
-        "30": {
-            "Title": "SPQR: A History of Ancient Rome",
-            "ISBN": 9781631492228,
-            "Category": "History",
-            "Author": "Mary Beard",
-            "Year": 2015,
-            "reservations": []
-        },
-        "31": {
-            "Title": "Cosmos",
-            "ISBN": 9780345539434,
-            "Category": "Science",
-            "Author": "Carl Sagan",
-            "Year": 1980,
-            "reservations": []
-        },
-        "32": {
-            "Title": "A Brief History of Time",
-            "ISBN": 9780553380163,
-            "Category": "Science",
-            "Author": "Stephen Hawking",
-            "Year": 1988,
-            "reservations": []
-        },
-        "33": {
-            "Title": "Atomic Habits",
-            "ISBN": 9780735211292,
-            "Category": "Self-help",
-            "Author": "James Clear",
-            "Year": 2018,
-            "reservations": []
-        },
-        "34": {
-            "Title": "Educated",
-            "ISBN": 9780399590504,
-            "Category": "Biography",
-            "Author": "Tara Westover",
-            "Year": 2018,
-            "reservations": []
-        },
-        "35": {
-            "Title": "The Diary of a Young Girl",
-            "ISBN": 9780553296983,
-            "Category": "Biography",
-            "Author": "Anne Frank",
-            "Year": 1947,
-            "reservations": []
-        },
-        "36": {
-            "Title": "Clean Code",
-            "ISBN": 9780132350884,
-            "Category": "Computer Science",
-            "Author": "Robert C. Martin",
-            "Year": 2008,
-            "reservations": []
-        },
-        "37": {
-            "Title": "Code Complete",
-            "ISBN": 9780735619678,
-            "Category": "Computer Science",
-            "Author": "Steve McConnell",
-            "Year": 1993,
-            "reservations": []
-        },
-        "38": {
-            "Title": "Working Effectively with Legacy Code",
-            "ISBN": 9780131177055,
-            "Category": "Computer Science",
-            "Author": "Michael Feathers",
-            "Year": 2004,
-            "reservations": []
-        },
-        "39": {
-            "Title": "Refactoring",
-            "ISBN": 9780134757599,
-            "Category": "Computer Science",
-            "Author": "Martin Fowler",
-            "Year": 1999,
-            "reservations": []
-        },
-        "40": {
-            "Title": "Grokking Algorithms",
-            "ISBN": 9781617292231,
-            "Category": "Computer Science",
-            "Author": "Aditya Bhargava",
-            "Year": 2016,
-            "reservations": []
-        },
-        "41": {
-            "Title": "Python Crash Course",
-            "ISBN": 9781718502703,
-            "Category": "Computer Science",
-            "Author": "Eric Matthes",
-            "Year": 2015,
-            "reservations": []
-        },
-        "42": {
-            "Title": "Automate the Boring Stuff with Python",
-            "ISBN": 9781593279929,
-            "Category": "Computer Science",
-            "Author": "Al Sweigart",
-            "Year": 2015,
-            "reservations": []
-        },
-        "43": {
-            "Title": "Fluent Python",
-            "ISBN": 9781492056355,
-            "Category": "Computer Science",
-            "Author": "Luciano Ramalho",
-            "Year": 2015,
-            "reservations": []
-        },
-        "44": {
-            "Title": "The Little Prince",
-            "ISBN": 9780156012195,
-            "Category": "Children",
-            "Author": "Antoine de Saint-Exupéry",
-            "Year": 1943,
-            "reservations": []
-        },
-        "45": {
-            "Title": "Matilda",
-            "ISBN": 9780142410370,
-            "Category": "Children",
-            "Author": "Roald Dahl",
-            "Year": 1988,
-            "reservations": []
-        },
-        "46": {
-            "Title": "Charlotte's Web",
-            "ISBN": 9780064400558,
-            "Category": "Children",
-            "Author": "E. B. White",
-            "Year": 1952,
-            "reservations": []
-        },
-        "47": {
-            "Title": "The Very Hungry Caterpillar",
-            "ISBN": 9780399226908,
-            "Category": "Children",
-            "Author": "Eric Carle",
-            "Year": 1969,
-            "reservations": []
-        },
-        "48": {
-            "Title": "The Alchemist",
-            "ISBN": 9780062315007,
-            "Category": "Fiction",
-            "Author": "Paulo Coelho",
-            "Year": 1988,
-            "reservations": []
-        },
-        "49": {
-            "Title": "Where the Crawdads Sing",
-            "ISBN": 9780735219090,
-            "Category": "Fiction",
-            "Author": "Delia Owens",
-            "Year": 2018,
-            "reservations": []
-        },
-        "50": {
-            "Title": "The Midnight Library",
-            "ISBN": 9780525559474,
-            "Category": "Fiction",
-            "Author": "Matt Haig",
-            "Year": 2020,
-            "reservations": []
-        }
+        "Title": "1984",
+        "ID": 1,
+        "ISBN": 9780451524935,
+        "Category": "Classic",
+        "Author": "George Orwell",
+        "Year": 1949,
+        "Copies": [
+            1,
+            2,
+            3,
+            4
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Animal Farm",
+        "ID": 2,
+        "ISBN": 9780451526342,
+        "Category": "Classic",
+        "Author": "George Orwell",
+        "Year": 1945,
+        "Copies": [
+            5,
+            6,
+            7
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Pride and Prejudice",
+        "ID": 3,
+        "ISBN": 9780141439518,
+        "Category": "Romance",
+        "Author": "Jane Austen",
+        "Year": 1813,
+        "Copies": [
+            8,
+            9,
+            10
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "To Kill a Mockingbird",
+        "ID": 4,
+        "ISBN": 9780061120084,
+        "Category": "Classic",
+        "Author": "Harper Lee",
+        "Year": 1960,
+        "Copies": [
+            11,
+            12,
+            13
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Great Gatsby",
+        "ID": 5,
+        "ISBN": 9780743273565,
+        "Category": "Classic",
+        "Author": "F. Scott Fitzgerald",
+        "Year": 1925,
+        "Copies": [
+            14,
+            15
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Brave New World",
+        "ID": 6,
+        "ISBN": 9780060850524,
+        "Category": "Science Fiction",
+        "Author": "Aldous Huxley",
+        "Year": 1932,
+        "Copies": [
+            16,
+            17
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Fahrenheit 451",
+        "ID": 7,
+        "ISBN": 9781451673319,
+        "Category": "Science Fiction",
+        "Author": "Ray Bradbury",
+        "Year": 1953,
+        "Copies": [
+            18,
+            19
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Catcher in the Rye",
+        "ID": 8,
+        "ISBN": 9780316769488,
+        "Category": "Classic",
+        "Author": "J. D. Salinger",
+        "Year": 1951,
+        "Copies": [
+            20,
+            21
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Frankenstein",
+        "ID": 9,
+        "ISBN": 9780141439471,
+        "Category": "Horror",
+        "Author": "Mary Shelley",
+        "Year": 1818,
+        "Copies": [
+            22,
+            23
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Rebecca",
+        "ID": 10,
+        "ISBN": 9780380730407,
+        "Category": "Mystery",
+        "Author": "Daphne du Maurier",
+        "Year": 1938,
+        "Copies": [
+            24,
+            25
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Hobbit",
+        "ID": 11,
+        "ISBN": 9780547928227,
+        "Category": "Fantasy",
+        "Author": "J. R. R. Tolkien",
+        "Year": 1937,
+        "Copies": [
+            26,
+            27,
+            28,
+            29,
+            30
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Fellowship of the Ring",
+        "ID": 12,
+        "ISBN": 9780547928210,
+        "Category": "Fantasy",
+        "Author": "J. R. R. Tolkien",
+        "Year": 1954,
+        "Copies": [
+            31,
+            32,
+            33
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Harry Potter and the Philosopher's Stone",
+        "ID": 13,
+        "ISBN": 9781408855652,
+        "Category": "Children",
+        "Author": "J. K. Rowling",
+        "Year": 1997,
+        "Copies": [
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Harry Potter and the Chamber of Secrets",
+        "ID": 14,
+        "ISBN": 9781408855669,
+        "Category": "Children",
+        "Author": "J. K. Rowling",
+        "Year": 1998,
+        "Copies": [
+            40,
+            41,
+            42,
+            43
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Dune",
+        "ID": 15,
+        "ISBN": 9780441172719,
+        "Category": "Science Fiction",
+        "Author": "Frank Herbert",
+        "Year": 1965,
+        "Copies": [
+            44,
+            45,
+            46
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Hitchhiker's Guide to the Galaxy",
+        "ID": 16,
+        "ISBN": 9780345391803,
+        "Category": "Science Fiction",
+        "Author": "Douglas Adams",
+        "Year": 1979,
+        "Copies": [
+            47,
+            48,
+            49
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Name of the Wind",
+        "ID": 17,
+        "ISBN": 9780756404741,
+        "Category": "Fantasy",
+        "Author": "Patrick Rothfuss",
+        "Year": 2007,
+        "Copies": [
+            50,
+            51
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Project Hail Mary",
+        "ID": 18,
+        "ISBN": 9780593135204,
+        "Category": "Science Fiction",
+        "Author": "Andy Weir",
+        "Year": 2021,
+        "Copies": [
+            52,
+            53,
+            54,
+            55,
+            56
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Martian",
+        "ID": 19,
+        "ISBN": 9780553418026,
+        "Category": "Science Fiction",
+        "Author": "Andy Weir",
+        "Year": 2011,
+        "Copies": [
+            57,
+            58,
+            59
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "A Game of Thrones",
+        "ID": 20,
+        "ISBN": 9780553593716,
+        "Category": "Fantasy",
+        "Author": "George R. R. Martin",
+        "Year": 1996,
+        "Copies": [
+            60,
+            61,
+            62
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Girl with the Dragon Tattoo",
+        "ID": 21,
+        "ISBN": 9780307454546,
+        "Category": "Thriller",
+        "Author": "Stieg Larsson",
+        "Year": 2005,
+        "Copies": [
+            63,
+            64,
+            65
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Gone Girl",
+        "ID": 22,
+        "ISBN": 9780307588371,
+        "Category": "Thriller",
+        "Author": "Gillian Flynn",
+        "Year": 2012,
+        "Copies": [
+            66,
+            67,
+            68,
+            69
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Da Vinci Code",
+        "ID": 23,
+        "ISBN": 9780307474278,
+        "Category": "Thriller",
+        "Author": "Dan Brown",
+        "Year": 2003,
+        "Copies": [
+            70,
+            71,
+            72
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Murder on the Orient Express",
+        "ID": 24,
+        "ISBN": 9780062693662,
+        "Category": "Mystery",
+        "Author": "Agatha Christie",
+        "Year": 1934,
+        "Copies": [
+            73,
+            74,
+            75
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Jar City",
+        "ID": 25,
+        "ISBN": 9780099541837,
+        "Category": "Mystery",
+        "Author": "Arnaldur Indriðason",
+        "Year": 2000,
+        "Copies": [
+            76,
+            77,
+            78,
+            79,
+            80
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Silence of the Grave",
+        "ID": 26,
+        "ISBN": 9780312427320,
+        "Category": "Mystery",
+        "Author": "Arnaldur Indriðason",
+        "Year": 2001,
+        "Copies": [
+            81,
+            82,
+            83,
+            84
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Independent People",
+        "ID": 27,
+        "ISBN": 9780679767923,
+        "Category": "Fiction",
+        "Author": "Halldór Laxness",
+        "Year": 1934,
+        "Copies": [
+            85,
+            86,
+            87,
+            88
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Iceland's Bell",
+        "ID": 28,
+        "ISBN": 9781400034253,
+        "Category": "Fiction",
+        "Author": "Halldór Laxness",
+        "Year": 1943,
+        "Copies": [
+            89,
+            90
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Sapiens: A Brief History of Humankind",
+        "ID": 29,
+        "ISBN": 9780062316097,
+        "Category": "History",
+        "Author": "Yuval Noah Harari",
+        "Year": 2011,
+        "Copies": [
+            91,
+            92,
+            93,
+            94
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "SPQR: A History of Ancient Rome",
+        "ID": 30,
+        "ISBN": 9781631492228,
+        "Category": "History",
+        "Author": "Mary Beard",
+        "Year": 2015,
+        "Copies": [
+            95,
+            96
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Cosmos",
+        "ID": 31,
+        "ISBN": 9780345539434,
+        "Category": "Science",
+        "Author": "Carl Sagan",
+        "Year": 1980,
+        "Copies": [
+            97,
+            98
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "A Brief History of Time",
+        "ID": 32,
+        "ISBN": 9780553380163,
+        "Category": "Science",
+        "Author": "Stephen Hawking",
+        "Year": 1988,
+        "Copies": [
+            99,
+            100
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Atomic Habits",
+        "ID": 33,
+        "ISBN": 9780735211292,
+        "Category": "Self-help",
+        "Author": "James Clear",
+        "Year": 2018,
+        "Copies": [
+            101,
+            102,
+            103,
+            104,
+            105
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Educated",
+        "ID": 34,
+        "ISBN": 9780399590504,
+        "Category": "Biography",
+        "Author": "Tara Westover",
+        "Year": 2018,
+        "Copies": [
+            106,
+            107,
+            108
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Diary of a Young Girl",
+        "ID": 35,
+        "ISBN": 9780553296983,
+        "Category": "Biography",
+        "Author": "Anne Frank",
+        "Year": 1947,
+        "Copies": [
+            109,
+            110
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Clean Code",
+        "ID": 36,
+        "ISBN": 9780132350884,
+        "Category": "Computer Science",
+        "Author": "Robert C. Martin",
+        "Year": 2008,
+        "Copies": [
+            111,
+            112
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Code Complete",
+        "ID": 37,
+        "ISBN": 9780735619678,
+        "Category": "Computer Science",
+        "Author": "Steve McConnell",
+        "Year": 1993,
+        "Copies": [
+            113,
+            114
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Working Effectively with Legacy Code",
+        "ID": 38,
+        "ISBN": 9780131177055,
+        "Category": "Computer Science",
+        "Author": "Michael Feathers",
+        "Year": 2004,
+        "Copies": [
+            115
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Refactoring",
+        "ID": 39,
+        "ISBN": 9780134757599,
+        "Category": "Computer Science",
+        "Author": "Martin Fowler",
+        "Year": 1999,
+        "Copies": [
+            116,
+            117
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Grokking Algorithms",
+        "ID": 40,
+        "ISBN": 9781617292231,
+        "Category": "Computer Science",
+        "Author": "Aditya Bhargava",
+        "Year": 2016,
+        "Copies": [
+            118,
+            119
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Python Crash Course",
+        "ID": 41,
+        "ISBN": 9781718502703,
+        "Category": "Computer Science",
+        "Author": "Eric Matthes",
+        "Year": 2015,
+        "Copies": [
+            120,
+            121,
+            122
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Automate the Boring Stuff with Python",
+        "ID": 42,
+        "ISBN": 9781593279929,
+        "Category": "Computer Science",
+        "Author": "Al Sweigart",
+        "Year": 2015,
+        "Copies": [
+            123,
+            124
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Fluent Python",
+        "ID": 43,
+        "ISBN": 9781492056355,
+        "Category": "Computer Science",
+        "Author": "Luciano Ramalho",
+        "Year": 2015,
+        "Copies": [
+            125
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Little Prince",
+        "ID": 44,
+        "ISBN": 9780156012195,
+        "Category": "Children",
+        "Author": "Antoine de Saint-Exupéry",
+        "Year": 1943,
+        "Copies": [
+            126,
+            127,
+            128,
+            129
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Matilda",
+        "ID": 45,
+        "ISBN": 9780142410370,
+        "Category": "Children",
+        "Author": "Roald Dahl",
+        "Year": 1988,
+        "Copies": [
+            130,
+            131,
+            132
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Charlotte's Web",
+        "ID": 46,
+        "ISBN": 9780064400558,
+        "Category": "Children",
+        "Author": "E. B. White",
+        "Year": 1952,
+        "Copies": [
+            133,
+            134,
+            135
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Very Hungry Caterpillar",
+        "ID": 47,
+        "ISBN": 9780399226908,
+        "Category": "Children",
+        "Author": "Eric Carle",
+        "Year": 1969,
+        "Copies": [
+            136,
+            137,
+            138,
+            139
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Alchemist",
+        "ID": 48,
+        "ISBN": 9780062315007,
+        "Category": "Fiction",
+        "Author": "Paulo Coelho",
+        "Year": 1988,
+        "Copies": [
+            140,
+            141,
+            142
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "Where the Crawdads Sing",
+        "ID": 49,
+        "ISBN": 9780735219090,
+        "Category": "Fiction",
+        "Author": "Delia Owens",
+        "Year": 2018,
+        "Copies": [
+            143,
+            144,
+            145,
+            146,
+            147
+        ],
+        "reservations": []
+    },
+    {
+        "Title": "The Midnight Library",
+        "ID": 50,
+        "ISBN": 9780525559474,
+        "Category": "Fiction",
+        "Author": "Matt Haig",
+        "Year": 2020,
+        "Copies": [
+            148,
+            149,
+            150,
+            151
+        ],
+        "reservations": []
     }
 ]

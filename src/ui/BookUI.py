@@ -73,20 +73,21 @@ class BookUI:
         if not bookISBN.isdigit():
             print("Please enter an ISBN using digits only.")
             return
-        bookAuthor = input("Enter Author: ").strip()
         try:
             authorID = int(input("Enter Author ID: ").strip())
         except ValueError:
             print("Please enter a number for Author ID.")
             return
 
-        bookCategory = input("Enter Category: ").strip()
-
-        try:
-            categoryID = int(input("Enter Category ID: ").strip())
-        except ValueError:
-            print("Please enter a number for Category ID.")
+        for author in self.logicWrapper.listAuthors():
+            if author.authorID == authorID:
+                bookAuthor = author.authorName
+                break
+        else:
+            print("Author not found.")
             return
+
+        bookCategory = input("Enter Category: ").strip()
 
         try:
             bookPublicationYear = int(input("Enter Publication Year: "))
@@ -106,7 +107,6 @@ class BookUI:
             bookAuthor=bookAuthor,
             bookISBN=bookISBN,
             bookCategory=bookCategory,
-            categoryID=categoryID,
             authorID=authorID,
         )
         savedBook = self.logicWrapper.registerBook(book)
@@ -342,7 +342,7 @@ class BookUI:
             if category.categoryName.casefold() == currentCategoryName.casefold():
                 selectedCategory = category
                 break
-        
+
         if selectedCategory is None:
             print("Category not found.")
             return
