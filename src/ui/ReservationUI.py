@@ -152,7 +152,7 @@ class ReservationUI:
         print("-" * 54)
         num = 1
         for reservation in reservations:
-            member = self.logicWrapper.infoMember(reservation, memberID)
+            member = self.logicWrapper.infoMember(reservation.memberID)
             print(f"{num} | {reservation.memberID} | {member.memberName} | {reservation.startDate}")
             num += 1
     def _printMemberReservations(self, reservations) -> None:
@@ -160,6 +160,6 @@ class ReservationUI:
         print("-" * 54)
         num = 1
         for reservation in reservations:
-            book = self.logicWrapper.infoBook(reservation, bookID)
+            book = self.logicWrapper.infoBook(reservation.bookID)
             print(f"{book.bookID} | {book.bookName} | {reservation.startDate} | {reservation.status}")
             num += 1

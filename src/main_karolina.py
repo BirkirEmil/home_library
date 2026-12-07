@@ -1,4 +1,4 @@
-from UI.MainMenuUI import MainMenuUI
+from ui.MainMenuUI import MainMenuUI
 
 def main() -> None:
     """Create the main menu and run it."""

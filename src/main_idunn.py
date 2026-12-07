@@ -1,10 +1,11 @@
-from data.DataWrapper import DataWrapper
-from models.reservation import Reservation
-from logic.LogicWrapper import LogicWrapper
-from ui.ReservationUI import ReservationUI
+from ui.MainMenuUI import MainMenuUI
 
-myLogicWrapper = LogicWrapper()
-myDataWrapper = DataWrapper()
+print("Initiating programme!")
 
-res = ReservationUI(myLogicWrapper)
-res.menuReservation()
+def main() -> None:
+    """Create the main menu and run it."""
+    menu: MainMenuUI = MainMenuUI()
+    menu.menuMainMenu()
+
+if __name__ == "__main__":
+    main()

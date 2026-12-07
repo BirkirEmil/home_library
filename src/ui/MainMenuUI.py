@@ -57,7 +57,7 @@ class MainMenuUI:
                 break
 
             elif choice == "4":
-                self.reservationMenu.menuReservation()
+                self.reservationMenu.menuReservation(self.logicWrapper)
                 break
 
             elif choice == "5":

@@ -1,11 +1,31 @@
+# Models, only for typing
+from models.author import Author
+from models.book import Book
+from models.branch import Branch
+from models.category import Category
+from models.exceptions import LibraryError, QuitInput
+from models.fine import Fine
+from models.loan import Loan
+from models.member import Member
+from models.physicalCopy import PhysicalCopy
+from models.reservation import Reservation
+
+
+# Logic Layer
+from logic.BookLogic import BookLogic
 from logic.BranchLogic import BranchLogic
-from data.DataWrapper import DataWrapper
+from logic.CategoryLogic import CategoryLogic
 from logic.FineLogic import FineLogic
-from logic.ReservationLogic import ReservationLogic
 from logic.LoanLogic import LoanLogic
 from logic.MemberLogic import MemberLogic
+from logic.PhysicalCopyLogic import PhysicalCopyLogic
+from logic.ReservationLogic import ReservationLogic
+# from logic.UserIDLogic import ...
 
-from models import *
+# DataWrapper
+from data.DataWrapper import DataWrapper
+
+
 
 class LogicWrapper:
     """The single entry point to the logic layer.
@@ -28,21 +48,24 @@ class LogicWrapper:
         # logic classes hér
 
     # Members
-    def registerMember(member: Member) -> Member:
+    def registerMember(self, member: Member) -> Member:
         """Calls upon member data and returns newly made member data"""
-        return member
+        return self.memberLogic.registerMember(member)
 
-    def listMembers(member: list) -> list[Member]:
+    def listMembers(self) -> list[Member]:
         """Calls upon all members and returns a list"""
-        return [member]  # should be list
+        return self.memberLogic.listMembers()
 
-    def infoMember(member: Member) -> Member:
+    def infoMember(self, memberID: int) -> Member:
         """Calls upon the given member and returns appropriate info"""
-        return member
+        return self.memberLogic.infoMember(memberID)
 
-    def editMember(member) -> Member:
+    def editMember(self, member: Member) -> Member:
         """Calls upon member and returns newly modified member data"""
-        return member
+        return self.memberLogic.editMember(member)
+
+    def existsMemberIDMember(self, memberID: int):
+        return self.loanLogic.existsMemberIDLoan(memberID)
 
     # Books
     def registerBook(self, book):

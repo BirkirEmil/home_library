@@ -1,6 +1,6 @@
 import csv
 import json
-
+#DON'T RUN, IT WILL WIPE RESERVATIONS IN BOOKDATA.JSON
 books = "books.csv"
 copies = "copies.csv"
 

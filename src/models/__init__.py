@@ -9,7 +9,7 @@ from .member import Member
 from .physicalCopy import PhysicalCopy
 from .reservation import Reservation
 
-__all__ = ["Author","Book","Branch","Category","Exceptions","LibraryError","QuitInput","Fine","Loan","Member","PhysicalCopy","Reservation"]
+__all__ = ["Author", "Book", "Branch", "Category", "LibraryError", "QuitInput", "Fine", "Loan", "Member", "PhysicalCopy", "Reservation"]
 
 def __dir__():
     return __all__
