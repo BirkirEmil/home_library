@@ -43,4 +43,4 @@ class ReservationLogic:
                 reservation.status = Reservation.CANCELLED
                 self.dataWrapper.cancelReserve(reservation)
                 return reservation
-        raise LibraryError("Vantar eitthvað hér?")
+        raise NotFoundError(f"No reservation for that book found")

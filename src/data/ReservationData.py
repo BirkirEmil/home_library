@@ -47,7 +47,7 @@ class ReservationData:
         raise LibraryError 
 
     
-
+#hjálparararar
     def _readFile(self) -> dict:
         try:
             with open("jsonData/reservations.json", "r", newline="", encoding="utf-8")as file:
