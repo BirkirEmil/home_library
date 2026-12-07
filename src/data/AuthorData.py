@@ -38,8 +38,8 @@ class AuthorData:
             if savedAuthor.authorID == author.authorID:
                 savedAuthor.authorName = author.authorName
                 break
-            else:
-                return False
+        else:
+            return False
 
         with open("data_files/authors.json", "w", encoding="utf-8") as file:
             json.dump([vars(savedAuthor) for savedAuthor in authors], file)

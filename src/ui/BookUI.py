@@ -342,7 +342,7 @@ class BookUI:
             if category.categoryName.casefold() == currentCategoryName.casefold():
                 selectedCategory = category
                 break
-        
+
         if selectedCategory is None:
             print("Category not found.")
             return
