@@ -6,7 +6,7 @@ from models.exceptions import LibraryError
 class ReservationData:
 
     def __init__(self):
-        self.reservation = Reservation
+        
     
     def saveReserve(self, reservation):
         """Adds a new reservation to the end of the file"""
