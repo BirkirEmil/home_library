@@ -14,8 +14,8 @@ class ReservationLogic:
 
         queue = self.listBookReserve(bookID)
         for res in queue:
-            if res.memberID == memberID:
-                raise LibraryError()
+            if res.memberID == memberID and res.status == Reservation.ACTIVE:
+                raise LibraryError("Member already has an active reservation for this book")
 
         reservation = Reservation(
             memberID= memberID,
@@ -41,4 +41,4 @@ class ReservationLogic:
                 reservation.status = Reservation.CANCELLED
                 self.dataWrapper.cancelReserve(reservation)
                 return reservation
-        raise LibraryError
+        raise LibraryError("Vantar eitthvað hér?")
