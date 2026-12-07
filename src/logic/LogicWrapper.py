@@ -1,15 +1,31 @@
+# Models, only for typing
+from models.author import Author
+from models.book import Book
+from models.branch import Branch
+from models.category import Category
+from models.exceptions import LibraryError, QuitInput
+from models.fine import Fine
+from models.loan import Loan
+from models.member import Member
+from models.physicalCopy import PhysicalCopy
+from models.reservation import Reservation
+
+
+# Logic Layer
+from logic.BookLogic import BookLogic
 from logic.BranchLogic import BranchLogic
-from data.DataWrapper import DataWrapper
+from logic.CategoryLogic import CategoryLogic
 from logic.FineLogic import FineLogic
-from logic.ReservationLogic import ReservationLogic
-from logic.ReservationLogic import ReservationLogic
 from logic.LoanLogic import LoanLogic
 from logic.MemberLogic import MemberLogic
+from logic.PhysicalCopyLogic import PhysicalCopyLogic
+from logic.ReservationLogic import ReservationLogic
+# from logic.UserIDLogic import ...
 
-#from models import *
-from models.book import Book
+# DataWrapper
+from data.DataWrapper import DataWrapper
 
-from models.book import Book
+
 
 class LogicWrapper:
     """The single entry point to the logic layer.
