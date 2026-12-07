@@ -1,11 +1,11 @@
-from logic.LogicWrapper import LogicWrapper as LogicWrapper_Type_hint #TA approved - for type hints only
+#from logic.LogicWrapper import LogicWrapper as LogicWrapper_Type_hint #TA approved - for type hints only
 from models.branch import Branch
 from models.exceptions import LibraryError, QuitInput
 
 class BranchUI:
-    def __init__(self, _promt: MainMenuUI, menuMainMenu: MainMenuUI, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
-        self.menuMainMenu: MainMenuUI = menuMainMenu
-        self._promt: MainMenuUI = _promt
+    def __init__(self, _promt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
+        self.menuMainMenu: Callable = menuMainMenu
+        self._promt: Callable = _promt
         self.fancyTerminal: FancyTerminal = fancyTerminal
         self.logicWrapper: LogicWrapper = logicWrapper #TA approved
 
