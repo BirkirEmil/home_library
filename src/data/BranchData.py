@@ -83,7 +83,7 @@ class BranchData:
                 
                 branch["name"] = newBranchInfo.branchName
                 branch["address"] = newBranchInfo.branchAddress
-                branch["zip"] = newBranchInfo.branchZip
+                branch["zip"] = int(newBranchInfo.branchZip)
                 
                 self._writeFile(branches)
                 return newBranchInfo
