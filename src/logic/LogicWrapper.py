@@ -185,31 +185,24 @@ class LogicWrapper:
         return self.branchLogic.listCopiesInBranch(branchID)
 
     # Categories & Authors
-    def registerCategory(category) -> Category:
-        """Calls category and returns a newly registered category"""
-    # Categories & Authors
-    def registerCategory(category) -> Category:
+    def registerCategory(self, category: Category) -> Category:
         """Calls category and returns a newly registered category"""
         return category
 
-    def editCategory(category) -> Category:
-        """Calls category and returns a modified category"""
-    def editCategory(category) -> Category:
+    def editCategory(self, category: Category) -> Category:
         """Calls category and returns a modified category"""
         return category
+    
+    def registerAuthor(self, author: Author) -> Author:
+        return self.datawrapper.registerAuthor(author)
 
-    def registerAuthor(author) -> Author:
-        """Calls author and returns a newly registered author"""
-    def registerAuthor(author) -> Author:
-        """Calls author and returns a newly registered author"""
-        return author
+    def listAuthors(self) -> list[Author]:
+        return self.datawrapper.listAuthors()
 
-    def editAuthor(author) -> Author:
-        """Calls author and returns a modified author"""
-    def editAuthor(author) -> Author:
-        """Calls author and returns a modified author"""
-        return author
+    def editAuthor(self, author: Author) -> bool:
+        return self.datawrapper.editAuthor(author)
 
     def expentions(exceptions) -> Exceptions:
         return exceptions
 
+    

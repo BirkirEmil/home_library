@@ -39,6 +39,7 @@ class DataWrapper:
         self.reservationData = ReservationData()
         self.loanData = LoanData()
         self.memberData = MemberData()
+        self.authorData = AuthorData()
 
     # Members
     def registerMember(self, member: Member) -> Member:
@@ -173,13 +174,18 @@ class DataWrapper:
         return self.branchData.loadCopiesInBranch(branchID)
 
     # Author & Category
-    def registerAuthor(self) -> Author:
-        """Calls upon author and returns a newly registered author"""
-        return self
+    def registerAuthor(self, author: Author) -> Author:
+        """Save and return a newly registered author."""
+        return self.authorData.saveAuthor(author)
 
-    def editAuthor(self) -> Author:
-        """Calls upon author and returns modified info on author"""
-        return self
+    def listAuthors(self) -> list[Author]:
+        """Return a list of registered authors."""
+        return self.authorData.loadAuthor()
+
+    def editAuthor(self, author: Author) -> bool:
+        """Update an existing author and return whether it succeeded."""
+        return self.authorData.updateAuthor(author)
+
 
     def registerCategory(self) -> Category:
         """Calls upon category and returns a newly registered category"""
