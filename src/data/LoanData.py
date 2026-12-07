@@ -1,28 +1,42 @@
 import json
 
 from models.loan import Loan
-import json
 
 class LoanData:
     def __init__(self):
         pass
 
-    def readFile(self, memberID):
-        memberData = "jsonData/memberData.json"
+    def readFile(self):
+        memberData = "jsonData/members.json"
         with open(memberData, "r", newline="", encoding="utf-8")as memberFile:
             memberDataJSON = json.load(memberFile)
-    def saveLoan(self, memberID):
-        newLoanMember = self.readFile(memberID)
-        if newLoanMember == memberID:
-            return newLoanMember
+        return memberDataJSON
+    
+    def saveFile(self):
+        memberData = "jsonData/members.json"
+        with open(memberData, "w", newline="", encoding="utf-8")as memberFile:
+            memberDataJSON = json.dump(memberFile)
+        return memberDataJSON
 
+    def saveLoan(self):
+        data = self.readFile()
+        updateList = []
+
+        for i in data:
+            print(i)
 
     def loadLoans(self):
         loanList = []
         loans = self.readFile()
+        for loan in loans:
+            print(loan)
 
-    def loadLoanMember(self, memberID: int):
-        pass
+    def loadLoanMember(self, memberID):
+        loans = self.readFile()
+        for loan in loans:
+            print(loan)
+            if memberID == loan["ID"]:
+                return loan
 
     def loadLoanCopy(self, copyID: int):
         pass

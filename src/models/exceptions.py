@@ -4,6 +4,9 @@ These exceptions are a part of the logic layer,
 they are raised when when the UI catches them
 and shows a message to the user.
 """
+
+class Exception:
+       '''123'''
 class LibraryError(Exception):
         """Base class for unique errors that the logic layer raises"""
 

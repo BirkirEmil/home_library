@@ -3,6 +3,7 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
+from models.exceptions import Exception
 from models.fine import Fine
 from models.loan import Loan
 from models.member import Member
@@ -67,9 +68,9 @@ class DataWrapper:
         """Calls upon book and returns a list of all books"""
         return self.bookData.loadBooks()
 
-    def infoBook(self) -> Book:
+    def infoBook(self, book) -> Book:
         """Calls upon book and returns info about said book"""
-        return self
+        return self.bookData.loadBookInfo(book)
 
     def editBook(self) -> Book:
         """Calls upon book and returns modified book"""

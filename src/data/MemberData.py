@@ -8,9 +8,8 @@ class MemberData:
 #-----------------------------------------------------------------------------------------------------
 
     def readFile(self):
-        with open("jsonData/memberData.json", "r", newline="", encoding="utf-8") as read_file:
+        with open("jsonData/members.json", "r", newline="", encoding="utf-8") as read_file:
             memberDataJSON = json.load(read_file)
-
         return memberDataJSON
 
 #-----------------------------------------------------------------------------------------------------
@@ -31,15 +30,10 @@ class MemberData:
     def loadMember(self, memberID: int):
         members = self.readFile()
 
-        # I am lost / not complete
-        if memberID in members:
-            member = ""
-            memberinfo = Member(memberName = member.memberName,
-                                memberPhone = member.memberPhone,
-                                memberEmail = member.memberEmail,
-                                memberID = member.memberID)
-
-        return memberinfo
+        for info in members:
+            print(info)
+            #if info["id"] == memberID:
+            #    return info
 
 #-----------------------------------------------------------------------------------------------------
 

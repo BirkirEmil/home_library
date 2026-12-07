@@ -34,11 +34,8 @@ class LoanLogic:
 
     # Combined infoLoanMember and listLoanMemberHistory to one
     def listLoanMember(self, memberID):
-        loans = self.dataWrapper.listLoanMember(memberID)
-
-        for loan in loans:
-            self.updateLoanStatus(loan)
-
+        member = memberID
+        loans = self.dataWrapper.listLoanMember(member)
         return loans
 
 #-----------------------------------------------------------------------------------------------------
@@ -88,7 +85,7 @@ class LoanLogic:
 #-----------------------------------------------------------------------------------------------------
 
     def existsCopyIDLoan(self, copyID):
-        copy = self.dataWrapper.infoCopy(copyID)
+        copy = self.dataWrapper.infoCopy()
 
         if copy is not None:
             return True
