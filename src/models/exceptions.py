@@ -31,6 +31,3 @@ class MemberAlreadyInQueue(LibraryError):
     def __str__(self) -> str:
         return "Member already has an active reservation for this book."
 
-class QuitInput:
-        '''123'''
-
