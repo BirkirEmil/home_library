@@ -17,7 +17,7 @@ class ReservationLogic:
         queue = self.listBookReserve(bookID)
         for res in queue:
             if res.memberID == memberID:
-                raise LibraryError("Member already has an active reservation for this book")
+                raise MemberAlreadyInQueue("Member already has an active reservation for this book")
 
         reservation = Reservation(
             memberID= memberID,
