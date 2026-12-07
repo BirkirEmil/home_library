@@ -2,14 +2,10 @@ from logic.BranchLogic import BranchLogic
 from data.DataWrapper import DataWrapper
 from logic.FineLogic import FineLogic
 from logic.ReservationLogic import ReservationLogic
-from logic.ReservationLogic import ReservationLogic
 from logic.LoanLogic import LoanLogic
 from logic.MemberLogic import MemberLogic
 
-#from models import *
-from models.book import Book
-
-from models.book import Book
+from models import *
 
 class LogicWrapper:
     """The single entry point to the logic layer.
@@ -127,7 +123,7 @@ class LogicWrapper:
     # Fines
     def listCurrentOverdues(fine) -> list[Fine]:
         """Calls fine and returns a list of all current overdue's and fines"""
-        return [fine]
+        return fine
 
     def listFinesMember(self, memberID: int) -> list[Fine]:
         """Calls fine and returns a list of fines for a member"""
@@ -135,7 +131,7 @@ class LogicWrapper:
 
     def listPaidFines(fine) -> list[Fine]:
         """Calls fine and returns a list of all paid fines"""
-        return [fine]
+        return fine
 
     def calcFine(self,memberID)-> int:
         return self.fineLogic.calcFine(memberID)

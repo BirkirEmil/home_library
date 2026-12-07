@@ -14,7 +14,7 @@ from data.PhysicalCopyData import PhysicalCopyData
 from data.ReservationData import ReservationData
 # from data.UserIDData import
 
-#from models import *  # Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
+from models import *  # Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
 
 
 class DataWrapper:
