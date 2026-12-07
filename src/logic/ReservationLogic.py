@@ -1,7 +1,7 @@
 from models.reservation import Reservation
 from data.DataWrapper import DataWrapper
 from datetime import date, timedelta
-from models.exceptions import Exceptions
+from models.exceptions import LibraryError
 
 class ReservationLogic:
     def __init__(self, dataWrapper : DataWrapper) -> None:
