@@ -5,7 +5,7 @@ from ui.Terminal import FancyTerminal
 class LoanUI:
     def __init__(self, logicWrapper: LogicWrapper) -> None:
         self.logicWrapper = logicWrapper
-        #self.fancyTerminal = fancyTerminal
+        self.fancyTerminal = FancyTerminal
 
 #-----------------------------------------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ class LoanUI:
 
     def menuLoan(self):
         while True:
-            #self.fancyTerminal.topBanner()
+            self.fancyTerminal.topBanner(self)
             # difrent for ADDMIN
             print("Loans: \n"
                   "[1] Register Loan\n"
@@ -59,17 +59,14 @@ class LoanUI:
         copyID = self.validID("Enter Copy ID:\t")
         print()
 
-        if not self.logicWrapper.existsMemberIDLoan(memberID):
-            print("This member ID does not exist!")
         if not self.logicWrapper.existsCopyIDLoan(copyID):
             print("This copy ID does not exist!")
 
-        copyT = self.logicWrapper.infoCopy(copyID)
+        copy = self.logicWrapper.infoBook(copyID)
 
-        print(f"Member with ID of {memberID} is loaning copy of {copyT.copyTitle}?")
-        confermation = input("Please enter (Y/N):\t")
+        conformation = input("Please enter (Y/N):\t")
 
-        if confermation.lower() == "y":
+        if conformation.lower() == "y":
             loan = Loan(memberID = memberID, copyID = copyID)
             newLoan = self.logicWrapper.registerLoan(loan)
 
@@ -79,7 +76,7 @@ class LoanUI:
             print(f"|Loan Date: {newLoan.loanDate}\n",
                   f"|Due Date: {newLoan.loanDueDate}")
                   # Should i add status?
-        elif confermation.lower() == "n":
+        elif conformation.lower() == "n":
             print("Loan registration cancelled!")
         else:
             print("PLease chose ether Y for Yes and N for No")
@@ -121,15 +118,18 @@ class LoanUI:
             print("This member ID does not exist!")
 
         loanMember: list[Loan] = self.logicWrapper.listLoanMember(memberID)
+        print(loanMember)
 
         if loanMember is not None:
-            self.fancyTerminal.topBanner()
-            print(f"Member with the ID of {loanMember.memberID} has loaned out:")
+            print(loanMember)
+            self.fancyTerminal.topBanner(self)
+            #print(f"Member with the ID of {loanMember.memberID} has loaned out:")
             print("COPY ID\t\tBOOK TITLE\t\tAUTHOR/S\t|\tDATE LOANED\t|\tSTATUS")
-            for loanedMembers in loanMember:
-                copy = self.logicWrapper.infoCopy(loanedMembers.copyID)
-                book = self.logicWrapper.infoBook(copy.bookID)
-                print(f"{loanedMembers.copyID}\t\t{book.bookName}\t\t{book.bookAuthor}\t|\t{loanedMembers.loanDate}\t|\t{loanedMembers.status}")
+            counter = 1
+            for memberInfo in loanMember:
+                print(memberInfo["Name"])
+                #loanInfo =  memberInfo[counter]
+                #print(f"{memberInfo["Name"]} {loanInfo["copyID"]} {loanInfo["loanDate"]}")
         else:
             print("This member has no loans curently")
 

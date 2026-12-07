@@ -1,6 +1,14 @@
 # models
+from models.author import Author
 from models.book import Book
-
+from models.branch import Branch
+from models.category import Category
+from models.exceptions import Exception
+from models.fine import Fine
+from models.loan import Loan
+from models.member import Member
+from models.physicalCopy import PhysicalCopy
+from models.reservation import Reservation
 
 # data layer
 from data.AuthorData import AuthorData
@@ -14,7 +22,7 @@ from data.PhysicalCopyData import PhysicalCopyData
 from data.ReservationData import ReservationData
 # from data.UserIDData import
 
-#from models import *  # Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
+from models import *  # Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
 
 
 class DataWrapper:
@@ -31,23 +39,24 @@ class DataWrapper:
         self.bookData = BookData()
         self.reservationData = ReservationData()
         self.loanData = LoanData()
+        self.memberData = MemberData()
 
     # Members
-    def registerMember(self) -> Member:
+    def registerMember(self, member: Member) -> Member:
         """Calls upon member and returns a newly registered member"""
-        return self
+        return self.memberData.saveMember(member)
 
     def listMembers(self) -> list[Member]:
         """Calls upon member and returns a list of registered members"""
-        return self
+        return self.memberData.loadMember()
 
-    def infoMember(self, memberID) -> Member:
+    def infoMember(self, memberID: int) -> Member:
         """Calls upon member and returns info about said member"""
-        return memberID
+        return self.memberData.loadMember(memberID)
 
-    def editMember(self) -> Member:
+    def editMember(self, member: Member) -> Member:
         """Calls upon member and returns edited info on member"""
-        return self
+        return self.memberData.updateMember(member)
 
     # Books
     def registerBook(self, book) -> Book:
@@ -59,9 +68,9 @@ class DataWrapper:
         """Calls upon book and returns a list of all books"""
         return self.bookData.loadBooks()
 
-    def infoBook(self) -> Book:
+    def infoBook(self, book) -> Book:
         """Calls upon book and returns info about said book"""
-        return self
+        return self.bookData.loadBookInfo(book)
 
     def editBook(self) -> Book:
         """Calls upon book and returns modified book"""

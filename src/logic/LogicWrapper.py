@@ -1,15 +1,31 @@
+# Models, only for typing
+from models.author import Author
+from models.book import Book
+from models.branch import Branch
+from models.category import Category
+from models.exceptions import Exception
+from models.fine import Fine
+from models.loan import Loan
+from models.member import Member
+from models.physicalCopy import PhysicalCopy
+from models.reservation import Reservation
+
+
+# Logic Layer
+from logic.BookLogic import BookLogic
 from logic.BranchLogic import BranchLogic
-from data.DataWrapper import DataWrapper
+from logic.CategoryLogic import CategoryLogic
 from logic.FineLogic import FineLogic
-from logic.ReservationLogic import ReservationLogic
-from logic.ReservationLogic import ReservationLogic
 from logic.LoanLogic import LoanLogic
 from logic.MemberLogic import MemberLogic
+from logic.PhysicalCopyLogic import PhysicalCopyLogic
+from logic.ReservationLogic import ReservationLogic
+# from logic.UserIDLogic import ...
 
-#from models import *
-from models.book import Book
+# DataWrapper
+from data.DataWrapper import DataWrapper
 
-from models.book import Book
+
 
 class LogicWrapper:
     """The single entry point to the logic layer.
@@ -24,6 +40,7 @@ class LogicWrapper:
 
     def __init__(self) -> None:
         self.datawrapper = DataWrapper()
+        self.bookLogic = BookLogic(self.datawrapper)
         self.branchLogic = BranchLogic(self.datawrapper)
         self.fineLogic = FineLogic(self.datawrapper)
         self.reservationLogic = ReservationLogic(self.datawrapper)
@@ -32,21 +49,24 @@ class LogicWrapper:
         # logic classes hér
 
     # Members
-    def registerMember(member: Member) -> Member:
+    def registerMember(self, member: Member) -> Member:
         """Calls upon member data and returns newly made member data"""
-        return member
+        return self.memberLogic.registerMember(member)
 
-    def listMembers(member: list) -> list[Member]:
+    def listMembers(self) -> list[Member]:
         """Calls upon all members and returns a list"""
-        return [member]  # should be list
+        return self.memberLogic.listMembers()
 
-    def infoMember(member: Member) -> Member:
+    def infoMember(self, memberID: int) -> Member:
         """Calls upon the given member and returns appropriate info"""
-        return member
+        return self.memberLogic.infoMember(memberID)
 
-    def editMember(member) -> Member:
+    def editMember(self, member: Member) -> Member:
         """Calls upon member and returns newly modified member data"""
-        return member
+        return self.memberLogic.editMember(member)
+
+    def existsMemberIDMember(self, memberID: int):
+        return self.loanLogic.existsMemberIDLoan(memberID)
 
     # Books
     def registerBook(self, book):
@@ -59,14 +79,12 @@ class LogicWrapper:
 
     def listBook(self) -> list[Book]:
         """Calls upon book and returns list of books"""
-        from logic.BookLogic import BookLogic
 
-        bookLogic = BookLogic(self.datawrapper)
-        return bookLogic.listBooks()
+        return self.bookLogic.listBooks()
 
-    def infoBook(book) -> Book:
+    def infoBook(self,book) -> Book:
         """Calls upon book and returns info about said book"""
-        return book
+        return self.bookLogic.infoBook(book)
 
     def editBook(book) -> Book:
         """Calls upon book and returns newly modified book data"""
@@ -89,7 +107,7 @@ class LogicWrapper:
         """Calls upon loan and returns a list of all current loans"""
         return self.loanLogic.listLoans(loan)
 
-    def listLoanMember(self, memberID: int) -> list[Loan]:
+    def listLoanMember(self, memberID) -> list[Loan]:
         """Calls upon loan and returns a list of all member's current loan"""
         return self.loanLogic.listLoanMember(memberID)
 
@@ -108,9 +126,9 @@ class LogicWrapper:
         return self.loanLogic.existsCopyIDLoan(copyID)
 
     # Reservations
-    def registerReserve(self, memberID: int, bookID: int) -> Reservation:
+    def registerReserve(self, memberID: int) -> Reservation:
         '''Calls reservation and registers new reservation for book'''
-        return self.reservationLogic.registerReserve(memberID, bookID)
+        return self.reservationLogic.registerReserve(memberID)
 
     def listBookReserve(self, bookID: int) -> list[Reservation]:
         '''Calls reservation and returns a list of reservations made for a book'''
@@ -127,7 +145,7 @@ class LogicWrapper:
     # Fines
     def listCurrentOverdues(fine) -> list[Fine]:
         """Calls fine and returns a list of all current overdue's and fines"""
-        return [fine]
+        return fine
 
     def listFinesMember(self, memberID: int) -> list[Fine]:
         """Calls fine and returns a list of fines for a member"""
@@ -135,7 +153,7 @@ class LogicWrapper:
 
     def listPaidFines(fine) -> list[Fine]:
         """Calls fine and returns a list of all paid fines"""
-        return [fine]
+        return fine
 
     def calcFine(self,memberID)-> int:
         return self.fineLogic.calcFine(memberID)
@@ -191,6 +209,6 @@ class LogicWrapper:
         """Calls author and returns a modified author"""
         return author
 
-    def expentions(exceptions) -> Exceptions:
+    def expentions(exceptions) -> Exception:
         return exceptions
 

@@ -1,9 +1,13 @@
-from UI.MainMenuUI import MainMenuUI
+from ui.MainMenuUI import MainMenuUI
+from ui.LoanUI import LoanUI
 
-def main() -> None:
-    """Create the main menu and run it."""
-    menu: MainMenuUI = MainMenuUI()
-    menu.menuMainMenu()
+from logic.LogicWrapper import LogicWrapper
+from data.DataWrapper import DataWrapper
 
-if __name__ == "__main__":
-    main()
+
+myLogicWrapper = LogicWrapper()
+myDataWrapper = DataWrapper()
+    
+fines = LoanUI(myLogicWrapper)
+fines.menuLoan()
+

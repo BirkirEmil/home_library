@@ -1,5 +1,5 @@
-from models.fine import Fine
-from models.loan import Loan
+#from models.fine import Fine
+#from models.loan import Loan
 from logic.LogicWrapper import LogicWrapper
 
 class FinesUI:
@@ -29,10 +29,7 @@ class FinesUI:
         ''''Á að skila lista af fines fyrir ákveðin member'''
         memberID = int(input("Please enter member's ID: "))
         getLoanInfo = self.logicWrapper.listFinesMember(memberID)
-
-        for memberFine in getLoanInfo:
-            print(f"{memberFine.id} {memberFine.name} {memberFine.loans}")
-        #print(f"{getLoanInfo[0]} {getLoanInfo[1]} {getLoanInfo[2]}")
+        print(getLoanInfo)
 
     #def recordFine(self):
     #    memberID = int(input("Please enter member's ID: "))
