@@ -1,6 +1,6 @@
 from models.reservation import Reservation
 from data.DataWrapper import DataWrapper
-from datetime import date
+from datetime import date, timedelta
 from models.exceptions import NotFoundError, MemberAlreadyInQueue
 
 class ReservationLogic:
@@ -48,3 +48,12 @@ class ReservationLogic:
                 self.dataWrapper.cancelReserve(reservation)
                 return reservation
         raise NotFoundError("No active reservation found for that member and book")
+    
+    def notifyCopyAvailable(self, bookID: int) -> Reservation:
+        """Called when a copy of a book is available, sets expiration date for the first waiting reservation"""
+        for reservation in self.dataWrapper.listBookReserve(bookID):
+            if reservation.expirationDate is None:
+                reservation.expirationDate = date.today() + timedelta(days= reservation.RESERVATION_PERIOD)
+                self.dataWrapper.cancelReserve(reservation)
+                return reservation
+    
