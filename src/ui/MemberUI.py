@@ -13,7 +13,7 @@ class MemberUI:
 
     def menuMember(self) -> None:
         while True:
-            #self.fancyTerminal.topBanner()
+            self.fancyTerminal.bannerClear()
 
             print("Member:\n"
                   "[1] Register New Member\n"
@@ -25,15 +25,15 @@ class MemberUI:
                 print()
 
                 if choice == "1":
-                    #self.fancyTerminal.topBanner()
+                    self.fancyTerminal.bannerClear()
                     self.registerMember()
                     break
                 elif choice == "2":
-                    #self.fancyTerminal.topBanner()
+                    self.fancyTerminal.bannerClear()
                     self.findAndViewMember()
                     break   
                 elif choice == "3":
-                    #self.fancyTerminal.topBanner()
+                    self.fancyTerminal.bannerClear()
                     self.listMembers()
                 else:
                     print("Invalid input, Please try again")
@@ -44,12 +44,14 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
 
     def registerMember(self) -> None:
+        """"""
         print("Register New Member:")
         try:
-            member: Member = Member(memberName = self._promt("Name of Member:\t").strip(),
-                                    memberPhone = self._promt("Phone Number:\t").strip(),
-                                    memberEmail = self._promt("Email Address:\t").strip())
-            print()
+            member = Member(memberName = self._prompt("Name of Member:\t"),
+                        memberPhone = self._prompt("Phone Number:\t"),
+                        memberEmail = self._prompt("Email Address:\t"))
+        except QuitInput:
+            self.menuMember()
 
             try:
                 newMember = self.logicWrapper.registerMember(member)
@@ -58,11 +60,12 @@ class MemberUI:
                     print("Member successfully added!")
                     print()
 
-                    print(f"ID: {newMember.memberID}\n"
-                          f"Name: {newMember.memberName}\n"
-                          f"Phone Number: {newMember.memberPhone}\n"
-                          f"Email Address: {newMember.memberEmail}")
-                    print()
+                    print(
+                    f"│ ID:           │ {member.memberID: <18}│\n" ## needs to be tested
+                    f"│ Name:         │ {member.memberName: <18}│\n"
+                    f"│ Phone Number: │ {member.memberPhone: <18}│\n"
+                    f"│ Email Address:│ {member.memberEmail: <18}│"
+                    )
 
                     choice: any = input("Press anything to go back: ")
                     self.fancyTerminal.bannerClear()
@@ -80,37 +83,43 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
 
     def findAndViewMember(self) -> None:
+        """"""
         print("Find and View Member:")
+        # May need to add more search option such as name ## yeah I think so
         try:
-            # May need to add more search option such as name
-            memberID: str = self._promt("Please enter Member ID:\t")
-            print() 
-            if memberID.isdigit():
-
-                member = self.logicWrapper.infoMember(memberID)
-
-                if not self.logicWrapper.existsMemberIDMember(memberID):
-                    print("This member ID does not exist!")
-
-
-                if member is not None:
-                    print(f"Member Information:\n"
-                        f"Member ID: {member.memberID}\n"
-                        f"Name: {member.memberName}\n"
-                        f"Phone Number: {member.memberPhone}\n"
-                        f"Email Address: {member.memberEmail}")
-                else:
-                    print("This member ID does not exist")
-                
-                editMember = input("Type \"edit\" to modify Member Information:\t").strip()
-                print()
-
-                if editMember.lower() == "edit":
-                    self.editMember(member)
-            else:
-                print("Wrong input try again")
+            memberID: str = self._prompt("Please enter Member ID: ")
         except QuitInput:
-            self.menuBranch()
+            self.menuMember()
+        if not memberID.isdigit():
+            self.fancyTerminal.resetAfterError("Wrong input, try again")
+            self.findAndViewMember()
+
+        if not self.logicWrapper.existsMemberIDMember(memberID): ## needs to be handled in the data layer
+            print("This member ID does not exist!")
+
+
+        if member is not None:
+            print(
+                f"Information for {member.memberName} \n\n"
+                f"┌{"─"*20}┬{"─"*47}┐\n"
+                f"│ {"Member ID:": <19}│ {member.memberID: <46}│\n"
+                f"│ {"Name:": <19}│ {member.memberName: <46}│\n"
+                f"│ {"Phone Number:": <19}│ {member.memberPhone: <46}│\n"
+                f"│ {"Email Address:": <19}│ {member.memberEmail: <46}│\n"
+                f"└{"─"*20}┴{"─"*47}┘\n"
+                )
+            
+        else:
+            print("This member ID does not exist") ## needs to happen in data layer
+        
+        editMember = input("Type \"edit\" to modify Member Information:\t").strip() ## why not accessible in the menu?
+        print()
+
+        if editMember.lower() == "edit":
+                    self.editMember(member)
+        else:
+            print("Wrong input try again")
+   
 
 #-----------------------------------------------------------------------------------------------------
 
@@ -121,42 +130,50 @@ class MemberUI:
                     f"[1] Name: {member.memberName}\n"
                     f"[2] Phone Number: {member.memberPhone}\n"
                     f"[3] Email Address: {member.memberEmail}")
-            select = input("Please select what you would like to modify [1-3]:\t").strip()
-            print()
+            try:
+                selection = self._prompt("Please select what you would like to modify [1-3]: ")
+            except QuitInput:
+                self.menuMember()
 
-            if select == "1":
-                print("Modifying Name:")
-                newInfo = input("Please enter new Name:\t").strip()
+                if selection == "1":
+                    print("Modifying Name:") ## not needed?
+                    try: ## repeat this
+                        newInfo = self._prompt("Please enter new Name: ")
+                    except QuitInput:
+                        self.editMember()
+                    updatedMember = Member(memberName = newInfo, ## look at how i did it
+                                        memberPhone = member.memberPhone,
+                                        memberEmail = member.memberEmail,
+                                        memberID = member.memberID)
+                elif selection == "2":
+                    print("Modifying Phone Number:") ## not needed?
+                    try:
+                        newInfo = self._prompt("Please enter new Phone Number: ")
+                    except AlreadyExistsError:
+                        print(AlreadyExistsError)
+                    except QuitInput:
+                            self.editMember()
 
-                updatedMember = Member(memberName = newInfo,
-                                       memberPhone = member.memberPhone,
-                                       memberEmail = member.memberEmail,
-                                       memberID = member.memberID)
-            elif select == "2":
-                print("Modifying Phone Number:")
-                try:
-                    newInfo =  input("Please enter new Phone Number:\t").strip()
-                except AlreadyExistsError:
-                    print(AlreadyExistsError)
+                    updatedMember = Member(memberName = member.memberName,
+                                        memberPhone = newInfo,
+                                        memberEmail = member.memberEmail,
+                                        memberID = member.memberID)
+                elif selection == "3":
+                    print("Modifying Email Address:") ## not needed?
+                    newInfo =  input("Please enter new Email Address:\t").strip() 
 
-                updatedMember = Member(memberName = member.memberName,
-                                       memberPhone = newInfo,
-                                       memberEmail = member.memberEmail,
-                                       memberID = member.memberID)
-            elif select == "3":
-                print("Modifying Email Address:")
-                newInfo =  input("Please enter new Email Address:\t").strip() 
-
-                updatedMember = Member(memberName = member.memberName,
-                                       memberPhone = member.memberPhone,
-                                       memberEmail = newInfo,
-                                       memberID = member.memberID)
-            else:
-                print("Invalid input, Please try again")
+                    updatedMember = Member(memberName = member.memberName,
+                                        memberPhone = member.memberPhone,
+                                        memberEmail = newInfo,
+                                        memberID = member.memberID)
+                else:
+                    self.fancyTerminal.bannerClear()
+                    print("Wrong input, try again")
+                    print()
 
             updatedMember = self.logicWrapper.editMember(updatedMember)
 
-            if updatedMember == "phone":
+            if updatedMember == "phone": ## needs to be handled in data layer or logic
                 print("ERROR: Phone Number enterd already exists!")
             elif updatedMember == "email":
                 print("ERROR: Email enterd already exists!")

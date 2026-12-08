@@ -32,10 +32,10 @@ class BranchData:
             newBranchID += 1
         branch.branchID = newBranchID + 1
         existingBranches[branch.branchID] = {
-            "name": branch.branchName,
-            "address": branch.branchAddress,
-            "zip": int(branch.branchZip),
-            "books": []
+            "Name": branch.branchName,
+            "Address": branch.branchAddress,
+            "Zip": int(branch.branchZip),
+            "Books": []
         }
         self._writeFile(existingBranches)
         return branch
@@ -50,9 +50,9 @@ class BranchData:
         for branchID, branchInfo in branches.items():
             branch = Branch(
                     branchID = branchID,
-                    branchName = branchInfo["name"],
-                    branchAddress = branchInfo["address"],
-                    branchZip = branchInfo["zip"],
+                    branchName = branchInfo["Name"],
+                    branchAddress = branchInfo["Address"],
+                    branchZip = branchInfo["Zip"],
                 )
             branchList.append(branch)
         return branchList 
@@ -66,9 +66,9 @@ class BranchData:
             if branchIdentifier == branchID:
                 branch = Branch(
                     branchID = branchIdentifier,
-                    branchName = branch["name"],
-                    branchAddress = branch["address"],
-                    branchZip = branch["zip"],
+                    branchName = branch["Name"],
+                    branchAddress = branch["Address"],
+                    branchZip = branch["Zip"],
                 )
                 return branch
         else:
@@ -82,9 +82,9 @@ class BranchData:
         for branchIdentifier, branch in branches.items():
             if branchIdentifier == str(newBranchInfo.branchID):
                 
-                branch["name"] = newBranchInfo.branchName
-                branch["address"] = newBranchInfo.branchAddress
-                branch["zip"] = int(newBranchInfo.branchZip)
+                branch["Name"] = newBranchInfo.branchName
+                branch["Address"] = newBranchInfo.branchAddress
+                branch["Zip"] = int(newBranchInfo.branchZip)
                 
                 self._writeFile(branches)
                 return newBranchInfo
