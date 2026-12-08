@@ -6,12 +6,17 @@ class BookLogic:
         savedBook = self.dataWrapper.registerBook(book)
         return savedBook
 
-    def listBooks(self):
-        books = self.dataWrapper.listBooks()
+    def listBooks(self, book):
+        books = self.dataWrapper.listBooks(book)
         return books
 
+<<<<<<< HEAD
     def infoBook(self, bookID):
         return self.dataWrapper.infoBook(bookID)
+=======
+    def infoBook(self, book):
+        return self.dataWrapper.infoBook(book)
+>>>>>>> origin/loan
 
     def editBook(self, book):
         return self.dataWrapper.editBook(book)

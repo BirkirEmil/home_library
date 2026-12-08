@@ -1,38 +1,27 @@
 from models.member import Member
 from logic.LogicWrapper import LogicWrapper
-
+from models.exceptions import LibraryError, QuitInput
 
 class MemberUI:
-    def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None:
+    def __init__(self, logicWrapper: LogicWrapper, fancyTerminal: FancyTerminal, _promt: Callable, menuMainMenu: Callable) -> None:
         self.menuMainMenu: Callable = menuMainMenu
-        self._prompt: Callable = _prompt
         self.fancyTerminal: FancyTerminal = fancyTerminal
         self.logicWrapper: LogicWrapper = logicWrapper
+        self._promt: Callable = _promt
 
 #-----------------------------------------------------------------------------------------------------
 
-    def validID(self, inputs: str) -> int | None: ## depricated
-        try:
-            inputID = int(input(inputs).strip())
-
-            if inputID > 0:
-                return inputID
-            else:
-                print("IDs are greater then 0")
-        except ValueError:
-            print("Please enter a valid ID (must be a number)")
-
-#-----------------------------------------------------------------------------------------------------
-
-    def menuMember(self):
+    def menuMember(self) -> None:
         while True:
             self.fancyTerminal.bannerClear()
 
             print("Member:\n"
-                  "[1] Register New Member\n" ## missing options
-                  "[2] Find and View Member")
+                  "[1] Register New Member\n"
+                  "[2] Find and View Member\n"
+                  "[3] List All Members")
+            
             try:
-                choice = self._prompt("Please choose an action [1-2]:")
+                choice: int = self._promt("Please choose an action [1-2]:\t")
                 print()
 
                 if choice == "1":
@@ -43,15 +32,18 @@ class MemberUI:
                     self.fancyTerminal.bannerClear()
                     self.findAndViewMember()
                     break   
+                elif choice == "3":
+                    self.fancyTerminal.bannerClear()
+                    self.listMembers()
                 else:
                     print("Invalid input, Please try again")
-            
+
             except QuitInput:
                 self.menuMainMenu()
 
 #-----------------------------------------------------------------------------------------------------
 
-    def registerMember(self):
+    def registerMember(self) -> None:
         """"""
         print("Register New Member:")
         try:
@@ -61,50 +53,41 @@ class MemberUI:
         except QuitInput:
             self.menuMember()
 
-        member = self.logicWrapper.registerMember(member)
+            try:
+                newMember = self.logicWrapper.registerMember(member)
 
-        # not sure if works? / the logicwraper sould do this? ## no, all these error checks should be handled by the data/logic layer
-        if member == "phone":
-            print("ERROR: Phone Number enterd already exists!")
-        elif member == "email":
-            print("ERROR: Email enterd already exists!")
-        elif member is not None:
-            print("Member successfully added!")
-            print()
-            print(
-                f"│ ID:           │ {member.memberID: <18}│\n" ## needs to be tested
-                f"│ Name:         │ {member.memberName: <18}│\n"
-                f"│ Phone Number: │ {member.memberPhone: <18}│\n"
-                f"│ Email Address:│ {member.memberEmail: <18}│"
-                )
-        else:
-            print("ERROR: Member already exists!") ## needs to be handled differently
+                if member is not None:
+                    print("Member successfully added!")
+                    print()
 
-#-----------------------------------------------------------------------------------------------------
-        
-    def listMembers(self): #Addmin ## just copy my _printBranches helper function
-        """"""
+                    print(
+                    f"│ ID:           │ {member.memberID: <18}│\n" ## needs to be tested
+                    f"│ Name:         │ {member.memberName: <18}│\n"
+                    f"│ Phone Number: │ {member.memberPhone: <18}│\n"
+                    f"│ Email Address:│ {member.memberEmail: <18}│"
+                    )
 
-        print("All Members:")
-        members = self.logicWrapper.listMembers()
+                    choice: any = input("Press anything to go back: ")
+                    self.fancyTerminal.bannerClear()
+                    self.menuBranch()
+                else:
+                    self.fancyTerminal.resetAfterError("Member already exist!")
+                    self.registerBranch()
 
-        if members is not None:
-            # May want to do the print below bold if time alowes
-            print("MEMBER ID\t|\tFULL NAME\t|\tPHONE NUMBER\t|\tEMAIL ADDRESS")
-            for member in members:
-                print(f"{member.memberID}\t|\t{member.memberName}\t|\t{member.memberPhone}\t|\t{member.memberEmail}") ## i doubt we need t strings
-        else:
-            print("There are no members registered!") ## should happen in data layer
+            except AlreadyExistsError as error:
+                self.fancyTerminal.resetAfterError(error)
+                self.registerMember()
+        except QuitInput:
+            self.menuMember()
 
 #-----------------------------------------------------------------------------------------------------
 
-    def findAndViewMember(self):
+    def findAndViewMember(self) -> None:
         """"""
-
         print("Find and View Member:")
         # May need to add more search option such as name ## yeah I think so
         try:
-            memberID = self._prompt("Please enter Member ID: ")
+            memberID: str = self._prompt("Please enter Member ID: ")
         except QuitInput:
             self.menuMember()
         if not memberID.isdigit():
@@ -114,7 +97,6 @@ class MemberUI:
         if not self.logicWrapper.existsMemberIDMember(memberID): ## needs to be handled in the data layer
             print("This member ID does not exist!")
 
-        member = self.logicWrapper.infoMember(memberID)
 
         if member is not None:
             print(
@@ -133,12 +115,17 @@ class MemberUI:
         editMember = input("Type \"edit\" to modify Member Information:\t").strip() ## why not accessible in the menu?
         print()
 
-        if editMember.lower() == "edit":
-            self.editMember(member)
+                if editMember.lower() == "edit":
+                    self.editMember(member)
+            else:
+                print("Wrong input try again")
+        except QuitInput:
+            self.menuBranch()
 
 #-----------------------------------------------------------------------------------------------------
 
-    def editMember(self, member: Member):
+    # Conected with findAndViewMember
+    def editMember(self, member: Member) -> None:
         while True:
             print(f"Modifying member with the ID {member.memberID}:\n"
                     f"[1] Name: {member.memberName}\n"
@@ -161,7 +148,12 @@ class MemberUI:
                                         memberID = member.memberID)
                 elif selection == "2":
                     print("Modifying Phone Number:") ## not needed?
-                    newInfo =  input("Please enter new Phone Number:\t").strip()
+                    try:
+                    newInfo = self._prompt("Please enter new Phone Number: ")
+                except AlreadyExistsError:
+                    print(AlreadyExistsError)
+                except QuitInput:
+                        self.editMember()
 
                     updatedMember = Member(memberName = member.memberName,
                                         memberPhone = newInfo,
@@ -190,3 +182,18 @@ class MemberUI:
                 print("Member successfully updated!")
             else:
                 print("ERROR: Could not update member!")
+
+#-----------------------------------------------------------------------------------------------------
+        
+    def listMembers(self) -> None: #Addmin
+
+        print("All Members:")
+        members = self.logicWrapper.listMembers()
+
+        if members is not None:
+            # May want to do the print below bold if time alowes
+            print("MEMBER ID\t|\tFULL NAME\t|\tPHONE NUMBER\t|\tEMAIL ADDRESS")
+            for member in members:
+                print(f"{member.memberID}\t|\t{member.memberName}\t|\t{member.memberPhone}\t|\t{member.memberEmail}")
+        else:
+            print("There are no members registered!")

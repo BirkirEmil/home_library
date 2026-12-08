@@ -15,11 +15,11 @@ class FineLogic:
         getMember = self.dataWrapper.listFinesMember(memberID)
 
         if not getMember[2]:
-            return("Member does not have any loans")
+            return("Member does not have any outstanding fines")
         else:
             calcFine = self.calcFine(memberID)
 
-            return(f"{getMember[1]} owes {calcFine}")
+            return calcFine
         
 
     def calcFine(self, memberID):
@@ -34,7 +34,7 @@ class FineLogic:
 
         totalOwed = 0
         for i in loanList:
-            if i["status"] == "paid":
+            if i["fineStatus"] == "paid":
                 continue
 
             loanDays = self.dayLogic(i["loanDate"], i["loanMonth"], i["loanYear"])

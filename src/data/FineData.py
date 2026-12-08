@@ -24,10 +24,24 @@ class FineData:
     def saveFile(self,data):
         memberData = "jsonData/members.json"
         with open(memberData, "w", newline="", encoding="utf-8")as f:
-            json.dump(data)
+            return json.dump(data)
 
     def loadCurrentOverdues(self):
-        pass
+        memberInfo = self.readFile()
+
+        overDueLoans = []
+        for info in memberInfo:
+            if info["Loans"]["fineStatus"] == "unpaid":
+                overDueLoans.append(info["Loans"]["fineStatus"])
+            else:
+                continue
+
+        if not overDueLoans:
+            return("No overdue loans found!")
+        else:
+            return overDueLoans
+
+        
 
     def loadFinesMember(self,memberID):
         memberInfo = self.readFile()
@@ -42,7 +56,8 @@ class FineData:
         bookInfo = self.bookFile()
         
         for book in bookInfo:
-            print(book["ID"], book["Title"])
+            if book["ID"] in returnMemberData:
+                returnMemberData.append([book["Title"], book["ID"]])
         
         return returnMemberData
 

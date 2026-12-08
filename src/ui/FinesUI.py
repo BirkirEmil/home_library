@@ -8,7 +8,7 @@ class FinesUI:
         
     def menuFines(self):
         while True:
-            print("Fines: \n"
+            print("Fine menu: \n"
             "[1] Member Fines \n"
             "[2] Record Fine \n"
             )
@@ -29,7 +29,9 @@ class FinesUI:
         ''''Á að skila lista af fines fyrir ákveðin member'''
         memberID = int(input("Please enter member's ID: "))
         getLoanInfo = self.logicWrapper.listFinesMember(memberID)
-        print(getLoanInfo)
+
+        for i in getLoanInfo:
+            print(f"{i["copyID"]}")
 
     #def recordFine(self):
     #    memberID = int(input("Please enter member's ID: "))

@@ -1,6 +1,6 @@
 import csv
 import json
-#DON'T RUN, IT WILL WIPE RESERVATIONS IN BOOKDATA.JSON
+
 books = "books.csv"
 copies = "copies.csv"
 
@@ -26,8 +26,7 @@ for book in data:
         "Category": book["category"],
         "Author": book["author"],
         "Year": int(book["year"]),
-        "Copies": copyList,
-        "reservations": []
+        "Copies": copyList
     })
     copyList = []
 

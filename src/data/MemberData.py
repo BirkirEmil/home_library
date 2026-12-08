@@ -7,16 +7,34 @@ class MemberData:
 
 #-----------------------------------------------------------------------------------------------------
 
-    def readFile(self):
-        with open("jsonData/memberData.json", "r", newline="", encoding="utf-8") as read_file:
-            memberDataJSON = json.load(read_file)
+    def _readFile(self) -> dict:
+        try:
+            with open("jsonData/members.json", "r", newline="", encoding="utf-8") as read_file:
+                branchDataJSON = json.load(read_file)
+            return branchDataJSON
+        except FileNotFoundError:
+            raise FileNotFoundError("Json file is missing")
 
-        return memberDataJSON
+    def _writeFile(self, writeData: dict) -> None:
+        with open("jsonData/member.json", "w", newline="", encoding="utf-8") as write_file:
+            json.dump(writeData, write_file, indent=4, ensure_ascii=False)
 
 #-----------------------------------------------------------------------------------------------------
 
     def saveMember(self, member: Member):
-        members = self.readFile()
+        existingmembers = self.readFile()
+
+        newMemberID = 0
+        for memberName in existingmembers.items():
+            newMemberID += 1
+        member.memberID = newMemberID + 1
+        existingMembers[member.memberID] = {
+            "name": member.memberName,
+            "phone": member.memberPhone,
+            "email": member.memberEmail,
+        }
+        self._writeFile(existingMember)
+        return branch
         
 
 #-----------------------------------------------------------------------------------------------------
@@ -31,15 +49,10 @@ class MemberData:
     def loadMember(self, memberID: int):
         members = self.readFile()
 
-        # I am lost / not complete
-        if memberID in members:
-            member = ""
-            memberinfo = Member(memberName = member.memberName,
-                                memberPhone = member.memberPhone,
-                                memberEmail = member.memberEmail,
-                                memberID = member.memberID)
-
-        return memberinfo
+        for info in members:
+            print(info)
+            #if info["id"] == memberID:
+            #    return info
 
 #-----------------------------------------------------------------------------------------------------
 

@@ -2,6 +2,7 @@
 from logic.LogicWrapper import LogicWrapper 
 from ui.Terminal import FancyTerminal
 from models.exceptions import LibraryError, QuitInput
+from typing import Callable
 
 class ReservationUI:
 
@@ -60,7 +61,8 @@ class ReservationUI:
                 if not bookID.isdigit():
                     self.fancyTerminal.resetAfterError("Wrong input, try again")
                     continue
-
+                memberID = int(memberID)
+                bookID = int(bookID)
                 #sending info to logicWrapper
                 try:
                     reservation = self.logicWrapper.registerReserve(memberID, bookID)
@@ -95,12 +97,13 @@ class ReservationUI:
             if not bookID.isdigit():
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
                 return
+            bookID = int(bookID)
             try:
                 book = self.logicWrapper.infoBook(bookID)
                 reservations = self.logicWrapper.listBookReserve(bookID)
             except LibraryError as error:
                 self.fancyTerminal.resetAfterError(error)
-                self.listBookReserve()
+                return self.listBookReserve()
             
             if not reservations: 
                 print(f"No active reservations for {book.bookName}")
@@ -121,13 +124,13 @@ class ReservationUI:
             if not memberID.isdigit():
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
                 return
-
+            memberID = int(memberID)
             try:
                 self.logicWrapper.infoMember(memberID) #logic ætti að raise ef memberid ekki til
                 reservations = self.logicWrapper.listMemberReserve(memberID)
             except LibraryError as error:
                 self.fancyTerminal.resetAfterError(error)
-                self.listMemberReserve
+                return self.listMemberReserve()
             if not reservations:
                 print(f"No active reservations for {memberID}")
             else:
@@ -145,6 +148,7 @@ class ReservationUI:
             if not memberID.isdigit():
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
                 return
+            memberID = int(memberID)
             #Get a list of a member's reservations
             try:
                 reservations = self.logicWrapper.listMemberReserve(memberID)
@@ -154,17 +158,18 @@ class ReservationUI:
                 print(f"Current active reservations with member ID {memberID}:")
                 self._printMemberReservations(reservations)
                 try:
-                    bookID = sself._prompt("Please enter the book ID of the reservation to cancel: ")
+                    bookID = self._prompt("Please enter the book ID of the reservation to cancel: ")
                     if not bookID.isdigit():
                         self.fancyTerminal.resetAfterError("Wrong input, try again")
                         return
+                    bookID = int(bookID)
                 except QuitInput:
                     self.menuReservation()
                 self.logicWrapper.cancelReserve(memberID, bookID)
                 book = self.logicWrapper.infoBook(bookID)
             except LibraryError as error:
                 self.fancyTerminal.resetAfterError(error)
-                self.cancelReserve()
+                return self.cancelReserve()
             print(f"The reservation for {book.bookName} has been cancelled")
         except QuitInput:
                 self.menuReservation()
@@ -182,8 +187,6 @@ class ReservationUI:
     def _printMemberReservations(self, reservations) -> None:
         print("BOOK ID | TITLE | RESERVED ON | STATUS")
         print("─" * 70)
-        num = 1
         for reservation in reservations:
             book = self.logicWrapper.infoBook(reservation.bookID)
             print(f"{book.bookID} │ {book.bookName} │ {reservation.startDate} │ {reservation.status}")
-            num += 1
