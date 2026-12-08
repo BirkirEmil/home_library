@@ -131,9 +131,9 @@ class LogicWrapper:
         return self.loanLogic.existsCopyIDLoan(copyID)
 
     # Reservations
-    def registerReserve(self, memberID: int) -> Reservation:
+    def registerReserve(self, memberID: int, bookID: int) -> Reservation:
         '''Calls reservation and registers new reservation for book'''
-        return self.reservationLogic.registerReserve(memberID)
+        return self.reservationLogic.registerReserve(memberID, bookID)
 
     def listBookReserve(self, bookID: int) -> list[Reservation]:
         '''Calls reservation and returns a list of reservations made for a book'''
