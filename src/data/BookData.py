@@ -1,29 +1,32 @@
 import json
 from models.book import Book
 
+
 class BookData:
     def __init__(self):
         pass
-    
+
+    def saveFile(self, data):
+        bookData = "jsonData/bookData.json"
+
+        with open(bookData, "w", newline="", encoding="utf-8") as bookFile:
+            json.dump(data, bookFile, ensure_ascii=False, indent=4)
+
     def saveBook(self, book):
         """Assign a book ID and save the new book to the JSON file."""
         books = self.loadBooks()
 
-        highestNumber = 0
+        highestID = 0
         for savedBook in books:
-            for number in (savedBook.bookNumber, savedBook.bookID):
-                if number is not None and number > highestNumber:
-                    highestNumber = number
+            if savedBook.bookID is not None and savedBook.bookID > highestID:
+                highestID = savedBook.bookID
 
-                
-        book.bookNumber = highestNumber + 1
-        book.bookId = book.bookNumber
-
+        book.bookID = highestID + 1
 
         for savedBook in books:
             if savedBook.bookID == book.bookID:
                 raise ValueError("This Book ID already exists.")
-            
+
         books.append(book)
 
         booksToSave = []
@@ -33,8 +36,9 @@ class BookData:
                 "bookID": savedBook.bookID,
                 "bookYear": savedBook.bookYear,
                 "bookAuthor": savedBook.bookAuthor,
+                "authorID": savedBook.authorID,
                 "bookISBN": savedBook.bookISBN,
-                "bookCategory": savedBook.bookCategory
+                "bookCategory": savedBook.bookCategory,
             }
             booksToSave.append(bookInfo)
 
@@ -43,14 +47,31 @@ class BookData:
 
         return book
 
-
     def loadBooks(self):
         """Load all books from JSON file and returning them as a list."""
         try:
             with open("data_files/books.json", encoding="utf-8") as file:
                 savedBooks = json.load(file)
+
         except FileNotFoundError:
-            return []
+            with open("jsonData/bookData.json", encoding="utf-8") as file:
+                savedBooks = json.load(file)
+
+                if savedBooks and "bookID" in savedBooks[0]:
+                    return [Book(**entry) for entry in savedBooks]
+
+            return [
+                # Hér heldur núverandi Book(...) kóðinn áfram.
+                Book(
+                    bookID=entry["ID"],
+                    bookName=entry["Title"],
+                    bookYear=entry["Year"],
+                    bookISBN=str(entry["ISBN"]),
+                    bookCategory=entry["Category"],
+                    bookAuthor=entry["Author"],
+                )
+                for entry in savedBooks
+            ]
 
         books = []
         for savedBook in savedBooks:
@@ -58,7 +79,7 @@ class BookData:
             books.append(book)
 
         return books
-    
+
     def loadBookInfo(self, bookID):
         """Find a saved book book by its ID."""
         for book in self.loadBooks():
@@ -82,11 +103,5 @@ class BookData:
         if not bookFound:
             return False
 
-        with open("data_files/books.json", "w", encoding="utf-8") as file:
-            json.dump(booksToSave, file)
-
+        self.saveFile(booksToSave)
         return True
-
-
-
-

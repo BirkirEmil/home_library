@@ -1,653 +1,402 @@
 [
     {
-        "Title": "1984",
-        "ID": 1,
-        "ISBN": 9780451524935,
-        "Category": "Classic",
-        "Author": "George Orwell",
-        "Year": 1949,
-        "Copies": [
-            1,
-            2,
-            3,
-            4
-        ]
+        "bookName": "1984",
+        "bookYear": 1949,
+        "bookISBN": "9780451524935",
+        "bookCategory": "Classic",
+        "bookAuthor": "George Orwell",
+        "bookID": 1
     },
     {
-        "Title": "Animal Farm",
-        "ID": 2,
-        "ISBN": 9780451526342,
-        "Category": "Classic",
-        "Author": "George Orwell",
-        "Year": 1945,
-        "Copies": [
-            5,
-            6,
-            7
-        ]
+        "bookName": "Animal Farm",
+        "bookYear": 1945,
+        "bookISBN": "9780451526342",
+        "bookCategory": "Classic",
+        "bookAuthor": "George Orwell",
+        "bookID": 2
     },
     {
-        "Title": "Pride and Prejudice",
-        "ID": 3,
-        "ISBN": 9780141439518,
-        "Category": "Romance",
-        "Author": "Jane Austen",
-        "Year": 1813,
-        "Copies": [
-            8,
-            9,
-            10
-        ]
+        "bookName": "Pride and Prejudice",
+        "bookYear": 1813,
+        "bookISBN": "9780141439518",
+        "bookCategory": "Romance",
+        "bookAuthor": "Jane Austen",
+        "bookID": 3
     },
     {
-        "Title": "To Kill a Mockingbird",
-        "ID": 4,
-        "ISBN": 9780061120084,
-        "Category": "Classic",
-        "Author": "Harper Lee",
-        "Year": 1960,
-        "Copies": [
-            11,
-            12,
-            13
-        ]
+        "bookName": "To Kill a Mockingbird",
+        "bookYear": 1960,
+        "bookISBN": "9780061120084",
+        "bookCategory": "Classic",
+        "bookAuthor": "Harper Lee",
+        "bookID": 4
     },
     {
-        "Title": "The Great Gatsby",
-        "ID": 5,
-        "ISBN": 9780743273565,
-        "Category": "Classic",
-        "Author": "F. Scott Fitzgerald",
-        "Year": 1925,
-        "Copies": [
-            14,
-            15
-        ]
+        "bookName": "The Great Gatsby",
+        "bookYear": 1925,
+        "bookISBN": "9780743273565",
+        "bookCategory": "Classic",
+        "bookAuthor": "F. Scott Fitzgerald",
+        "bookID": 5
     },
     {
-        "Title": "Brave New World",
-        "ID": 6,
-        "ISBN": 9780060850524,
-        "Category": "Science Fiction",
-        "Author": "Aldous Huxley",
-        "Year": 1932,
-        "Copies": [
-            16,
-            17
-        ]
+        "bookName": "Brave New World",
+        "bookYear": 1932,
+        "bookISBN": "9780060850524",
+        "bookCategory": "Science Fiction",
+        "bookAuthor": "Aldous Huxley",
+        "bookID": 6
     },
     {
-        "Title": "Fahrenheit 451",
-        "ID": 7,
-        "ISBN": 9781451673319,
-        "Category": "Science Fiction",
-        "Author": "Ray Bradbury",
-        "Year": 1953,
-        "Copies": [
-            18,
-            19
-        ]
+        "bookName": "Fahrenheit 451",
+        "bookYear": 1953,
+        "bookISBN": "9781451673319",
+        "bookCategory": "Science Fiction",
+        "bookAuthor": "Ray Bradbury",
+        "bookID": 7
     },
     {
-        "Title": "The Catcher in the Rye",
-        "ID": 8,
-        "ISBN": 9780316769488,
-        "Category": "Classic",
-        "Author": "J. D. Salinger",
-        "Year": 1951,
-        "Copies": [
-            20,
-            21
-        ]
+        "bookName": "The Catcher in the Rye",
+        "bookYear": 1951,
+        "bookISBN": "9780316769488",
+        "bookCategory": "Classic",
+        "bookAuthor": "J. D. Salinger",
+        "bookID": 8
     },
     {
-        "Title": "Frankenstein",
-        "ID": 9,
-        "ISBN": 9780141439471,
-        "Category": "Horror",
-        "Author": "Mary Shelley",
-        "Year": 1818,
-        "Copies": [
-            22,
-            23
-        ]
+        "bookName": "Frankenstein",
+        "bookYear": 1818,
+        "bookISBN": "9780141439471",
+        "bookCategory": "Horror",
+        "bookAuthor": "Mary Shelley",
+        "bookID": 9
     },
     {
-        "Title": "Rebecca",
-        "ID": 10,
-        "ISBN": 9780380730407,
-        "Category": "Mystery",
-        "Author": "Daphne du Maurier",
-        "Year": 1938,
-        "Copies": [
-            24,
-            25
-        ]
+        "bookName": "Rebecca",
+        "bookYear": 1938,
+        "bookISBN": "9780380730407",
+        "bookCategory": "Mystery",
+        "bookAuthor": "Daphne du Maurier",
+        "bookID": 10
     },
     {
-        "Title": "The Hobbit",
-        "ID": 11,
-        "ISBN": 9780547928227,
-        "Category": "Fantasy",
-        "Author": "J. R. R. Tolkien",
-        "Year": 1937,
-        "Copies": [
-            26,
-            27,
-            28,
-            29,
-            30
-        ]
+        "bookName": "The Hobbit",
+        "bookYear": 1937,
+        "bookISBN": "9780547928227",
+        "bookCategory": "Fantasy",
+        "bookAuthor": "J. R. R. Tolkien",
+        "bookID": 11
     },
     {
-        "Title": "The Fellowship of the Ring",
-        "ID": 12,
-        "ISBN": 9780547928210,
-        "Category": "Fantasy",
-        "Author": "J. R. R. Tolkien",
-        "Year": 1954,
-        "Copies": [
-            31,
-            32,
-            33
-        ]
+        "bookName": "The Fellowship of the Ring",
+        "bookYear": 1954,
+        "bookISBN": "9780547928210",
+        "bookCategory": "Fantasy",
+        "bookAuthor": "J. R. R. Tolkien",
+        "bookID": 12
     },
     {
-        "Title": "Harry Potter and the Philosopher's Stone",
-        "ID": 13,
-        "ISBN": 9781408855652,
-        "Category": "Children",
-        "Author": "J. K. Rowling",
-        "Year": 1997,
-        "Copies": [
-            34,
-            35,
-            36,
-            37,
-            38,
-            39
-        ]
+        "bookName": "Harry Potter and the Philosopher's Stone",
+        "bookYear": 1997,
+        "bookISBN": "9781408855652",
+        "bookCategory": "Children",
+        "bookAuthor": "J. K. Rowling",
+        "bookID": 13
     },
     {
-        "Title": "Harry Potter and the Chamber of Secrets",
-        "ID": 14,
-        "ISBN": 9781408855669,
-        "Category": "Children",
-        "Author": "J. K. Rowling",
-        "Year": 1998,
-        "Copies": [
-            40,
-            41,
-            42,
-            43
-        ]
+        "bookName": "Harry Potter and the Chamber of Secrets",
+        "bookYear": 1998,
+        "bookISBN": "9781408855669",
+        "bookCategory": "Children",
+        "bookAuthor": "J. K. Rowling",
+        "bookID": 14
     },
     {
-        "Title": "Dune",
-        "ID": 15,
-        "ISBN": 9780441172719,
-        "Category": "Science Fiction",
-        "Author": "Frank Herbert",
-        "Year": 1965,
-        "Copies": [
-            44,
-            45,
-            46
-        ]
+        "bookName": "Dune",
+        "bookYear": 1965,
+        "bookISBN": "9780441172719",
+        "bookCategory": "Science Fiction",
+        "bookAuthor": "Frank Herbert",
+        "bookID": 15
     },
     {
-        "Title": "The Hitchhiker's Guide to the Galaxy",
-        "ID": 16,
-        "ISBN": 9780345391803,
-        "Category": "Science Fiction",
-        "Author": "Douglas Adams",
-        "Year": 1979,
-        "Copies": [
-            47,
-            48,
-            49
-        ]
+        "bookName": "The Hitchhiker's Guide to the Galaxy",
+        "bookYear": 1979,
+        "bookISBN": "9780345391803",
+        "bookCategory": "Science Fiction",
+        "bookAuthor": "Douglas Adams",
+        "bookID": 16
     },
     {
-        "Title": "The Name of the Wind",
-        "ID": 17,
-        "ISBN": 9780756404741,
-        "Category": "Fantasy",
-        "Author": "Patrick Rothfuss",
-        "Year": 2007,
-        "Copies": [
-            50,
-            51
-        ]
+        "bookName": "The Name of the Wind",
+        "bookYear": 2007,
+        "bookISBN": "9780756404741",
+        "bookCategory": "Fantasy",
+        "bookAuthor": "Patrick Rothfuss",
+        "bookID": 17
     },
     {
-        "Title": "Project Hail Mary",
-        "ID": 18,
-        "ISBN": 9780593135204,
-        "Category": "Science Fiction",
-        "Author": "Andy Weir",
-        "Year": 2021,
-        "Copies": [
-            52,
-            53,
-            54,
-            55,
-            56
-        ]
+        "bookName": "Project Hail Mary",
+        "bookYear": 2021,
+        "bookISBN": "9780593135204",
+        "bookCategory": "Science Fiction",
+        "bookAuthor": "Andy Weir",
+        "bookID": 18
     },
     {
-        "Title": "The Martian",
-        "ID": 19,
-        "ISBN": 9780553418026,
-        "Category": "Science Fiction",
-        "Author": "Andy Weir",
-        "Year": 2011,
-        "Copies": [
-            57,
-            58,
-            59
-        ]
+        "bookName": "The Martian",
+        "bookYear": 2011,
+        "bookISBN": "9780553418026",
+        "bookCategory": "Science Fiction",
+        "bookAuthor": "Andy Weir",
+        "bookID": 19
     },
     {
-        "Title": "A Game of Thrones",
-        "ID": 20,
-        "ISBN": 9780553593716,
-        "Category": "Fantasy",
-        "Author": "George R. R. Martin",
-        "Year": 1996,
-        "Copies": [
-            60,
-            61,
-            62
-        ]
+        "bookName": "A Game of Thrones",
+        "bookYear": 1996,
+        "bookISBN": "9780553593716",
+        "bookCategory": "Fantasy",
+        "bookAuthor": "George R. R. Martin",
+        "bookID": 20
     },
     {
-        "Title": "The Girl with the Dragon Tattoo",
-        "ID": 21,
-        "ISBN": 9780307454546,
-        "Category": "Thriller",
-        "Author": "Stieg Larsson",
-        "Year": 2005,
-        "Copies": [
-            63,
-            64,
-            65
-        ]
+        "bookName": "The Girl with the Dragon Tattoo",
+        "bookYear": 2005,
+        "bookISBN": "9780307454546",
+        "bookCategory": "Thriller",
+        "bookAuthor": "Stieg Larsson",
+        "bookID": 21
     },
     {
-        "Title": "Gone Girl",
-        "ID": 22,
-        "ISBN": 9780307588371,
-        "Category": "Thriller",
-        "Author": "Gillian Flynn",
-        "Year": 2012,
-        "Copies": [
-            66,
-            67,
-            68,
-            69
-        ]
+        "bookName": "Gone Girl",
+        "bookYear": 2012,
+        "bookISBN": "9780307588371",
+        "bookCategory": "Thriller",
+        "bookAuthor": "Gillian Flynn",
+        "bookID": 22
     },
     {
-        "Title": "The Da Vinci Code",
-        "ID": 23,
-        "ISBN": 9780307474278,
-        "Category": "Thriller",
-        "Author": "Dan Brown",
-        "Year": 2003,
-        "Copies": [
-            70,
-            71,
-            72
-        ]
+        "bookName": "The Da Vinci Code",
+        "bookYear": 2003,
+        "bookISBN": "9780307474278",
+        "bookCategory": "Thriller",
+        "bookAuthor": "Dan Brown",
+        "bookID": 23
     },
     {
-        "Title": "Murder on the Orient Express",
-        "ID": 24,
-        "ISBN": 9780062693662,
-        "Category": "Mystery",
-        "Author": "Agatha Christie",
-        "Year": 1934,
-        "Copies": [
-            73,
-            74,
-            75
-        ]
+        "bookName": "Murder on the Orient Express",
+        "bookYear": 1934,
+        "bookISBN": "9780062693662",
+        "bookCategory": "Mystery",
+        "bookAuthor": "Agatha Christie",
+        "bookID": 24
     },
     {
-        "Title": "Jar City",
-        "ID": 25,
-        "ISBN": 9780099541837,
-        "Category": "Mystery",
-        "Author": "Arnaldur Indriðason",
-        "Year": 2000,
-        "Copies": [
-            76,
-            77,
-            78,
-            79,
-            80
-        ]
+        "bookName": "Jar City",
+        "bookYear": 2000,
+        "bookISBN": "9780099541837",
+        "bookCategory": "Mystery",
+        "bookAuthor": "Arnaldur Indriðason",
+        "bookID": 25
     },
     {
-        "Title": "Silence of the Grave",
-        "ID": 26,
-        "ISBN": 9780312427320,
-        "Category": "Mystery",
-        "Author": "Arnaldur Indriðason",
-        "Year": 2001,
-        "Copies": [
-            81,
-            82,
-            83,
-            84
-        ]
+        "bookName": "Silence of the Grave",
+        "bookYear": 2001,
+        "bookISBN": "9780312427320",
+        "bookCategory": "Mystery",
+        "bookAuthor": "Arnaldur Indriðason",
+        "bookID": 26
     },
     {
-        "Title": "Independent People",
-        "ID": 27,
-        "ISBN": 9780679767923,
-        "Category": "Fiction",
-        "Author": "Halldór Laxness",
-        "Year": 1934,
-        "Copies": [
-            85,
-            86,
-            87,
-            88
-        ]
+        "bookName": "Independent People",
+        "bookYear": 1934,
+        "bookISBN": "9780679767923",
+        "bookCategory": "Fiction",
+        "bookAuthor": "Halldór Laxness",
+        "bookID": 27
     },
     {
-        "Title": "Iceland's Bell",
-        "ID": 28,
-        "ISBN": 9781400034253,
-        "Category": "Fiction",
-        "Author": "Halldór Laxness",
-        "Year": 1943,
-        "Copies": [
-            89,
-            90
-        ]
+        "bookName": "Iceland's Bell",
+        "bookYear": 1943,
+        "bookISBN": "9781400034253",
+        "bookCategory": "Fiction",
+        "bookAuthor": "Halldór Laxness",
+        "bookID": 28
     },
     {
-        "Title": "Sapiens: A Brief History of Humankind",
-        "ID": 29,
-        "ISBN": 9780062316097,
-        "Category": "History",
-        "Author": "Yuval Noah Harari",
-        "Year": 2011,
-        "Copies": [
-            91,
-            92,
-            93,
-            94
-        ]
+        "bookName": "Sapiens: A Brief History of Humankind",
+        "bookYear": 2011,
+        "bookISBN": "9780062316097",
+        "bookCategory": "History",
+        "bookAuthor": "Yuval Noah Harari",
+        "bookID": 29
     },
     {
-        "Title": "SPQR: A History of Ancient Rome",
-        "ID": 30,
-        "ISBN": 9781631492228,
-        "Category": "History",
-        "Author": "Mary Beard",
-        "Year": 2015,
-        "Copies": [
-            95,
-            96
-        ]
+        "bookName": "SPQR: A History of Ancient Rome",
+        "bookYear": 2015,
+        "bookISBN": "9781631492228",
+        "bookCategory": "History",
+        "bookAuthor": "Mary Beard",
+        "bookID": 30
     },
     {
-        "Title": "Cosmos",
-        "ID": 31,
-        "ISBN": 9780345539434,
-        "Category": "Science",
-        "Author": "Carl Sagan",
-        "Year": 1980,
-        "Copies": [
-            97,
-            98
-        ]
+        "bookName": "Cosmos",
+        "bookYear": 1980,
+        "bookISBN": "9780345539434",
+        "bookCategory": "Science",
+        "bookAuthor": "Carl Sagan",
+        "bookID": 31
     },
     {
-        "Title": "A Brief History of Time",
-        "ID": 32,
-        "ISBN": 9780553380163,
-        "Category": "Science",
-        "Author": "Stephen Hawking",
-        "Year": 1988,
-        "Copies": [
-            99,
-            100
-        ]
+        "bookName": "A Brief History of Time",
+        "bookYear": 1988,
+        "bookISBN": "9780553380163",
+        "bookCategory": "Science",
+        "bookAuthor": "Stephen Hawking",
+        "bookID": 32
     },
     {
-        "Title": "Atomic Habits",
-        "ID": 33,
-        "ISBN": 9780735211292,
-        "Category": "Self-help",
-        "Author": "James Clear",
-        "Year": 2018,
-        "Copies": [
-            101,
-            102,
-            103,
-            104,
-            105
-        ]
+        "bookName": "Atomic Habits",
+        "bookYear": 2018,
+        "bookISBN": "9780735211292",
+        "bookCategory": "Self-help",
+        "bookAuthor": "James Clear",
+        "bookID": 33
     },
     {
-        "Title": "Educated",
-        "ID": 34,
-        "ISBN": 9780399590504,
-        "Category": "Biography",
-        "Author": "Tara Westover",
-        "Year": 2018,
-        "Copies": [
-            106,
-            107,
-            108
-        ]
+        "bookName": "Educated",
+        "bookYear": 2018,
+        "bookISBN": "9780399590504",
+        "bookCategory": "Biography",
+        "bookAuthor": "Tara Westover",
+        "bookID": 34
     },
     {
-        "Title": "The Diary of a Young Girl",
-        "ID": 35,
-        "ISBN": 9780553296983,
-        "Category": "Biography",
-        "Author": "Anne Frank",
-        "Year": 1947,
-        "Copies": [
-            109,
-            110
-        ]
+        "bookName": "The Diary of a Young Girl",
+        "bookYear": 1947,
+        "bookISBN": "9780553296983",
+        "bookCategory": "Biography",
+        "bookAuthor": "Anne Frank",
+        "bookID": 35
     },
     {
-        "Title": "Clean Code",
-        "ID": 36,
-        "ISBN": 9780132350884,
-        "Category": "Computer Science",
-        "Author": "Robert C. Martin",
-        "Year": 2008,
-        "Copies": [
-            111,
-            112
-        ]
+        "bookName": "Clean Code",
+        "bookYear": 2008,
+        "bookISBN": "9780132350884",
+        "bookCategory": "Computer Science",
+        "bookAuthor": "Robert C. Martin",
+        "bookID": 36
     },
     {
-        "Title": "Code Complete",
-        "ID": 37,
-        "ISBN": 9780735619678,
-        "Category": "Computer Science",
-        "Author": "Steve McConnell",
-        "Year": 1993,
-        "Copies": [
-            113,
-            114
-        ]
+        "bookName": "Code Complete",
+        "bookYear": 1993,
+        "bookISBN": "9780735619678",
+        "bookCategory": "Computer Science",
+        "bookAuthor": "Steve McConnell",
+        "bookID": 37
     },
     {
-        "Title": "Working Effectively with Legacy Code",
-        "ID": 38,
-        "ISBN": 9780131177055,
-        "Category": "Computer Science",
-        "Author": "Michael Feathers",
-        "Year": 2004,
-        "Copies": [
-            115
-        ]
+        "bookName": "Working Effectively with Legacy Code",
+        "bookYear": 2004,
+        "bookISBN": "9780131177055",
+        "bookCategory": "Computer Science",
+        "bookAuthor": "Michael Feathers",
+        "bookID": 38
     },
     {
-        "Title": "Refactoring",
-        "ID": 39,
-        "ISBN": 9780134757599,
-        "Category": "Computer Science",
-        "Author": "Martin Fowler",
-        "Year": 1999,
-        "Copies": [
-            116,
-            117
-        ]
+        "bookName": "Refactoring",
+        "bookYear": 1999,
+        "bookISBN": "9780134757599",
+        "bookCategory": "Computer Science",
+        "bookAuthor": "Martin Fowler",
+        "bookID": 39
     },
     {
-        "Title": "Grokking Algorithms",
-        "ID": 40,
-        "ISBN": 9781617292231,
-        "Category": "Computer Science",
-        "Author": "Aditya Bhargava",
-        "Year": 2016,
-        "Copies": [
-            118,
-            119
-        ]
+        "bookName": "Grokking Algorithms",
+        "bookYear": 2016,
+        "bookISBN": "9781617292231",
+        "bookCategory": "Computer Science",
+        "bookAuthor": "Aditya Bhargava",
+        "bookID": 40
     },
     {
-        "Title": "Python Crash Course",
-        "ID": 41,
-        "ISBN": 9781718502703,
-        "Category": "Computer Science",
-        "Author": "Eric Matthes",
-        "Year": 2015,
-        "Copies": [
-            120,
-            121,
-            122
-        ]
+        "bookName": "Python Crash Course",
+        "bookYear": 2015,
+        "bookISBN": "9781718502703",
+        "bookCategory": "Computer Science",
+        "bookAuthor": "Eric Matthes",
+        "bookID": 41
     },
     {
-        "Title": "Automate the Boring Stuff with Python",
-        "ID": 42,
-        "ISBN": 9781593279929,
-        "Category": "Computer Science",
-        "Author": "Al Sweigart",
-        "Year": 2015,
-        "Copies": [
-            123,
-            124
-        ]
+        "bookName": "Automate the Boring Stuff with Python",
+        "bookYear": 2015,
+        "bookISBN": "9781593279929",
+        "bookCategory": "Computer Science",
+        "bookAuthor": "Al Sweigart",
+        "bookID": 42
     },
     {
-        "Title": "Fluent Python",
-        "ID": 43,
-        "ISBN": 9781492056355,
-        "Category": "Computer Science",
-        "Author": "Luciano Ramalho",
-        "Year": 2015,
-        "Copies": [
-            125
-        ]
+        "bookName": "Fluent Python",
+        "bookYear": 2015,
+        "bookISBN": "9781492056355",
+        "bookCategory": "Computer Science",
+        "bookAuthor": "Luciano Ramalho",
+        "bookID": 43
     },
     {
-        "Title": "The Little Prince",
-        "ID": 44,
-        "ISBN": 9780156012195,
-        "Category": "Children",
-        "Author": "Antoine de Saint-Exupéry",
-        "Year": 1943,
-        "Copies": [
-            126,
-            127,
-            128,
-            129
-        ]
+        "bookName": "The Little Prince",
+        "bookYear": 1943,
+        "bookISBN": "9780156012195",
+        "bookCategory": "Children",
+        "bookAuthor": "Antoine de Saint-Exupéry",
+        "bookID": 44
     },
     {
-        "Title": "Matilda",
-        "ID": 45,
-        "ISBN": 9780142410370,
-        "Category": "Children",
-        "Author": "Roald Dahl",
-        "Year": 1988,
-        "Copies": [
-            130,
-            131,
-            132
-        ]
+        "bookName": "Matilda",
+        "bookYear": 1988,
+        "bookISBN": "9780142410370",
+        "bookCategory": "Children",
+        "bookAuthor": "Roald Dahl",
+        "bookID": 45
     },
     {
-        "Title": "Charlotte's Web",
-        "ID": 46,
-        "ISBN": 9780064400558,
-        "Category": "Children",
-        "Author": "E. B. White",
-        "Year": 1952,
-        "Copies": [
-            133,
-            134,
-            135
-        ]
+        "bookName": "Charlotte's Web",
+        "bookYear": 1952,
+        "bookISBN": "9780064400558",
+        "bookCategory": "Children",
+        "bookAuthor": "E. B. White",
+        "bookID": 46
     },
     {
-        "Title": "The Very Hungry Caterpillar",
-        "ID": 47,
-        "ISBN": 9780399226908,
-        "Category": "Children",
-        "Author": "Eric Carle",
-        "Year": 1969,
-        "Copies": [
-            136,
-            137,
-            138,
-            139
-        ]
+        "bookName": "The Very Hungry Caterpillar",
+        "bookYear": 1969,
+        "bookISBN": "9780399226908",
+        "bookCategory": "Children",
+        "bookAuthor": "Eric Carle",
+        "bookID": 47
     },
     {
-        "Title": "The Alchemist",
-        "ID": 48,
-        "ISBN": 9780062315007,
-        "Category": "Fiction",
-        "Author": "Paulo Coelho",
-        "Year": 1988,
-        "Copies": [
-            140,
-            141,
-            142
-        ]
+        "bookName": "The Alchemist",
+        "bookYear": 1988,
+        "bookISBN": "9780062315007",
+        "bookCategory": "Fiction",
+        "bookAuthor": "Paulo Coelho",
+        "bookID": 48
     },
     {
-        "Title": "Where the Crawdads Sing",
-        "ID": 49,
-        "ISBN": 9780735219090,
-        "Category": "Fiction",
-        "Author": "Delia Owens",
-        "Year": 2018,
-        "Copies": [
-            143,
-            144,
-            145,
-            146,
-            147
-        ]
+        "bookName": "Where the Crawdads Sing",
+        "bookYear": 2018,
+        "bookISBN": "9780735219090",
+        "bookCategory": "Fiction",
+        "bookAuthor": "Delia Owens",
+        "bookID": 49
     },
     {
-        "Title": "The Midnight Library",
-        "ID": 50,
-        "ISBN": 9780525559474,
-        "Category": "Fiction",
-        "Author": "Matt Haig",
-        "Year": 2020,
-        "Copies": [
-            148,
-            149,
-            150,
-            151
-        ]
+        "bookName": "The Midnight Library",
+        "bookYear": 2020,
+        "bookISBN": "9780525559474",
+        "bookCategory": "Fiction",
+        "bookAuthor": "Matt Haig",
+        "bookID": 50
     }
 ]

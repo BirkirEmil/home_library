@@ -20,22 +20,25 @@ class BookUI:
         self.logicWrapper = logicWrapper
 
     def menuBook(self) -> None:
+        self.fancyTerminal.bannerClear()
         while True:
-            self.fancyTerminal.bannerClear()
+
             print(
                 "Book:\n\n"
                 "[1] Register New Book\n"
                 "[2] List of all Books\n"
-                "[3] Register New Physical-Copy\n"
-                "[4] View Physical Copies of a Book\n"
-                "[5] Register New Author\n"
-                "[6] Modify a Author\n"
-                "[7] Register New Catagory\n"
-                "[8] Modify a Catagory\n"
+                "[3] Search for a Book\n"
+                "[4] Modify Book Information\n"
+                "[5] Register New Physical-Copy\n"
+                "[6] View Physical Copies of a Book\n"
+                "[7] Register New Author\n"
+                "[8] Modify a Author\n"
+                "[9] Register New Catagory\n"
+                "[10] Modify a Catagory\n"
             )
 
             try:
-                choice: str = self._prompt("Please choose an action [1-8]: ")
+                choice: str = self._prompt("Please choose an action [1-10]: ")
                 print()
 
                 if choice == "1":
@@ -46,40 +49,65 @@ class BookUI:
                 elif choice == "2":
                     self.fancyTerminal.bannerClear()
                     self.listAllBooks()
-                    break
+                    while True:
+                        destination = self._prompt(
+                            "\n[B] Back to Book Menu | [M] Main Menu: "
+                        ).casefold()
+
+                        if destination in ("b", "m"):
+                            break
+
+                        print("Invalid choice. Please enter B or M.")
+
+                    if destination == "m":
+                        self.menuMainMenu()
+                        return
+
+                    self.fancyTerminal.bannerClear()
+                    continue
 
                 elif choice == "3":
                     self.fancyTerminal.bannerClear()
-                    self.registerNewPhysicalCopy()
+                    self.searchForBook()
                     break
 
                 elif choice == "4":
                     self.fancyTerminal.bannerClear()
-                    self.viewPhysicalCopiesofBook()
+                    self.modifyBook()
                     break
 
                 elif choice == "5":
                     self.fancyTerminal.bannerClear()
-                    self.registerNewAuthor()
+                    self.registerNewPhysicalCopy()
                     break
 
                 elif choice == "6":
                     self.fancyTerminal.bannerClear()
-                    self.modifyAuthor()
+                    self.viewPhysicalCopiesofBook()
                     break
 
                 elif choice == "7":
                     self.fancyTerminal.bannerClear()
-                    self.registerNewCategory()
+                    self.registerNewAuthor()
                     break
 
                 elif choice == "8":
+                    self.fancyTerminal.bannerClear()
+                    self.modifyAuthor()
+                    break
+
+                elif choice == "9":
+                    self.fancyTerminal.bannerClear()
+                    self.registerNewCategory()
+                    break
+
+                elif choice == "10":
                     self.fancyTerminal.bannerClear()
                     self.modifyCategory()
                     break
 
                 else:
-                    print("Invalid input, Please try again")
+                    print("Invalid input. Please choose a number from 1 to 10.")
 
             except QuitInput:
                 self.menuMainMenu()
@@ -173,6 +201,12 @@ class BookUI:
                 f"{book.bookYear} | {book.bookCategory} | {book.bookISBN}"
             )
 
+    def searchForBook(self):
+        books = self.logicWrapper.listBook()
+        if not books:
+            print("No books registered.")
+            return
+
         print("Search for a Book: ")  ## needs to be tested
         print(
             "Book:\n"
@@ -182,33 +216,58 @@ class BookUI:
             "[4] Search by Category:\n"
             "[5] Search by ISBN:\n"
         )
-        try:
-            choice = self._prompt("Please choose an action [1-5]")
-        except QuitInput:
-            self.menuBook()
-            return
-        if choice not in ["1", "2", "3", "4", "5"]:
-            self.fancyTerminal.resetAfterError("Invalid choice.")
-            return
+
+        while True:
+            try:
+                choice = self._prompt("Please choose an action [1-5]: ")
+            except QuitInput:
+                self.menuBook()
+                return
+
+            if choice in ["1", "2", "3", "4", "5"]:
+                break
+
+            print("Invalid choice. Please choose a number from 1 to 5.")
 
         if choice == "1":
-            try:
-                search = self._prompt("Please enter book ID: ")
-            except QuitInput:
-                self.menuBook()
-                return
-            matchingBooks = [book for book in books if str(book.bookID) == search]
+            while True:
+                try:
+                    search = self._prompt("Please enter book ID: ")
+                except QuitInput:
+                    self.menuBook()
+                    return
+
+                if not search.isdecimal():
+                    print("Please enter a number for the Book ID.")
+                    continue
+
+                matchingBooks = [book for book in books if str(book.bookID) == search]
+                if matchingBooks:
+                    break
+
+                print("No book found with that ID. Please try again.")
 
         elif choice == "2":
-            try:
-                search = self._prompt("Please enter book title: ").casefold()
-            except QuitInput:
-                self.menuBook()
-                return
-            matchingBooks = [
-                book for book in books if search in book.bookName.casefold()
-            ]
+            while True:
+                try:
+                    search = (
+                        self._prompt("Please enter book title: ").strip().casefold()
+                    )
+                except QuitInput:
+                    self.menuBook()
+                    return
 
+                if not search:
+                    print("Please enter a book title.")
+                    continue
+
+                matchingBooks = [
+                    book for book in books if search in book.bookName.casefold()
+                ]
+                if matchingBooks:
+                    break
+
+                print("No books found. Please try again.")
         elif choice == "3":
             try:
                 search = self._prompt("Please enter book author: ").casefold()
@@ -253,6 +312,97 @@ class BookUI:
             print(f"\n Category: {book.bookCategory}")
             print(f"\n Publication Year:{book.bookYear}")
 
+        while True:
+            choice = (
+                input("Enter [E] to edit book information, or press Enter to skip: ")
+                .strip()
+                .casefold()
+            )
+
+            if choice in ("e", ""):
+                break
+
+            print("Invalid choice. Enter E to edit or press Enter to skip.")
+
+        if choice == "e":
+            if len(matchingBooks) == 1:
+                self.modifyBook(book=matchingBooks[0])
+            else:
+                self.modifyBook(matchingBooks=matchingBooks)
+
+    def modifyBook(self, book=None, matchingBooks=None):
+        try:
+            while book is None:
+                try:
+                    bookID = int(self._prompt("Enter Book ID: "))
+                except ValueError:
+                    print("Please enter a number for the Book ID.")
+                    continue
+
+                if matchingBooks is None:
+                    book = self.logicWrapper.infoBook(bookID)
+                else:
+                    book = next(
+                        (result for result in matchingBooks if result.bookID == bookID),
+                        None,
+                    )
+
+                if book is None:
+                    print("Book not found. Please try again.")
+
+            print(f"\nModify Book Information\nBook ID: {book.bookID}")
+            fields = {
+                "1": ("Title", "bookName"),
+                "2": ("ISBN", "bookISBN"),
+                "3": ("Author", "bookAuthor"),
+                "4": ("Category", "bookCategory"),
+                "5": ("Publication year", "bookYear"),
+            }
+
+            for number, (label, field) in fields.items():
+                print(f"[{number}] {label}: {getattr(book, field)}")
+
+            while True:
+                choice = self._prompt("Choose which information you want to modify: ")
+                if choice in fields:
+                    break
+                print("Invalid choice. Please choose a number from 1 to 5.")
+
+            label, field = fields[choice]
+            print(f"Current {label.lower()}: {getattr(book, field)}")
+            newValue = self._prompt(f"Enter new {label.lower()}: ").strip()
+
+            if not newValue:
+                print("Please enter a value.")
+                return
+
+            if field == "bookISBN" and not newValue.isdecimal():
+                print("Please enter an ISBN using digits only.")
+                return
+
+            if field == "bookYear":
+                newValue = int(newValue)
+
+            confirmation = self._prompt("Do you want to save the changes? (Y/N): ")
+            if confirmation.casefold() != "y":
+                print("Changes cancelled.")
+                return
+
+            updatedData = vars(book).copy()
+            updatedData[field] = newValue
+            updatedBook = Book(**updatedData)
+
+        except QuitInput:
+            return
+        except ValueError:
+            print("Please enter a number for the Book ID or publication year.")
+            return
+
+        if self.logicWrapper.editBook(updatedBook):
+            print("Book information updated successfully.")
+        else:
+            print("Could not update the book.")
+
     def registerNewPhysicalCopy(self):
         """Staff can register a new physical copy of a book"""
 
@@ -279,22 +429,25 @@ class BookUI:
         """Staff can view all physical copies of a book"""
         print("View Physical Copies of a Book:")
 
-        try:
-            bookID = self._prompt("Enter Book ID: ")
-        except QuitInput:
-            self.menuBook()
-            return
+        while True:
 
-        if not bookID.isdecimal():
-            print("Please enter a number for the Book ID.")
-            return
+            try:
+                bookID = self._prompt("Enter Book ID: ")
+            except QuitInput:
+                self.menuBook()
+                return
 
-        bookID = int(bookID)
-        selectedBook = self.logicWrapper.infoBook(bookID)
+            if not bookID.isdecimal():
+                print("Please enter a number for the Book ID.")
+                continue
 
-        if selectedBook is None:
-            print("Book not found.")
-            return
+            bookID = int(bookID)
+            selectedBook = self.logicWrapper.infoBook(bookID)
+
+            if selectedBook is None:
+                print("Book not found.")
+                continue
+            break
 
         print(f"Title: {selectedBook.bookName}")
         print(f"Author: {selectedBook.bookAuthor}")
@@ -340,7 +493,6 @@ class BookUI:
             authorIDModify = self._prompt("Enter the author’s ID: ")
         except QuitInput:
             self.menuBook()
-            
 
         try:
             authorID = int(authorIDModify)
@@ -351,9 +503,9 @@ class BookUI:
         selectedAuthor = self.logicWrapper.findAuthorByID(authorID)
 
         if selectedAuthor is None:
-            print("Author not found.")
+            print("Author not found, please enter a valdi author ID.")
             self.modifyAuthor()
-            return 
+            return
 
         print(f"Modifying Author with the ID {authorIDModify}:")
         print(f"Current author name: {selectedAuthor.authorName}")
@@ -377,7 +529,7 @@ class BookUI:
         print("Register New Category:\n")
         try:
             newCategoryName = self._prompt("Enter category name: ")
-            
+
         except QuitInput:
             self.menuBook()
             return
