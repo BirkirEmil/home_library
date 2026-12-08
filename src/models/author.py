@@ -3,9 +3,9 @@ class Author:
     def __init__(
         self,
         authorName: str, 
-        authorYear: int,
         authorID: int | None = None,
+        books: list | None = None,
     ) -> None:
         self.authorName = authorName
-        self.authorYear = authorYear
         self.authorID = authorID
+        self.books = books
