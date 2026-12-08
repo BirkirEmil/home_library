@@ -12,10 +12,10 @@ class MemberLogic:
 
         for existMember in members:
             if existMember.memberPhone == members.memberPhone:
-                return "phone"
+                raise AlreadyExistsError("ERROR: Phone Number enterd already exists!")
 
             if existMember.memberEmail == members.memberEmail:
-                return "email"
+                raise AlreadyExistsError("ERROR: Email addres enterd already exists!")
 
         return self.dataWrapper.registerMember(member)
     
@@ -36,12 +36,12 @@ class MemberLogic:
 
         for existMember in members:
             if existMember.memberPhone == members.memberPhone:
-                return "phone"
+                raise AlreadyExistsError("ERROR: Phone Number enterd already exists!")
 
             if existMember.memberEmail == members.memberEmail:
-                return "email"
+                raise AlreadyExistsError("ERROR: Email addres enterd already exists!")
 
-        return self.dataWrapper.editMember(member)
+        return self.dataWrapper.registerMember(member)
 
 #-----------------------------------------------------------------------------------------------------
 
@@ -51,3 +51,15 @@ class MemberLogic:
         if member is not None:
             return True
         return False
+
+
+    # def validID(self, inputs: str) -> int | None:
+    #     try:
+    #         inputID = int(input(inputs).strip())
+
+    #         if inputID > 0:
+    #             return inputID
+    #         else:
+    #             print("IDs must be greater than 0")
+    #     except ValueError:
+    #         print("Please enter a valid ID (must be a number)")

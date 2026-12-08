@@ -1,7 +1,7 @@
 from models.reservation import Reservation
 import json
 from datetime import date
-from models.exceptions import LibraryError
+from models.exceptions import NotFoundError
 
 class ReservationData:
 
@@ -36,7 +36,7 @@ class ReservationData:
         return result
         
     def updateReserve(self, reservation):
-        """Cancels a members active reservation for a book (save-ar status = cancelled, breytt í logic. Orða docstr öðruvísi?)"""
+        """Replaces a member's active resesrvation with updated one (used when cancelling)"""
         saved = self._readFile()
         for i in range (len(saved)):
             res = saved[i]
@@ -44,11 +44,11 @@ class ReservationData:
                saved[i] = self._toDict(reservation)
                self._writeFile(saved)
                return reservation
-        raise LibraryError 
+        raise NotFoundError("Reservation not found")
 
     
-
-    def _readFile(self) -> dict:
+#hjálparararar
+    def _readFile(self) -> list:
         try:
             with open("jsonData/reservations.json", "r", newline="", encoding="utf-8")as file:
                 return json.load(file)
@@ -56,7 +56,7 @@ class ReservationData:
             return []
 
     def _writeFile(self, saved):
-        with open("jsonData/reservations.json", "w", encoding="uft-8") as file:
+        with open("jsonData/reservations.json", "w", encoding="utf-8") as file:
             json.dump(saved, file, indent=4, ensure_ascii=False)
 
     def _toDict(self, reservation):

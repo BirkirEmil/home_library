@@ -20,6 +20,7 @@ from data.LoanData import LoanData
 from data.MemberData import MemberData
 from data.PhysicalCopyData import PhysicalCopyData
 from data.ReservationData import ReservationData
+
 # from data.UserIDData import
 
 from models import *  # Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
@@ -40,6 +41,8 @@ class DataWrapper:
         self.reservationData = ReservationData()
         self.loanData = LoanData()
         self.memberData = MemberData()
+        self.authorData = AuthorData()
+        self.categoryData = CategoryData()
 
     # Members
     def registerMember(self, member: Member) -> Member:
@@ -68,13 +71,13 @@ class DataWrapper:
         """Calls upon book and returns a list of all books"""
         return self.bookData.loadBooks()
 
-    def infoBook(self, book) -> Book:
-        """Calls upon book and returns info about said book"""
-        return self.bookData.loadBookInfo(book)
+    def infoBook(self, bookID: int) -> Book | None:
+        """Return the book with this ID, if it exists."""
+        return self.bookData.loadBookInfo(bookID)
 
-    def editBook(self) -> Book:
-        """Calls upon book and returns modified book"""
-        return self
+    def editBook(self, book: Book) -> bool:
+        """Save changes to an existing book."""
+        return self.bookData.updateBook(book)
 
     # Copies
     def registerCopy(self) -> PhysicalCopy:
@@ -174,18 +177,27 @@ class DataWrapper:
         return self.branchData.loadCopiesInBranch(branchID)
 
     # Author & Category
-    def registerAuthor(self) -> Author:
-        """Calls upon author and returns a newly registered author"""
-        return self
+    def registerAuthor(self, author: Author) -> Author:
+        """Save and return a newly registered author."""
+        return self.authorData.saveAuthor(author)
 
-    def editAuthor(self) -> Author:
-        """Calls upon author and returns modified info on author"""
-        return self
+    def listAuthors(self) -> list[Author]:
+        """Return a list of registered authors."""
+        return self.authorData.loadAuthor()
 
-    def registerCategory(self) -> Category:
+    def editAuthor(self, author: Author) -> bool:
+        """Update an existing author and return whether it succeeded."""
+        return self.authorData.updateAuthor(author)
+
+    def registerCategory(self, category: Category) -> Category:
         """Calls upon category and returns a newly registered category"""
-        return self
+        return self.categoryData.saveCategory(category)
 
-    def editCategory(self) -> Category:
+
+    def listCategories(self) -> list[Category]:
+        return self.categoryData.loadCategory()
+
+    def editCategory(self, currentCategoryName: str, newCategoryName: str) -> bool:
         """Calls upon category and returns modified info on category"""
-        return self
+        return self.categoryData.updateCategory(currentCategoryName, newCategoryName)
+    
