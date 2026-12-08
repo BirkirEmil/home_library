@@ -366,7 +366,7 @@ class BookUI:
         savedCategory = self.logicWrapper.registerCategory(category)
 
         print(f"\n Category registered successfully!")
-        print(f"\n Category ID: {savedCategory.categoryID}") # user wont be able to read this in time
+        print(f"\nCategory name: {savedCategory.categoryName}") # user wont be able to read this in time
 
     def modifyCategory(self):
         """Modify Category Info"""
@@ -402,8 +402,7 @@ class BookUI:
             self.fancyTerminal.resetAfterError("Please enter a new category name.")
             self.modifyCategory()
 
-        selectedCategory.categoryName = newCategoryName
-        if self.logicWrapper.editCategory(selectedCategory): ## does this return true or false?
+        if self.logicWrapper.editCategory(currentCategoryName, newCategoryName): ## does this return true or false?
             print("Category updated successfully.") ## wont see this
         else:
             print("Could not update the category.") ## or this
