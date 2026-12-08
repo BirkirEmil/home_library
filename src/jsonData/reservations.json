@@ -10,13 +10,34 @@
         "memberID": 1,
         "bookID": 2,
         "startDate": "2026-12-07",
-        "status": "active",
+        "status": "cancelled",
         "expirationDate": null
     },
     {
         "memberID": 2,
         "bookID": 2,
         "startDate": "2026-12-07",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 1,
+        "bookID": 3,
+        "startDate": "2026-12-08",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 3,
+        "bookID": 2,
+        "startDate": "2026-12-08",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 4,
+        "bookID": 1,
+        "startDate": "2026-12-08",
         "status": "active",
         "expirationDate": null
     }
