@@ -1,5 +1,7 @@
-from ui.Terminal import FancyTerminal
+# Models
 from models.exceptions import LibraryError, QuitInput
+# UI layer
+from ui.Terminal import FancyTerminal
 from ui.BookUI import BookUI
 from ui.BranchUI import BranchUI
 #from ui.FinesUI import FinesUI # gives and error when run
@@ -7,6 +9,7 @@ from ui.BranchUI import BranchUI
 from ui.MemberUI import MemberUI
 from ui.ReservationUI import ReservationUI
 
+# Wrapper
 from logic.LogicWrapper import LogicWrapper
 
 class MainMenuUI:
@@ -25,9 +28,12 @@ class MainMenuUI:
         answer = input(f"{question}").strip()
         if answer.lower() == "q":
             raise QuitInput
+        if answer.lower() == "h":
+            self.menuMainMenu()
         return answer
 
     def menuMainMenu(self) -> None:
+        self.fancyTerminal.resetCrumbs()
         self.fancyTerminal.bannerClear()
         while True:
             print(
@@ -44,26 +50,32 @@ class MainMenuUI:
             
 
             if choice == "1":
+                self.fancyTerminal.addCrumb("Members")
                 self.memberMenu.menuMember()
                 break
 
             elif choice == "2":
+                self.fancyTerminal.addCrumb("Books")
                 self.bookMenu.menuBook()
                 break
 
             elif choice == "3":
+                self.fancyTerminal.addCrumb("Loans")
                 self.loanMenu.menuLoan()
                 break
 
             elif choice == "4":
+                self.fancyTerminal.addCrumb("Reservations")
                 self.reservationMenu.menuReservation()
                 break
 
             elif choice == "5":
+                self.fancyTerminal.addCrumb("Branches")
                 self.branchMenu.menuBranch()
                 break
 
             elif choice == "6":
+                self.fancyTerminal.addCrumb("Fines")
                 self.fineMenu.memberFines()
                 break
             

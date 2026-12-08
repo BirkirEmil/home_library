@@ -27,26 +27,31 @@ class BranchUI:
                 print()
 
                 if choice == "1":
+                    self.fancyTerminal.addCrumb("List")
                     self.fancyTerminal.bannerClear()
                     self.listBranches()
                     break
 
                 elif choice == "2":
+                    self.fancyTerminal.addCrumb("Info")
                     self.fancyTerminal.bannerClear()
                     self.infoBranch()
                     break
 
                 elif choice == "3":
+                    self.fancyTerminal.addCrumb("Copies")
                     self.fancyTerminal.bannerClear()
                     self.listCopiesInBranch()
                     break
 
                 elif choice == "4":
+                    self.fancyTerminal.addCrumb("Register")
                     self.fancyTerminal.bannerClear()
                     self.registerBranch()
                     break
 
                 elif choice == "5":
+                    self.fancyTerminal.addCrumb("Edit")
                     self.fancyTerminal.bannerClear()
                     self.editBranch()
                     break
@@ -87,18 +92,21 @@ class BranchUI:
                             change: str = self._prompt("Please enter new name: ")
                             branch.branchName = change
                         except QuitInput:
+                            self.fancyTerminal.removeCrumb()
                             self.menuBranch()
                     elif selection == "2":
                         try:
                             change: str = self._prompt("Please enter new Address: ")
                             branch.branchAddress = change
                         except QuitInput:
+                            self.fancyTerminal.removeCrumb()
                             self.menuBranch()
                     else:
                         try:
                             change: str = self._prompt("Please enter new Zip Code: ")
                             branch.branchZip = change
                         except QuitInput:
+                            self.fancyTerminal.removeCrumb()
                             self.menuBranch()
                     editedBranch: Branch = self.logicWrapper.editBranch(branch)
                     self.fancyTerminal.bannerClear()
@@ -110,6 +118,7 @@ class BranchUI:
                     print("Wrong input, try again")
                     print()
             except QuitInput:
+                self.fancyTerminal.removeCrumb()
                 self.menuBranch()
 
 
@@ -120,6 +129,7 @@ class BranchUI:
         while True:
             self._printBranches()
             input("Press 'Enter' to go back: ")
+            self.fancyTerminal.removeCrumb()
             self.menuBranch()
 
 
@@ -130,6 +140,7 @@ class BranchUI:
             try:
                 branchID: str = self._prompt("Please enter branch ID for more information: ")
             except QuitInput:
+                self.fancyTerminal.removeCrumb()
                 self.menuBranch()
             if branchID.isdigit():
                 try:
@@ -148,11 +159,15 @@ class BranchUI:
                     try:
                         choice = self._prompt("Do you want to edit branch? y/n ")
                     except QuitInput:
+                        self.fancyTerminal.removeCrumb()
                         self.menuBranch()
                     if choice.lower() == "y":
+                        self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("Edit")
                         self.fancyTerminal.bannerClear()
                         self._branchEdit(branch_info)
                     else:
+                        self.fancyTerminal.removeCrumb()
                         self.menuBranch()
                 except NotFoundError as error:
                     self.fancyTerminal.resetAfterError(error)
@@ -169,6 +184,7 @@ class BranchUI:
             try:
                 branchID: str = self._prompt("Please enter branch ID: ")
             except QuitInput:
+                self.fancyTerminal.removeCrumb()
                 self.menuBranch()
             if not branchID.isdigit():
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
@@ -178,6 +194,7 @@ class BranchUI:
                 if not branchCopies:
                     self.fancyTerminal.resetAfterError("Branch does not have physical copies yet")
                     input("Press 'Enter' to go back to the branch menu: ")
+                    self.fancyTerminal.removeCrumb()
                     self.menuBranch()
                 else:
                     self.fancyTerminal.bannerClear()
@@ -192,6 +209,7 @@ class BranchUI:
                     print(f"└{"─"*10}┴{"─"*45}┴{"─"*11}┘\n")
                     print()
                     input("Press 'Enter' to go back: ")
+                    self.fancyTerminal.removeCrumb()
                     self.fancyTerminal.bannerClear()
                     self.menuBranch()
             except NotFoundError as error:
@@ -209,6 +227,7 @@ class BranchUI:
                 branchAddress = self._prompt("Address of branch: "), #TA approved
                 branchZip = self._prompt("Branch zip code: ")) #TA approved
         except QuitInput:
+                self.fancyTerminal.removeCrumb()
                 self.menuBranch()
         try:
             newBranch: Branch = self.logicWrapper.registerBranch(branch)
@@ -227,6 +246,7 @@ class BranchUI:
                 )
             print()
             choice: any = input("Press 'Enter' to go back: ")
+            self.fancyTerminal.removeCrumb()
             self.fancyTerminal.bannerClear()
             self.menuBranch()
         else:
@@ -243,6 +263,7 @@ class BranchUI:
         try:
             branchID: str = self._prompt("Please enter branch ID to modify: ")
         except QuitInput:
+            self.fancyTerminal.removeCrumb()
             self.menuBranch()
         try:
             branch: Branch = self.logicWrapper.infoBranch(branchID)
