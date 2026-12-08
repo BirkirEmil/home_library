@@ -28,20 +28,27 @@ class MemberData:
         for memberName in existingmembers.items():
             newMemberID += 1
         member.memberID = newMemberID + 1
-        existingMembers[member.memberID] = {
-            "name": member.memberName,
-            "phone": member.memberPhone,
-            "email": member.memberEmail,
-        }
+        existingMembers[member.memberID] = {"Name": member.memberName,
+                                            "Phone": member.memberPhone,
+                                            "Email": member.memberEmail,
+                                            "Loans": []}
         self._writeFile(existingMember)
         return branch
         
-
 #-----------------------------------------------------------------------------------------------------
 
-    def updateMember(self, member: Member):
+    def updateMember(self, newMemberInfo: Member):
         members = self.readFile()
 
+        for memberIdentifier, member in members.items():
+            if memberIdentifier == str(newMemberInfo.memberID):
+                
+                member["Name"] = newMemberInfo.memberName
+                member["Phone"] = newMemberInfo.memberPhone
+                member["Email"] = newMemberInfo.memberEmail
+                
+                self._writeFile(members)
+                return newMemberInfo
 
 #-----------------------------------------------------------------------------------------------------
 
@@ -49,10 +56,15 @@ class MemberData:
     def loadMember(self, memberID: int):
         members = self.readFile()
 
-        for info in members:
-            print(info)
-            #if info["id"] == memberID:
-            #    return info
+        for memberIdentifier, member in members.items():
+            if memberIdentifier == memberID:
+                member = Member(memberID = memberIdentifier,
+                                memberName = member["name"],
+                                memberPhone = member["phone"],
+                                memberEmail = member["email"])
+                return member
+            else:
+                raise NotFoundError("ID does not exist, please try again")
 
 #-----------------------------------------------------------------------------------------------------
 
@@ -60,10 +72,10 @@ class MemberData:
         members = self.readFile()
         memberList = []
 
-        for member in members:
-            memberAll = Member(memberName = member.memberName,
-                               memberPhone = member.memberPhone,
-                               memberEmail = member.memberEmail,
-                               memberID = member.memberID)
-            memberList.append(memberAll)
+        for memberID, memberInfo in members.items():
+            member = Member(memberName = memberInfo["name"],
+                            memberPhone = memberInfo["phone"],
+                            memberEmail = memberInfo["email"],
+                            memberID = memberID)
+            memberList.append(member)
         return memberList
