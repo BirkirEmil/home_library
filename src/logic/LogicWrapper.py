@@ -209,6 +209,12 @@ class LogicWrapper:
         """Returns a list of the authors."""
         return self.datawrapper.listAuthors()
 
+    def findAuthorByID(self, authorID: int) -> Author | None:
+        for author in self.listAuthors():
+            if author.authorID == authorID:
+                return author
+        return None
+
     def editAuthor(self, author: Author) -> bool:
         """Updeate a author name and return wether it suceeded."""
         return self.datawrapper.editAuthor(author)
