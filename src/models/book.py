@@ -5,7 +5,7 @@ class Book:
         bookName: str,
         bookYear: int,
         bookISBN: str, 
-        bookCategory: str,
+        bookCategory: str | list,
         bookAuthor: str,
         authorID: int | None = None,
         bookID: int | None = None
