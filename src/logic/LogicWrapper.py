@@ -3,7 +3,7 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
-from models.exceptions import Exception
+from models.exceptions import QuitInput, LibraryError
 from models.fine import Fine
 from models.loan import Loan
 from models.member import Member
