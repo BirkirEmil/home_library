@@ -21,9 +21,7 @@ for i in authorList:
     tempListi = []
     for j in bookData:
         if i == j["author"]:
-            print(j["title"])
             tempListi.append(j["title"])
-            print(tempListi)
     jsonFormat.append({
         "Name": i,
         "ID": counter,
