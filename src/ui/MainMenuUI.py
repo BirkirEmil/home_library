@@ -1,6 +1,6 @@
 from ui.Terminal import FancyTerminal
 #from models.exceptions import LibraryError, QuitInput
-#from ui.BookUI import BookUI
+from ui.BookUI import BookUI
 from ui.BranchUI import BranchUI
 #from ui.FinesUI import FinesUI # gives and error when run
 #from ui.LoanUI import LoanUI # gives and error when run

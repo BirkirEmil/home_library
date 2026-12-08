@@ -115,12 +115,11 @@ class MemberUI:
         editMember = input("Type \"edit\" to modify Member Information:\t").strip() ## why not accessible in the menu?
         print()
 
-                if editMember.lower() == "edit":
+        if editMember.lower() == "edit":
                     self.editMember(member)
-            else:
-                print("Wrong input try again")
-        except QuitInput:
-            self.menuBranch()
+        else:
+            print("Wrong input try again")
+   
 
 #-----------------------------------------------------------------------------------------------------
 
@@ -149,11 +148,11 @@ class MemberUI:
                 elif selection == "2":
                     print("Modifying Phone Number:") ## not needed?
                     try:
-                    newInfo = self._prompt("Please enter new Phone Number: ")
-                except AlreadyExistsError:
-                    print(AlreadyExistsError)
-                except QuitInput:
-                        self.editMember()
+                        newInfo = self._prompt("Please enter new Phone Number: ")
+                    except AlreadyExistsError:
+                        print(AlreadyExistsError)
+                    except QuitInput:
+                            self.editMember()
 
                     updatedMember = Member(memberName = member.memberName,
                                         memberPhone = newInfo,
