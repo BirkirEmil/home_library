@@ -46,6 +46,7 @@ class LogicWrapper:
         self.reservationLogic = ReservationLogic(self.datawrapper)
         self.loanLogic = LoanLogic(self.datawrapper)
         self.memberLogic = MemberLogic(self.datawrapper)
+        self.categoryLogic = CategoryLogic(self.datawrapper)
         # logic classes hér
 
     # Members
@@ -190,22 +191,27 @@ class LogicWrapper:
     # Categories & Authors
     def registerCategory(self, category: Category) -> Category:
         """Calls category and returns a newly registered category"""
-        return category
+        return self.categoryLogic.registerCategory(category)
 
-    def editCategory(self, category: Category) -> Category:
-        """Calls category and returns a modified category"""
-        return category
+    def listCategories(self) -> list[Category]:
+        """Returns a list of the categories"""
+        return self.categoryLogic.listCategories()
     
+    def editCategory(self, currentCategoryName: str, newCategoryName: str) -> bool:
+        """Update a category name and return whether it succeeded."""
+        return self.categoryLogic.editCategory(currentCategoryName, newCategoryName)
+
     def registerAuthor(self, author: Author) -> Author:
+        """Calls author and returns a newly registered category."""
         return self.datawrapper.registerAuthor(author)
 
     def listAuthors(self) -> list[Author]:
+        """Returns a list of the authors."""
         return self.datawrapper.listAuthors()
 
     def editAuthor(self, author: Author) -> bool:
+        """Updeate a author name and return wether it suceeded."""
         return self.datawrapper.editAuthor(author)
 
-    def expentions(exceptions) -> Exception:
-        return exceptions
-
-    
+    #def expentions(exceptions) -> Exception:
+        #return exceptions
