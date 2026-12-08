@@ -6,9 +6,10 @@
         "ID": 1,
         "Loans": [
             {
-                "CopyID": 10,
-                "Date": "06-01-27",
-                "fineStatus": null
+                "CopyID": 1,
+                "loanDate": "08-12-26",
+                "dueDate": "07-01-27",
+                "fineStatus": "Inactive"
             }
         ]
     },
