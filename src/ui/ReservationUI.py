@@ -96,14 +96,14 @@ class ReservationUI:
             bookID = self._prompt("Enter Book ID: ")
             if not bookID.isdigit():
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
-                return
+                self.listBookReserve()
             bookID = int(bookID)
             try:
                 book = self.logicWrapper.infoBook(bookID)
                 reservations = self.logicWrapper.listBookReserve(bookID)
             except LibraryError as error:
                 self.fancyTerminal.resetAfterError(error)
-                return self.listBookReserve()
+                self.listBookReserve()
             
             if not reservations: 
                 print(f"No active reservations for {book.bookName}")
