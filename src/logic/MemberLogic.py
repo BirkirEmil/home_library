@@ -27,7 +27,7 @@ class MemberLogic:
 #-----------------------------------------------------------------------------------------------------
 
     def infoMember(self, memberID: Member):
-        return self.dataWrapper.infoMember()
+        return self.dataWrapper.infoMember(memberID)
 
 #-----------------------------------------------------------------------------------------------------
 

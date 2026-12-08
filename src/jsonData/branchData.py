@@ -34,10 +34,10 @@ for info in branchData:
                 })
 
     branchDict[info["id"]] = {
-        "name": info["name"],
-        "address": info["address"],
-        "zip": int(info["zip_code"]),
-        "books": emptyList
+        "Name": info["name"],
+        "Address": info["address"],
+        "Zip": int(info["zip_code"]),
+        "Books": emptyList
     }
 
 branchDataJSON = "branchData.json"

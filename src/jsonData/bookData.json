@@ -11,8 +11,7 @@
             2,
             3,
             4
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Animal Farm",
@@ -25,8 +24,7 @@
             5,
             6,
             7
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Pride and Prejudice",
@@ -39,8 +37,7 @@
             8,
             9,
             10
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "To Kill a Mockingbird",
@@ -53,8 +50,7 @@
             11,
             12,
             13
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Great Gatsby",
@@ -66,8 +62,7 @@
         "Copies": [
             14,
             15
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Brave New World",
@@ -79,8 +74,7 @@
         "Copies": [
             16,
             17
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Fahrenheit 451",
@@ -92,8 +86,7 @@
         "Copies": [
             18,
             19
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Catcher in the Rye",
@@ -105,8 +98,7 @@
         "Copies": [
             20,
             21
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Frankenstein",
@@ -118,8 +110,7 @@
         "Copies": [
             22,
             23
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Rebecca",
@@ -131,8 +122,7 @@
         "Copies": [
             24,
             25
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Hobbit",
@@ -147,8 +137,7 @@
             28,
             29,
             30
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Fellowship of the Ring",
@@ -161,8 +150,7 @@
             31,
             32,
             33
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Harry Potter and the Philosopher's Stone",
@@ -178,8 +166,7 @@
             37,
             38,
             39
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Harry Potter and the Chamber of Secrets",
@@ -193,8 +180,7 @@
             41,
             42,
             43
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Dune",
@@ -207,8 +193,7 @@
             44,
             45,
             46
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Hitchhiker's Guide to the Galaxy",
@@ -221,8 +206,7 @@
             47,
             48,
             49
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Name of the Wind",
@@ -234,8 +218,7 @@
         "Copies": [
             50,
             51
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Project Hail Mary",
@@ -250,8 +233,7 @@
             54,
             55,
             56
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Martian",
@@ -264,8 +246,7 @@
             57,
             58,
             59
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "A Game of Thrones",
@@ -278,8 +259,7 @@
             60,
             61,
             62
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Girl with the Dragon Tattoo",
@@ -292,8 +272,7 @@
             63,
             64,
             65
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Gone Girl",
@@ -307,8 +286,7 @@
             67,
             68,
             69
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Da Vinci Code",
@@ -321,8 +299,7 @@
             70,
             71,
             72
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Murder on the Orient Express",
@@ -335,8 +312,7 @@
             73,
             74,
             75
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Jar City",
@@ -351,8 +327,7 @@
             78,
             79,
             80
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Silence of the Grave",
@@ -366,8 +341,7 @@
             82,
             83,
             84
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Independent People",
@@ -381,8 +355,7 @@
             86,
             87,
             88
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Iceland's Bell",
@@ -394,8 +367,7 @@
         "Copies": [
             89,
             90
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Sapiens: A Brief History of Humankind",
@@ -409,8 +381,7 @@
             92,
             93,
             94
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "SPQR: A History of Ancient Rome",
@@ -422,8 +393,7 @@
         "Copies": [
             95,
             96
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Cosmos",
@@ -435,8 +405,7 @@
         "Copies": [
             97,
             98
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "A Brief History of Time",
@@ -448,8 +417,7 @@
         "Copies": [
             99,
             100
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Atomic Habits",
@@ -464,8 +432,7 @@
             103,
             104,
             105
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Educated",
@@ -478,8 +445,7 @@
             106,
             107,
             108
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Diary of a Young Girl",
@@ -491,8 +457,7 @@
         "Copies": [
             109,
             110
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Clean Code",
@@ -504,8 +469,7 @@
         "Copies": [
             111,
             112
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Code Complete",
@@ -517,8 +481,7 @@
         "Copies": [
             113,
             114
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Working Effectively with Legacy Code",
@@ -529,8 +492,7 @@
         "Year": 2004,
         "Copies": [
             115
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Refactoring",
@@ -542,8 +504,7 @@
         "Copies": [
             116,
             117
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Grokking Algorithms",
@@ -555,8 +516,7 @@
         "Copies": [
             118,
             119
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Python Crash Course",
@@ -569,8 +529,7 @@
             120,
             121,
             122
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Automate the Boring Stuff with Python",
@@ -582,8 +541,7 @@
         "Copies": [
             123,
             124
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Fluent Python",
@@ -594,8 +552,7 @@
         "Year": 2015,
         "Copies": [
             125
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Little Prince",
@@ -609,8 +566,7 @@
             127,
             128,
             129
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Matilda",
@@ -623,8 +579,7 @@
             130,
             131,
             132
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Charlotte's Web",
@@ -637,8 +592,7 @@
             133,
             134,
             135
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Very Hungry Caterpillar",
@@ -652,8 +606,7 @@
             137,
             138,
             139
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Alchemist",
@@ -666,8 +619,7 @@
             140,
             141,
             142
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "Where the Crawdads Sing",
@@ -682,8 +634,7 @@
             145,
             146,
             147
-        ],
-        "reservations": []
+        ]
     },
     {
         "Title": "The Midnight Library",
@@ -697,7 +648,6 @@
             149,
             150,
             151
-        ],
-        "reservations": []
+        ]
     }
 ]

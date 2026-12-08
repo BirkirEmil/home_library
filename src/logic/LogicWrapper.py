@@ -46,6 +46,7 @@ class LogicWrapper:
         self.reservationLogic = ReservationLogic(self.datawrapper)
         self.loanLogic = LoanLogic(self.datawrapper)
         self.memberLogic = MemberLogic(self.datawrapper)
+        self.categoryLogic = CategoryLogic(self.datawrapper)
         # logic classes hér
 
     # Members
@@ -130,9 +131,9 @@ class LogicWrapper:
         return self.loanLogic.existsCopyIDLoan(copyID)
 
     # Reservations
-    def registerReserve(self, memberID: int) -> Reservation:
+    def registerReserve(self, memberID: int, bookID: int) -> Reservation:
         '''Calls reservation and registers new reservation for book'''
-        return self.reservationLogic.registerReserve(memberID)
+        return self.reservationLogic.registerReserve(memberID, bookID)
 
     def listBookReserve(self, bookID: int) -> list[Reservation]:
         '''Calls reservation and returns a list of reservations made for a book'''
@@ -165,47 +166,58 @@ class LogicWrapper:
     def payFines(fine) -> Fine:
         return fine
 
+
     # Branches
-    def registerBranch(self, branch) -> Branch:
-        """Calls branch and returns a newly registered branch"""
-
-        return self.branchLogic.registerBranch(branch)
-
     def listBranches(self) -> list[Branch]:
         """Calls branch and returns a list of branches"""
         return self.branchLogic.listBranches()
+
 
     def infoBranch(self, branchID) -> Branch:
         """Calls branch and returns information on said branch"""
         return self.branchLogic.infoBranch(branchID)
 
-    def editBranch(self, branch) -> Branch:
-        """Calls branch and returns a modified branch"""
-        return self.branchLogic.editBranch(branch)
 
     def listCopiesInBranch(self, branchID) -> list[Branch]:
         """Calls upon copy and returns a list of physicalCopies in a given branch"""
         return self.branchLogic.listCopiesInBranch(branchID)
 
+
+    def registerBranch(self, branch) -> Branch:
+        """Calls branch and returns a newly registered branch"""
+
+        return self.branchLogic.registerBranch(branch)
+
+
+    def editBranch(self, branch) -> Branch:
+        """Calls branch and returns a modified branch"""
+        return self.branchLogic.editBranch(branch)
+
+    
     # Categories & Authors
     def registerCategory(self, category: Category) -> Category:
         """Calls category and returns a newly registered category"""
-        return category
+        return self.categoryLogic.registerCategory(category)
 
-    def editCategory(self, category: Category) -> Category:
-        """Calls category and returns a modified category"""
-        return category
+    def listCategories(self) -> list[Category]:
+        """Returns a list of the categories"""
+        return self.categoryLogic.listCategories()
     
+    def editCategory(self, currentCategoryName: str, newCategoryName: str) -> bool:
+        """Update a category name and return whether it succeeded."""
+        return self.categoryLogic.editCategory(currentCategoryName, newCategoryName)
+
     def registerAuthor(self, author: Author) -> Author:
+        """Calls author and returns a newly registered category."""
         return self.datawrapper.registerAuthor(author)
 
     def listAuthors(self) -> list[Author]:
+        """Returns a list of the authors."""
         return self.datawrapper.listAuthors()
 
     def editAuthor(self, author: Author) -> bool:
+        """Updeate a author name and return wether it suceeded."""
         return self.datawrapper.editAuthor(author)
 
-    def expentions(exceptions) -> Exception:
-        return exceptions
-
-    
+    #def expentions(exceptions) -> Exception:
+        #return exceptions
