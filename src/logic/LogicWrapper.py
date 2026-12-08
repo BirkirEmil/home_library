@@ -10,7 +10,6 @@ from models.member import Member
 from models.physicalCopy import PhysicalCopy
 from models.reservation import Reservation
 
-
 # Logic Layer
 from logic.BookLogic import BookLogic
 from logic.BranchLogic import BranchLogic
