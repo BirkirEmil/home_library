@@ -22,7 +22,7 @@ class LoanData:
         memberData = "jsonData/members.json"
 
         with open(memberData, "w", newline="", encoding="utf-8")as memberFile:
-            json.dump(data, memberFile, ensure_ascii=False, indent=4)
+            json.dump(data, memberFile, indent=4, ensure_ascii=False)
 
     def saveLoan(self, memberID, copyID):
         data = self.readFile()
@@ -75,15 +75,21 @@ class LoanData:
         return returnList
 
 
-
-        
-
     def loadLoanMember(self, memberID):
         loans = self.readFile()
+        returnList = []
         for loan in loans:
-            print(loan)
             if memberID == loan["ID"]:
-                return loan
+                for loanInfo in loan["Loans"]:
+                    returnList.append({
+                        "Name": loan["Name"],
+                        "MemberID": loan["ID"],
+                        "CopyID": loanInfo["CopyID"],
+                        "Date": loanInfo["Date"],
+                        "fineStatus": loanInfo["fineStatus"]
+                    })
+        return returnList
+
 
     def loadLoanCopy(self, copyID: int):
         pass

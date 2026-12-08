@@ -9,8 +9,6 @@ myDataWrapper = DataWrapper()
 #fines = FinesUI(myLogicWrapper)
 #fines.menuFines()
 
-
-
 loan = LoanUI(myLogicWrapper)
-#loan.registerLoan()
-loan.listLoans()
+loan.listLoanMember()
+#loan.listLoans()

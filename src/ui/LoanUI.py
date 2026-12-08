@@ -72,7 +72,7 @@ class LoanUI:
 
                 if isinstance(newLoan, Loan):
                     print("Loan successfully added!")
-                    print(f"Loan date: {newLoan.loanDate}|Due date: {newLoan.loanDueDate}")
+                    print(f"Loan date: {newLoan.loanDate} | Due date: {newLoan.loanDueDate}")
                 else:
                     print(newLoan)
                 return
@@ -86,7 +86,6 @@ class LoanUI:
     def listLoans(self):
         self.fancyTerminal.topBanner(self)
         print("View all Current Loans:")
-        copyID = ""
         loan = Loan()
         loanList: list[Loan] = self.logicWrapper.listLoans()
 
@@ -95,31 +94,19 @@ class LoanUI:
                   items["MemberID"],
                   items["Title"],
                   items["CopyID"],
-                  items["Date"], 
+                  items["Date"],
                   items["fineStatus"])
 
 #-----------------------------------------------------------------------------------------------------
 
     def listLoanMember(self):
-        #self.fancyTerminal.topBanner()
-        print("Member with Loan:")
-        # May need to add more search option such as name
-        memberID = self.validID("Please enter Member ID:\t")
-        print() 
+        self.fancyTerminal.topBanner(self)
+        member = int(input("Please enter member ID: "))
+        getList = self.logicWrapper.listLoanMember(member)
 
-        if not self.logicWrapper.existsMemberIDLoan(memberID):
-            print("This member ID does not exist!")
+        for info in getList:
+            print(f"{info["Name"]}, {info["MemberID"]}, {info["CopyID"]}, {info["Date"]}, {info["fineStatus"]}")
 
-        loanMember: list[Loan] = self.logicWrapper.listLoanMember(memberID)
-        print(loanMember)
-
-        if loanMember is not None:
-            print(loanMember)
-            self.fancyTerminal.topBanner(self)
-            for memberInfo in loanMember:
-                print(memberInfo["Name"])
-        else:
-            print("This member has no loans curently")
 
 #-----------------------------------------------------------------------------------------------------
 

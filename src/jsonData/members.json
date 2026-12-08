@@ -9,6 +9,16 @@
                 "CopyID": 10,
                 "Date": "06-01-27",
                 "fineStatus": null
+            },
+            {
+                "CopyID": 1,
+                "Date": "07-01-27",
+                "fineStatus": null
+            },
+            {
+                "CopyID": 2,
+                "Date": "07-01-27",
+                "fineStatus": null
             }
         ]
     },
@@ -17,7 +27,13 @@
         "Phone": "5558290",
         "Email": "thordur.thordarson@example.net",
         "ID": 2,
-        "Loans": []
+        "Loans": [
+            {
+                "CopyID": 11,
+                "Date": "07-01-27",
+                "fineStatus": null
+            }
+        ]
     },
     {
         "Name": "Þórður Þorsteinsson",

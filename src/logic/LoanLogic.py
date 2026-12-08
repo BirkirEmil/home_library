@@ -32,10 +32,8 @@ class LoanLogic:
 
 #-----------------------------------------------------------------------------------------------------
 
-    # Combined infoLoanMember and listLoanMemberHistory to one
     def listLoanMember(self, memberID):
-        member = memberID
-        loans = self.dataWrapper.listLoanMember(member)
+        loans = self.dataWrapper.listLoanMember(memberID)
         return loans
 
 #-----------------------------------------------------------------------------------------------------
