@@ -40,22 +40,19 @@ class LoanLogic:
     
     # Combined infoLoanCopy and listLoanCopyHistory to one
     def infoLoanCopy(self, copyID):
-        loans = self.dataWrapper.infoLoanCopy(copyID)
+        return self.dataWrapper.infoLoanCopy(copyID)
 
-        for loan in loans:
-            self.updateLoanStatus(loan)
-
-        return loans
 
 #-----------------------------------------------------------------------------------------------------
     
     def registerReturnCopy(self, copyID):
-        loans = self.dataWrapper.registerReturnCopy(copyID)
+        data = self.dataWrapper.registerReturnCopy(copyID)
 
-        for loan in loans:
-            self.updateLoanStatus(loan)
-
-    # Missing
+        if data == True:
+            return "Copy return success!"
+        else:
+            return "Copy not loaned!"
+        
 
 #-----------------------------------------------------------------------------------------------------
 

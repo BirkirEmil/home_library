@@ -1,0 +1,316 @@
+[
+    {
+        "Name": "George Orwell",
+        "ID": 1,
+        "Books": [
+            "1984",
+            "Animal Farm"
+        ]
+    },
+    {
+        "Name": "Jane Austen",
+        "ID": 2,
+        "Books": [
+            "Pride and Prejudice"
+        ]
+    },
+    {
+        "Name": "Harper Lee",
+        "ID": 3,
+        "Books": [
+            "To Kill a Mockingbird"
+        ]
+    },
+    {
+        "Name": "F. Scott Fitzgerald",
+        "ID": 4,
+        "Books": [
+            "The Great Gatsby"
+        ]
+    },
+    {
+        "Name": "Aldous Huxley",
+        "ID": 5,
+        "Books": [
+            "Brave New World"
+        ]
+    },
+    {
+        "Name": "Ray Bradbury",
+        "ID": 6,
+        "Books": [
+            "Fahrenheit 451"
+        ]
+    },
+    {
+        "Name": "J. D. Salinger",
+        "ID": 7,
+        "Books": [
+            "The Catcher in the Rye"
+        ]
+    },
+    {
+        "Name": "Mary Shelley",
+        "ID": 8,
+        "Books": [
+            "Frankenstein"
+        ]
+    },
+    {
+        "Name": "Daphne du Maurier",
+        "ID": 9,
+        "Books": [
+            "Rebecca"
+        ]
+    },
+    {
+        "Name": "J. R. R. Tolkien",
+        "ID": 10,
+        "Books": [
+            "The Hobbit",
+            "The Fellowship of the Ring"
+        ]
+    },
+    {
+        "Name": "J. K. Rowling",
+        "ID": 11,
+        "Books": [
+            "Harry Potter and the Philosopher's Stone",
+            "Harry Potter and the Chamber of Secrets"
+        ]
+    },
+    {
+        "Name": "Frank Herbert",
+        "ID": 12,
+        "Books": [
+            "Dune"
+        ]
+    },
+    {
+        "Name": "Douglas Adams",
+        "ID": 13,
+        "Books": [
+            "The Hitchhiker's Guide to the Galaxy"
+        ]
+    },
+    {
+        "Name": "Patrick Rothfuss",
+        "ID": 14,
+        "Books": [
+            "The Name of the Wind"
+        ]
+    },
+    {
+        "Name": "Andy Weir",
+        "ID": 15,
+        "Books": [
+            "Project Hail Mary",
+            "The Martian"
+        ]
+    },
+    {
+        "Name": "George R. R. Martin",
+        "ID": 16,
+        "Books": [
+            "A Game of Thrones"
+        ]
+    },
+    {
+        "Name": "Stieg Larsson",
+        "ID": 17,
+        "Books": [
+            "The Girl with the Dragon Tattoo"
+        ]
+    },
+    {
+        "Name": "Gillian Flynn",
+        "ID": 18,
+        "Books": [
+            "Gone Girl"
+        ]
+    },
+    {
+        "Name": "Dan Brown",
+        "ID": 19,
+        "Books": [
+            "The Da Vinci Code"
+        ]
+    },
+    {
+        "Name": "Agatha Christie",
+        "ID": 20,
+        "Books": [
+            "Murder on the Orient Express"
+        ]
+    },
+    {
+        "Name": "Arnaldur Indriðason",
+        "ID": 21,
+        "Books": [
+            "Jar City",
+            "Silence of the Grave"
+        ]
+    },
+    {
+        "Name": "Halldór Laxness",
+        "ID": 22,
+        "Books": [
+            "Independent People",
+            "Iceland's Bell"
+        ]
+    },
+    {
+        "Name": "Yuval Noah Harari",
+        "ID": 23,
+        "Books": [
+            "Sapiens: A Brief History of Humankind"
+        ]
+    },
+    {
+        "Name": "Mary Beard",
+        "ID": 24,
+        "Books": [
+            "SPQR: A History of Ancient Rome"
+        ]
+    },
+    {
+        "Name": "Carl Sagan",
+        "ID": 25,
+        "Books": [
+            "Cosmos"
+        ]
+    },
+    {
+        "Name": "Stephen Hawking",
+        "ID": 26,
+        "Books": [
+            "A Brief History of Time"
+        ]
+    },
+    {
+        "Name": "James Clear",
+        "ID": 27,
+        "Books": [
+            "Atomic Habits"
+        ]
+    },
+    {
+        "Name": "Tara Westover",
+        "ID": 28,
+        "Books": [
+            "Educated"
+        ]
+    },
+    {
+        "Name": "Anne Frank",
+        "ID": 29,
+        "Books": [
+            "The Diary of a Young Girl"
+        ]
+    },
+    {
+        "Name": "Robert C. Martin",
+        "ID": 30,
+        "Books": [
+            "Clean Code"
+        ]
+    },
+    {
+        "Name": "Steve McConnell",
+        "ID": 31,
+        "Books": [
+            "Code Complete"
+        ]
+    },
+    {
+        "Name": "Michael Feathers",
+        "ID": 32,
+        "Books": [
+            "Working Effectively with Legacy Code"
+        ]
+    },
+    {
+        "Name": "Martin Fowler",
+        "ID": 33,
+        "Books": [
+            "Refactoring"
+        ]
+    },
+    {
+        "Name": "Aditya Bhargava",
+        "ID": 34,
+        "Books": [
+            "Grokking Algorithms"
+        ]
+    },
+    {
+        "Name": "Eric Matthes",
+        "ID": 35,
+        "Books": [
+            "Python Crash Course"
+        ]
+    },
+    {
+        "Name": "Al Sweigart",
+        "ID": 36,
+        "Books": [
+            "Automate the Boring Stuff with Python"
+        ]
+    },
+    {
+        "Name": "Luciano Ramalho",
+        "ID": 37,
+        "Books": [
+            "Fluent Python"
+        ]
+    },
+    {
+        "Name": "Antoine de Saint-Exupéry",
+        "ID": 38,
+        "Books": [
+            "The Little Prince"
+        ]
+    },
+    {
+        "Name": "Roald Dahl",
+        "ID": 39,
+        "Books": [
+            "Matilda"
+        ]
+    },
+    {
+        "Name": "E. B. White",
+        "ID": 40,
+        "Books": [
+            "Charlotte's Web"
+        ]
+    },
+    {
+        "Name": "Eric Carle",
+        "ID": 41,
+        "Books": [
+            "The Very Hungry Caterpillar"
+        ]
+    },
+    {
+        "Name": "Paulo Coelho",
+        "ID": 42,
+        "Books": [
+            "The Alchemist"
+        ]
+    },
+    {
+        "Name": "Delia Owens",
+        "ID": 43,
+        "Books": [
+            "Where the Crawdads Sing"
+        ]
+    },
+    {
+        "Name": "Matt Haig",
+        "ID": 44,
+        "Books": [
+            "The Midnight Library"
+        ]
+    }
+]

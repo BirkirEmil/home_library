@@ -114,47 +114,37 @@ class LoanUI:
 #-----------------------------------------------------------------------------------------------------
 
     def infoLoanCopy(self):
-        self.fancyTerminal.topBanner()
+        self.fancyTerminal.topBanner(self)
         print("Information of Loaned Copy:")
         
         copyID = self.validID("Please enter Copy ID:")
         print()
 
-        if not self.logicWrapper.infoLoanCopy(copyID):
-            print("This copy ID does not exist!")
+        copy = self.logicWrapper.infoLoanCopy(copyID)
 
-        
+        if not copy:
+            print(f"{copy.copyID} is available!")
 
+        else:
+            print(f"Copy ID: {copy.copyID}, Loan date: {copy.loanDate}, Due date: {copy.loanDueDate}, fineStatus: {copy.status}")
 
 #-----------------------------------------------------------------------------------------------------
 
     def registerReturnCopy(self):
-        self.fancyTerminal.topBanner()
+        self.fancyTerminal.topBanner(self)
         print("Register Return:")
-        copyID = self.validID("Please enter Copy ID:\t")
+        copyID = self.validID("Please enter Copy ID:")
         print()
 
-        if not self.logicWrapper.existsCopyIDLoan(copyID):
-            print("This copy ID does not exist!")
+        registerReturn = self.logicWrapper.registerReturnCopy(copyID)
 
-        loanCopy: Loan = self.logicWrapper.infoLoanCopy(copyID)
+        print(registerReturn)
 
-        copy = self.logicWrapper.infoCopy(loanCopy.copyID)
-        book = self.logicWrapper.infoBook(copy.bookID)
-        member = self.logicWrapper.infoMember(loanCopy.memberID)
 
-        if loanCopy is not None:
-            print(
-                f"Title: {book.bookName}"
-                f"Borrower: {member.memberName}"
-            )
-            print()
-            
-            print("Returned successfully!")
 
 #-----------------------------------------------------------------------------------------------------
 
-    def listCurrentOverdues(self): #ADDMIN
+    def listCurrentOverdues(self):
         self.fancyTerminal.topBanner()
         print("All Overdue Loans:")
 

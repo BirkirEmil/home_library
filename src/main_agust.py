@@ -1,5 +1,5 @@
-from ui.FinesUI import FinesUI
-from ui.LoanUI import LoanUI
+from ui.MainMenuUI import MainMenuUI
+
 from logic.LogicWrapper import LogicWrapper
 from data.DataWrapper import DataWrapper
 
@@ -9,7 +9,8 @@ myDataWrapper = DataWrapper()
 #fines = FinesUI(myLogicWrapper)
 #fines.menuFines()
 
-loan = LoanUI(myLogicWrapper)
+loan = MainMenuUI(myLogicWrapper)
 loan.registerLoan()
 loan.listLoanMember()
-loan.listLoans()
+#loan.listLoans()
+#loan.registerReturnCopy()

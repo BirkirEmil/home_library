@@ -6,24 +6,10 @@
         "ID": 1,
         "Loans": [
             {
-                "CopyID": 10,
-                "Date": "06-01-27",
-                "fineStatus": null
-            },
-            {
                 "CopyID": 1,
-                "Date": "07-01-27",
-                "fineStatus": null
-            },
-            {
-                "CopyID": 2,
-                "Date": "07-01-27",
-                "fineStatus": null
-            },
-            {
-                "CopyID": 50,
-                "Date": "07-01-27",
-                "fineStatus": null
+                "loanDate": "08-12-26",
+                "dueDate": "07-01-27",
+                "fineStatus": "Inactive"
             }
         ]
     },
@@ -32,13 +18,7 @@
         "Phone": "5558290",
         "Email": "thordur.thordarson@example.net",
         "ID": 2,
-        "Loans": [
-            {
-                "CopyID": 11,
-                "Date": "07-01-27",
-                "fineStatus": null
-            }
-        ]
+        "Loans": []
     },
     {
         "Name": "Þórður Þorsteinsson",
