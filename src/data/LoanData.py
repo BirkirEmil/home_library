@@ -3,9 +3,14 @@ from datetime import datetime,timedelta
 from models.loan import Loan
 
 class LoanData:
+
+    cache:list = None
+
     def __init__(self):
         pass
 
+
+    
     def bookFile(self):
         bookData = "jsonData/bookData.json"
         with open(bookData, "r", newline="", encoding="utf-8")as bookFile:
@@ -13,9 +18,14 @@ class LoanData:
         return bookDataJSON
 
     def readFile(self):
+        if self.loanCache != None:
+            return self.loanCache
+        
         memberData = "jsonData/members.json"
         with open(memberData, "r", newline="", encoding="utf-8")as memberFile:
             memberDataJSON = json.load(memberFile)
+        self.loanCache = memberDataJSON
+        print(self.loanCache)
         return memberDataJSON
     
     def saveFile(self, data):
@@ -23,11 +33,15 @@ class LoanData:
 
         with open(memberData, "w", newline="", encoding="utf-8")as memberFile:
             json.dump(data, memberFile, indent=4, ensure_ascii=False)
+        self.loanCache = data
+        print(self.loanCache)
 
     def saveLoan(self, memberID, copyID):
+        
         data = self.readFile()
         books = self.bookFile()
 
+        today = datetime.today()
         dueDate = datetime.today() + timedelta(days=30)
 
         copyFound = False
@@ -47,8 +61,9 @@ class LoanData:
             if memberID == info["ID"] and copyID != info["Loans"]:
                 info["Loans"].append({
                     "CopyID": copyID,
-                    "Date": dueDate.strftime("%d-%m-%y"),
-                    "fineStatus": None
+                    "loanDate": today.strftime("%d-%m-%y"),
+                    "dueDate": dueDate.strftime("%d-%m-%y"),
+                    "fineStatus": "Inactive"
                 })
                 self.saveFile(data)
                 return True
@@ -92,7 +107,27 @@ class LoanData:
 
 
     def loadLoanCopy(self, copyID: int):
-        pass
+        for info in self.readFile():
+            for infoLoan in info["Loans"]:
+                if copyID == infoLoan["CopyID"]:
+                    loan = Loan(
+                        copyID = infoLoan["CopyID"],
+                        loanDate = infoLoan["loanDate"],
+                        loanDueDate = infoLoan["dueDate"],
+                        status = infoLoan["fineStatus"]
+                    )
+                    return loan
 
-    def saveReturnCopy(self, loan):
-        pass
+    def saveReturnCopy(self, copyID):
+        readFile = self.readFile()
+        for info in readFile:
+            itemList = []
+            for infoLoan in info["Loans"]:
+                if copyID == infoLoan["CopyID"]:
+                    continue
+                else:
+                    itemList.append(infoLoan)
+            info["Loans"] = itemList
+
+        self.saveFile(readFile)
+        #print(readFile)
