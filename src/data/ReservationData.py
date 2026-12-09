@@ -18,7 +18,7 @@ class ReservationData:
         return reservation
         
     def loadBookReserve(self, bookID):
-        """Gets actie reservations for a book, oldest first"""
+        """Gets active reservations for a book, oldest first"""
         result = []
         position = 1
         for res in self._readFile():
