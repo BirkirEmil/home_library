@@ -120,6 +120,9 @@ class DataWrapper:
     def editFineStatus(self):
         return self.loanData.editFineStatus()
 
+    def saveFineStatus(self, fineStatus:bool, copyID:int)-> bool:
+        return self.loanData.saveFineStatus(fineStatus, copyID)
+
     # Reservations
     def registerReserve(self, reservation) -> Reservation:
         """Calls upon reservation and returns a newly registered reservation"""

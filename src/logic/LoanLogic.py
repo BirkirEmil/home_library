@@ -1,6 +1,6 @@
 from models.loan import Loan
 from data.DataWrapper import DataWrapper
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 class LoanLogic:
     def __init__(self, dataWrapper: DataWrapper):
@@ -31,8 +31,7 @@ class LoanLogic:
 
 
     def listLoanMember(self, memberID):
-        loans = self.dataWrapper.listLoanMember(memberID)
-        return loans
+        return self.dataWrapper.listLoanMember(memberID)
 
 
     def infoLoanCopy(self, copyID):
@@ -60,13 +59,14 @@ class LoanLogic:
 
     def editFineStatus(self):
         getLoanInfo = self.dataWrapper.listLoans()
-        dateToday = date.today().strftime("%d-%m-%y")
+        dateToday = date.today()
 
         for info in getLoanInfo:
             fineStatus = info["fineStatus"]
-            loanDueDate = info["dueDate"]
-            print(dateToday, loanDueDate)
+            loanDueDate = datetime.strptime(info["dueDate"], "%d-%m-%y").date()
             if dateToday >= loanDueDate:
+                loanDueDate = loanDueDate.strftime("%d-%m-%y")
                 fineStatus = "Active"
-
-            print(loanDueDate, fineStatus)
+                copyID = info["CopyID"]
+        self.dataWrapper.saveFineStatus(fineStatus,copyID)
+            

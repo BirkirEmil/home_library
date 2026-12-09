@@ -149,5 +149,15 @@ class LoanData:
                 print(fineStatus)
                 if fineStatus["fineStatus"] == "Inactive":
                     emptyList.append({fineStatus["fineStatus"]})
-        #return emptyList
+        return emptyList
 
+    def saveFineStatus(self, fineStatus,copyID):
+        readFile = self.readFile()
+
+        for info in readFile:
+            for loanInfo in info["Loans"]:
+                if copyID == loanInfo["CopyID"]:
+                    loanInfo["fineStatus"] = fineStatus
+        self.saveFile(readFile)
+
+        

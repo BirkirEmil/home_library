@@ -161,6 +161,8 @@ class LoanUI:
             print(i)
 
     def editFineStatus(self):
-        return self.logicWrapper.editFineStatus()
+        data = self.logicWrapper.editFineStatus()
+
+        print(data)
 
 
