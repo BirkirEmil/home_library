@@ -18,14 +18,6 @@ class MemberLogic:
         if not re.match(r"[^@]+@[^@]+\.[^@]+", member.memberEmail):
             raise ValueError("Please enter a valid email address!")
 
-        for existMember in members:
-            if existMember.memberID != member.memberID:
-                if existMember.memberPhone == member.memberPhone:
-                    raise AlreadyExistsError("ERROR: Phone Number enterd already exists!")
-
-                if existMember.memberEmail == member.memberEmail:
-                    raise AlreadyExistsError("ERROR: Email addres enterd already exists!")
-
         return self.dataWrapper.registerMember(member)
     
 #-----------------------------------------------------------------------------------------------------
@@ -47,13 +39,11 @@ class MemberLogic:
     def editMember(self, member: Member):
         members = self.dataWrapper.listMembers()
 
-        for existMember in members:
-            if existMember.memberID != member.memberID:
-                if existMember.memberPhone == member.memberPhone:
-                    raise AlreadyExistsError("ERROR: Phone Number enterd already exists!")
+        if not member.memberPhone.isdigit() or len(member.memberPhone) != 7:
+            raise ValueError("Phone number must contain exactly 7 digits!")
 
-                if existMember.memberEmail == member.memberEmail:
-                    raise AlreadyExistsError("ERROR: Email addres enterd already exists!")
+        if not re.match(r"[^@]+@[^@]+\.[^@]+", member.memberEmail):
+            raise ValueError("Please enter a valid email address!")
 
         return self.dataWrapper.editMember(member)
 
@@ -66,15 +56,3 @@ class MemberLogic:
 
         except NotFoundError:
             return False
-
-
-    # def validID(self, inputs: str) -> int | None:
-    #     try:
-    #         inputID = int(input(inputs).strip())
-
-    #         if inputID > 0:
-    #             return inputID
-    #         else:
-    #             print("IDs must be greater than 0")
-    #     except ValueError:
-    #         print("Please enter a valid ID (must be a number)")

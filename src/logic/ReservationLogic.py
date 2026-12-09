@@ -4,8 +4,9 @@ from datetime import date, timedelta
 from models.exceptions import NotFoundError, MemberAlreadyInQueue
 
 class ReservationLogic:
-    def __init__(self, dataWrapper : DataWrapper) -> None:
+    def __init__(self, dataWrapper : DataWrapper, logicWrapper : LogicWrapper) -> None:
         self.dataWrapper = dataWrapper
+        self.logicWrapper = logicWrapper
 
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
         '''Registers a member's new reservation for book'''
@@ -30,18 +31,17 @@ class ReservationLogic:
 
     def listBookReserve(self, bookID: int) -> list[Reservation]:
         """Lists active reservations for a book, oldest first"""
-        if self.dataWrapper.infoBook(bookID) is None:
-            raise NotFoundError(f"No book with ID {bookID}")
-        resi = self.dataWrapper.listBookReserve(bookID)
-        ekkiexp = []
+        self.logicWrapper.infoBook(bookID)
+        resi = self.dataWrapper.listBookReserve()
+        resultList = []
         for res in resi:
-            if res.expirationDate == None:
-                ekkiexp.append(res)
-            elif date.today() < res.expirationDate:
-                ekkiexp.append(res)
-        return ekkiexp
-        
-    
+            if res["bookID"] == bookID and res["status"] == Reservation.ACTIVE:
+                if res.expirationDate == None:
+                    resultList.append(res)
+                elif date.today() < res.expirationDate:
+                    resultList.append(res)
+        return resultList
+          
     def listMemberReserve(self, memberID: int) -> list[Reservation]:
         """Lists active reservations for a member"""
         if self.dataWrapper.infoMember(memberID) is None:

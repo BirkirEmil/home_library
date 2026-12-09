@@ -4,11 +4,11 @@ from models.book import Book
 
 class BookData:
     def __init__(self):
-        pass
+        self.bookData = "../dataFiles/bookData.json"
+        
 
     
     def saveFile(self, data):
-        bookData = "jsonData/bookData.json"
 
         with open(bookData, "r", encoding="utf-8") as bookFile:
             oldBooks = json.load(bookFile)
@@ -83,11 +83,11 @@ class BookData:
     def loadBooks(self):
         """Load all books from JSON file and returning them as a list."""
         try:
-            with open("data_files/books.json", encoding="utf-8") as file:
+            with open(self.bookData, encoding="utf-8") as file:
                 savedBooks = json.load(file)
 
         except FileNotFoundError:
-            with open("jsonData/bookData.json", encoding="utf-8") as file:
+            with open(self.bookData, encoding="utf-8") as file:
                 savedBooks = json.load(file)
 
                 if savedBooks and "bookID" in savedBooks[0]:
