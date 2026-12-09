@@ -21,52 +21,52 @@ class MemberUI:
                   f"[2] Phone Number: {member.memberPhone}\n"
                   f"[3] Email Address: {member.memberEmail}\n")
             # try:
-                selection = self._prompt("Please select what you would like to modify [1-3]: ")
+            selection = self._prompt("Please select what you would like to modify [1-3]: ")
 
-                if selection == "1":
-                    self.fancyTerminal.bannerClear()
-                    newInfo = self._prompt("\nPlease enter new Name: ")
+            if selection == "1":
+                self.fancyTerminal.bannerClear()
+                newInfo = self._prompt("\nPlease enter new Name: ")
 
-                    updatedMember = Member(memberName = newInfo, ## look at how i did it
-                                           memberPhone = member.memberPhone,
-                                           memberEmail = member.memberEmail,
-                                           memberID = member.memberID)
+                updatedMember = Member(memberName = newInfo, ## look at how i did it
+                                        memberPhone = member.memberPhone,
+                                        memberEmail = member.memberEmail,
+                                        memberID = member.memberID)
 
-                elif selection == "2":
-                    self.fancyTerminal.bannerClear()
-                    newInfo = self._prompt("\nPlease enter new Phone Number: ")
+            elif selection == "2":
+                self.fancyTerminal.bannerClear()
+                newInfo = self._prompt("\nPlease enter new Phone Number: ")
 
-                    updatedMember = Member(memberName = member.memberName,
-                                           memberPhone = newInfo,
-                                           memberEmail = member.memberEmail,
-                                           memberID = member.memberID)
+                updatedMember = Member(memberName = member.memberName,
+                                        memberPhone = newInfo,
+                                        memberEmail = member.memberEmail,
+                                        memberID = member.memberID)
 
-                elif selection == "3":
-                    self.fancyTerminal.bannerClear()
-                    newInfo = self._prompt("\nPlease enter new Email Address: ") 
+            elif selection == "3":
+                self.fancyTerminal.bannerClear()
+                newInfo = self._prompt("\nPlease enter new Email Address: ") 
 
-                    updatedMember = Member(memberName = member.memberName,
-                                           memberPhone = member.memberPhone,
-                                           memberEmail = newInfo,
-                                           memberID = member.memberID)
+                updatedMember = Member(memberName = member.memberName,
+                                        memberPhone = member.memberPhone,
+                                        memberEmail = newInfo,
+                                        memberID = member.memberID)
 
-                else:
-                    self.fancyTerminal.resetAfterError("Wrong input, try again")
-                    input("Press anything to try again: ")
-                    self.fancyTerminal.bannerClear()
-                    continue
+            else:
+                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                input("Press anything to try again: ")
+                self.fancyTerminal.bannerClear()
+                continue
 
-                updatedMember = self.logicWrapper.editMember(updatedMember)
+            updatedMember = self.logicWrapper.editMember(updatedMember)
 
-                if updatedMember is not None:
-                    member = updatedMember
-                    print("Member successfully updated!")
+            if updatedMember is not None:
+                member = updatedMember
+                print("Member successfully updated!")
 
-                else:
-                    print("Could not update member!")
-                    input("Press anything to try again: ")
-                    self.fancyTerminal.bannerClear()
-                    continue
+            else:
+                print("Could not update member!")
+                input("Press anything to try again: ")
+                self.fancyTerminal.bannerClear()
+                continue
 
             # except QuitInput:
             #     self.fancyTerminal.removeCrumb()
@@ -152,7 +152,7 @@ class MemberUI:
                 newMember = self.logicWrapper.registerMember(member)
             except AlreadyExistsError as error:
                 self.fancyTerminal.resetAfterError(error)
-                """"""self._prompt("Press any key to continue")
+                self._prompt("Press any key to continue")
                 continue
             except ValueError as error:
                 self.fancyTerminal.resetAfterError(error)
@@ -167,7 +167,7 @@ class MemberUI:
                             f"│ ID:            │ {newMember.memberID: <18}│\n" ## needs to be tested
                             f"│ Name:          │ {newMember.memberName: <18}│\n"
                             f"│ Phone Number:  │ {newMember.memberPhone: <18}│\n"
-                            f"│ Email Address: │ {newMember.memberEmail: <18}│"\n
+                            f"│ Email Address: │ {newMember.memberEmail: <18}│\n"
                             f"└{"─"*19}┴{"─"*50}┘\n")
 
                     input("Press anything to go back: ")
@@ -185,51 +185,51 @@ class MemberUI:
             print("Find and View Member: \n")
             self._printMembers()
             # try:
-                print()
-                memberID: str = self._prompt("Please enter Member ID: ")
-                
-                if memberID.isdigit():
-                    member = self.logicWrapper.infoMember(int(memberID))
+            print()
+            memberID: str = self._prompt("Please enter Member ID: ")
+            
+            if memberID.isdigit():
+                member = self.logicWrapper.infoMember(int(memberID))
 
-                    if member is not None:
-                        self.fancyTerminal.bannerClear()
+                if member is not None:
+                    self.fancyTerminal.bannerClear()
 
-                        while True:
-                            print(f"Information for {member.memberName}: \n\n"
-                                  f"┌{"─"*20}┬{"─"*47}┐\n"
-                                  f"│ {"Member ID:": <19}│ {member.memberID: <46}│\n"
-                                  f"│ {"Name:": <19}│ {member.memberName: <46}│\n"
-                                  f"│ {"Phone Number:": <19}│ {member.memberPhone: <46}│\n"
-                                  f"│ {"Email Address:": <19}│ {member.memberEmail: <46}│\n"
-                                  f"└{"─"*20}┴{"─"*47}┘\n")
+                    while True:
+                        print(f"Information for {member.memberName}: \n\n"
+                                f"┌{"─"*20}┬{"─"*47}┐\n"
+                                f"│ {"Member ID:": <19}│ {member.memberID: <46}│\n"
+                                f"│ {"Name:": <19}│ {member.memberName: <46}│\n"
+                                f"│ {"Phone Number:": <19}│ {member.memberPhone: <46}│\n"
+                                f"│ {"Email Address:": <19}│ {member.memberEmail: <46}│\n"
+                                f"└{"─"*20}┴{"─"*47}┘\n")
 
-                            editMember = self._prompt("Type \"edit\" to modify Member Information: ") ## why not accessible in the menu?
-                            print()
+                        editMember = self._prompt("Type \"edit\" to modify Member Information: ") ## why not accessible in the menu?
+                        print()
 
-                            if editMember.lower() == "edit":
-                                self.fancyTerminal.removeCrumb()
-                                self.fancyTerminal.addCrumb("Edit")
-                                self.fancyTerminal.bannerClear()
-                                self._editMember(member)
-                            else:
-                                self.fancyTerminal.resetAfterError("Wrong input, try again")
-                                input("Press anything to try again: ")
-                                self.fancyTerminal.bannerClear()
-                                continue
-                                
-                    else:
-                        self.fancyTerminal.resetAfterError("This member ID does not exist")
-                        input("Press anything to try again: ")
-                        self.fancyTerminal.bannerClear()
-                        continue
-
+                        if editMember.lower() == "edit":
+                            self.fancyTerminal.removeCrumb()
+                            self.fancyTerminal.addCrumb("Edit")
+                            self.fancyTerminal.bannerClear()
+                            self._editMember(member)
+                        else:
+                            self.fancyTerminal.resetAfterError("Wrong input, try again")
+                            input("Press anything to try again: ")
+                            self.fancyTerminal.bannerClear()
+                            continue
+                            
                 else:
-                    self.fancyTerminal.resetAfterError("Wrong input, try again")
+                    self.fancyTerminal.resetAfterError("This member ID does not exist")
                     input("Press anything to try again: ")
                     self.fancyTerminal.bannerClear()
                     continue
-                
-                inMotion = False
+
+            else:
+                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                input("Press anything to try again: ")
+                self.fancyTerminal.bannerClear()
+                continue
+            
+            inMotion = False
 
             # except QuitInput:
             #     self.fancyTerminal.removeCrumb()
@@ -257,27 +257,27 @@ class MemberUI:
             self._printMembers()
         
             # try:
-                memberID: str = self._prompt("\nPlease enter Member ID: ")
+            memberID: str = self._prompt("\nPlease enter Member ID: ")
 
-                if memberID.isdigit():
-                    member = self.logicWrapper.infoMember(int(memberID))
+            if memberID.isdigit():
+                member = self.logicWrapper.infoMember(int(memberID))
 
-                    if member is not None:
-                        self._editMember(member)
-
-                    else:
-                        self.fancyTerminal.resetAfterError("This member ID does not exist")
-                        input("Press anything to try again: ")
-                        self.fancyTerminal.bannerClear()
-                        continue
+                if member is not None:
+                    self._editMember(member)
 
                 else:
-                    self.fancyTerminal.resetAfterError("Wrong input, try again")
+                    self.fancyTerminal.resetAfterError("This member ID does not exist")
                     input("Press anything to try again: ")
                     self.fancyTerminal.bannerClear()
                     continue
-                
-                inMotion = False
+
+            else:
+                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                input("Press anything to try again: ")
+                self.fancyTerminal.bannerClear()
+                continue
+            
+            inMotion = False
 
             # except QuitInput:
             #     self.menuMember()
