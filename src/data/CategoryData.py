@@ -8,7 +8,7 @@ class CategoryData:
 
     def loadCategory(self):
         try:
-            with open("data_files/categories.json", encoding="utf-8") as file:
+            with open("jsonData/categories.json", encoding="utf-8") as file:
                 savedCategories = json.load(file)
         except FileNotFoundError:
             return []
@@ -57,5 +57,5 @@ class CategoryData:
         for category in categories:
             categoriesToSave.append({"categoryName": category.categoryName})
 
-        with open("data_files/categories.json", "w", encoding="utf-8") as file:
+        with open("jsonData/categories.json", "w", encoding="utf-8") as file:
             json.dump(categoriesToSave, file, indent=4, ensure_ascii=False)
