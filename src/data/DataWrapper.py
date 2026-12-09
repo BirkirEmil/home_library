@@ -163,13 +163,9 @@ class DataWrapper:
         """Calls upon branch and lists all branches"""
         return self.branchData.loadBranches()
 
-    def infoBranch(self, branchID) -> Branch:
-        """Calls upon branch and returns info on said branches"""
-        return self.branchData.loadBranchInfo(branchID)
-
-    def listCopiesInBranch(self, branchID) -> list[Branch]:
+    def listCopiesInBranch(self) -> list[Branch]:
         """Calls upon branch and lists all copies of a book in a given branch"""
-        return self.branchData.loadCopiesInBranch(branchID)
+        return self.branchData.loadCopiesInBranch()
 
     def registerBranch(self, branch) -> Branch:
         """Calls upon branch and registers a new branch"""

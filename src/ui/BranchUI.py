@@ -53,12 +53,18 @@ class BranchUI:
                 return
 
             else:
-                print("Invalid input, please try again")
+                self.fancyTerminal.resetAfterError("Invalid input, please try again")
 
 
     def _printBranches(self) -> None:
-            branchlist: list[Branch] = self.logicWrapper.listBranches()
-            
+            try:
+                branchlist: list[Branch] = self.logicWrapper.listBranches()
+            except FileNotFoundError as error:
+                self.fancyTerminal.resetAfterError(error)
+                self.fancyTerminal.removeCrumb()
+                return True
+
+
             print("List of all branches: \n")
             print(
                 f"┌{"─"*10}┬{"─"*25}┬{"─"*31}┐\n"
@@ -70,7 +76,8 @@ class BranchUI:
             print(f"└{"─"*10}┴{"─"*25}┴{"─"*31}┘")
 
     def _branchEdit(self, branch: Branch) -> None:
-        while True:
+        inMotion = True
+        while inMotion:
             print(
                 f"Modifying branch with the ID {branch.branchID}:\n\n"
                 f"[1] Name: {branch.branchName} \n"
@@ -84,6 +91,7 @@ class BranchUI:
                 return
             
             elif selection in ("1", "2", "3"):
+                original = (branch.branchName, branch.branchAddress, branch.branchZip)
                 if selection == "1":
                     change: str = self._prompt("Please enter new name: ")
                     branch.branchName = change
@@ -103,11 +111,17 @@ class BranchUI:
                         self.fancyTerminal.removeCrumb()
                         return
                     branch.branchZip = change
+
+                try:
+                    editedBranch: Branch = self.logicWrapper.editBranch(branch)
+                except NotFoundError as error:
+                    branch.branchName, branch.branchAddress, branch.branchZip = original
+                    self.fancyTerminal.resetAfterError(error)
+                    continue
                 editedBranch: Branch = self.logicWrapper.editBranch(branch)
                 self.fancyTerminal.bannerClear()
                 print(f"Information Successfully Updated!")
                 print()
-                self.logicWrapper.infoBranch(editedBranch)
             else:
                 self.fancyTerminal.bannerClear()
                 print("Wrong input, try again")
@@ -119,17 +133,21 @@ class BranchUI:
         """Lists all branches.
         Shows their ID, name and address as well as a modification prompt"""
         self.fancyTerminal.bannerClear()
-        while True:
-            self._printBranches()
-            input("Press 'Enter' to go back: ")
-            self.fancyTerminal.removeCrumb()
-            return
+        self._printBranches()
+        input("Press 'Enter' to go back: ")
+        self.fancyTerminal.removeCrumb()
+        return
 
 
     def infoBranch(self) -> None:
         """Get information about a specific branch"""
-        while True:
-            self._printBranches()
+        inMotion = True
+        while inMotion:
+            checkIfMissing = self._printBranches()
+            if checkIfMissing:
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
+                return
             branchID: str = self._prompt("Please enter branch ID for more information: ")
             if branchID == "back":
                 self.fancyTerminal.removeCrumb()
@@ -168,8 +186,13 @@ class BranchUI:
 
     def listCopiesInBranch(self) -> None:
         """list of all physical copies at a particular branch"""
-        while True:
-            self._printBranches()
+        inMotion = True
+        while inMotion:
+            checkIfMissing = self._printBranches()
+            if checkIfMissing:
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
+                return
             branchID: str = self._prompt("Please enter branch ID: ")
             if branchID == "back":
                 self.fancyTerminal.removeCrumb()
@@ -209,20 +232,31 @@ class BranchUI:
     def registerBranch(self) -> None:
         """Create a new branch.
         Gets information about the new branch and sends it to the wrapper."""
-        while True:
-            print("Add a new branch: ")
-            branchName = self._prompt("Name of branch: ")
-            branchAddress = self._prompt("Address of branch: ")
-            branchZip = self._prompt("Branch zip code: ")
-            if not (len(branchZip) == 3 and branchZip.isdigit()):
-                self.fancyTerminal.resetAfterError("Incorrect zip code format")
-                continue
-            branch: Branch = Branch(branchName = branchName,
-                branchAddress = branchAddress,
-                branchZip = branchZip)
-            if branch == "back":
+        inMotion = True
+        while inMotion:
+            try:
+                self.logicWrapper.infoBranch("1")
+            except FileNotFoundError as error:
+                self.fancyTerminal.resetAfterError(error)
+                input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 return
+            print("Add a new branch: ")
+            branchName = self._prompt("Name of branch: ")
+            if branchName == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            branchAddress = self._prompt("Address of branch: ")
+            if branchAddress == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            branchZip = self._prompt("Branch zip code: ")
+            if branchZip == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            branch: Branch = Branch(branchName = branchName,
+                                    branchAddress = branchAddress,
+                                    branchZip = branchZip)
             try:
                 newBranch: Branch = self.logicWrapper.registerBranch(branch)
             except FileNotFoundError as error: # does this work as intended?
@@ -243,14 +277,20 @@ class BranchUI:
                 self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 return
+            self.fancyTerminal.resetAfterError("Incorrect zip code format")
             
 
 
     def editBranch(self) -> None:
         """Modify branch info"""
-        while True:
+        inMotion = True
+        while inMotion:
             print("Update info on an existing branch")
-            self._printBranches()
+            checkIfMissing = self._printBranches()
+            if checkIfMissing:
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
+                return
             branchID: str = self._prompt("Please enter branch ID to modify: ")
             if branchID == "back":
                 self.fancyTerminal.removeCrumb()

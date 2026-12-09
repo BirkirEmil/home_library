@@ -14,8 +14,8 @@ class BranchData:
     def loadBranches(self):
         """Reads and returns information about all branches"""
         
-        branchList = []
-        branches = self.helpers._readFile(self.fileName)
+        branchList: list[None] = []
+        branches: dict[str, dict]  = self.helpers._readFile(self.fileName)
 
         for branchID, branchInfo in branches.items():
             branch = Branch(
@@ -27,52 +27,33 @@ class BranchData:
             branchList.append(branch)
         return branchList 
 
-
-    def loadBranchInfo(self, branchID):
-        """Reads and returns information about a specific branch"""
-        
-        branchInfo = self.helpers._readFile(self.fileName)
-        for branchIdentifier, branch in branchInfo.items():
-            if branchIdentifier == branchID:
-                branch = Branch(
-                    branchID = branchIdentifier,
-                    branchName = branch["Name"],
-                    branchAddress = branch["Address"],
-                    branchZip = branch["Zip"],
-                )
-                return branch
-        else:
-            raise NotFoundError("ID does not exist, please try again")
-
-
-    def loadCopiesInBranch(self, branchID):
-        """Reads and returns information about all copies in a specific branch"""
-        branchID = branchID
-        copyList = []
-        copiesInAllBranches = self.helpers._readFile(self.fileName)
+    def loadCopiesInBranch(self) -> list[PhysicalCopy]:
+        """Reads and returns information about all copies in all branches"""
+        copyList: list[PhysicalCopy] = []
+        copiesInAllBranches: dict[str, dict[str, str | int | list]] = self.helpers._readFile(self.fileName)
         
         for branchIdentifier, branch in copiesInAllBranches.items():
-            if branchIdentifier == branchID:
-                for book in branch["Books"]:
-                    copy = PhysicalCopy(
-                        copyID = book["copyID"],
-                        copyTitle = book["Title"],
-                        copyStatus = "Available", #branchCopies["Status"]?
-                        
-                        # not needed for the copies but needed for the model
-                        copyOfBookID = book["copyID"],
-                        copyLoc = book["copyID"]
-                    )
-                    copyList.append(copy)
-                return copyList
+            for book in branch["Books"]:
+                copy = PhysicalCopy(
+                                copyID = book["copyID"],
+                                copyTitle = book["Title"],
+                                copyStatus = "Available", #branchCopies["Status"]?
 
-    def loadCopiesOfBook(self, bookID):
+                                # not needed for the copies but needed for the model
+                                copyOfBookID = book["copyID"],
+                                copyLoc = branchIdentifier
+                                )
+                copyList.append(copy)
+        return copyList
+
+
+    def loadCopiesOfBook(self, bookID): # wtf is this doing here?
         branches = self.helpers._readFile(self.fileName)
         copies = []
 
         for branchID, branch in branches.items():
             for book in branch["Books"]:
-                if book["bookID"] == bookID:
+                if book["bookID"] == bookID: # LOGIC LAYER
                     copy = PhysicalCopy(
                         copyOfBookID=bookID,
                         copyLoc=int(branchID),
@@ -88,13 +69,12 @@ class BranchData:
         """Saves the information about a new branch into a file"""
         existingBranches = self.helpers._readFile(self.fileName)
 
-        branch.branchID = max((int(i) for i in existingBranches), default=0) + 1
         existingBranches[str(branch.branchID)] = {
-                                                "Name": branch.branchName,
-                                                "Address": branch.branchAddress,
-                                                "Zip": int(branch.branchZip),
-                                                "Books": []
-                                                }
+                                "Name": branch.branchName,
+                                "Address": branch.branchAddress,
+                                "Zip": int(branch.branchZip),
+                                "Books": []
+                                }
         self.helpers._writeFile(self.fileName, existingBranches)
         return branch
 
@@ -103,12 +83,10 @@ class BranchData:
         """Updates a specific branch with new information""" 
         branches = self.helpers._readFile(self.fileName)
 
-        for branchIdentifier, branch in branches.items():
-            if branchIdentifier == str(newBranchInfo.branchID):
-                
-                branch["Name"] = newBranchInfo.branchName
-                branch["Address"] = newBranchInfo.branchAddress
-                branch["Zip"] = int(newBranchInfo.branchZip)
-                
-                self.helpers._writeFile(self.fileName, branches)
-                return newBranchInfo
+        branch = branches[str(newBranchInfo.branchID)]
+        branch["Name"] = newBranchInfo.branchName
+        branch["Address"] = newBranchInfo.branchAddress
+        branch["Zip"] = int(newBranchInfo.branchZip)
+
+        self.helpers._writeFile(self.fileName, branches)
+        return newBranchInfo
