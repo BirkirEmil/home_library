@@ -102,7 +102,7 @@ class LogicWrapper:
         """Calls upon copy and returns a list of copy of a book"""
         return [copy]
 
-    # Loans
+    # Loans & Fines
     def registerLoan(self, memberID: int, copyID:int) -> Loan:
         """Calls upon loan and registers a new loan"""
         return self.loanLogic.registerLoan(memberID, copyID)
@@ -126,6 +126,10 @@ class LogicWrapper:
     def listCurrentOverdues(self)-> list[Loan]:
         """Calls upon loan and returns a list of all current loans that are overdue"""
         return self.loanLogic.listCurrentOverdues()
+
+    def editFineStatus(self):
+        return self.loanLogic.editFineStatus()
+    
     # Reservations
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
         '''Calls reservation and registers new reservation for book'''
@@ -142,26 +146,6 @@ class LogicWrapper:
     def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
         '''Calls reservation and cancels reservation for a member'''
         return self.reservationLogic.cancelReserve(memberID, bookID)
-
-    # Fines
-    def listCurrentOverdues(fine) -> list[Fine]:
-        """Calls fine and returns a list of all current overdue's and fines"""
-        return fine
-
-    def listFinesMember(self, memberID: int) -> list[Fine]:
-        """Calls fine and returns a list of fines for a member"""
-        return self.fineLogic.listFinesMember(memberID)
-
-    def listPaidFines(fine) -> list[Fine]:
-        """Calls fine and returns a list of all paid fines"""
-        return fine
-
-    def calcFine(self,memberID)-> int:
-        return self.fineLogic.calcFine(memberID)
-
-    def payFines(fine) -> Fine:
-        return fine
-
 
     # Branches
     def listBranches(self) -> list[Branch]:

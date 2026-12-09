@@ -4,7 +4,26 @@
         "Phone": "5551780",
         "Email": "helga.thorsteinsdottir@example.com",
         "ID": 1,
-        "Loans": []
+        "Loans": [
+            {
+                "CopyID": 5,
+                "loanDate": "09-12-26",
+                "dueDate": "08-11-26",
+                "fineStatus": "Inactive"
+            },
+            {
+                "CopyID": 10,
+                "loanDate": "09-12-26",
+                "dueDate": "08-01-27",
+                "fineStatus": "Inactive"
+            },
+            {
+                "CopyID": 25,
+                "loanDate": "09-12-26",
+                "dueDate": "08-01-27",
+                "fineStatus": "Inactive"
+            }
+        ]
     },
     {
         "Name": "Þórður Þórðarson",
@@ -67,7 +86,14 @@
         "Phone": "5555973",
         "Email": "sigridur.olafsdottir@example.com",
         "ID": 10,
-        "Loans": []
+        "Loans": [
+            {
+                "CopyID": 100,
+                "loanDate": "09-12-26",
+                "dueDate": "08-01-27",
+                "fineStatus": "Inactive"
+            }
+        ]
     },
     {
         "Name": "Hildur Snorradóttir",
@@ -193,7 +219,14 @@
         "Phone": "5552274",
         "Email": "haukur.hallgrimsson@example.com",
         "ID": 28,
-        "Loans": []
+        "Loans": [
+            {
+                "CopyID": 130,
+                "loanDate": "09-12-26",
+                "dueDate": "08-01-27",
+                "fineStatus": "Inactive"
+            }
+        ]
     },
     {
         "Name": "Edda Sigurðardóttir",

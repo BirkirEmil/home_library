@@ -24,27 +24,21 @@ class LoanLogic:
         if result is True:
             return loan
         return result
-#-----------------------------------------------------------------------------------------------------
-    
-    def listLoans(self):
-        loans = self.dataWrapper.listLoans()
-        return loans
 
-#-----------------------------------------------------------------------------------------------------
+
+    def listLoans(self):
+        return self.dataWrapper.listLoans()
+
 
     def listLoanMember(self, memberID):
         loans = self.dataWrapper.listLoanMember(memberID)
         return loans
 
-#-----------------------------------------------------------------------------------------------------
-    
-    # Combined infoLoanCopy and listLoanCopyHistory to one
+
     def infoLoanCopy(self, copyID):
         return self.dataWrapper.infoLoanCopy(copyID)
 
 
-#-----------------------------------------------------------------------------------------------------
-    
     def registerReturnCopy(self, copyID):
         data = self.dataWrapper.registerReturnCopy(copyID)
 
@@ -52,38 +46,27 @@ class LoanLogic:
             return "Copy return success!"
         else:
             return "Copy not loaned!"
-        
 
-#-----------------------------------------------------------------------------------------------------
 
-    def updateLoanStatus(self, loan):
-        if loan.status != "Returned":
-            if date.today() > loan.loanDueDate:
-                loan.status = "Late"
-            else:
-                loan.status = "Active"
+    def listCurrentOverdues(self):
+        data = self.dataWrapper.listCurrentOverdues()
+        print(data)
 
-        return loan
-    # is this suposed to be here?
+        today = date.today().strftime("%d-%m-%y")
+        for i in data:
+            print(i)
 
-#-----------------------------------------------------------------------------------------------------
+        return data
 
-    def existsMemberIDLoan(self, memberID):
-        member = self.dataWrapper.infoMember(memberID)
+    def editFineStatus(self):
+        getLoanInfo = self.dataWrapper.listLoans()
+        dateToday = date.today().strftime("%d-%m-%y")
 
-        if member is not None:
-            return True
-        return False
-    
-    """Asks the dataWrapper whether the ID exists."""
+        for info in getLoanInfo:
+            fineStatus = info["fineStatus"]
+            loanDueDate = info["dueDate"]
+            print(dateToday, loanDueDate)
+            if dateToday >= loanDueDate:
+                fineStatus = "Active"
 
-#-----------------------------------------------------------------------------------------------------
-
-    def existsCopyIDLoan(self, copyID):
-        copy = self.dataWrapper.infoCopy()
-
-        if copy is not None:
-            return True
-        return False
-    
-    """Asks the dataWrapper whether the ID exists."""
+            print(loanDueDate, fineStatus)

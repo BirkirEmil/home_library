@@ -8,8 +8,6 @@ class LoanData:
 
     def __init__(self):
         pass
-
-
     
     def bookFile(self):
         bookData = "jsonData/bookData.json"
@@ -18,14 +16,13 @@ class LoanData:
         return bookDataJSON
 
     def readFile(self):
-        if self.loanCache != None:
-            return self.loanCache
+        if self.cache != None:
+            return self.cache
         
         memberData = "jsonData/members.json"
         with open(memberData, "r", newline="", encoding="utf-8")as memberFile:
             memberDataJSON = json.load(memberFile)
-        self.loanCache = memberDataJSON
-        print(self.loanCache)
+        self.cache = memberDataJSON
         return memberDataJSON
     
     def saveFile(self, data):
@@ -33,8 +30,7 @@ class LoanData:
 
         with open(memberData, "w", newline="", encoding="utf-8")as memberFile:
             json.dump(data, memberFile, indent=4, ensure_ascii=False)
-        self.loanCache = data
-        print(self.loanCache)
+        self.cache = data
 
     def saveLoan(self, memberID, copyID):
         
@@ -84,7 +80,8 @@ class LoanData:
                             "MemberID": loanInfo["ID"],
                             "Title": book["Title"],
                             "CopyID": getLoan["CopyID"],
-                            "Date": getLoan["Date"],
+                            "loanDate": getLoan["loanDate"],
+                            "dueDate": getLoan["dueDate"],
                             "fineStatus": getLoan["fineStatus"]
                         })
         return returnList
@@ -100,7 +97,8 @@ class LoanData:
                         "Name": loan["Name"],
                         "MemberID": loan["ID"],
                         "CopyID": loanInfo["CopyID"],
-                        "Date": loanInfo["Date"],
+                        "loanDate": loanInfo["loanDate"],
+                        "dueDate": loanInfo["dueDate"],
                         "fineStatus": loanInfo["fineStatus"]
                     })
         return returnList
@@ -136,4 +134,20 @@ class LoanData:
 
         currentOverDues: list[Loan] = []
         for info in readFile:
-            currentOverDues.append(info)
+            for loanInfo in info["Loans"]:
+                if loanInfo["fineStatus"] == "Active":
+                    currentOverDues.append(loanInfo)
+        return currentOverDues
+
+    def editFineStatus(self):
+        readFile = self.readFile()
+
+        emptyList = []
+        for info in readFile:
+            print(info)
+            for fineStatus in info["Loans"]:
+                print(fineStatus)
+                if fineStatus["fineStatus"] == "Inactive":
+                    emptyList.append({fineStatus["fineStatus"]})
+        #return emptyList
+
