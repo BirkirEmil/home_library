@@ -51,22 +51,18 @@ class MainMenuUI:
             if choice == "1":
                 self.fancyTerminal.addCrumb("Members")
                 self.memberMenu.menuMember()
-                break
 
             elif choice == "2":
                 self.fancyTerminal.addCrumb("Books")
                 self.bookMenu.menuBook()
-                break
 
             elif choice == "3":
                 self.fancyTerminal.addCrumb("Loans")
                 self.loanMenu.menuLoan()
-                break
 
             elif choice == "4":
                 self.fancyTerminal.addCrumb("Reservations")
                 self.reservationMenu.menuReservation()
-                break
 
             elif choice == "5":
                 self.fancyTerminal.addCrumb("Branches")
@@ -75,7 +71,6 @@ class MainMenuUI:
             elif choice == "6":
                 self.fancyTerminal.addCrumb("Fines")
                 self.fineMenu.memberFines()
-                break
             
             elif choice == "q":
                 raise quit()
