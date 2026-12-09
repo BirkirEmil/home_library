@@ -42,7 +42,7 @@ class LogicWrapper:
         self.bookLogic = BookLogic(self.datawrapper)
         self.branchLogic = BranchLogic(self.datawrapper)
         self.fineLogic = FineLogic(self.datawrapper)
-        self.reservationLogic = ReservationLogic(self.datawrapper)
+        self.reservationLogic = ReservationLogic(self.datawrapper, self)
         self.loanLogic = LoanLogic(self.datawrapper)
         self.memberLogic = MemberLogic(self.datawrapper)
         self.categoryLogic = CategoryLogic(self.datawrapper)
@@ -226,3 +226,5 @@ class LogicWrapper:
 
     #def expentions(exceptions) -> Exception:
         #return exceptions
+
+    

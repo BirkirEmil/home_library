@@ -17,17 +17,19 @@ class ReservationData:
         self._writeFile(saved)
         return reservation
         
-    def loadBookReserve(self, bookID):
+    def loadBookReserve(self):
         """Gets active reservations for a book, oldest first"""
         result = []
+        # NOTE: replace with enumerate in UI
         position = 1
         for res in self._readFile():
-            if res["bookID"] == bookID and res["status"] == Reservation.ACTIVE:
-                reservation = self._fromDict(res)
-                reservation.inQueue = position
-                position += 1
-                result.append(reservation)
+            #if res["bookID"] == bookID and res["status"] == Reservation.ACTIVE:
+            reservation = self._fromDict(res)
+            reservation.inQueue = position
+            position += 1
+            result.append(reservation)
         return result
+
     
     def loadMemberReserve(self, memberID):
         """Gets active reservations for a member"""

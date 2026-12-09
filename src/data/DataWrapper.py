@@ -121,9 +121,9 @@ class DataWrapper:
         """Calls upon reservation and returns a newly registered reservation"""
         return self.reservationData.saveReserve(reservation)
 
-    def listBookReserve(self, bookID) -> list[Reservation]:
+    def listBookReserve(self) -> list[Reservation]:
         """Calls upon reservation and returns a list of reservations for a book"""
-        return self.reservationData.loadBookReserve(bookID)
+        return self.reservationData.loadBookReserve()
 
     def listMemberReserve(self, memberID) -> list[Reservation]:
         """Calls upon reservation and returns a list of reservations attatched to a member"""

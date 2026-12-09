@@ -4,7 +4,7 @@ from models.author import Author
 
 class AuthorData:
     def saveAuthor(self, author):
-        with open("jsonData/authors.json", "r", encoding="utf-8") as file:
+        with open("../dataFiles/bookData.json", "r", encoding="utf-8") as file:
             authors = json.load(file)
 
         highestID = 0
@@ -22,13 +22,13 @@ class AuthorData:
             }
         )
 
-        with open("jsonData/authors.json", "w", encoding="utf-8") as file:
+        with open("../dataFiles/bookData.json", "w", encoding="utf-8") as file:
             json.dump(authors, file, indent=4, ensure_ascii=False)
 
         return author
 
     def updateAuthor(self, author):
-        with open("jsonData/authors.json", "r", encoding="utf-8") as file:
+        with open("../dataFiles/bookData.json", "r", encoding="utf-8") as file:
             authors = json.load(file)
 
         for savedAuthor in authors:
@@ -38,13 +38,13 @@ class AuthorData:
         else:
             return False
 
-        with open("jsonData/authors.json", "w", encoding="utf-8") as file:
+        with open("../dataFiles/bookData.json", "w", encoding="utf-8") as file:
             json.dump(authors, file, indent=4, ensure_ascii=False)
 
         return True
 
     def loadAuthor(self):
-        with open("jsonData/authors.json", "r", encoding="utf-8") as file:
+        with open("../dataFiles/bookData.json", "r", encoding="utf-8") as file:
             savedAuthors = json.load(file)
 
         authors = []
