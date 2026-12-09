@@ -3,24 +3,18 @@ from logic.LogicWrapper import LogicWrapper
 from ui.Terminal import FancyTerminal
 
 class LoanUI:
-    def __init__(self, logicWrapper: LogicWrapper) -> None:
-        self.logicWrapper = logicWrapper
+    def __init__(self,
+                _prompt: Callable,
+                menuMainMenu: Callable,
+                fancyTerminal: FancyTerminal,
+                logicWrapper: LogicWrapper,
+                ) -> None:
+        self._prompt: Callable = _prompt
+        self.menuMainMenu: Callable = menuMainMenu
         self.fancyTerminal = FancyTerminal
+        self.logicWrapper = logicWrapper
 
-#-----------------------------------------------------------------------------------------------------
 
-    def validID(self, inputs: str) -> int | None:
-        try:
-            inputID = int(input(inputs).strip())
-
-            if inputID > 0:
-                return inputID
-            else:
-                print("IDs are greater then 0")
-        except ValueError:
-            print("Please enter a valid ID (must be a number)")
-
-#-----------------------------------------------------------------------------------------------------
 
     def menuLoan(self):
         while True:
@@ -48,7 +42,6 @@ class LoanUI:
             else:
                 print("Invalid input, Please try again")        
 
-#-----------------------------------------------------------------------------------------------------
         
     def registerLoan(self):
         self.fancyTerminal.topBanner(self)
@@ -62,12 +55,10 @@ class LoanUI:
             print("This copy ID does not exist!")
             return
 
-        #copy = self.logicWrapper.infoBook(copyID)
-
         while True:
             confirmation = input("Please enter (Y/N):")
 
-            if confirmation.lower() == "y":
+            if confirmation.lo0wer() == "y":
                 newLoan = self.logicWrapper.registerLoan(memberID, copyID)
 
                 if isinstance(newLoan, Loan):
@@ -81,7 +72,6 @@ class LoanUI:
                 print("Loan registration cancelled!")
                 return
 
-#-----------------------------------------------------------------------------------------------------
 
     def listLoans(self):
         self.fancyTerminal.topBanner(self)
@@ -95,7 +85,6 @@ class LoanUI:
                   items["Name"],
                   items["MemberID"])
 
-#-----------------------------------------------------------------------------------------------------
 
     def listLoanMember(self):
         self.fancyTerminal.topBanner(self)
@@ -111,7 +100,6 @@ class LoanUI:
             print(f"{info["CopyID"]}, {info["Date"]}")
 
 
-#-----------------------------------------------------------------------------------------------------
 
     def infoLoanCopy(self):
         self.fancyTerminal.topBanner(self)
@@ -128,7 +116,6 @@ class LoanUI:
         else:
             print(f"Copy ID: {copy.copyID}, Loan date: {copy.loanDate}, Due date: {copy.loanDueDate}, fineStatus: {copy.status}")
 
-#-----------------------------------------------------------------------------------------------------
 
     def registerReturnCopy(self):
         self.fancyTerminal.topBanner(self)
@@ -142,9 +129,13 @@ class LoanUI:
 
 
 
-#-----------------------------------------------------------------------------------------------------
 
     def listCurrentOverdues(self):
         self.fancyTerminal.topBanner()
-        print("All Overdue Loans:")
+
+        getList = self.logicWrapper.listCurrentOverdues()
+
+        print(getList)
+
+
 

@@ -51,7 +51,7 @@ class DataWrapper:
 
     def listMembers(self) -> list[Member]:
         """Calls upon member and returns a list of registered members"""
-        return self.memberData.loadMember()
+        return self.memberData.loadMembers()
 
     def infoMember(self, memberID: int) -> Member:
         """Calls upon member and returns info about said member"""
@@ -111,6 +111,10 @@ class DataWrapper:
     def registerReturnCopy(self, loan) -> Loan:
         """Calls upon loan and returns a newly registered return"""
         return self.loanData.saveReturnCopy(loan)
+
+    def listCurrentOverdues(self):
+        """Calls upon loan and returns a list of all overdue loans"""
+        return self.loanData.loadCurrentOverdues()
 
     # Reservations
     def registerReserve(self, reservation) -> Reservation:

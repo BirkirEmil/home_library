@@ -66,7 +66,7 @@ class LogicWrapper:
         return self.memberLogic.editMember(member)
 
     def existsMemberIDMember(self, memberID: int):
-        return self.loanLogic.existsMemberIDLoan(memberID)
+        return self.memberLogic.existsMemberIDMember(memberID)
 
     # Books
     def registerBook(self, book):
@@ -123,12 +123,9 @@ class LogicWrapper:
         """Calls upon loan and registers new return for copy"""
         return self.loanLogic.registerReturnCopy(copyID)
 
-    def existsMemberIDLoan(self, memberID: int):
-        return self.loanLogic.existsMemberIDLoan(memberID)
-
-    def existsCopyIDLoan(self, copyID: int):
-        return self.loanLogic.existsCopyIDLoan(copyID)
-
+    def listCurrentOverdues(self)-> list[Loan]:
+        """Calls upon loan and returns a list of all current loans that are overdue"""
+        return self.loanLogic.listCurrentOverdues()
     # Reservations
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
         '''Calls reservation and registers new reservation for book'''

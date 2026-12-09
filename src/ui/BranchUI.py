@@ -2,7 +2,6 @@
 from models.branch import Branch
 from models.exceptions import LibraryError, NotFoundError, QuitInput
 
-
 class BranchUI:
     def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
         self.menuMainMenu: Callable = menuMainMenu
@@ -86,7 +85,7 @@ class BranchUI:
                 )
             try:
                 selection: str = self._prompt("Please Select What You Would Like to Modify [1-3]: ")
-                if selection in ("1", "2", "3"): # lots of repetition here
+                if selection in ("1", "2", "3"):
                     if selection == "1":
                         try:
                             change: str = self._prompt("Please enter new name: ")
@@ -245,7 +244,7 @@ class BranchUI:
                 f"└{"─"*18}┴{"─"*49}┘\n"
                 )
             print()
-            choice: any = input("Press 'Enter' to go back: ")
+            input("Press 'Enter' to go back: ")
             self.fancyTerminal.removeCrumb()
             self.fancyTerminal.bannerClear()
             self.menuBranch()
@@ -269,6 +268,8 @@ class BranchUI:
             branch: Branch = self.logicWrapper.infoBranch(branchID)
         except NotFoundError as error:
             self.fancyTerminal.resetAfterError(error)
-            self.infoBranch()
+            input("Press 'Enter' to go back: ")
+            self.fancyTerminal.removeCrumb()
+            self.menuBranch()
         self.fancyTerminal.bannerClear()
         self._branchEdit(branch)
