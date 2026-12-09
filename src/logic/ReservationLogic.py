@@ -32,7 +32,15 @@ class ReservationLogic:
         """Lists active reservations for a book, oldest first"""
         if self.dataWrapper.infoBook(bookID) is None:
             raise NotFoundError(f"No book with ID {bookID}")
-        return self.dataWrapper.listBookReserve(bookID)
+        resi = self.dataWrapper.listBookReserve(bookID)
+        ekkiexp = []
+        for res in resi:
+            if res.expirationDate == None:
+                ekkiexp.append(res)
+            elif date.today() < res.expirationDate:
+                ekkiexp.append(res)
+        return ekkiexp
+        
     
     def listMemberReserve(self, memberID: int) -> list[Reservation]:
         """Lists active reservations for a member"""

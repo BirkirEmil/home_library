@@ -142,6 +142,9 @@ class LogicWrapper:
     def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
         '''Calls reservation and cancels reservation for a member'''
         return self.reservationLogic.cancelReserve(memberID, bookID)
+    
+    def notifyCopyAvailable(self, bookID):
+        return self.reservationLogic.notifyCopyAvailable(bookID)
 
     # Fines
     def listCurrentOverdues(fine) -> list[Fine]:
