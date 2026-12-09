@@ -3,7 +3,7 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
-#from models.exceptions import
+from models.exceptions import QuitInput, LibraryError
 from models.fine import Fine
 from models.loan import Loan
 from models.member import Member
@@ -80,9 +80,8 @@ class DataWrapper:
         return self.bookData.updateBook(book)
 
     # Copies
-    def registerCopy(self) -> PhysicalCopy:
-        """Calls upon PhysicalCopy and returns a newly registered copy"""
-        return copyright
+    def registerCopy(self, book, branchID) -> int:
+        return self.branchData.saveCopy(book, branchID)
 
     def infoCopy(self) -> PhysicalCopy:
         """Calls upon PhysicalCopy and returns info about said copy"""
@@ -156,25 +155,31 @@ class DataWrapper:
         return self
 
     # Branches
-    def registerBranch(self, branch) -> Branch:
-        """Calls upon branch and registers a new branch"""  # wrong now
-        return self.branchData.saveNewBranch(branch)
-
     def listBranches(self) -> list[Branch]:
         """Calls upon branch and lists all branches"""
         return self.branchData.loadBranches()
+
 
     def infoBranch(self, branchID) -> Branch:
         """Calls upon branch and returns info on said branches"""
         return self.branchData.loadBranchInfo(branchID)
 
-    def editBranch(self, branch) -> Branch:
-        """Calls upon branch and returns modified info on branch"""
-        return self.branchData.updateBranch(branch)
 
     def listCopiesInBranch(self, branchID) -> list[Branch]:
         """Calls upon branch and lists all copies of a book in a given branch"""
         return self.branchData.loadCopiesInBranch(branchID)
+
+
+    def registerBranch(self, branch) -> Branch:
+        """Calls upon branch and registers a new branch"""
+        return self.branchData.saveNewBranch(branch)
+
+
+    def editBranch(self, branch) -> Branch:
+        """Calls upon branch and returns modified info on branch"""
+        return self.branchData.updateBranch(branch)
+
+    
 
     # Author & Category
     def registerAuthor(self, author: Author) -> Author:

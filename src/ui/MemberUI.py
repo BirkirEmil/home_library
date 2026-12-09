@@ -3,12 +3,11 @@ from logic.LogicWrapper import LogicWrapper
 from models.exceptions import LibraryError, QuitInput
 
 class MemberUI:
-    def __init__(self, logicWrapper: LogicWrapper, fancyTerminal: FancyTerminal, _promt: Callable, menuMainMenu: Callable) -> None:
+    def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None:
         self.menuMainMenu: Callable = menuMainMenu
+        self._prompt: Callable = _prompt
         self.fancyTerminal: FancyTerminal = fancyTerminal
         self.logicWrapper: LogicWrapper = logicWrapper
-        self._promt: Callable = _promt
-
 #-----------------------------------------------------------------------------------------------------
 
     def menuMember(self) -> None:
@@ -21,7 +20,7 @@ class MemberUI:
                   "[3] List All Members")
             
             try:
-                choice: int = self._promt("Please choose an action [1-2]:\t")
+                choice: int = self._prompt("Please choose an action [1-2]:\t")
                 print()
 
                 if choice == "1":

@@ -3,13 +3,12 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
-#from models.exceptions import
+from models.exceptions import QuitInput, LibraryError
 from models.fine import Fine
 from models.loan import Loan
 from models.member import Member
 from models.physicalCopy import PhysicalCopy
 from models.reservation import Reservation
-
 
 # Logic Layer
 from logic.BookLogic import BookLogic
@@ -95,9 +94,8 @@ class LogicWrapper:
         return bookLogic.editBook(book)
 
 
-    def registerCopy(copy) -> PhysicalCopy:
-        """Calls upon physicalCopy and returns a newly registered physical copy"""
-        return copy
+    def registerCopy(self, book, branchID) -> int:
+        return self.datawrapper.registerCopy(book, branchID)
 
     def listBookCopies(copy) -> list[PhysicalCopy]:
         """Calls upon copy and returns a list of copy of a book"""
@@ -131,9 +129,9 @@ class LogicWrapper:
         return self.loanLogic.existsCopyIDLoan(copyID)
 
     # Reservations
-    def registerReserve(self, memberID: int) -> Reservation:
+    def registerReserve(self, memberID: int, bookID: int) -> Reservation:
         '''Calls reservation and registers new reservation for book'''
-        return self.reservationLogic.registerReserve(memberID)
+        return self.reservationLogic.registerReserve(memberID, bookID)
 
     def listBookReserve(self, bookID: int) -> list[Reservation]:
         '''Calls reservation and returns a list of reservations made for a book'''
@@ -166,28 +164,34 @@ class LogicWrapper:
     def payFines(fine) -> Fine:
         return fine
 
+
     # Branches
-    def registerBranch(self, branch) -> Branch:
-        """Calls branch and returns a newly registered branch"""
-
-        return self.branchLogic.registerBranch(branch)
-
     def listBranches(self) -> list[Branch]:
         """Calls branch and returns a list of branches"""
         return self.branchLogic.listBranches()
+
 
     def infoBranch(self, branchID) -> Branch:
         """Calls branch and returns information on said branch"""
         return self.branchLogic.infoBranch(branchID)
 
-    def editBranch(self, branch) -> Branch:
-        """Calls branch and returns a modified branch"""
-        return self.branchLogic.editBranch(branch)
 
     def listCopiesInBranch(self, branchID) -> list[Branch]:
         """Calls upon copy and returns a list of physicalCopies in a given branch"""
         return self.branchLogic.listCopiesInBranch(branchID)
 
+
+    def registerBranch(self, branch) -> Branch:
+        """Calls branch and returns a newly registered branch"""
+
+        return self.branchLogic.registerBranch(branch)
+
+
+    def editBranch(self, branch) -> Branch:
+        """Calls branch and returns a modified branch"""
+        return self.branchLogic.editBranch(branch)
+
+    
     # Categories & Authors
     def registerCategory(self, category: Category) -> Category:
         """Calls category and returns a newly registered category"""

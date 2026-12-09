@@ -1,9 +1,9 @@
 {
     "1": {
-        "name": "Miðbær",
-        "address": "Laugavegur 77",
-        "zip": 101,
-        "books": [
+        "Name": "yes",
+        "Address": "Laugavegur 77",
+        "Zip": 101,
+        "Books": [
             {
                 "Title": "1984",
                 "Author": "George Orwell",
@@ -313,10 +313,10 @@
         ]
     },
     "2": {
-        "name": "Vesturbær",
-        "address": "Hringbraut 119",
-        "zip": 107,
-        "books": [
+        "Name": "Vesturbær",
+        "Address": "Hringbraut 119",
+        "Zip": 107,
+        "Books": [
             {
                 "Title": "1984",
                 "Author": "George Orwell",
@@ -581,10 +581,10 @@
         ]
     },
     "3": {
-        "name": "Breiðholt",
-        "address": "Arnarbakki 2",
-        "zip": 109,
-        "books": [
+        "Name": "Breiðholt",
+        "Address": "Arnarbakki 2",
+        "Zip": 109,
+        "Books": [
             {
                 "Title": "1984",
                 "Author": "George Orwell",
@@ -840,10 +840,10 @@
         ]
     },
     "4": {
-        "name": "Grafarvogur",
-        "address": "Fjallkonuvegur 1",
-        "zip": 112,
-        "books": [
+        "Name": "Grafarvogur",
+        "Address": "Fjallkonuvegur 1",
+        "Zip": 112,
+        "Books": [
             {
                 "Title": "Pride and Prejudice",
                 "Author": "Jane Austen",
@@ -1027,10 +1027,10 @@
         ]
     },
     "5": {
-        "name": "Kópavogur",
-        "address": "Smáratorg 3",
-        "zip": 201,
-        "books": [
+        "Name": "Kópavogur",
+        "Address": "Smáratorg 3",
+        "Zip": 201,
+        "Books": [
             {
                 "Title": "1984",
                 "Author": "George Orwell",
@@ -1241,10 +1241,10 @@
         ]
     },
     "6": {
-        "name": "Úlfarsárdalur",
-        "address": "Úlfarsbraut 40",
-        "zip": 113,
-        "books": [
+        "Name": "Úlfarsárdalur",
+        "Address": "Úlfarsbraut 40",
+        "Zip": 113,
+        "Books": [
             {
                 "Title": "Pride and Prejudice",
                 "Author": "Jane Austen",
@@ -1399,5 +1399,53 @@
                 "copyID": 147
             }
         ]
+    },
+    "7": {
+        "Name": "test",
+        "Address": "test",
+        "Zip": 111,
+        "Books": []
+    },
+    "8": {
+        "Name": "test",
+        "Address": "test",
+        "Zip": 111,
+        "Books": []
+    },
+    "9": {
+        "Name": "1",
+        "Address": "1",
+        "Zip": 111,
+        "Books": []
+    },
+    "10": {
+        "Name": "1",
+        "Address": "1",
+        "Zip": 111,
+        "Books": []
+    },
+    "11": {
+        "Name": "1",
+        "Address": "1",
+        "Zip": 111,
+        "Books": []
+    },
+    "12": {
+        "Name": "1",
+        "Address": "1",
+        "Zip": 111,
+        "Books": []
+    },
+    "13": {
+        "Name": "1",
+        "Address": "1",
+        "Zip": 111,
+        "Books": []
+    },
+    "14": {
+        "Name": "1",
+        "Address": "1",
+        "Zip": 111,
+        "Books": []
     }
 }

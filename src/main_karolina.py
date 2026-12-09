@@ -9,5 +9,5 @@ myLogicWrapper = LogicWrapper()
 myDataWrapper = DataWrapper()
     
 fines = LoanUI(myLogicWrapper)
-fines.menuLoan()
+fines.registerLoan()
 

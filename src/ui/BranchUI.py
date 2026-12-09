@@ -27,26 +27,31 @@ class BranchUI:
                 print()
 
                 if choice == "1":
+                    self.fancyTerminal.addCrumb("List")
                     self.fancyTerminal.bannerClear()
                     self.listBranches()
                     break
 
                 elif choice == "2":
+                    self.fancyTerminal.addCrumb("Info")
                     self.fancyTerminal.bannerClear()
                     self.infoBranch()
                     break
 
                 elif choice == "3":
+                    self.fancyTerminal.addCrumb("Copies")
                     self.fancyTerminal.bannerClear()
                     self.listCopiesInBranch()
                     break
 
                 elif choice == "4":
+                    self.fancyTerminal.addCrumb("Register")
                     self.fancyTerminal.bannerClear()
                     self.registerBranch()
                     break
 
                 elif choice == "5":
+                    self.fancyTerminal.addCrumb("Edit")
                     self.fancyTerminal.bannerClear()
                     self.editBranch()
                     break
@@ -62,10 +67,59 @@ class BranchUI:
             branchlist: list[Branch] = self.logicWrapper.listBranches()
             
             print("List of all branches: \n")
-            print(f"│ {"Branch ID": <9}│ {"Branch name": <24}│ {"Branch address": <30}│")
+            print(
+                f"┌{"─"*10}┬{"─"*25}┬{"─"*31}┐\n"
+                f"│ {"Branch ID": <9}│ {"Branch name": <24}│ {"Branch address": <30}│"
+                )
             print(f"├{"─"*10}┼{"─"*25}┼{"─"*31}┤")
             for branch in branchlist:
                 print(f"│ {branch.branchID: <9}│ {branch.branchName: <24}│ {branch.branchAddress: <30}│")
+            print(f"└{"─"*10}┴{"─"*25}┴{"─"*31}┘")
+
+    def _branchEdit(self, branch: Branch) -> None:
+        while True:
+            print(
+                f"Modifying branch with the ID {branch.branchID}:\n\n"
+                f"[1] Name: {branch.branchName} \n"
+                f"[2] Address: {branch.branchAddress}\n"
+                f"[3] Zip Code: {branch.branchZip} \n"
+                )
+            try:
+                selection: str = self._prompt("Please Select What You Would Like to Modify [1-3]: ")
+                if selection in ("1", "2", "3"): # lots of repetition here
+                    if selection == "1":
+                        try:
+                            change: str = self._prompt("Please enter new name: ")
+                            branch.branchName = change
+                        except QuitInput:
+                            self.fancyTerminal.removeCrumb()
+                            self.menuBranch()
+                    elif selection == "2":
+                        try:
+                            change: str = self._prompt("Please enter new Address: ")
+                            branch.branchAddress = change
+                        except QuitInput:
+                            self.fancyTerminal.removeCrumb()
+                            self.menuBranch()
+                    else:
+                        try:
+                            change: str = self._prompt("Please enter new Zip Code: ")
+                            branch.branchZip = change
+                        except QuitInput:
+                            self.fancyTerminal.removeCrumb()
+                            self.menuBranch()
+                    editedBranch: Branch = self.logicWrapper.editBranch(branch)
+                    self.fancyTerminal.bannerClear()
+                    print(f"Information Successfully Updated!")
+                    print()
+                    self.logicWrapper.infoBranch(editedBranch)
+                else:
+                    self.fancyTerminal.bannerClear()
+                    print("Wrong input, try again")
+                    print()
+            except QuitInput:
+                self.fancyTerminal.removeCrumb()
+                self.menuBranch()
 
 
     def listBranches(self) -> None:
@@ -74,7 +128,8 @@ class BranchUI:
         self.fancyTerminal.bannerClear()
         while True:
             self._printBranches()
-            input("Press anything to go back: ")
+            input("Press 'Enter' to go back: ")
+            self.fancyTerminal.removeCrumb()
             self.menuBranch()
 
 
@@ -84,29 +139,42 @@ class BranchUI:
             self._printBranches()
             try:
                 branchID: str = self._prompt("Please enter branch ID for more information: ")
-                if branchID.isdigit():
-                    try:
-                        branch_info: Branch = self.logicWrapper.infoBranch(branchID)
-                        self.fancyTerminal.bannerClear()
-                        print(
-                            f"Information for {branch_info.branchName} \n\n"
-                            f"┌{"─"*20}┬{"─"*47}┐\n"
-                            f"│ {"ID:": <19}│ {branch_info.branchID: <46}│\n"
-                            f"│ {"Name:": <19}│ {branch_info.branchName: <46}│\n"
-                            f"│ {"Address:": <19}│ {branch_info.branchAddress: <46}│\n"
-                            f"│ {"Zip code:": <19}│ {branch_info.branchZip: <46}│\n"
-                            f"└{"─"*20}┴{"─"*47}┘\n"
-                            )
-                        print()
-                        input("Press anything to go back: ")
-                        self.menuBranch()
-                    except NotFoundError as error:
-                        self.fancyTerminal.resetAfterError(error)
-                        self.listCopiesInBranch()
-                else:
-                    self.fancyTerminal.resetAfterError("Wrong input, try again")
             except QuitInput:
+                self.fancyTerminal.removeCrumb()
                 self.menuBranch()
+            if branchID.isdigit():
+                try:
+                    branch_info: Branch = self.logicWrapper.infoBranch(branchID)
+                    self.fancyTerminal.bannerClear()
+                    print(
+                        f"Information for {branch_info.branchName} \n\n"
+                        f"┌{"─"*20}┬{"─"*47}┐\n"
+                        f"│ {"ID:": <19}│ {branch_info.branchID: <46}│\n"
+                        f"│ {"Name:": <19}│ {branch_info.branchName: <46}│\n"
+                        f"│ {"Address:": <19}│ {branch_info.branchAddress: <46}│\n"
+                        f"│ {"Zip code:": <19}│ {branch_info.branchZip: <46}│\n"
+                        f"└{"─"*20}┴{"─"*47}┘\n"
+                        )
+                    print()
+                    try:
+                        choice = self._prompt("Do you want to edit branch? y/n ")
+                    except QuitInput:
+                        self.fancyTerminal.removeCrumb()
+                        self.menuBranch()
+                    if choice.lower() == "y":
+                        self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("Edit")
+                        self.fancyTerminal.bannerClear()
+                        self._branchEdit(branch_info)
+                    else:
+                        self.fancyTerminal.removeCrumb()
+                        self.menuBranch()
+                except NotFoundError as error:
+                    self.fancyTerminal.resetAfterError(error)
+                    self.listCopiesInBranch()
+            else:
+                self.fancyTerminal.resetAfterError("Wrong input, try again")
+            
 
 
     def listCopiesInBranch(self) -> None:
@@ -115,34 +183,40 @@ class BranchUI:
             self._printBranches()
             try:
                 branchID: str = self._prompt("Please enter branch ID: ")
-                if branchID.isdigit():
-                    try:
-                        branch: Branch = self.logicWrapper.infoBranch(branchID)
-                        branchCopies: list[PhysicalCopy] = self.logicWrapper.listCopiesInBranch(branchID)
-                        if not branchCopies:
-                            self.fancyTerminal.resetAfterError("Branch does not have physical copies yet")
-                            input("Press anything to go back to the branch menu: ")
-                            self.menuBranch()
-                        else:
-                            self.fancyTerminal.bannerClear()
-                            print(f"All physical copies at: {branch.branchName}\n")
-                            
-                            print(f"│ {"Copy ID": <9}│ {"Title": <44}│ {"Status": <10}│")
-                            print(f"├{"─"*10}┼{"─"*45}┼{"─"*11}┤")
-                            for copy in branchCopies:
-                                print(f"│ {copy.copyID:<9}│ {copy.copyTitle:<44}│ {copy.copyStatus:<10}│")
-                            print()
-                            input("Press anything to go back: ")
-                            self.fancyTerminal.bannerClear()
-                            self.menuBranch()
-                    except NotFoundError as error:
-                        self.fancyTerminal.resetAfterError(error)
-                        self.listCopiesInBranch()
-                else:
-                    self.fancyTerminal.resetAfterError("Wrong input, try again")
             except QuitInput:
+                self.fancyTerminal.removeCrumb()
                 self.menuBranch()
-
+            if not branchID.isdigit():
+                self.fancyTerminal.resetAfterError("Wrong input, try again")
+            try:
+                branch: Branch = self.logicWrapper.infoBranch(branchID)
+                branchCopies: list[PhysicalCopy] = self.logicWrapper.listCopiesInBranch(branchID)
+                if not branchCopies:
+                    self.fancyTerminal.resetAfterError("Branch does not have physical copies yet")
+                    input("Press 'Enter' to go back to the branch menu: ")
+                    self.fancyTerminal.removeCrumb()
+                    self.menuBranch()
+                else:
+                    self.fancyTerminal.bannerClear()
+                    print(
+                        f"All physical copies at: {branch.branchName}\n\n"
+                        f"┌{"─"*10}┬{"─"*45}┬{"─"*11}┐\n"
+                        f"│ {"Copy ID": <9}│ {"Title": <44}│ {"Status": <10}│\n"
+                        f"├{"─"*10}┼{"─"*45}┼{"─"*11}┤"
+                        )
+                    for copy in branchCopies:
+                        print(f"│ {copy.copyID:<9}│ {copy.copyTitle:<44}│ {copy.copyStatus:<10}│")
+                    print(f"└{"─"*10}┴{"─"*45}┴{"─"*11}┘\n")
+                    print()
+                    input("Press 'Enter' to go back: ")
+                    self.fancyTerminal.removeCrumb()
+                    self.fancyTerminal.bannerClear()
+                    self.menuBranch()
+            except NotFoundError as error:
+                self.fancyTerminal.resetAfterError(error)
+                self.listCopiesInBranch()
+                
+            
 
     def registerBranch(self) -> None:
         """Create a new branch.
@@ -152,28 +226,34 @@ class BranchUI:
             branch: Branch = Branch(branchName = self._prompt("Name of branch: "), #TA approved
                 branchAddress = self._prompt("Address of branch: "), #TA approved
                 branchZip = self._prompt("Branch zip code: ")) #TA approved
-            try:
-                newBranch: Branch = self.logicWrapper.registerBranch(branch)
-                if newBranch.branchID is not None:
-                    self.fancyTerminal.bannerClear()
-                    print(f"{newBranch.branchName} successfully added!\n")
-                    print(
-                        f"│ ID:      │ {newBranch.branchID: <18}│\n"
-                        f"│ Name:    │ {newBranch.branchName: <18}│\n"
-                        f"│ Address: │ {newBranch.branchAddress: <18}│\n"
-                        f"│ Zip code:│ {newBranch.branchZip: <18}│"
-                        )
-                    print()
-                    choice: any = input("Press anything to go back: ")
-                    self.fancyTerminal.bannerClear()
-                    self.menuBranch()
-                else:
-                    self.fancyTerminal.resetAfterError("Incorrect zip code format")
-                    self.registerBranch()
-            except FileNotFoundError as error: # does this work as intended?
-                self.fancyTerminal.resetAfterError(error)
         except QuitInput:
+                self.fancyTerminal.removeCrumb()
                 self.menuBranch()
+        try:
+            newBranch: Branch = self.logicWrapper.registerBranch(branch)
+        except FileNotFoundError as error: # does this work as intended?
+            self.fancyTerminal.resetAfterError(error)
+        if newBranch.branchID is not None:
+            self.fancyTerminal.bannerClear()
+            print(f"{newBranch.branchName} successfully added!\n")
+            print(
+                f"┌{"─"*18}┬{"─"*49}┐\n"
+                f"│ {"ID:": <17}│ {newBranch.branchID: <48}│\n"
+                f"│ {"Name:": <17}│ {newBranch.branchName: <48}│\n"
+                f"│ {"Address:": <17}│ {newBranch.branchAddress: <48}│\n"
+                f"│ {"Zip code:": <17}│ {newBranch.branchZip: <48}│\n"
+                f"└{"─"*18}┴{"─"*49}┘\n"
+                )
+            print()
+            choice: any = input("Press 'Enter' to go back: ")
+            self.fancyTerminal.removeCrumb()
+            self.fancyTerminal.bannerClear()
+            self.menuBranch()
+        else:
+            self.fancyTerminal.resetAfterError("Incorrect zip code format")
+            self.registerBranch()
+        
+        
 
 
     def editBranch(self) -> None:
@@ -182,51 +262,13 @@ class BranchUI:
         self._printBranches()
         try:
             branchID: str = self._prompt("Please enter branch ID to modify: ")
-            branch: Branch = self.logicWrapper.infoBranch(branchID)
-            if branch == "ID does not exist": 
-                        self.fancyTerminal.resetAfterError("ID does not exist, please try again")
-                        self.infoBranch()
-            else:
-                self.fancyTerminal.bannerClear()
-                while True:
-                    print(
-                        f"Modifying branch with the ID {branch.branchID}:\n\n"
-                        f"[1] Name: {branch.branchName} \n"
-                        f"[2] Address: {branch.branchAddress}\n"
-                        f"[3] Zip Code: {branch.branchZip} \n"
-                        )
-                    try:
-                        selection: str = self._prompt("Please Select What You Would Like to Modify [1-3]: ")
-                        if selection in ("1", "2", "3"): # lots of repetition here
-                            if selection == "1":
-                                try:
-                                    change: str = self._prompt("Please enter new name: ")
-                                    branch.branchName = change
-                                except QuitInput:
-                                    self.menuBranch()
-                            elif selection == "2":
-                                try:
-                                    change: str = self._prompt("Please enter new Address: ")
-                                    branch.branchAddress = change
-                                except QuitInput:
-                                    self.menuBranch()
-                            else:
-                                try:
-                                    change: str = self._prompt("Please enter new Zip Code: ")
-                                    branch.branchZip = change
-                                except QuitInput:
-                                    self.menuBranch()
-                            editedBranch: Branch = self.logicWrapper.editBranch(branch)
-
-                            self.fancyTerminal.bannerClear()
-                            print(f"Information Successfully Updated!")
-                            print()
-                            self.logicWrapper.infoBranch(editedBranch)
-                        else:
-                            self.fancyTerminal.bannerClear()
-                            print("Wrong input, try again")
-                            print()
-                    except QuitInput:
-                        self.menuBranch()
         except QuitInput:
+            self.fancyTerminal.removeCrumb()
             self.menuBranch()
+        try:
+            branch: Branch = self.logicWrapper.infoBranch(branchID)
+        except NotFoundError as error:
+            self.fancyTerminal.resetAfterError(error)
+            self.infoBranch()
+        self.fancyTerminal.bannerClear()
+        self._branchEdit(branch)
