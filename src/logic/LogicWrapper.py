@@ -94,9 +94,8 @@ class LogicWrapper:
         return bookLogic.editBook(book)
 
 
-    def registerCopy(copy) -> PhysicalCopy:
-        """Calls upon physicalCopy and returns a newly registered physical copy"""
-        return copy
+    def registerCopy(self, book, branchID) -> int:
+        return self.datawrapper.registerCopy(book, branchID)
 
     def listBookCopies(copy) -> list[PhysicalCopy]:
         """Calls upon copy and returns a list of copy of a book"""

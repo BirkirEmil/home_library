@@ -80,9 +80,8 @@ class DataWrapper:
         return self.bookData.updateBook(book)
 
     # Copies
-    def registerCopy(self) -> PhysicalCopy:
-        """Calls upon PhysicalCopy and returns a newly registered copy"""
-        return copyright
+    def registerCopy(self, book, branchID) -> int:
+        return self.branchData.saveCopy(book, branchID)
 
     def infoCopy(self) -> PhysicalCopy:
         """Calls upon PhysicalCopy and returns info about said copy"""
