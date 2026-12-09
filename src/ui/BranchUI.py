@@ -91,6 +91,7 @@ class BranchUI:
                 return
             
             elif selection in ("1", "2", "3"):
+                original = (branch.branchName, branch.branchAddress, branch.branchZip)
                 if selection == "1":
                     change: str = self._prompt("Please enter new name: ")
                     branch.branchName = change
@@ -110,11 +111,17 @@ class BranchUI:
                         self.fancyTerminal.removeCrumb()
                         return
                     branch.branchZip = change
+
+                try:
+                    editedBranch: Branch = self.logicWrapper.editBranch(branch)
+                except NotFoundError as error:
+                    branch.branchName, branch.branchAddress, branch.branchZip = original
+                    self.fancyTerminal.resetAfterError(error)
+                    continue
                 editedBranch: Branch = self.logicWrapper.editBranch(branch)
                 self.fancyTerminal.bannerClear()
                 print(f"Information Successfully Updated!")
                 print()
-                self.logicWrapper.infoBranch(editedBranch)
             else:
                 self.fancyTerminal.bannerClear()
                 print("Wrong input, try again")
@@ -228,7 +235,7 @@ class BranchUI:
         inMotion = True
         while inMotion:
             try:
-                self.logicWrapper.infoBranch(1)
+                self.logicWrapper.infoBranch("1")
             except FileNotFoundError as error:
                 self.fancyTerminal.resetAfterError(error)
                 input("Press 'Enter' to go back: ")
@@ -236,17 +243,20 @@ class BranchUI:
                 return
             print("Add a new branch: ")
             branchName = self._prompt("Name of branch: ")
-            branchAddress = self._prompt("Address of branch: ")
-            branchZip = self._prompt("Branch zip code: ")
-            if not (len(branchZip) == 3 and branchZip.isdigit()):
-                self.fancyTerminal.resetAfterError("Incorrect zip code format")
-                continue
-            branch: Branch = Branch(branchName = branchName,
-                branchAddress = branchAddress,
-                branchZip = branchZip)
-            if branch == "back":
+            if branchName == "back":
                 self.fancyTerminal.removeCrumb()
                 return
+            branchAddress = self._prompt("Address of branch: ")
+            if branchAddress == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            branchZip = self._prompt("Branch zip code: ")
+            if branchZip == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            branch: Branch = Branch(branchName = branchName,
+                                    branchAddress = branchAddress,
+                                    branchZip = branchZip)
             try:
                 newBranch: Branch = self.logicWrapper.registerBranch(branch)
             except FileNotFoundError as error: # does this work as intended?
@@ -267,6 +277,7 @@ class BranchUI:
                 self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 return
+            self.fancyTerminal.resetAfterError("Incorrect zip code format")
             
 
 
