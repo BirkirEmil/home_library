@@ -51,7 +51,7 @@ class DataWrapper:
 
     def listMembers(self) -> list[Member]:
         """Calls upon member and returns a list of registered members"""
-        return self.memberData.loadMember()
+        return self.memberData.loadMembers()
 
     def infoMember(self, memberID: int) -> Member:
         """Calls upon member and returns info about said member"""

@@ -4,13 +4,7 @@
         "Phone": "5551780",
         "Email": "helga.thorsteinsdottir@example.com",
         "ID": 1,
-        "Loans": [
-            {
-                "CopyID": 10,
-                "Date": "06-01-27",
-                "fineStatus": null
-            }
-        ]
+        "Loans": []
     },
     {
         "Name": "Þórður Þórðarson",

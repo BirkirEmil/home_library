@@ -1,5 +1,7 @@
 from models.member import Member
 from data.DataWrapper import DataWrapper
+from models.exceptions import NotFoundError, AlreadyExistsError
+import re
 
 class MemberLogic:
     def __init__(self, dataWrapper: DataWrapper):
@@ -10,12 +12,19 @@ class MemberLogic:
     def registerMember(self, member: Member):
         members = self.dataWrapper.listMembers()
 
-        for existMember in members:
-            if existMember.memberPhone == members.memberPhone:
-                raise AlreadyExistsError("ERROR: Phone Number enterd already exists!")
+        if not member.memberPhone.isdigit() or len(member.memberPhone) != 7:
+            raise ValueError("Phone number must contain exactly 7 digits!")
 
-            if existMember.memberEmail == members.memberEmail:
-                raise AlreadyExistsError("ERROR: Email addres enterd already exists!")
+        if not re.match(r"[^@]+@[^@]+\.[^@]+", member.memberEmail):
+            raise ValueError("Please enter a valid email address!")
+
+        for existMember in members:
+            if existMember.memberID != member.memberID:
+                if existMember.memberPhone == member.memberPhone:
+                    raise AlreadyExistsError("ERROR: Phone Number enterd already exists!")
+
+                if existMember.memberEmail == member.memberEmail:
+                    raise AlreadyExistsError("ERROR: Email addres enterd already exists!")
 
         return self.dataWrapper.registerMember(member)
     
@@ -27,7 +36,11 @@ class MemberLogic:
 #-----------------------------------------------------------------------------------------------------
 
     def infoMember(self, memberID: Member):
-        return self.dataWrapper.infoMember()
+        try:
+           return self.dataWrapper.infoMember(memberID)
+
+        except NotFoundError:
+            return None
 
 #-----------------------------------------------------------------------------------------------------
 
@@ -35,22 +48,24 @@ class MemberLogic:
         members = self.dataWrapper.listMembers()
 
         for existMember in members:
-            if existMember.memberPhone == members.memberPhone:
-                raise AlreadyExistsError("ERROR: Phone Number enterd already exists!")
+            if existMember.memberID != member.memberID:
+                if existMember.memberPhone == member.memberPhone:
+                    raise AlreadyExistsError("ERROR: Phone Number enterd already exists!")
 
-            if existMember.memberEmail == members.memberEmail:
-                raise AlreadyExistsError("ERROR: Email addres enterd already exists!")
+                if existMember.memberEmail == member.memberEmail:
+                    raise AlreadyExistsError("ERROR: Email addres enterd already exists!")
 
-        return self.dataWrapper.registerMember(member)
+        return self.dataWrapper.editMember(member)
 
 #-----------------------------------------------------------------------------------------------------
 
     def existsMemberIDMember(self, memberID: int):
-        member = self.dataWrapper.infoMember(memberID)
-
-        if member is not None:
+        try:
+            self.dataWrapper.infoMember(memberID)
             return True
-        return False
+
+        except NotFoundError:
+            return False
 
 
     # def validID(self, inputs: str) -> int | None:
