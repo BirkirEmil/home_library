@@ -186,6 +186,7 @@ class BookUI:
                     bookName=bookTitle,
                     bookYear=bookPublicationYear,
                     bookAuthor=bookAuthor,
+                    authorID=authorID,
                     bookISBN=bookISBN,
                     bookCategory=bookCategory,
                 )

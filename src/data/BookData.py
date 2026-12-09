@@ -6,11 +6,38 @@ class BookData:
     def __init__(self):
         pass
 
+    
     def saveFile(self, data):
         bookData = "jsonData/bookData.json"
 
-        with open(bookData, "w", newline="", encoding="utf-8") as bookFile:
-            json.dump(data, bookFile, ensure_ascii=False, indent=4)
+        with open(bookData, "r", encoding="utf-8") as bookFile:
+            oldBooks = json.load(bookFile)
+
+        oldBooksByID = {}
+        for oldBook in oldBooks:
+            oldID = oldBook.get("ID", oldBook.get("bookID"))
+            oldBooksByID[oldID] = oldBook
+
+        booksToSave = []
+        for book in data:
+            oldBook = oldBooksByID.get(book["bookID"], {})
+            authorID = book.get("authorID")
+            if authorID is None:
+                authorID = oldBook.get("AuthorID", oldBook.get("authorID"))
+
+            booksToSave.append({
+                "Title": book["bookName"],
+                "ID": book["bookID"],
+                "ISBN": book["bookISBN"],
+                "Category": book["bookCategory"],
+                "Author": book["bookAuthor"],
+                "AuthorID": authorID,
+                "Year": book["bookYear"],
+                "Copies": oldBook.get("Copies", []),
+            })
+
+        with open(bookData, "w", encoding="utf-8") as bookFile:
+            json.dump(booksToSave, bookFile, ensure_ascii=False, indent=4)
 
     def saveBook(self, book):
         """Assign a book ID and save the new book to the JSON file."""
@@ -75,6 +102,7 @@ class BookData:
                     bookISBN=str(entry["ISBN"]),
                     bookCategory=entry["Category"],
                     bookAuthor=entry["Author"],
+                    authorID=entry.get("AuthorID"),
                 )
                 for entry in savedBooks
             ]
