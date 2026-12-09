@@ -1,4 +1,4 @@
-from models.exceptions import LibraryError, QuitInput
+from models.exceptions import LibraryError, NotFoundError, QuitInput
 from models.book import Book
 from ui.Terminal import FancyTerminal
 from models.category import Category
@@ -107,7 +107,9 @@ class BookUI:
                     break
 
                 else:
-                    print("Invalid input. Please choose a number from 1 to 10.")
+                    self.fancyTerminal.resetAfterError(
+                        "Invalid input. Please choose a number from 1 to 10."
+                    )
 
             except QuitInput:
                 self.menuMainMenu()
@@ -207,17 +209,16 @@ class BookUI:
             print("No books registered.")
             return
 
-        print("Search for a Book: ")  ## needs to be tested
-        print(
-            "Book:\n"
-            "[1] Search by ID:\n"
-            "[2] Search by Title:\n"
-            "[3] Search by Author: \n"
-            "[4] Search by Category:\n"
-            "[5] Search by ISBN:\n"
-        )
-
         while True:
+            print("Search for a Book: ")  ## needs to be tested
+            print(
+                "Book:\n"
+                "[1] Search by ID:\n"
+                "[2] Search by Title:\n"
+                "[3] Search by Author: \n"
+                "[4] Search by Category:\n"
+                "[5] Search by ISBN:\n"
+            )
             try:
                 choice = self._prompt("Please choose an action [1-5]: ")
             except QuitInput:
@@ -227,7 +228,9 @@ class BookUI:
             if choice in ["1", "2", "3", "4", "5"]:
                 break
 
-            print("Invalid choice. Please choose a number from 1 to 5.")
+            self.fancyTerminal.resetAfterError(
+                "Invalid choice. Please choose a number from 1 to 5."
+            )
 
         if choice == "1":
             while True:
@@ -267,7 +270,7 @@ class BookUI:
                 if matchingBooks:
                     break
 
-                print("No books found. Please try again.")
+                self.fancyTerminal.resetAfterError("No books found. Please try again.")
         elif choice == "3":
             try:
                 search = self._prompt("Please enter book author: ").casefold()
@@ -336,7 +339,9 @@ class BookUI:
                 try:
                     bookID = int(self._prompt("Enter Book ID: "))
                 except ValueError:
-                    print("Please enter a number for the Book ID.")
+                    self.fancyTerminal.resetAfterError(
+                        "Please enter a number for the Book ID."
+                    )
                     continue
 
                 if matchingBooks is None:
@@ -348,9 +353,10 @@ class BookUI:
                     )
 
                 if book is None:
-                    print("Book not found. Please try again.")
+                    self.fancyTerminal.resetAfterError(
+                        "Book not found. Please try again."
+                    )
 
-            print(f"\nModify Book Information\nBook ID: {book.bookID}")
             fields = {
                 "1": ("Title", "bookName"),
                 "2": ("ISBN", "bookISBN"),
@@ -359,14 +365,18 @@ class BookUI:
                 "5": ("Publication year", "bookYear"),
             }
 
-            for number, (label, field) in fields.items():
-                print(f"[{number}] {label}: {getattr(book, field)}")
-
             while True:
+                print(f"\nModify Book Information\nBook ID: {book.bookID}")
+                for number, (label, field) in fields.items():
+                    print(f"[{number}] {label}: {getattr(book, field)}")
+
                 choice = self._prompt("Choose which information you want to modify: ")
                 if choice in fields:
                     break
-                print("Invalid choice. Please choose a number from 1 to 5.")
+
+                self.fancyTerminal.resetAfterError(
+                    "Invalid choice. Please choose a number from 1 to 5."
+                )
 
             label, field = fields[choice]
             print(f"Current {label.lower()}: {getattr(book, field)}")
@@ -405,25 +415,59 @@ class BookUI:
 
     def registerNewPhysicalCopy(self):
         """Staff can register a new physical copy of a book"""
-
         print("Register New Physical Copy:\n")
+
         try:
-            bookID = int(self._prompt("Enter Book ID: "))
-        except ValueError:
-            print("Please enter a number for Book ID.")
-            return
+            while True:
+                try:
+                    bookID = int(self._prompt("Enter Book ID: "))
+                except ValueError:
+                    self.fancyTerminal.resetAfterError(
+                        "Please enter a number for the Book ID."
+                    )
+                    continue
+
+                book = self.logicWrapper.infoBook(bookID)
+                if book is not None:
+                    break
+
+                self.fancyTerminal.resetAfterError(
+                    "Book not found. Please try again."
+                )
+
+            while True:
+                print(f"Title: {book.bookName}")
+                branchID = self._prompt("Enter Branch ID: ")
+
+                try:
+                    copyID = self.logicWrapper.registerCopy(book, branchID)
+                except NotFoundError:
+                    self.fancyTerminal.resetAfterError(
+                        "Branch not found. Please try again."
+                    )
+                    continue
+                except OSError:
+                    self.fancyTerminal.resetAfterError(
+                        "Could not save the physical copy."
+                    )
+                    input("Press Enter to go back: ")
+                    break
+
+                self.fancyTerminal.bannerClear()
+                print("Physical copy successfully added!\n")
+                print(
+                    f"| Copy ID:   | {copyID}\n"
+                    f"| Book ID:   | {book.bookID}\n"
+                    f"| Title:     | {book.bookName}\n"
+                    f"| Branch ID: | {branchID}"
+                )
+                input("\nPress Enter to go back: ")
+                break
+
         except QuitInput:
-            self.menuBook()
-            return
+            pass
 
-        selectedBook = self.logicWrapper.infoBook(bookID)
-        if (
-            selectedBook is None
-        ):  ## also logic or data, and use raise with an appropriate error
-            print("Book not found.")
-            return
-
-        print(f"Title: {selectedBook.bookName}")  ## and that it was successfully made
+        self.menuBook()
 
     def viewPhysicalCopiesofBook(self):
         """Staff can view all physical copies of a book"""
