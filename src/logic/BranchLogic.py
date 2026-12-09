@@ -38,12 +38,9 @@ class BranchLogic:
         Checks if Zip code conforms to the Icelandic standard
         and sends information to the data wrapper so it can make the ID,
         save the  new branch and send it to the UI layer for confirmation"""
-        newBranch = newBranch
-
-        if len(newBranch.branchZip) == 3 and int(newBranch.branchZip):
-            return self.dataWrapper.registerBranch(newBranch)
-        else:
-            return newBranch
+   
+        return self.dataWrapper.registerBranch(newBranch)
+        
 
 
     def editBranch(self, branch):
