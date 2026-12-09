@@ -1,7 +1,6 @@
 #from logic.LogicWrapper import LogicWrapper as LogicWrapper_Type_hint #TA approved - for type hints only
 from models.branch import Branch
 from models.exceptions import LibraryError, NotFoundError, QuitInput
-#from typing import Callable
 
 class BranchUI:
     def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
