@@ -1,61 +1,60 @@
 import json
 from models.author import Author
 
+
 class AuthorData:
-    def __init__(self):
-        pass
     def saveAuthor(self, author):
-        """Giving the athor their Author ID."""
-        authors = self.loadAuthor()
+        with open("jsonData/authors.json", "r", encoding="utf-8") as file:
+            authors = json.load(file)
 
         highestID = 0
         for savedAuthor in authors:
-            if savedAuthor.authorID is not None and savedAuthor.authorID > highestID:
-                highestID = savedAuthor.authorID
+            if savedAuthor["ID"] > highestID:
+                highestID = savedAuthor["ID"]
 
         author.authorID = highestID + 1
-        authors.append(author)
-
-        authorsToSave = []
-        for savedAuthor in authors:
-            authorInfo = {
-                "authorID": savedAuthor.authorID,
-                "authorName": savedAuthor.authorName,
-                "authorYear": savedAuthor.authorYear
+        authors.append(
+            {
+                "ID": author.authorID,
+                "Name": author.authorName,
+                "Books": [],
+                "authorYear": author.authorYear,
             }
-            authorsToSave.append(authorInfo)
+        )
 
-        with open("data_files/authors.json", "w", encoding="utf-8") as file:
-            json.dump(authorsToSave, file)
+        with open("jsonData/authors.json", "w", encoding="utf-8") as file:
+            json.dump(authors, file, indent=4, ensure_ascii=False)
 
         return author
-    
+
     def updateAuthor(self, author):
-        """Updating the name of an existing author."""
-        authors = self.loadAuthor()
+        with open("jsonData/authors.json", "r", encoding="utf-8") as file:
+            authors = json.load(file)
 
         for savedAuthor in authors:
-            if savedAuthor.authorID == author.authorID:
-                savedAuthor.authorName = author.authorName
+            if savedAuthor["ID"] == author.authorID:
+                savedAuthor["Name"] = author.authorName
                 break
         else:
             return False
 
-        with open("data_files/authors.json", "w", encoding="utf-8") as file:
-            json.dump([vars(savedAuthor) for savedAuthor in authors], file)
+        with open("jsonData/authors.json", "w", encoding="utf-8") as file:
+            json.dump(authors, file, indent=4, ensure_ascii=False)
 
         return True
 
     def loadAuthor(self):
-        """Load all authors from the JSON file."""
-        try:
-            with open("data_files/authors.json", encoding="utf-8") as file:
-                savedAuthors = json.load(file)
-        except FileNotFoundError:
-            return []
+        with open("jsonData/authors.json", "r", encoding="utf-8") as file:
+            savedAuthors = json.load(file)
 
         authors = []
         for savedAuthor in savedAuthors:
-            authors.append(Author(**savedAuthor))
+            author = Author(
+                authorName=savedAuthor["Name"],
+                authorID=savedAuthor["ID"],
+                books=savedAuthor["Books"],
+                authorYear=savedAuthor.get("authorYear"),
+            )
+            authors.append(author)
 
         return authors

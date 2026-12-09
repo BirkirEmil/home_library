@@ -44,7 +44,8 @@ class BookUI:
                 if choice == "1":
                     self.fancyTerminal.bannerClear()
                     self.registerNewBook()
-                    break
+                    self.fancyTerminal.bannerClear()
+                    continue
 
                 elif choice == "2":
                     self.fancyTerminal.bannerClear()
@@ -69,12 +70,30 @@ class BookUI:
                 elif choice == "3":
                     self.fancyTerminal.bannerClear()
                     self.searchForBook()
-                    break
+                    self.fancyTerminal.bannerClear()
+                    continue
 
                 elif choice == "4":
+                    while True:
+                        self.fancyTerminal.bannerClear()
+                        if self.modifyBook() is False:
+                            break
+
+                        while True:
+                            nextChoice = self._prompt(
+                                "\n[Y] Modify another book | [B] Back to Book Menu: "
+                            ).lower()
+
+                            if nextChoice in ("y", "b"):
+                                break
+
+                            print("Please enter Y or B.")
+
+                        if nextChoice == "b":
+                            break
+
                     self.fancyTerminal.bannerClear()
-                    self.modifyBook()
-                    break
+                    continue
 
                 elif choice == "5":
                     self.fancyTerminal.bannerClear()
@@ -170,7 +189,13 @@ class BookUI:
                     bookISBN=bookISBN,
                     bookCategory=bookCategory,
                 )
-                savedBook = self.logicWrapper.registerBook(book)
+
+                try:
+                    savedBook = self.logicWrapper.registerBook(book)
+                except ValueError as error:
+                    self.fancyTerminal.resetAfterError(str(error))
+                    input("Press Enter to go back: ")
+                    return
 
                 print("\nBook Registered Successfully!\n")  ## needs to be tested
                 print(f"Book ID: {savedBook.bookID}")
@@ -179,8 +204,22 @@ class BookUI:
                 print(f"Publication Year: {bookPublicationYear}")
                 print(f"Category: {bookCategory}")
                 print(f"ISBN: {bookISBN}")
+
+                while True:
+                    choice = self._prompt(
+                        "\n[Y] Register another book | [B] Back to Book Menu: "
+                    ).lower()
+
+                    if choice == "y":
+                        self.fancyTerminal.bannerClear()
+                        break
+
+                    if choice == "b":
+                        return
+
+                    print("Please enter Y or B.")
         except QuitInput:
-            self.menuBook()
+            return
 
     def listAllBooks(self):  ## needs to be tested when ready
         """Staff can see lists of all registered books,
@@ -282,14 +321,26 @@ class BookUI:
             ]
 
         elif choice == "4":
-            try:
-                search = self._prompt("Please enter book category: ").casefold()
-            except QuitInput:
-                self.menuBook()
-                return
-            matchingBooks = [
-                book for book in books if search in book.bookCategory.casefold()
-            ]
+            while True:
+                try:
+                    search = (
+                        self._prompt("Please enter book category: ").strip().casefold()
+                    )
+                except QuitInput:
+                    return
+
+                matchingBooks = [
+                    book
+                    for book in books
+                    if search and search in str(book.bookCategory).casefold()
+                ]
+
+                if matchingBooks:
+                    break
+
+                self.fancyTerminal.resetAfterError(
+                    "No books found in that category. Please try again."
+                )
 
         elif choice == "5":
             try:
@@ -317,7 +368,7 @@ class BookUI:
 
         while True:
             choice = (
-                input("Enter [E] to edit book information, or press Enter to skip: ")
+                input("Enter [E] to edit book information, or press Enter to go back: ")
                 .strip()
                 .casefold()
             )
@@ -325,7 +376,7 @@ class BookUI:
             if choice in ("e", ""):
                 break
 
-            print("Invalid choice. Enter E to edit or press Enter to skip.")
+            print("Invalid choice. Enter E to edit or press Enter to go back.")
 
         if choice == "e":
             if len(matchingBooks) == 1:
@@ -403,7 +454,7 @@ class BookUI:
             updatedBook = Book(**updatedData)
 
         except QuitInput:
-            return
+            return False
         except ValueError:
             print("Please enter a number for the Book ID or publication year.")
             return
@@ -431,9 +482,7 @@ class BookUI:
                 if book is not None:
                     break
 
-                self.fancyTerminal.resetAfterError(
-                    "Book not found. Please try again."
-                )
+                self.fancyTerminal.resetAfterError("Book not found. Please try again.")
 
             while True:
                 print(f"Title: {book.bookName}")

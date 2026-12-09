@@ -95,11 +95,12 @@ class LogicWrapper:
 
 
     def registerCopy(self, book, branchID) -> int:
+        """Calls upon book and registers a new copy of a book"""
         return self.datawrapper.registerCopy(book, branchID)
 
-    def listBookCopies(copy) -> list[PhysicalCopy]:
-        """Calls upon copy and returns a list of copy of a book"""
-        return [copy]
+    def listBookCopies(self, bookID):
+        """Calls upon book and list copies of books"""
+        return self.datawrapper.listBookCopies(bookID)
 
     # Loans
     def registerLoan(self, memberID: int, copyID:int) -> Loan:

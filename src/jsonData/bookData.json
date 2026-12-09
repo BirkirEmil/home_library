@@ -5,6 +5,7 @@
         "bookISBN": "9780451524935",
         "bookCategory": "Classic",
         "bookAuthor": "George Orwell",
+        "authorID": null,
         "bookID": 1
     },
     {
@@ -13,6 +14,7 @@
         "bookISBN": "9780451526342",
         "bookCategory": "Classic",
         "bookAuthor": "George Orwell",
+        "authorID": null,
         "bookID": 2
     },
     {
@@ -21,6 +23,7 @@
         "bookISBN": "9780141439518",
         "bookCategory": "Romance",
         "bookAuthor": "Jane Austen",
+        "authorID": null,
         "bookID": 3
     },
     {
@@ -29,6 +32,7 @@
         "bookISBN": "9780061120084",
         "bookCategory": "Classic",
         "bookAuthor": "Harper Lee",
+        "authorID": null,
         "bookID": 4
     },
     {
@@ -37,6 +41,7 @@
         "bookISBN": "9780743273565",
         "bookCategory": "Classic",
         "bookAuthor": "F. Scott Fitzgerald",
+        "authorID": null,
         "bookID": 5
     },
     {
@@ -45,6 +50,7 @@
         "bookISBN": "9780060850524",
         "bookCategory": "Science Fiction",
         "bookAuthor": "Aldous Huxley",
+        "authorID": null,
         "bookID": 6
     },
     {
@@ -53,6 +59,7 @@
         "bookISBN": "9781451673319",
         "bookCategory": "Science Fiction",
         "bookAuthor": "Ray Bradbury",
+        "authorID": null,
         "bookID": 7
     },
     {
@@ -61,6 +68,7 @@
         "bookISBN": "9780316769488",
         "bookCategory": "Classic",
         "bookAuthor": "J. D. Salinger",
+        "authorID": null,
         "bookID": 8
     },
     {
@@ -69,6 +77,7 @@
         "bookISBN": "9780141439471",
         "bookCategory": "Horror",
         "bookAuthor": "Mary Shelley",
+        "authorID": null,
         "bookID": 9
     },
     {
@@ -77,6 +86,7 @@
         "bookISBN": "9780380730407",
         "bookCategory": "Mystery",
         "bookAuthor": "Daphne du Maurier",
+        "authorID": null,
         "bookID": 10
     },
     {
@@ -85,6 +95,7 @@
         "bookISBN": "9780547928227",
         "bookCategory": "Fantasy",
         "bookAuthor": "J. R. R. Tolkien",
+        "authorID": null,
         "bookID": 11
     },
     {
@@ -93,6 +104,7 @@
         "bookISBN": "9780547928210",
         "bookCategory": "Fantasy",
         "bookAuthor": "J. R. R. Tolkien",
+        "authorID": null,
         "bookID": 12
     },
     {
@@ -101,6 +113,7 @@
         "bookISBN": "9781408855652",
         "bookCategory": "Children",
         "bookAuthor": "J. K. Rowling",
+        "authorID": null,
         "bookID": 13
     },
     {
@@ -109,6 +122,7 @@
         "bookISBN": "9781408855669",
         "bookCategory": "Children",
         "bookAuthor": "J. K. Rowling",
+        "authorID": null,
         "bookID": 14
     },
     {
@@ -117,6 +131,7 @@
         "bookISBN": "9780441172719",
         "bookCategory": "Science Fiction",
         "bookAuthor": "Frank Herbert",
+        "authorID": null,
         "bookID": 15
     },
     {
@@ -125,6 +140,7 @@
         "bookISBN": "9780345391803",
         "bookCategory": "Science Fiction",
         "bookAuthor": "Douglas Adams",
+        "authorID": null,
         "bookID": 16
     },
     {
@@ -133,6 +149,7 @@
         "bookISBN": "9780756404741",
         "bookCategory": "Fantasy",
         "bookAuthor": "Patrick Rothfuss",
+        "authorID": null,
         "bookID": 17
     },
     {
@@ -141,6 +158,7 @@
         "bookISBN": "9780593135204",
         "bookCategory": "Science Fiction",
         "bookAuthor": "Andy Weir",
+        "authorID": null,
         "bookID": 18
     },
     {
@@ -149,6 +167,7 @@
         "bookISBN": "9780553418026",
         "bookCategory": "Science Fiction",
         "bookAuthor": "Andy Weir",
+        "authorID": null,
         "bookID": 19
     },
     {
@@ -157,6 +176,7 @@
         "bookISBN": "9780553593716",
         "bookCategory": "Fantasy",
         "bookAuthor": "George R. R. Martin",
+        "authorID": null,
         "bookID": 20
     },
     {
@@ -165,6 +185,7 @@
         "bookISBN": "9780307454546",
         "bookCategory": "Thriller",
         "bookAuthor": "Stieg Larsson",
+        "authorID": null,
         "bookID": 21
     },
     {
@@ -173,6 +194,7 @@
         "bookISBN": "9780307588371",
         "bookCategory": "Thriller",
         "bookAuthor": "Gillian Flynn",
+        "authorID": null,
         "bookID": 22
     },
     {
@@ -181,6 +203,7 @@
         "bookISBN": "9780307474278",
         "bookCategory": "Thriller",
         "bookAuthor": "Dan Brown",
+        "authorID": null,
         "bookID": 23
     },
     {
@@ -189,6 +212,7 @@
         "bookISBN": "9780062693662",
         "bookCategory": "Mystery",
         "bookAuthor": "Agatha Christie",
+        "authorID": null,
         "bookID": 24
     },
     {
@@ -197,6 +221,7 @@
         "bookISBN": "9780099541837",
         "bookCategory": "Mystery",
         "bookAuthor": "Arnaldur Indriðason",
+        "authorID": null,
         "bookID": 25
     },
     {
@@ -205,6 +230,7 @@
         "bookISBN": "9780312427320",
         "bookCategory": "Mystery",
         "bookAuthor": "Arnaldur Indriðason",
+        "authorID": null,
         "bookID": 26
     },
     {
@@ -213,6 +239,7 @@
         "bookISBN": "9780679767923",
         "bookCategory": "Fiction",
         "bookAuthor": "Halldór Laxness",
+        "authorID": null,
         "bookID": 27
     },
     {
@@ -221,6 +248,7 @@
         "bookISBN": "9781400034253",
         "bookCategory": "Fiction",
         "bookAuthor": "Halldór Laxness",
+        "authorID": null,
         "bookID": 28
     },
     {
@@ -229,6 +257,7 @@
         "bookISBN": "9780062316097",
         "bookCategory": "History",
         "bookAuthor": "Yuval Noah Harari",
+        "authorID": null,
         "bookID": 29
     },
     {
@@ -237,6 +266,7 @@
         "bookISBN": "9781631492228",
         "bookCategory": "History",
         "bookAuthor": "Mary Beard",
+        "authorID": null,
         "bookID": 30
     },
     {
@@ -245,6 +275,7 @@
         "bookISBN": "9780345539434",
         "bookCategory": "Science",
         "bookAuthor": "Carl Sagan",
+        "authorID": null,
         "bookID": 31
     },
     {
@@ -253,6 +284,7 @@
         "bookISBN": "9780553380163",
         "bookCategory": "Science",
         "bookAuthor": "Stephen Hawking",
+        "authorID": null,
         "bookID": 32
     },
     {
@@ -261,6 +293,7 @@
         "bookISBN": "9780735211292",
         "bookCategory": "Self-help",
         "bookAuthor": "James Clear",
+        "authorID": null,
         "bookID": 33
     },
     {
@@ -269,6 +302,7 @@
         "bookISBN": "9780399590504",
         "bookCategory": "Biography",
         "bookAuthor": "Tara Westover",
+        "authorID": null,
         "bookID": 34
     },
     {
@@ -277,6 +311,7 @@
         "bookISBN": "9780553296983",
         "bookCategory": "Biography",
         "bookAuthor": "Anne Frank",
+        "authorID": null,
         "bookID": 35
     },
     {
@@ -285,6 +320,7 @@
         "bookISBN": "9780132350884",
         "bookCategory": "Computer Science",
         "bookAuthor": "Robert C. Martin",
+        "authorID": null,
         "bookID": 36
     },
     {
@@ -293,6 +329,7 @@
         "bookISBN": "9780735619678",
         "bookCategory": "Computer Science",
         "bookAuthor": "Steve McConnell",
+        "authorID": null,
         "bookID": 37
     },
     {
@@ -301,6 +338,7 @@
         "bookISBN": "9780131177055",
         "bookCategory": "Computer Science",
         "bookAuthor": "Michael Feathers",
+        "authorID": null,
         "bookID": 38
     },
     {
@@ -309,6 +347,7 @@
         "bookISBN": "9780134757599",
         "bookCategory": "Computer Science",
         "bookAuthor": "Martin Fowler",
+        "authorID": null,
         "bookID": 39
     },
     {
@@ -317,6 +356,7 @@
         "bookISBN": "9781617292231",
         "bookCategory": "Computer Science",
         "bookAuthor": "Aditya Bhargava",
+        "authorID": null,
         "bookID": 40
     },
     {
@@ -325,6 +365,7 @@
         "bookISBN": "9781718502703",
         "bookCategory": "Computer Science",
         "bookAuthor": "Eric Matthes",
+        "authorID": null,
         "bookID": 41
     },
     {
@@ -333,6 +374,7 @@
         "bookISBN": "9781593279929",
         "bookCategory": "Computer Science",
         "bookAuthor": "Al Sweigart",
+        "authorID": null,
         "bookID": 42
     },
     {
@@ -341,6 +383,7 @@
         "bookISBN": "9781492056355",
         "bookCategory": "Computer Science",
         "bookAuthor": "Luciano Ramalho",
+        "authorID": null,
         "bookID": 43
     },
     {
@@ -349,6 +392,7 @@
         "bookISBN": "9780156012195",
         "bookCategory": "Children",
         "bookAuthor": "Antoine de Saint-Exupéry",
+        "authorID": null,
         "bookID": 44
     },
     {
@@ -357,6 +401,7 @@
         "bookISBN": "9780142410370",
         "bookCategory": "Children",
         "bookAuthor": "Roald Dahl",
+        "authorID": null,
         "bookID": 45
     },
     {
@@ -365,6 +410,7 @@
         "bookISBN": "9780064400558",
         "bookCategory": "Children",
         "bookAuthor": "E. B. White",
+        "authorID": null,
         "bookID": 46
     },
     {
@@ -373,6 +419,7 @@
         "bookISBN": "9780399226908",
         "bookCategory": "Children",
         "bookAuthor": "Eric Carle",
+        "authorID": null,
         "bookID": 47
     },
     {
@@ -381,6 +428,7 @@
         "bookISBN": "9780062315007",
         "bookCategory": "Fiction",
         "bookAuthor": "Paulo Coelho",
+        "authorID": null,
         "bookID": 48
     },
     {
@@ -389,6 +437,7 @@
         "bookISBN": "9780735219090",
         "bookCategory": "Fiction",
         "bookAuthor": "Delia Owens",
+        "authorID": null,
         "bookID": 49
     },
     {
@@ -397,6 +446,25 @@
         "bookISBN": "9780525559474",
         "bookCategory": "Fiction",
         "bookAuthor": "Matt Haig",
+        "authorID": null,
         "bookID": 50
+    },
+    {
+        "bookName": "Divergent",
+        "bookYear": 2012,
+        "bookISBN": "099887766554",
+        "bookCategory": "Dystopian",
+        "bookAuthor": "Veronica Roth",
+        "authorID": null,
+        "bookID": 51
+    },
+    {
+        "bookName": "Alegiant",
+        "bookYear": 2016,
+        "bookISBN": "122334455667",
+        "bookCategory": "Dystopian",
+        "bookAuthor": "Veronica Roth",
+        "authorID": null,
+        "bookID": 52
     }
 ]

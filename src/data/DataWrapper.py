@@ -87,12 +87,12 @@ class DataWrapper:
         """Calls upon PhysicalCopy and returns info about said copy"""
         return self
 
-    def listBookCopies(self) -> list[PhysicalCopy]:
+    def listBookCopies(self, bookID):
         """Calls upon PhysicalCopy and returns a list of all copies of a book"""
-        return self
+        return self.branchData.loadCopiesOfBook(bookID)
 
     # Loans
-    def registerLoan(self, memberID: int, copyID:int) -> Loan:
+    def registerLoan(self, memberID: int, copyID: int) -> Loan:
         """Calls upon loan and returns a newly registered loan"""
         return self.loanData.saveLoan(memberID, copyID)
 
@@ -159,27 +159,21 @@ class DataWrapper:
         """Calls upon branch and lists all branches"""
         return self.branchData.loadBranches()
 
-
     def infoBranch(self, branchID) -> Branch:
         """Calls upon branch and returns info on said branches"""
         return self.branchData.loadBranchInfo(branchID)
-
 
     def listCopiesInBranch(self, branchID) -> list[Branch]:
         """Calls upon branch and lists all copies of a book in a given branch"""
         return self.branchData.loadCopiesInBranch(branchID)
 
-
     def registerBranch(self, branch) -> Branch:
         """Calls upon branch and registers a new branch"""
         return self.branchData.saveNewBranch(branch)
 
-
     def editBranch(self, branch) -> Branch:
         """Calls upon branch and returns modified info on branch"""
         return self.branchData.updateBranch(branch)
-
-    
 
     # Author & Category
     def registerAuthor(self, author: Author) -> Author:
@@ -198,11 +192,9 @@ class DataWrapper:
         """Calls upon category and returns a newly registered category"""
         return self.categoryData.saveCategory(category)
 
-
     def listCategories(self) -> list[Category]:
         return self.categoryData.loadCategory()
 
     def editCategory(self, currentCategoryName: str, newCategoryName: str) -> bool:
         """Calls upon category and returns modified info on category"""
         return self.categoryData.updateCategory(currentCategoryName, newCategoryName)
-    

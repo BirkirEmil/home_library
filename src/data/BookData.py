@@ -18,10 +18,17 @@ class BookData:
 
         highestID = 0
         for savedBook in books:
+            if (
+                savedBook.bookName.strip().lower() == book.bookName.strip().lower()
+                and savedBook.bookAuthor.strip().lower() == book.bookAuthor.strip().lower()
+                and savedBook.bookYear == book.bookYear
+            ):
+                raise ValueError("This book is already registered.")
+
             if savedBook.bookID is not None and savedBook.bookID > highestID:
                 highestID = savedBook.bookID
-
         book.bookID = highestID + 1
+
 
         for savedBook in books:
             if savedBook.bookID == book.bookID:
@@ -42,8 +49,7 @@ class BookData:
             }
             booksToSave.append(bookInfo)
 
-        with open("data_files/books.json", "w", encoding="utf-8") as file:
-            json.dump(booksToSave, file)
+        self.saveFile(booksToSave)
 
         return book
 
