@@ -27,15 +27,14 @@ class MainMenuUI:
     def _prompt(self, question: any) -> str:
         answer = input(f"{question}").strip()
         if answer.lower() == "q":
-            raise QuitInput
-        if answer.lower() == "h":
-            self.menuMainMenu()
-        return answer
+            return "back"
+        else:   
+            return answer
 
     def menuMainMenu(self) -> None:
-        self.fancyTerminal.resetCrumbs()
-        self.fancyTerminal.bannerClear()
         while True:
+            self.fancyTerminal.resetCrumbs()
+            self.fancyTerminal.bannerClear()
             print(
                 "Welcome NAME, what do you want to do:\n\n"
                 "[1] Member\n"
@@ -52,37 +51,30 @@ class MainMenuUI:
             if choice == "1":
                 self.fancyTerminal.addCrumb("Members")
                 self.memberMenu.menuMember()
-                break
 
             elif choice == "2":
                 self.fancyTerminal.addCrumb("Books")
                 self.bookMenu.menuBook()
-                break
 
             elif choice == "3":
                 self.fancyTerminal.addCrumb("Loans")
                 self.loanMenu.menuLoan()
-                break
 
             elif choice == "4":
                 self.fancyTerminal.addCrumb("Reservations")
                 self.reservationMenu.menuReservation()
-                break
 
             elif choice == "5":
                 self.fancyTerminal.addCrumb("Branches")
                 self.branchMenu.menuBranch()
-                break
 
             elif choice == "6":
                 self.fancyTerminal.addCrumb("Fines")
                 self.fineMenu.memberFines()
-                break
             
             elif choice == "q":
-                raise SystemExit
+                raise quit()
                 
-            
             else:
                 self.fancyTerminal.bannerClear()
                 print("Invalid input, Please try again \n")

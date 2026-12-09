@@ -1,5 +1,5 @@
 from models.branch import Branch
-
+from models.exceptions import NotFoundError
 
 from data.DataWrapper import DataWrapper as DataWrapper_Type_hint # for type hints only
 
@@ -7,6 +7,10 @@ from data.DataWrapper import DataWrapper as DataWrapper_Type_hint # for type hin
 class BranchLogic:
     def __init__(self, dataWrapper):
         self.dataWrapper = dataWrapper
+
+    def _validZip(self, branchZip) -> bool:
+        """Checks if Zip code conforms to the Icelandic standard"""
+        return len(str(branchZip)) == 3 and str(branchZip).isdigit()
 
 
     def listBranches(self):
@@ -18,37 +22,57 @@ class BranchLogic:
 
 
     def infoBranch(self, branchID):
-        """Gets information about a specific branch.
-        Does not need to touch the information being passed along.
+        """Gets a list with information about all branches.
+        Goes through the list of branches, finds the right one and returns it.
         """
+        branches: list[Branch] = self.dataWrapper.listBranches()
 
-        return self.dataWrapper.infoBranch(branchID)
+        for branch in branches:
+            if branch.branchID == branchID:
+                return branch
+
+        raise NotFoundError("ID does not exist, please try again")
 
 
-    def listCopiesInBranch(self, branchID):
-        """Gets information about copies in a specific branch.
-        Does not need to touch the information being passed along.
+    def listCopiesInBranch(self, branchID: str) -> list[PhysicalCopy]:
+        """Gets information about all copies in all branches.
+        Returns all copies in a specific branch.
         """
-        
-        return self.dataWrapper.listCopiesInBranch(branchID)
+        all_copies: list[PhysicalCopy] = self.dataWrapper.listCopiesInBranch()
+        copyList: list[PhysicalCopy] = []
+
+        for copy in all_copies:
+            if copy.copyLoc == branchID:
+                copyList.append(copy)
+
+        return copyList
 
 
     def registerBranch(self, newBranch):
         """Checks, sends and returns a new branch.
-        Checks if Zip code conforms to the Icelandic standard
+        
         and sends information to the data wrapper so it can make the ID,
         save the  new branch and send it to the UI layer for confirmation"""
         newBranch = newBranch
 
-        if len(newBranch.branchZip) == 3 and int(newBranch.branchZip):
+        if self._validZip(newBranch.branchZip):
+            existingBranches: list[Branch] = self.dataWrapper.listBranches()
+            newBranch.branchID = str(max((int(branch.branchID) for branch in existingBranches), default=0) + 1)
             return self.dataWrapper.registerBranch(newBranch)
         else:
             return newBranch
 
 
     def editBranch(self, branch):
-        """Gets information about what to change.
+        """Recieves information about what to change, changes it and sends the changes.
         Does not need to touch the information being passed along.
         """
-        
-        return self.dataWrapper.editBranch(branch)
+        branches: list[Branch] = self.dataWrapper.listBranches()
+
+        for oldBranch in branches:
+            if oldBranch.branchID == str(branch.branchID):
+                if not self._validZip(branch.branchZip):
+                    raise NotFoundError("Incorrect zip code format, try again")
+                return self.dataWrapper.editBranch(branch)
+
+        raise NotFoundError("ID does not exist, please try again")
