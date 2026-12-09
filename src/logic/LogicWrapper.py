@@ -66,7 +66,7 @@ class LogicWrapper:
         return self.memberLogic.editMember(member)
 
     def existsMemberIDMember(self, memberID: int):
-        return self.loanLogic.existsMemberIDLoan(memberID)
+        return self.memberLogic.existsMemberIDMember(memberID)
 
     # Books
     def registerBook(self, book):

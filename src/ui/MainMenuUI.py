@@ -2,6 +2,7 @@
 from models.exceptions import LibraryError, QuitInput
 # UI layer
 from ui.Terminal import FancyTerminal
+from models.exceptions import LibraryError, QuitInput
 from ui.BookUI import BookUI
 from ui.BranchUI import BranchUI
 #from ui.FinesUI import FinesUI # gives and error when run
