@@ -1,7 +1,6 @@
 from models.member import Member
 from logic.LogicWrapper import LogicWrapper
 from models.exceptions import LibraryError, QuitInput, AlreadyExistsError
-import re
 
 class MemberUI:
     def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None:

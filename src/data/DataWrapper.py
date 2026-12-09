@@ -113,6 +113,10 @@ class DataWrapper:
         """Calls upon loan and returns a newly registered return"""
         return self.loanData.saveReturnCopy(loan)
 
+    def listCurrentOverdues(self):
+        """Calls upon loan and returns a list of all overdue loans"""
+        return self.loanData.loadCurrentOverdues()
+
     # Reservations
     def registerReserve(self, reservation) -> Reservation:
         """Calls upon reservation and returns a newly registered reservation"""

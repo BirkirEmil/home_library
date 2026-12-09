@@ -130,4 +130,10 @@ class LoanData:
             info["Loans"] = itemList
 
         self.saveFile(readFile)
-        #print(readFile)
+
+    def loadCurrentOverdues(self):
+        readFile = self.readFile()
+
+        currentOverDues: list[Loan] = []
+        for info in readFile:
+            currentOverDues.append(info)
