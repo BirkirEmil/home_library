@@ -6,9 +6,8 @@ class BookLogic:
         savedBook = self.dataWrapper.registerBook(book)
         return savedBook
 
-    def listBooks(self, book):
-        books = self.dataWrapper.listBooks(book)
-        return books
+    def listBooks(self):
+        return self.dataWrapper.listBooks()
 
     def infoBook(self, bookID):
         return self.dataWrapper.infoBook(bookID)

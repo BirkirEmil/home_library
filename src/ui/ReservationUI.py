@@ -2,7 +2,6 @@
 from logic.LogicWrapper import LogicWrapper 
 from ui.Terminal import FancyTerminal
 from models.exceptions import LibraryError, QuitInput
-from typing import Callable
 
 class ReservationUI:
 

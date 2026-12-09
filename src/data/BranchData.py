@@ -66,6 +66,23 @@ class BranchData:
                     copyList.append(copy)
                 return copyList
 
+    def loadCopiesOfBook(self, bookID):
+        branches = self.helpers._readFile(self.fileName)
+        copies = []
+
+        for branchID, branch in branches.items():
+            for book in branch["Books"]:
+                if book["bookID"] == bookID:
+                    copy = PhysicalCopy(
+                        copyOfBookID=bookID,
+                        copyLoc=int(branchID),
+                        copyID=book["copyID"],
+                        copyTitle=book["Title"],
+                    )
+                    copies.append(copy)
+
+        return copies
+
 
     def saveNewBranch(self, branch):
         """Saves the information about a new branch into a file"""

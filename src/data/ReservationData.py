@@ -5,6 +5,8 @@ from models.exceptions import NotFoundError
 
 class ReservationData:
 
+    cache:list = None
+
     def __init__(self):
         pass        
     
@@ -49,15 +51,20 @@ class ReservationData:
     
 #hjálparararar
     def _readFile(self) -> list:
+        if self.reservationCache != None:
+            return self.reservationCache
         try:
             with open("jsonData/reservations.json", "r", newline="", encoding="utf-8")as file:
-                return json.load(file)
+                reservationDataJSON = json.load(file)
+            self.reservationCache = reservationDataJSON
+            return reservationDataJSON
         except FileNotFoundError:
             return []
 
     def _writeFile(self, saved):
         with open("jsonData/reservations.json", "w", encoding="utf-8") as file:
             json.dump(saved, file, indent=4, ensure_ascii=False)
+        self.reservationCache = saved
 
     def _toDict(self, reservation):
         expiration = None

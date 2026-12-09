@@ -2,7 +2,6 @@
 from models.branch import Branch
 from models.exceptions import LibraryError, NotFoundError
 
-
 class BranchUI:
     def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
         self.menuMainMenu: Callable = menuMainMenu
