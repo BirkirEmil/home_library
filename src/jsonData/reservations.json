@@ -24,7 +24,7 @@
         "memberID": 1,
         "bookID": 3,
         "startDate": "2026-12-08",
-        "status": "active",
+        "status": "cancelled",
         "expirationDate": null
     },
     {
@@ -38,6 +38,48 @@
         "memberID": 4,
         "bookID": 1,
         "startDate": "2026-12-08",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 7,
+        "bookID": 25,
+        "startDate": "2026-12-09",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 1,
+        "bookID": 2,
+        "startDate": "2026-12-09",
+        "status": "cancelled",
+        "expirationDate": null
+    },
+    {
+        "memberID": 22,
+        "bookID": 13,
+        "startDate": "2026-12-09",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 34,
+        "bookID": 2,
+        "startDate": "2026-12-09",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 22,
+        "bookID": 25,
+        "startDate": "2026-12-09",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 1,
+        "bookID": 25,
+        "startDate": "2026-12-09",
         "status": "active",
         "expirationDate": null
     }

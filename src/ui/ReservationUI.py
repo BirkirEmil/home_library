@@ -168,7 +168,7 @@ class ReservationUI:
             self._printMemberReservations(reservations)
             try:
                 bookID = self._prompt("Please enter the book ID of the reservation to cancel: ")
-            except QuitInput:
+            except:
                 self.menuReservation()
             if not bookID.isdigit():
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
@@ -185,6 +185,7 @@ class ReservationUI:
 
     def _printBookQueue(self, reservations) -> None:
         """Prints the reservation queue for a book"""
+        print(f"┌{"─"*11}┬{"─"*11}┬{"─"*26}┬{"─"*17}┐")
         print(f"│ {"NO.": <10}│ {"MEMBER ID": <10}│ {"MEMBER NAME": <25}│ {"RESERVED ON": <16}│")
         print(f"├{"─"*11}┼{"─"*11}┼{"─"*26}┼{"─"*17}┤")
         num = 1
@@ -192,14 +193,17 @@ class ReservationUI:
             member = self.logicWrapper.infoMember(reservation.memberID)
             print(f"│ {num:<10}│ {reservation.memberID:<10}│ {member.memberName:<25}│ {reservation.startDate!s: <16}│")
             num += 1
+        print(f"└{"─"*11}┴{"─"*11}┴{"─"*26}┴{"─"*17}┘")
         print()
         
         
     def _printMemberReservations(self, reservations) -> None:
         """"""
+        print(f"┌{"─"*9}┬{"─"*25}┬{"─"*21}┬{"─"*11}┐")
         print(f"│ {"BOOK ID": <8}│ {"TITLE": <24}│ {"RESERVED ON": <20}│ {"STATUS": <10}│")
         print(f"├{"─"*9}┼{"─"*25}┼{"─"*21}┼{"─"*11}┤")
         for reservation in reservations:
             book = self.logicWrapper.infoBook(reservation.bookID)
             print(f"│ {book.bookID:<8}│ {book.bookName:<24}│ {reservation.startDate!s:<20}│ {reservation.status: <10}│")
+        print(f"└{"─"*9}┴{"─"*25}┴{"─"*21}┴{"─"*11}┘")
         print()

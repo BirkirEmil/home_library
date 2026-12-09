@@ -5,7 +5,7 @@ from models.exceptions import NotFoundError
 
 class ReservationData:
 
-    cache:list = None
+    reservationCache:list = None
 
     def __init__(self):
         pass        
