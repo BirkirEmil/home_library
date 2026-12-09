@@ -1,5 +1,5 @@
 from models.branch import Branch
-from models.exceptions import LibraryError, NotFoundError
+from models.exceptions import NotFoundError
 
 from data.DataWrapper import DataWrapper as DataWrapper_Type_hint # for type hints only
 
@@ -61,7 +61,6 @@ class BranchLogic:
             return self.dataWrapper.registerBranch(newBranch)
         else:
             return newBranch
-        
 
 
     def editBranch(self, branch):

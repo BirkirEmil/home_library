@@ -48,7 +48,7 @@ class BranchUI:
                 self.fancyTerminal.addCrumb("Edit")
                 self.fancyTerminal.bannerClear()
                 self.editBranch()
-            
+
             elif choice == "back":
                 return
 
@@ -89,7 +89,6 @@ class BranchUI:
                 self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 return
-            
             elif selection in ("1", "2", "3"):
                 original = (branch.branchName, branch.branchAddress, branch.branchZip)
                 if selection == "1":
@@ -99,7 +98,6 @@ class BranchUI:
                         self.fancyTerminal.removeCrumb()
                         return
                 elif selection == "2":
-                    
                     change: str = self._prompt("Please enter new Address: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
@@ -126,7 +124,6 @@ class BranchUI:
                 self.fancyTerminal.bannerClear()
                 print("Wrong input, try again")
                 print()
-                
 
 
     def listBranches(self) -> None:
