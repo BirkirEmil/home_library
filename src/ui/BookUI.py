@@ -183,11 +183,11 @@ class BookUI:
                     return
 
                 book: Book = Book(
-                    bookName=bookTitle,
-                    bookYear=bookPublicationYear,
-                    bookAuthor=bookAuthor,
-                    bookISBN=bookISBN,
-                    bookCategory=bookCategory,
+                    Title=bookTitle,
+                    Year=bookPublicationYear,
+                    Author=bookAuthor,
+                    ISBN=bookISBN,
+                    Category=bookCategory,
                 )
 
                 try:
