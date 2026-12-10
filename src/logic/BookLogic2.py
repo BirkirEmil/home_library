@@ -1,74 +1,67 @@
 from models.book import Book
-from models.exceptions import NotFoundError
+from models.physicalCopy import PhysicalCopy
 
-from data.DataWrapper import DataWrapper as DataWrapper_Type_hint # for type hints only
+from models.exceptions import NotFoundError
 
 
 class BookLogic:
     def __init__(self, dataWrapper):
         self.dataWrapper = dataWrapper
 
-    def _validZip(self, branchZip) -> bool:
-        """Checks if Zip code conforms to the Icelandic standard"""
-        return len(str(branchZip)) == 3 and str(branchZip).isdigit()
-
 
     def listBooks(self):
-        """Gets and returns information about all branches.
+        """Gets and returns information about all books.
         Does not need to touch the information being passed along.
         """
-
         return self.dataWrapper.listBooks()
 
 
     def infoBook(self, bookID):
-        """Gets a list with information about all branches.
-        Goes through the list of branches, finds the right one and returns it.
+        """Gets a list with information about all books.
+        Goes through the list of books, finds the right one and returns it.
         """
-        branches: list[Book] = self.dataWrapper.listBooks()
+        books: list[Book] = self.dataWrapper.listBooks()
 
-        for book in branches:
+        for book in books:
             if book.bookID == bookID:
                 return book
 
         raise NotFoundError("ID does not exist, please try again")
 
 
-    def listBookCopies(self, branchID: str) -> list[PhysicalCopy]:
-        """Gets information about all copies in all branches.
-        Returns all copies in a specific branch.
+    def listBookCopies(self, bookID: str) -> list[PhysicalCopy]:
+        """Gets information about all copies from all books.
+        Returns all copies from specific book.
         """
         all_copies: list[PhysicalCopy] = self.dataWrapper.listBookCopies()
         copyList: list[PhysicalCopy] = []
 
         for copy in all_copies:
-            if copy.copyLoc == branchID:
+            if copy.copyLoc == bookID:
                 copyList.append(copy)
 
         return copyList
 
 
-    def registerBook(self, newBranch):
-        """Checks, sends and returns a new branch.
+    # def registerBook(self, newBranch):
+    #     """Checks, sends and returns a new branch.
 
-        and sends information to the data wrapper so it can make the ID,
-        save the  new branch and send it to the UI layer for confirmation"""
-        newBranch = newBranch
+    #     and sends information to the data wrapper so it can make the ID,
+    #     save the  new branch and send it to the UI layer for confirmation"""
+    #     newBranch = newBranch
 
-       
-        existingBranches: list[Branch] = self.dataWrapper.listBooks()
-        existingAuthors: list[Author] = self.dataWrapper.listAuthors()
-        newBranch.bookID = str(max((int(branch.bookID) for branch in existingBranches), default=0) + 1)
-        newBranch.authorID = str(max((int(branch.authorID) for branch in existingAuthors), default=0) + 1)
-        return self.dataWrapper.registerBook(newBranch)
-     
+    #     existingBranches: list[Branch] = self.dataWrapper.listBooks()
+    #     existingAuthors: list[Author] = self.dataWrapper.listAuthors()
+    #     newBranch.bookID = str(max((int(branch.bookID) for branch in existingBranches), default=0) + 1)
+    #     newBranch.authorID = str(max((int(branch.authorID) for branch in existingAuthors), default=0) + 1)
+    #     return self.dataWrapper.registerBook(newBranch)
 
 
-    def editBook(self, book):
+
+    def editBook(self, newBookInfo):
         """Recieves information about what to change, changes it and sends the changes.
         Does not need to touch the information being passed along.
         """
-        for oldBook in self.dataWrapper.listBooks():
-            if oldBook.bookID == int(book.bookID):
-                return self.dataWrapper.editBook(oldBook.bookID, book)
-        raise NotFoundError("ID does not exist, please try again")
+
+        return self.dataWrapper.editBook(newBookInfo)
+

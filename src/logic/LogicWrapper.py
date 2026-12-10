@@ -3,7 +3,6 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
-from models.exceptions import QuitInput, LibraryError
 from models.fine import Fine
 from models.loan import Loan
 from models.member import Member
@@ -137,7 +136,7 @@ class LogicWrapper:
     def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
         '''Calls reservation and cancels reservation for a member'''
         return self.reservationLogic.cancelReserve(memberID, bookID)
-    
+
     def notifyCopyAvailable(self, bookID):
         return self.reservationLogic.notifyCopyAvailable(bookID)
 
@@ -187,7 +186,7 @@ class LogicWrapper:
         """Calls branch and returns a modified branch"""
         return self.branchLogic.editBranch(branch)
 
-    
+
     # Categories & Authors
     def registerCategory(self, category: Category) -> Category:
         """Calls category and returns a newly registered category"""
@@ -196,7 +195,7 @@ class LogicWrapper:
     def listCategories(self) -> list[Category]:
         """Returns a list of the categories"""
         return self.categoryLogic.listCategories()
-    
+
     def editCategory(self, currentCategoryName: str, newCategoryName: str) -> bool:
         """Update a category name and return whether it succeeded."""
         return self.categoryLogic.editCategory(currentCategoryName, newCategoryName)
@@ -216,10 +215,5 @@ class LogicWrapper:
         return None
 
     def editAuthor(self, author: Author) -> bool:
-        """Updeate a author name and return wether it suceeded."""
+        """Updeate a author name and return wether it succeeded."""
         return self.datawrapper.editAuthor(author)
-
-    #def expentions(exceptions) -> Exception:
-        #return exceptions
-
-    

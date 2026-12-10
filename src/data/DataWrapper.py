@@ -3,7 +3,6 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
-from models.exceptions import QuitInput, LibraryError
 from models.fine import Fine
 from models.loan import Loan
 from models.member import Member
@@ -75,9 +74,9 @@ class DataWrapper:
         """Return the book with this ID, if it exists."""
         return self.bookData.loadBookInfo(bookID)
 
-    def editBook(self, bookID, book: Book) -> bool:
+    def editBook(self, newBookInfo: Book) -> bool:
         """Save changes to an existing book."""
-        return self.bookData2.updateBook(bookID, book)
+        return self.bookData2.updateBook(newBookInfo)
 
     # Copies
     def registerCopy(self, book, branchID) -> int:

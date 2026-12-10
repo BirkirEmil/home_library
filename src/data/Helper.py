@@ -1,4 +1,14 @@
+from pathlib import Path
 import json
+
+files = Path.cwd()
+
+print(files)
+print(files.parent)
+print(files.parent / "dataFiles")
+fileStructure = Path.cwd().parent / "dataFiles"
+print(fileStructure)
+input()
 
 class Helpers:
     """Helper functions for Json.
@@ -7,12 +17,16 @@ class Helpers:
 
     def _readFile(self, fileName: str) -> dict:
             try:
-                with open(f"../dataFiles/{fileName}", "r", newline="", encoding="utf-8")as read_file:
+                fileStructure = Path.cwd().parent / "dataFiles"
+                with open(f"{fileStructure}/{fileName}",
+                            "r", newline="", encoding="utf-8")as read_file:
                     return json.load(read_file)
             except FileNotFoundError:
                 raise FileNotFoundError("Json file is missing")
 
 
     def _writeFile(self, fileName: str, writeData: dict) -> None:
-        with open(f"../dataFiles/{fileName}", "w", newline="", encoding="utf-8")as write_file:
+        fileStructure = Path.cwd().parent / "dataFiles"
+        with open(f"{fileStructure}/{fileName}",
+                     "w", newline="", encoding="utf-8")as write_file:
             json.dump(writeData, write_file, indent=4, ensure_ascii=False)

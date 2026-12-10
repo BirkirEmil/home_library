@@ -1,6 +1,7 @@
 # models
 from models.book import Book
 from models.physicalCopy import PhysicalCopy
+from models.exceptions import NotFoundError
 # data
 from data.Helper import Helpers
 
@@ -35,31 +36,12 @@ class BookData:
                 copy: PhysicalCopy = PhysicalCopy(
                                 copyID = book["copyID"],
                                 copyTitle = book["Title"],
-                                copyStatus = "Available", #branchCopies["Status"]?
                             # not needed for the copies, needed for the model
                                 copyOfBookID = book["copyID"],
                                 copyLoc = branchIdentifier
                                 )
                 copyList.append(copy)
         return copyList
-
-
-    def loadCopiesOfBook(self, bookID): # wtf is this doing here? needs docstring and type hints
-        branches: dict[str, dict[str, str, int, list[PhysicalCopy]]] = self.helpers._readFile(self.fileName)
-        copies = []
-
-        for branchID, branch in branches.items():
-            for book in branch["Books"]:
-                if book["bookID"] == bookID: # LOGIC LAYER
-                    copy = PhysicalCopy(
-                        copyOfBookID=bookID,
-                        copyLoc=int(branchID),
-                        copyID=book["copyID"],
-                        copyTitle=book["Title"],
-                    )
-                    copies.append(copy)
-
-        return copies
 
 
     def saveNewBook(self, book) -> Book:
@@ -81,16 +63,20 @@ class BookData:
         return book
 
 
-    def updateBook(self, bookID, newBookInfo) -> Book:
-        """Updates a specific branch with new information"""
+    def updateBook(self, newBookInfo):
+        """Updates a specific book with new information"""
         books = self.helpers._readFile(self.fileName)
 
-        book = next(b for b in books if b["ID"] == bookID)
-        book["Title"] = newBookInfo.bookTitle
-        book["ISBN"] = int(newBookInfo.bookISBN)
-        book["Author"] = newBookInfo.bookAuthor
-        book["Category"] = newBookInfo.bookCategory
-        book["Year"] = int(newBookInfo.bookYear)
+        for book in books:
+            if book["ID"] == int(newBookInfo.bookID):
+                book["Title"] = newBookInfo.bookTitle
+                book["ISBN"] = int(newBookInfo.bookISBN)
+                book["Author"] = newBookInfo.bookAuthor
+                book["Category"] = newBookInfo.bookCategory
+                book["Year"] = int(newBookInfo.bookYear)
+                break
+        else:
+            raise NotFoundError("ID does not exist, please try again")
 
         self.helpers._writeFile(self.fileName, books)
         return newBookInfo

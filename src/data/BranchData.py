@@ -48,7 +48,7 @@ class BranchData:
 
         for branchID, branch in branches.items():
             for book in branch["Books"]:
-                if book["bookID"] == bookID: # LOGIC LAYER
+                if book["bookID"] == bookID:
                     copy = PhysicalCopy(
                         copyOfBookID=bookID,
                         copyLoc=int(branchID),

@@ -1,8 +1,7 @@
+# models
 from models.branch import Branch
+from models.physicalCopy import PhysicalCopy
 from models.exceptions import NotFoundError
-
-from data.DataWrapper import DataWrapper as DataWrapper_Type_hint # for type hints only
-
 
 class BranchLogic:
     def __init__(self, dataWrapper):
@@ -25,12 +24,13 @@ class BranchLogic:
         """Gets a list with information about all branches.
         Goes through the list of branches, finds the right one and returns it.
         """
+        if not branchID.isdigit():
+            raise ValueError ("Wrong input, try again")
         branches: list[Branch] = self.dataWrapper.listBranches()
 
         for branch in branches:
             if branch.branchID == branchID:
                 return branch
-
         raise NotFoundError("ID does not exist, please try again")
 
 
@@ -50,14 +50,15 @@ class BranchLogic:
 
     def registerBranch(self, newBranch):
         """Checks, sends and returns a new branch.
-        
+
         and sends information to the data wrapper so it can make the ID,
         save the  new branch and send it to the UI layer for confirmation"""
         newBranch = newBranch
 
         if self._validZip(newBranch.branchZip):
             existingBranches: list[Branch] = self.dataWrapper.listBranches()
-            newBranch.branchID = str(max((int(branch.branchID) for branch in existingBranches), default=0) + 1)
+            newBranch.branchID = str(max((int(branch.branchID)
+                                            for branch in existingBranches), default=0) + 1)
             return self.dataWrapper.registerBranch(newBranch)
         else:
             return newBranch
@@ -70,9 +71,9 @@ class BranchLogic:
         branches: list[Branch] = self.dataWrapper.listBranches()
 
         for oldBranch in branches:
-            if oldBranch.branchID == str(branch.bookID):
-                #if not self._validZip(branch.branchZip):
-                    #raise NotFoundError("Incorrect zip code format, try again")
+            if oldBranch.branchID == str(branch.branchID):
+                if not self._validZip(branch.branchZip):
+                    raise NotFoundError("Incorrect zip code format, try again")
                 return self.dataWrapper.editBranch(branch)
 
         raise NotFoundError("ID does not exist, please try again")
