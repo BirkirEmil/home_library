@@ -70,7 +70,7 @@ class LogicWrapper:
         return self.memberLogic.existsMemberIDMember(memberID)
 
     # Books
-    def registerBook(self, book):
+    def registerBook(self, book: Book) -> Book:
         """Calls upon book and returns newly made book data."""
         return self.bookLogic2.registerBook(book)
 
@@ -78,7 +78,7 @@ class LogicWrapper:
         """Calls upon book and returns list of books."""
         return self.bookLogic2.listBooks()
 
-    def infoBook(self,bookID) -> Book:
+    def infoBook(self, bookID: int) -> Book:
         """Calls upon book and returns info about said book."""
         return self.bookLogic2.infoBook(bookID)
 
@@ -91,7 +91,7 @@ class LogicWrapper:
         """Calls upon book and registers a new copy of a book"""
         return self.copyLogic.registerCopy(bookID, branchID)
 
-    def listBookCopies(self, bookID):
+    def listBookCopies(self, bookID: int) -> list[PhysicalCopy]:
         """Calls upon book and list copies of books"""
         return self.copyLogic.listBookCopies(bookID)
 
@@ -104,7 +104,7 @@ class LogicWrapper:
         """Calls upon loan and returns a list of all current loans."""
         return self.loanLogic.listLoans()
 
-    def listLoanMember(self, memberID) -> list[Loan]:
+    def listLoanMember(self, memberID: int) -> list[Loan]:
         """Calls upon loan and returns a list of all member's current loan."""
         return self.loanLogic.listLoanMember(memberID)
 
@@ -137,7 +137,7 @@ class LogicWrapper:
         """Calls reservation and cancels reservation for a member."""
         return self.reservationLogic.cancelReserve(memberID, bookID)
 
-    def notifyCopyAvailable(self, bookID):
+    def notifyCopyAvailable(self, bookID: int) :
         """Sets an expiration date for the first waiting reservation when a copy becomes available."""
         return self.reservationLogic.notifyCopyAvailable(bookID)
 

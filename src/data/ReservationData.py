@@ -70,6 +70,7 @@ class ReservationData:
 
     def _toDict(self, reservation):
         """Turns a reservation into a dictionary and its dates into strings."""
+        #isoformat eða dd/mm/yy ????
         expiration = None
         if reservation.expirationDate is not None:
             expiration = reservation.expirationDate.isoformat()

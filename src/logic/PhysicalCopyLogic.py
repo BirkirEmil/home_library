@@ -11,7 +11,7 @@ class PhysicalCopyLogic:
         
 
 
-    def registerCopy(self, bookID: int, branchID: int) -> PhysicalCopy:
+    def registerCopy(self, bookID: str, branchID: str) -> PhysicalCopy:
         bookID = int(bookID)
         branchID = int(branchID)
         allCopies = self.dataWrapper.loadCopies()
@@ -26,7 +26,7 @@ class PhysicalCopyLogic:
         )
         return self.dataWrapper.saveCopy(copy)
 
-    def listBookCopies(self, bookID: int) -> list[PhysicalCopy]:
+    def listBookCopies(self, bookID: str) -> list[PhysicalCopy]:
         bookID = int(bookID)
         allCopies = self.dataWrapper.loadCopies()
         bookCopies = []

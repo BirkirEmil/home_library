@@ -8,7 +8,6 @@ class PhysicalCopyData:
     copyCache: list = None
 
     def __init__(self):
-        #self.copyFile = "../dataFiles/copies.json"
         self.helpers = Helpers()
         self.fileName = "copies.json"
 

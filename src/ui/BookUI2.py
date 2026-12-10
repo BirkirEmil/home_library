@@ -1,5 +1,6 @@
 from typing import Callable, TYPE_CHECKING
 from models.book import Book
+from models.physicalCopy import PhysicalCopy
 from models.exceptions import NotFoundError
 
 if TYPE_CHECKING:
@@ -61,8 +62,8 @@ class BookUI:
                 self.editBook()
 
             elif choice == "6":
-                bookID = int(input("Enter bookID:"))
-                branchID = int(input("Enter branchID:"))
+                bookID: str = input("Enter bookID:")
+                branchID: str = input("Enter branchID:")
                 newCopy = self.logicWrapper.registerCopy(bookID, branchID)
                 print(f"A new copy of {newCopy.copyTitle} has been registered")
                 input("fucker")
@@ -186,7 +187,7 @@ class BookUI:
                 self.fancyTerminal.removeCrumb()
                 return
             try:
-                bookInfo: Book = self.logicWrapper.infoBook(int(bookID))
+                bookInfo: Book = self.logicWrapper.infoBook(bookID)
             except NotFoundError as error:
                 self.fancyTerminal.resetAfterError(error)
                 continue
@@ -339,7 +340,7 @@ class BookUI:
                 self.fancyTerminal.removeCrumb()
                 return
             try:
-                book: Book = self.logicWrapper.infoBook(int(bookID))
+                book: Book = self.logicWrapper.infoBook(bookID)
             except NotFoundError as error:
                 self.fancyTerminal.resetAfterError(error)
                 input("Press 'Enter' to go back: ")
