@@ -34,9 +34,10 @@ class MemberData:
         member.memberID = newMemberID + 1
 
         saved.append(self._toDict(member))
-        return member
 
         self.helpers._writeFile(self.fileName, saved)
+        return member
+
 
 
         # existingMembers: list[dict[str, str, str, int, list[Loans]]] = self.helpers._readFile(self.fileName)
@@ -110,13 +111,34 @@ class MemberData:
 
 #-----------------------------------------------------------------------------------------------------
 
-    def loadMembers(self) -> list[Members]:
+    def loadMembers(self, memberID: int = 0) -> Member | list[Member]:
         """Reads and returns information about all Members."""
 
         memberList = []
         for member in self.helpers._readFile(self.fileName):
-            memberList.append(self._fromDict(member))
+            if memberID != 0 and memberID == member["ID"]:
+                #return self._fromDict(member)
+                #memberList.append(self._fromDict(member))
+                return [self._fromDict(member)]
+            else:
+                memberList.append(self._fromDict(member))
+
+        if memberID != 0:
+            raise ValueError("sdfbhjsdbfj")
+
         return memberList
+            
+            # if memberID != 0:
+            #     memberList.append(self._fromDict(member))
+
+
+
+
+
+
+            
+
+
 
 
 

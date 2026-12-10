@@ -226,54 +226,54 @@ class MemberUI:
                 self.fancyTerminal.bannerClear()
                 continue
 
-                if member:
-                    self.fancyTerminal.bannerClear()
+            if member:
+                self.fancyTerminal.bannerClear()
 
-                    while True:
-                        print(f"Information for {member.memberName}: \n\n"
-                                f"┌{"─"*20}┬{"─"*47}┐\n"
-                                f"│ {"Member ID:": <19}│ {member.memberID: <46}│\n"
-                                f"│ {"Name:": <19}│ {member.memberName: <46}│\n"
-                                f"│ {"Phone Number:": <19}│ {member.memberPhone: <46}│\n"
-                                f"│ {"Email Address:": <19}│ {member.memberEmail: <46}│\n"
-                                f"└{"─"*20}┴{"─"*47}┘\n")
+                while True:
+                    print(f"Information for {member.memberName}: \n\n"
+                            f"┌{"─"*20}┬{"─"*47}┐\n"
+                            f"│ {"Member ID:": <19}│ {member.memberID: <46}│\n"
+                            f"│ {"Name:": <19}│ {member.memberName: <46}│\n"
+                            f"│ {"Phone Number:": <19}│ {member.memberPhone: <46}│\n"
+                            f"│ {"Email Address:": <19}│ {member.memberEmail: <46}│\n"
+                            f"└{"─"*20}┴{"─"*47}┘\n")
 
-                        editMember: str = self._prompt("Type \"edit\" to modify Member Information: ")
-                        print()
+                    editMember: str = self._prompt("Type \"edit\" to modify Member Information: ")
+                    print()
+                    
+                    if editMember == "back":
+                        self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.bannerClear()
+                        return
+
+                    elif editMember.lower() == "edit":
+                        self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("Edit")
+                        self.fancyTerminal.bannerClear()
+
+                        self._editMember(member)
+
+                        self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.bannerClear()
+                        break
+
+                    else:
+                        self.fancyTerminal.resetAfterError("Wrong input, try again")
+                        input("Press anything to try again: ")
+                        self.fancyTerminal.bannerClear()
+                        continue
                         
-                        if editMember == "back":
-                            self.fancyTerminal.removeCrumb()
-                            self.fancyTerminal.bannerClear()
-                            return
-
-                        elif editMember.lower() == "edit":
-                            self.fancyTerminal.removeCrumb()
-                            self.fancyTerminal.addCrumb("Edit")
-                            self.fancyTerminal.bannerClear()
-
-                            self._editMember(member)
-
-                            self.fancyTerminal.removeCrumb()
-                            self.fancyTerminal.bannerClear()
-                            break
-
-                        else:
-                            self.fancyTerminal.resetAfterError("Wrong input, try again")
-                            input("Press anything to try again: ")
-                            self.fancyTerminal.bannerClear()
-                            continue
-                            
-                else:
-                    self.fancyTerminal.resetAfterError("This member ID does not exist")
-                    input("Press anything to try again: ")
-                    self.fancyTerminal.bannerClear()
-                    continue
-
             else:
-                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                self.fancyTerminal.resetAfterError("This member ID does not exist")
                 input("Press anything to try again: ")
                 self.fancyTerminal.bannerClear()
                 continue
+
+        # else:
+        #     self.fancyTerminal.resetAfterError("Wrong input, try again",error)
+        #     input("Press anything to try again: ")
+        #     self.fancyTerminal.bannerClear()
+        #     continue
 
 #-----------------------------------------------------------------------------------------------------
 

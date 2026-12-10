@@ -55,7 +55,7 @@ class DataWrapper:
 
     def infoMember(self, memberID: int) -> Member:
         """Calls upon member and returns info about said member."""
-        return self.memberData.loadMember(memberID)
+        return self.memberData.loadMembers(memberID)[0]
 
     def editMember(self, member: Member) -> Member:
         """Calls upon member and returns edited info on member."""
