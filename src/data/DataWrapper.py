@@ -64,7 +64,7 @@ class DataWrapper:
     # Books
     def registerBook(self, book) -> Book:
         """Calls upon book and returns a newly registered book"""
-        savedBook = self.bookData.saveBook(book)
+        savedBook = self.bookData2.saveNewBook(book)
         return savedBook
 
     def listBooks(self) -> list[Book]:
@@ -75,9 +75,9 @@ class DataWrapper:
         """Return the book with this ID, if it exists."""
         return self.bookData.loadBookInfo(bookID)
 
-    def editBook(self, book: Book) -> bool:
+    def editBook(self, bookID, book: Book) -> bool:
         """Save changes to an existing book."""
-        return self.bookData2.updateBook(book)
+        return self.bookData2.updateBook(bookID, book)
 
     # Copies
     def registerCopy(self, book, branchID) -> int:

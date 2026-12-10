@@ -43,12 +43,12 @@ class BookUI:
             elif choice == "4":
                 self.fancyTerminal.addCrumb("Register")
                 self.fancyTerminal.bannerClear()
-                self.registerBranch()
+                self.registerBook()
 
             elif choice == "5":
                 self.fancyTerminal.addCrumb("Edit")
                 self.fancyTerminal.bannerClear()
-                self.editBranch()
+                self.editBook()
 
             elif choice == "back":
                 return
@@ -240,48 +240,58 @@ class BookUI:
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
 
 
-    def registerBranch(self) -> None:
+    def registerBook(self) -> None:
         """Create a new branch.
         Gets information about the new branch and sends it to the wrapper."""
         inMotion = True
         while inMotion:
             try:
-                self.logicWrapper.infoBranch("1")
+                self.logicWrapper.infoBook(1)
             except FileNotFoundError as error:
                 self.fancyTerminal.resetAfterError(error)
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 return
             print("Add a new branch: ")
-            branchName = self._prompt("Name of branch: ")
-            if branchName == "back":
+            bookTitle = self._prompt("Book title: ")
+            if bookTitle == "back":
                 self.fancyTerminal.removeCrumb()
                 return
-            branchAddress = self._prompt("Address of branch: ")
-            if branchAddress == "back":
+            bookYear = self._prompt("Book Year: ")
+            if bookYear == "back":
                 self.fancyTerminal.removeCrumb()
                 return
-            branchZip = self._prompt("Branch zip code: ")
-            if branchZip == "back":
+            bookISBN = self._prompt("Book ISBN: ")
+            if bookISBN == "back":
                 self.fancyTerminal.removeCrumb()
                 return
-            branch: Branch = Branch(branchName = branchName,
-                                    branchAddress = branchAddress,
-                                    branchZip = branchZip)
+            bookCategory = self._prompt("Book Category: ")
+            if bookCategory == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            bookAuthor = self._prompt("Book Author: ")
+            if bookAuthor == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            branch: Book = Book(bookTitle = bookTitle,
+                                bookYear = bookYear,
+                                bookISBN = bookISBN,
+                                bookCategory = bookCategory,
+                                bookAuthor = bookAuthor)
             try:
-                newBranch: Branch = self.logicWrapper.registerBranch(branch)
+                bookInfo: Book = self.logicWrapper.registerBook(branch)
             except FileNotFoundError as error: # does this work as intended?
                 self.fancyTerminal.resetAfterError(error)
-            if newBranch.branchID is not None:
+            if bookInfo.bookID is not None:
                 self.fancyTerminal.bannerClear()
-                print(f"{newBranch.branchName} successfully added!\n")
+                print(f"{bookInfo.bookTitle} successfully added!\n")
                 print(
-                    f"┌{"─"*18}┬{"─"*49}┐\n"
-                    f"│ {"ID:": <17}│ {newBranch.branchID: <48}│\n"
-                    f"│ {"Name:": <17}│ {newBranch.branchName: <48}│\n"
-                    f"│ {"Address:": <17}│ {newBranch.branchAddress: <48}│\n"
-                    f"│ {"Zip code:": <17}│ {newBranch.branchZip: <48}│\n"
-                    f"└{"─"*18}┴{"─"*49}┘\n"
+                     f"┌{"─"*20}┬{"─"*47}┐\n"
+                    f"│ {"ID:": <19}│ {bookInfo.bookID: <46}│\n"
+                    f"│ {"Name:": <19}│ {bookInfo.bookTitle: <46}│\n"
+                    f"│ {"Author:": <19}│ {bookInfo.bookAuthor: <46}│\n"
+                    f"│ {"Zip code:": <19}│ {bookInfo.bookISBN: <46}{bookInfo.bookCategory: <30}{bookInfo.bookYear: <30}│\n"
+                    f"└{"─"*20}┴{"─"*47}┘\n"
                     )
                 print()
                 input("Press 'Enter' to go back: ")
@@ -292,7 +302,7 @@ class BookUI:
             
 
 
-    def editBranch(self) -> None:
+    def editBook(self) -> None:
         """Modify branch info"""
         inMotion = True
         while inMotion:
@@ -308,7 +318,7 @@ class BookUI:
                 return
             if branchID.isdigit():
                 try:
-                    branch: Branch = self.logicWrapper.infoBranch(branchID)
+                    branch: Book = self.logicWrapper.infoBook(int(branchID))
                 except NotFoundError as error:
                     self.fancyTerminal.resetAfterError(error)
                     input("Press 'Enter' to go back: ")

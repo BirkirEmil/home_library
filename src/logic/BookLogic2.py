@@ -48,30 +48,27 @@ class BookLogic:
         return copyList
 
 
-    def registerBranch(self, newBranch):
+    def registerBook(self, newBranch):
         """Checks, sends and returns a new branch.
-        
+
         and sends information to the data wrapper so it can make the ID,
         save the  new branch and send it to the UI layer for confirmation"""
         newBranch = newBranch
 
-        if self._validZip(newBranch.branchZip):
-            existingBranches: list[Branch] = self.dataWrapper.listBranches()
-            newBranch.branchID = str(max((int(branch.branchID) for branch in existingBranches), default=0) + 1)
-            return self.dataWrapper.registerBranch(newBranch)
-        else:
-            return newBranch
+       
+        existingBranches: list[Branch] = self.dataWrapper.listBooks()
+        existingAuthors: list[Author] = self.dataWrapper.listAuthors()
+        newBranch.bookID = str(max((int(branch.bookID) for branch in existingBranches), default=0) + 1)
+        newBranch.authorID = str(max((int(branch.authorID) for branch in existingAuthors), default=0) + 1)
+        return self.dataWrapper.registerBook(newBranch)
+     
 
 
-    def editBook(self, branch):
+    def editBook(self, book):
         """Recieves information about what to change, changes it and sends the changes.
         Does not need to touch the information being passed along.
         """
-        branches: list[Book] = self.dataWrapper.listBooks()
-
-        for oldBranch in branches:
-            if oldBranch.bookID == int(branch.bookID):
-                #if not self._validZip(branch.branchZip):
-                    #raise NotFoundError("Incorrect zip code format, try again")
-                return self.dataWrapper.editBook(branch)
+        for oldBook in self.dataWrapper.listBooks():
+            if oldBook.bookID == int(book.bookID):
+                return self.dataWrapper.editBook(oldBook.bookID, book)
         raise NotFoundError("ID does not exist, please try again")
