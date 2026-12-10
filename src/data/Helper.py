@@ -1,14 +1,6 @@
 from pathlib import Path
 import json
 
-files = Path.cwd()
-
-print(files)
-print(files.parent)
-print(files.parent / "dataFiles")
-fileStructure = Path.cwd().parent / "dataFiles"
-print(fileStructure)
-input()
 
 class Helpers:
     """Helper functions for Json.

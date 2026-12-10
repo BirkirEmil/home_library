@@ -89,7 +89,7 @@ class BookUI:
             print(f"└{"─"*9}┴{"─"*46}┴{"─"*9}┴{"─"*26}┘")
 
 
-    def _bookEdit(self, branch: Branch) -> None:
+    def _bookEdit(self, book: Book) -> None:
         """"""
         inMotion = True
         while inMotion:
