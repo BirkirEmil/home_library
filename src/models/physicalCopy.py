@@ -8,8 +8,8 @@ class PhysicalCopy:
         bookID: int, #bookID sem þetta er eintak af
         branchID: int, #branchID
         copyID: int | None = None,
+        copyTitle: str | None = None,
         copyStatus: str = AVAILABLE,
-        copyTitle: str | None = None
     )-> None:
         self.bookID = bookID
         self.branchID = branchID

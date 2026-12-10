@@ -4,10 +4,10 @@ from data.DataWrapper import DataWrapper
 from logic.BookLogic2 import BookLogic
 
 class PhysicalCopyLogic:
-    def __init__(self, dataWrapper: DataWrapper, bookLogic2: BookLogic):#"physicalCopy: PhysicalCopy):
+    def __init__(self, dataWrapper: DataWrapper, bookLogic2: BookLogic):
         self.dataWrapper = dataWrapper
         self.bookLogic2 = bookLogic2
-        #self.physicalCopy = physicalCopy
+        self.physicalCopy = PhysicalCopyLogic
         
 
 
@@ -21,7 +21,7 @@ class PhysicalCopyLogic:
             bookID= bookID,
             branchID= branchID,
             copyID= len(allCopies) + 1,
-            copyStatus= self.physicalCopy.AVAILABLE,
+            copyStatus= "available",
             copyTitle= copyTitle,
         )
         return self.dataWrapper.saveCopy(copy)
@@ -31,7 +31,7 @@ class PhysicalCopyLogic:
         allCopies = self.dataWrapper.loadCopies()
         bookCopies = []
         for copy in allCopies:
-            if copy.bookID == bookID:
+            if int(copy.bookID) == bookID:
                 bookCopies.append(copy)
         return bookCopies
         
