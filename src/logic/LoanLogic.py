@@ -9,6 +9,8 @@ class LoanLogic:
     def registerLoan(self, memberID, copyID):
         dateToday = date.today()
         returnDate = dateToday + timedelta(days=30)
+        """Register a 30 day loan for the given member and copy of book. 
+        Return the loan on success. Otherwhise, return the data wrappers result. """
 
         readFile = self.dataWrapper.readFile()
 
@@ -26,6 +28,7 @@ class LoanLogic:
         return self.dataWrapper.saveLoan(readFile)
 
     def listLoans(self):
+        """Returns a list of all current loans."""
         loanData = self.dataWrapper.listLoans()
 
         returnList = []
@@ -52,6 +55,19 @@ class LoanLogic:
     def listLoanHistory(self, memberID):
         memberID = int(memberID)
         returnList = []
+        """Returns the loans for the given member."""
+        loans = self.dataWrapper.listLoanMember(memberID)
+        return loans
+
+    
+    def registerReturnCopy(self, copyID):
+        """Record the copy's return and report whether it was on loan. """
+        data = self.dataWrapper.registerReturnCopy(copyID)
+
+        if data == True:
+            return "Copy return success!"
+        else:
+            return "Copy not loaned!"
         
         loanData = self.dataWrapper.listLoans()
         

@@ -2,7 +2,7 @@
 from models.exceptions import LibraryError, QuitInput
 # UI layer
 from ui.Terminal import FancyTerminal
-from ui.BookUI import BookUI
+from ui.BookUI2 import BookUI
 from ui.BranchUI import BranchUI
 #from ui.FinesUI import FinesUI # gives and error when run
 from ui.LoanUI import LoanUI # gives and error when run
@@ -18,7 +18,7 @@ class MainMenuUI:
         self.logicWrapper = LogicWrapper()
 
         self.memberMenu = MemberUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
-        self.bookMenu = BookUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
+        self.bookMenu2 = BookUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
         self.loanMenu = LoanUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
         self.reservationMenu = ReservationUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
         self.branchMenu = BranchUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
@@ -53,7 +53,7 @@ class MainMenuUI:
 
             elif choice == "2":
                 self.fancyTerminal.addCrumb("Books")
-                self.bookMenu.menuBook()
+                self.bookMenu2.menuBook()
 
             elif choice == "3":
                 self.fancyTerminal.addCrumb("Loans")

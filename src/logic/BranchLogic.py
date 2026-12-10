@@ -9,7 +9,7 @@ class BranchLogic:
         self.dataWrapper = dataWrapper
 
     def _validZip(self, branchZip) -> bool:
-        """Checks if Zip code conforms to the Icelandic standard"""
+        """Checks if Zip code conforms to the Icelandic standard."""
         return len(str(branchZip)) == 3 and str(branchZip).isdigit()
 
 
@@ -52,7 +52,7 @@ class BranchLogic:
         """Checks, sends and returns a new branch.
         
         and sends information to the data wrapper so it can make the ID,
-        save the  new branch and send it to the UI layer for confirmation"""
+        save the  new branch and send it to the UI layer for confirmation."""
         newBranch = newBranch
 
         if self._validZip(newBranch.branchZip):
@@ -70,9 +70,9 @@ class BranchLogic:
         branches: list[Branch] = self.dataWrapper.listBranches()
 
         for oldBranch in branches:
-            if oldBranch.branchID == str(branch.branchID):
-                if not self._validZip(branch.branchZip):
-                    raise NotFoundError("Incorrect zip code format, try again")
+            if oldBranch.branchID == str(branch.bookID):
+                #if not self._validZip(branch.branchZip):
+                    #raise NotFoundError("Incorrect zip code format, try again")
                 return self.dataWrapper.editBranch(branch)
 
         raise NotFoundError("ID does not exist, please try again")

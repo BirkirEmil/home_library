@@ -12,7 +12,7 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
 
     def _editMember(self, member: Member) -> None:
-        """when caled apon will allow the user to edit name, phone number and email for a spicifc member"""
+        """When called upon will allow the user to edit name, phone number and email for a spesific member."""
         inMotion = True
         while inMotion:
             self.fancyTerminal.bannerClear()
@@ -23,13 +23,13 @@ class MemberUI:
 
             selection: str = self._prompt("Please select what you would like to modify [1-3]: ")
             
-            tempMember = Member(memberName = member.memberName,
-                                memberPhone = member.memberPhone,
-                                memberEmail = member.memberEmail,
-                                memberID = member.memberID)
+            tempMember: Member = Member(memberName = member.memberName,
+                                        memberPhone = member.memberPhone,
+                                        memberEmail = member.memberEmail,
+                                        memberID = member.memberID)
 
             if selection == "back":
-                self.fancyTerminal.removeCrumb()
+                #self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 return
 
@@ -53,7 +53,6 @@ class MemberUI:
                 self.fancyTerminal.bannerClear()
                 change: str = self._prompt("Please enter new Email Address: ")
                 if change == "back":
-                    self.fancyTerminal.removeCrumb()
                     continue
                 tempMember.memberEmail = change
 
@@ -61,6 +60,7 @@ class MemberUI:
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
                 input("Press anything to try again: ")
                 self.fancyTerminal.bannerClear()
+                continue
                 
             try:
                 updatedMember: Member = self.logicWrapper.editMember(tempMember)
@@ -75,7 +75,7 @@ class MemberUI:
                 member = updatedMember
                 self.fancyTerminal.bannerClear()
                 print("Member successfully updated!\n")
-                self._prompt("Press any key to continue")
+                self._prompt("Press anything to continue")
                 self.fancyTerminal.bannerClear()
 
             else:
@@ -86,13 +86,12 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
         
     def _printMembers(self) -> None:
-        """when caled apon will print a list of all members"""
-        members = self.logicWrapper.listMembers()
+        """When called upon will print a list of all members."""
+        members: list[Member] = self.logicWrapper.listMembers()
 
 # if and else useles?
 
-        if members is not None:
-            #print("List of all members: \n")
+        if members:
             print(f"┌{"─"*11}┬{"─"*29}┬{"─"*14}┬{"─"*41}┐")
             print(f"│ {"MEMBER ID": <10}│ {"MEMBER NAME": <28}│ {"PHONE NUMBER": <13}│ {"EMAIL ADDRESS": <40}│")
             print(f"├{"─"*11}┼{"─"*29}┼{"─"*14}┼{"─"*41}┤")
@@ -105,7 +104,7 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
 
     def menuMember(self) -> None:
-        """Shows all functions related to member"""
+        """Shows all actions related to member."""
         inMotion = True
         while inMotion:
             self.fancyTerminal.bannerClear()
@@ -142,7 +141,7 @@ class MemberUI:
             elif choice == "back":
                 return
             else:
-                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                self.fancyTerminal.resetAfterError("Invalid input, please try again")
                 input("Press anything to try again: ")
                 self.fancyTerminal.bannerClear()
 
@@ -154,57 +153,56 @@ class MemberUI:
         while inMotion:
             print("Register New Member: \n")
 
-            memberN = self._prompt("Name of Member: ")
+            memberN: str = self._prompt("Name of Member: ")
             if memberN == "back":
                 self.fancyTerminal.removeCrumb()
                 return
 
-            memberP = self._prompt("Phone Number: ")
+            memberP: str = self._prompt("Phone Number: ")
             if memberP == "back":
                 self.fancyTerminal.removeCrumb()
                 return
 
-            memberE = self._prompt("Email Address: ")
+            memberE: str = self._prompt("Email Address: ")
             if memberE == "back":
                 self.fancyTerminal.removeCrumb()
                 return
 
-            member = Member(memberName = memberN,
-                            memberPhone = memberP,
-                            memberEmail = memberE)
-            
-            # member = Member(memberName = self._prompt("Name of Member: "),
-            #                 memberPhone = self._prompt("Phone Number: "),
-            #                 memberEmail = self._prompt("Email Address: "))
+            member: Member = Member(memberName = memberN,
+                                    memberPhone = memberP,
+                                    memberEmail = memberE)
 
             try:
-                newMember = self.logicWrapper.registerMember(member)
+                newMember: Member = self.logicWrapper.registerMember(member)
             except ValueError as error:
                 self.fancyTerminal.resetAfterError(error)
-                self.registerMember()
+                #self.registerMember()
+                self._prompt("Press any key to continue")
+                self.fancyTerminal.bannerClear()
+                continue
             
-                if newMember:
-                    self.fancyTerminal.bannerClear()
-                    print(f"{newMember.memberName} successfully added!")
-                    print()
+            if newMember:
+                self.fancyTerminal.bannerClear()
+                print(f"{newMember.memberName} successfully added!")
+                print()
 
-                    print(f"┌{"─"*19}┬{"─"*50}┐\n"
-                            f"│ ID:            │ {newMember.memberID: <18}│\n" ## needs to be tested
-                            f"│ Name:          │ {newMember.memberName: <18}│\n"
-                            f"│ Phone Number:  │ {newMember.memberPhone: <18}│\n"
-                            f"│ Email Address: │ {newMember.memberEmail: <18}│\n"
-                            f"└{"─"*19}┴{"─"*50}┘\n")
+                print(f"┌{"─"*16}┬{"─"*30}┐\n"
+                        f"│ ID:            │ {newMember.memberID: <29}│\n"
+                        f"│ Name:          │ {newMember.memberName: <29}│\n"
+                        f"│ Phone Number:  │ {newMember.memberPhone: <29}│\n"
+                        f"│ Email Address: │ {newMember.memberEmail: <29}│\n"
+                        f"└{"─"*16}┴{"─"*30}┘\n")
 
-                    input("Press anything to go back: ")
-                    self.fancyTerminal.bannerClear()
-                    self.menuMember()
-                    inMotion = False
+                input("Press anything to go back: ")
+                self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
+                self.menuMember()
+                #inMotion = False                    # do i need?
 
 #-----------------------------------------------------------------------------------------------------
 
     def findAndViewMember(self) -> None:
-        """Get information about a specific member by serching up their id, after words being able to edit that spisifc member info"""
-        # May need to add more search option such as name ## yeah I think so
+        """Get information about a specific member by serching up their id, after werds being able to edit that spisifc member info."""
         inMotion = True
         while inMotion:
             print("Find and View Member: \n")
@@ -218,77 +216,83 @@ class MemberUI:
                 self.fancyTerminal.bannerClear()
                 return
 
-            if memberID.isdigit():
-                member = self.logicWrapper.infoMember(int(memberID))
+            #if memberID.isdigit():
+            try:
+                member = self.logicWrapper.infoMember(memberID)
+            except ValueError as error:
+                self.fancyTerminal.resetAfterError(error)
+                #self.Member()
+                self._prompt("Press any key to continue")
+                self.fancyTerminal.bannerClear()
+                continue
 
-                if member is not None:
-                    self.fancyTerminal.bannerClear()
+            if member:
+                self.fancyTerminal.bannerClear()
 
-                    while True:
-                        print(f"Information for {member.memberName}: \n\n"
-                                f"┌{"─"*20}┬{"─"*47}┐\n"
-                                f"│ {"Member ID:": <19}│ {member.memberID: <46}│\n"
-                                f"│ {"Name:": <19}│ {member.memberName: <46}│\n"
-                                f"│ {"Phone Number:": <19}│ {member.memberPhone: <46}│\n"
-                                f"│ {"Email Address:": <19}│ {member.memberEmail: <46}│\n"
-                                f"└{"─"*20}┴{"─"*47}┘\n")
+                while True:
+                    print(f"Information for {member.memberName}: \n\n"
+                            f"┌{"─"*20}┬{"─"*47}┐\n"
+                            f"│ {"Member ID:": <19}│ {member.memberID: <46}│\n"
+                            f"│ {"Name:": <19}│ {member.memberName: <46}│\n"
+                            f"│ {"Phone Number:": <19}│ {member.memberPhone: <46}│\n"
+                            f"│ {"Email Address:": <19}│ {member.memberEmail: <46}│\n"
+                            f"└{"─"*20}┴{"─"*47}┘\n")
 
-                        editMember = self._prompt("Type \"edit\" to modify Member Information: ")
-                        print()
+                    editMember: str = self._prompt("Type \"edit\" to modify Member Information: ")
+                    print()
+                    
+                    if editMember == "back":
+                        self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.bannerClear()
+                        return
+
+                    elif editMember.lower() == "edit":
+                        self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("Edit")
+                        self.fancyTerminal.bannerClear()
+
+                        self._editMember(member)
+
+                        self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.bannerClear()
+                        break
+
+                    else:
+                        self.fancyTerminal.resetAfterError("Wrong input, try again")
+                        input("Press anything to try again: ")
+                        self.fancyTerminal.bannerClear()
+                        continue
                         
-                        if editMember == "back":
-                            self.fancyTerminal.removeCrumb()
-                            self.fancyTerminal.bannerClear()
-                            return
-
-                        elif editMember.lower() == "edit":
-                            self.fancyTerminal.removeCrumb()
-                            self.fancyTerminal.addCrumb("Edit")
-                            self.fancyTerminal.bannerClear()
-
-                            self._editMember(member)
-
-                            self.fancyTerminal.removeCrumb()
-                            self.fancyTerminal.bannerClear()
-                            break
-
-                        else:
-                            self.fancyTerminal.resetAfterError("Wrong input, try again")
-                            input("Press anything to try again: ")
-                            self.fancyTerminal.bannerClear()
-                            continue
-                            
-                else:
-                    self.fancyTerminal.resetAfterError("This member ID does not exist")
-                    input("Press anything to try again: ")
-                    self.fancyTerminal.bannerClear()
-                    continue
-
             else:
-                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                self.fancyTerminal.resetAfterError("This member ID does not exist")
                 input("Press anything to try again: ")
                 self.fancyTerminal.bannerClear()
                 continue
 
+        # else:
+        #     self.fancyTerminal.resetAfterError("Wrong input, try again",error)
+        #     input("Press anything to try again: ")
+        #     self.fancyTerminal.bannerClear()
+        #     continue
+
 #-----------------------------------------------------------------------------------------------------
 
     def listMembers(self) -> None:
-        """list of all members"""
+        """Returns a list of all registered members."""
         self.fancyTerminal.bannerClear()
         print("All Members: \n")
 
-        while True:
-            self._printMembers()
-            input("\nPress anything to go back: ")
-            self.menuMember()
+        self._printMembers()
+        input("\nPress anything to go back: ")
+        return
    
 #-----------------------------------------------------------------------------------------------------
 
     def findEditMember(self) -> None:
-        """edit a specific member by serching up their id."""
+        """Edit a specific member by serching up their id, modifying their information and saving the new information."""
         inMotion = True
         while inMotion:
-            print("Edit Member: \n")
+            print("Update Info on an Existing Member: \n")
             self._printMembers()
         
             memberID: str = self._prompt("\nPlease enter Member ID: ")
@@ -298,20 +302,27 @@ class MemberUI:
                 self.fancyTerminal.bannerClear()
                 return
 
-            if memberID.isdigit():
-                member = self.logicWrapper.infoMember(int(memberID))
+            #if memberID.isdigit():
+            try:
+                member = self.logicWrapper.infoMember(memberID)
+            except ValueError as error:
+                self.fancyTerminal.resetAfterError(error)
+                self.registerMember()
+                self._prompt("Press any key to continue")
+                self.fancyTerminal.bannerClear()
+                continue
 
-                if member:
-                    self._editMember(member)
-
-                else:
-                    self.fancyTerminal.resetAfterError("This member ID does not exist")
-                    input("Press anything to try again: ")
-                    self.fancyTerminal.bannerClear()
-                    continue
+            if member:
+                self._editMember(member)
 
             else:
-                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                self.fancyTerminal.resetAfterError("This member ID does not exist")
                 input("Press anything to try again: ")
                 self.fancyTerminal.bannerClear()
                 continue
+
+        # else:
+        #     self.fancyTerminal.resetAfterError("Wrong input, try again")
+        #     input("Press anything to try again: ")
+        #     self.fancyTerminal.bannerClear()
+        #     continue

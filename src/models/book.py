@@ -2,22 +2,22 @@ class Book:
     """The data representing a particular work in our system"""
     def __init__(
         self,
-        Title: str,
-        Year: int,
-        ISBN: str, 
-        Category: str | list,
-        Author: str,
+        bookTitle: str,
+        bookYear: int,
+        bookISBN: str,
+        bookCategory: str | list,
+        bookAuthor: str,
         AuthorID: int | None = None,
-        ID: int | None = None,
+        bookID: int | None = None,
         Copies: list[int] = []
     ) -> None:
-        self.bookName = Title
-        self.bookYear = Year
-        self.bookISBN = ISBN
-        self.bookCategory = Category #categoryName
-        self.bookAuthor = Author
+        self.bookTitle = bookTitle
+        self.bookYear = bookYear
+        self.bookISBN = bookISBN
+        self.bookCategory = bookCategory #categoryName
+        self.bookAuthor = bookAuthor
         self.authorID = AuthorID
-        self.bookID = ID
+        self.bookID = bookID
         self.copies = Copies
 
 

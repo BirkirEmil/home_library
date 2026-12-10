@@ -64,6 +64,8 @@ class LoanUI:
 
         
     def registerLoan(self):
+        """Create a new loan.
+                Gets information about the new loan and sends it to the wrapper."""
 
         print("Register New Loan:")
         memberID = int(input("Enter Member ID:"))
@@ -123,6 +125,8 @@ class LoanUI:
         print(f"└{"─"*15}┴{"─"*26}┴{"─"*25}┘")
 
     def listLoans(self):
+        """Returns a list of all registered loans."""
+        self.fancyTerminal.topBanner(self)
         print("View all Current Loans:")
         loanList: list[Loan] = self.logicWrapper.listLoans()
 
@@ -136,6 +140,8 @@ class LoanUI:
         input("Press Enter to continue")
 
     def infoLoanCopy(self):
+        """Returns all loan information of a book copy."""
+        self.fancyTerminal.topBanner(self)
         print("Information of Loaned Copy:")
         
         copyID = int(input("Please enter Copy ID:"))
@@ -151,6 +157,8 @@ class LoanUI:
 
 
     def registerReturnCopy(self):
+        """Allows to returns of a book copy by entering a valid physical book copy ID."""
+        self.fancyTerminal.topBanner(self)
         print("Register Return:")
         copyID = int(input("Please enter Copy ID:"))
 
@@ -158,11 +166,11 @@ class LoanUI:
 
         print(registerReturn)
 
-        input("Press Enter to continue")
-
-
     def listCurrentOverdues(self):
-        getList:list[Loan] = self.logicWrapper.listCurrentOverdues()
+        """Returns a list of all overdue loans."""
+        self.fancyTerminal.topBanner()
+
+        getList = self.logicWrapper.listCurrentOverdues()
 
         print(f"┌{"─"*15}┬{"─"*17}┬{"─"*17}┬{"─"*15}┐")
         print(f"│{"CopyID":<15}│{"Loan Date":<17}│{"Due Date":<17}│{"Fine Status":<15}│")
