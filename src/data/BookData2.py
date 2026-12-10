@@ -63,34 +63,35 @@ class BookData:
     #     return copies
 
 
-    def saveNewBranch(self, branch) -> Branch:
+    def saveNewBook(self, book) -> Book:
         """Saves the information about a new branch into a file."""
-        existingBranches: dict[str, dict[str, str, int, list[PhysicalCopy]]] = self.helpers._readFile(self.fileName)
+        existingBooks = self.helpers._readFile(self.fileName)
 
-        existingBranches[str(branch.branchID)] = {
-                                "Name": branch.branchName,
-                                "Address": branch.branchAddress,
-                                "Zip": int(branch.branchZip),
-                                "Books": []
-                                }
-        self.helpers._writeFile(self.fileName, existingBranches)
-        return branch
+        existingBooks.append({
+            "Title": book.bookTitle,
+            "ID": int(book.bookID),
+            "ISBN": int(book.bookISBN),
+            "Category": book.bookCategory,
+            "Author": book.bookAuthor,
+            "AuthorID": int(book.authorID),
+            "Year": int(book.bookYear),
+            "Copies": []
+        })
+
+        self.helpers._writeFile(self.fileName, existingBooks)
+        return book
 
 
-    def updateBook(self, newBookInfo):
-        """Updates a specific book with new information"""
+    def updateBook(self, bookID, newBookInfo) -> Book:
+        """Updates a specific branch with new information"""
         books = self.helpers._readFile(self.fileName)
 
-        for book in books:
-            if book["ID"] == int(newBookInfo.bookID):
-                book["Title"] = newBookInfo.bookTitle
-                book["ISBN"] = int(newBookInfo.bookISBN)
-                book["Author"] = newBookInfo.bookAuthor
-                book["Category"] = newBookInfo.bookCategory
-                book["Year"] = int(newBookInfo.bookYear)
-                break
-        else:
-            raise NotFoundError("ID does not exist, please try again")
+        book = next(b for b in books if b["ID"] == bookID)
+        book["Title"] = newBookInfo.bookTitle
+        book["ISBN"] = int(newBookInfo.bookISBN)
+        book["Author"] = newBookInfo.bookAuthor
+        book["Category"] = newBookInfo.bookCategory
+        book["Year"] = int(newBookInfo.bookYear)
 
         self.helpers._writeFile(self.fileName, books)
         return newBookInfo

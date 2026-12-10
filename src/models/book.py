@@ -4,7 +4,7 @@ class Book:
         self,
         bookTitle: str,
         bookYear: int,
-        bookISBN: str, 
+        bookISBN: str,
         bookCategory: str | list,
         bookAuthor: str,
         AuthorID: int | None = None,

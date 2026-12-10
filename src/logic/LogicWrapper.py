@@ -71,11 +71,8 @@ class LogicWrapper:
     # Books
     def registerBook(self, book):
         """Calls upon book and returns newly made book data"""
-        from logic.BookLogic import BookLogic
 
-        bookLogic = BookLogic(self.datawrapper)
-        savedBook = bookLogic.registerBook(book)
-        return savedBook
+        return self.bookLogic2.registerBook(book)
 
     def listBook(self) -> list[Book]:
         """Calls upon book and returns list of books"""
