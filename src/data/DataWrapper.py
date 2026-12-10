@@ -89,13 +89,13 @@ class DataWrapper:
         return self.branchData.loadCopiesOfBook(bookID)
 
     # Loans & Fines
-    def getLoanData(self) -> list[Loan]:
-        """Returns loanData for processing"""
-        return self.loanData.getLoanData()
-
     def getBookData(self)-> list[Book]:
         """Returns bookdata for processing"""
         return self.loanData.getBookData()
+
+    def readFile(self)-> list[Member]:
+        """Returns data in json file on members and loans"""
+        return self.loanData.readFile()
 
     def saveLoan(self,data:list[Loan])-> None:
         """Register a loan in the system"""
@@ -140,7 +140,7 @@ class DataWrapper:
         """Calls upon reservation and cancels out a reservation"""
         return self.reservationData.updateReserve(reservation)
 
-    def listFinesMember(self, memberFineData: int) -> list[Fine]:
+    def listFinesMember(self, memberFineData: int) -> list[Loan]:
         """Calls upon fines and lists all fines attatched to a member"""
         return self.fineData.loadFinesMember(memberFineData)
 

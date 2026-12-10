@@ -1,47 +1,39 @@
-import json
-from datetime import datetime,timedelta
 from models.loan import Loan
-from data.Helper import Helpers
 
 class LoanData:
 
-    cache:list = None
-
     def __init__(self):
-        self.helpers = Helpers()
-        self.fileName = "members.json"
-
-    def getLoanData(self):
-        return self.helpers._readFile("members.json")
+        pass
 
     def getBookData(self):
-        return self.helpers._readFile("bookData.json")
+        return self.readFile("../dataFiles/members.json")
 
-    def saveLoan(self,data):
-        self.helpers._writeFile(self.fileName,data)
+    def loadLoans(self) -> list[Loan]:
+        listMember = []
+        memberList = self.readFile()
+        for member in memberList:
+            for loanInfo in member["Loans"]:
+                loanInfo: Loan = Loan(
+                    memberID = member["ID"],
+                    copyID = loanInfo["CopyID"],
+                    loanDate = loanInfo["loanDate"],
+                    loanDueDate = loanInfo["dueDate"],
+                    status = loanInfo["fineStatus"]
+                )
+                listMember.append(loanInfo)
+        return listMember
 
-    def loadCurrentOverdues(self):
-        return self.readFile()
-
-    def editFineStatus(self):
-        readFile = self.readFile()
-
-        emptyList = []
-        for info in readFile:
-            print(info)
-            for fineStatus in info["Loans"]:
-                print(fineStatus)
-                if fineStatus["fineStatus"] == "Inactive":
-                    emptyList.append({fineStatus["fineStatus"]})
-        return emptyList
-
-    def saveFineStatus(self, fineStatus,copyID):
-        readFile = self.readFile()
-
-        for info in readFile:
-            for loanInfo in info["Loans"]:
-                if copyID == loanInfo["CopyID"]:
-                    loanInfo["fineStatus"] = fineStatus
-        self.saveFile(readFile)
-
-        
+    def loadLoanCopy(self, copyID):
+        listMember = []
+        memberList = self.readFile()
+        for member in memberList:
+            for loanInfo in member["Loans"]:
+                loanInfo: Loan = Loan(
+                    memberID = member["ID"],
+                    copyID = copyID,
+                    loanDate = loanInfo["loanDate"],
+                    loanDueDate = loanInfo["dueDate"],
+                    status = loanInfo["fineStatus"]
+                )
+                listMember.append(loanInfo)
+        return listMember

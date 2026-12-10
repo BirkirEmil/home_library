@@ -111,6 +111,9 @@ class LogicWrapper:
         """Calls upon loan and returns a list of all member's current loan"""
         return self.loanLogic.listLoanMember(memberID)
 
+    def listLoanHistory(self, memberID)-> list[Loan]:
+        return self.loanLogic.listLoanHistory(memberID)
+
     def infoLoanCopy(self, copyID: int) -> Loan:
         """Calls upon loan and returns info loaned copy"""
         return self.loanLogic.infoLoanCopy(copyID)
