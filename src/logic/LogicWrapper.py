@@ -41,10 +41,11 @@ class LogicWrapper:
         self.bookLogic2 = BookLogic(self.datawrapper)
         self.branchLogic = BranchLogic(self.datawrapper)
         self.fineLogic = FineLogic(self.datawrapper)
-        self.reservationLogic = ReservationLogic(self.datawrapper, self)
+        self.reservationLogic = ReservationLogic(self.datawrapper, self.bookLogic2)
         self.loanLogic = LoanLogic(self.datawrapper)
         self.memberLogic = MemberLogic(self.datawrapper)
         self.categoryLogic = CategoryLogic(self.datawrapper)
+        self.copyLogic = PhysicalCopyLogic(self.datawrapper, self.bookLogic2)
         # logic classes hér
 
     # Members
@@ -85,13 +86,14 @@ class LogicWrapper:
         """Calls upon book and returns newly modified book data."""
         return self.bookLogic2.editBook(book)
 
-    def registerCopy(self, book, branchID) -> int:
-        """Calls upon book and registers a new copy of a book."""
-        return self.datawrapper.registerCopy(book, branchID)
+    # Copies
+    def registerCopy(self, bookID: int, branchID: int) -> PhysicalCopy:
+        """Calls upon book and registers a new copy of a book"""
+        return self.copyLogic.registerCopy(bookID, branchID)
 
     def listBookCopies(self, bookID):
-        """Calls upon book and list copies of books."""
-        return self.bookLogic2.listBookCopies(bookID)
+        """Calls upon book and list copies of books"""
+        return self.copyLogic.listBookCopies(bookID)
 
     # Loans
     def registerLoan(self, memberID: int, copyID:int) -> Loan:

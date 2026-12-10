@@ -29,7 +29,7 @@ class BookUI:
                 "[3] List all Copies of a Book\n"
                 "[4] Add a New Book\n"
                 "[5] Update Info on an Existing Book\n"
-                "[6] \n"
+                "[6] Add a new Copy\n"
             )
 
             choice: str = self._prompt("Please choose an Action [1-5]: ")
@@ -59,6 +59,12 @@ class BookUI:
                 self.fancyTerminal.addCrumb("Edit")
                 self.fancyTerminal.bannerClear()
                 self.editBook()
+
+            elif choice == "6":
+                bookID = int(input("Enter bookID:"))
+                branchID = int(input("Enter branchID:"))
+                print(self.logicWrapper.registerCopy(bookID, branchID))
+                print("bíddu")
 
             elif choice == "back":
                 return

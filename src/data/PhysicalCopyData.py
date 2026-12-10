@@ -1,15 +1,68 @@
 from models.physicalCopy import PhysicalCopy
+import json
+from models.exceptions import NotFoundError
 
 class PhysicalCopyData:
+
+    copyCache: list = None
+
     def __init__(self):
+        #self.copyFile = "../dataFiles/copies.json"
         pass
-    def loadCopy(self):
-        pass
-    def updateCopy(self):
-        pass
-    def saveCopy(self):
-        pass
-    def loadBookCopies(self):
-        pass
-    def loadCopiesInBranch(self):
-        pass
+
+    def saveCopy(self, copy):
+        """Adds a new physical copy to the end of the file"""
+        saved = self._readFile()
+        saved.append(self._toDict(copy))
+        self._writeFile(saved)
+        return copy
+        
+    def updateCopy(self, physicalCopy):
+        saved = self._readFile()
+        for i in range(len(saved)):
+            copy = saved[i]
+            if copy["copyID"] == physicalCopy.copyID:
+                copy = self._toDict(physicalCopy)
+                self._writeFile(saved)
+                return physicalCopy
+        raise NotFoundError("Physical copy not found")
+    
+    def loadCopies(self):
+        """Gets all copies"""
+        result = []
+        for c in self._readFile():
+            copy = self._fromDict(c)
+            result.append(copy)
+        return result
+    
+
+    def _readFile(self) -> list:
+        if self.copyCache != None:
+            return self.copyCache
+        with open("../dataFiles/copies.json", "r", newline="", encoding="utf-8")as file:
+            copyDataJSON = json.load(file)
+        self.copyCache = copyDataJSON
+        return copyDataJSON
+
+
+    def _writeFile(self, saved):
+        with open("../dataFiles/copies.json", "w", encoding="utf-8") as file:
+            json.dump(saved, file, indent=4, ensure_ascii=False)
+        self.copyCache = saved
+
+    def _toDict(self, copy):
+        return {
+            "bookID": copy.bookID,
+            "branchID": copy.branchID,
+            "copyID": copy.copyID,
+            "copystatus": copy.copyStatus,
+            "copyTitle": copy.copyTitle,
+        }
+    def _fromDict(self, copy):
+        return PhysicalCopy(
+            bookID= copy["bookID"],
+            branchID= copy["branchID"],
+            copyID= copy["copyID"],
+            copyStatus= copy["copyStatus"],
+            copyTitle= copy["copyTitle"],
+        )
