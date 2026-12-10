@@ -1,7 +1,7 @@
 from typing import Callable, TYPE_CHECKING
 
 from models.branch import Branch
-from models.branch import PhysicalCopy
+from models.physicalCopy import PhysicalCopy
 from models.exceptions import NotFoundError
 
 if TYPE_CHECKING:
