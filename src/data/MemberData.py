@@ -19,7 +19,8 @@ class MemberData:
         return {"Name": member.memberName,
                 "Phone": member.memberPhone,
                 "Email": member.memberEmail,
-                "ID": member.memberID}
+                "ID": member.memberID,
+                "Loans": []}
 
 #-----------------------------------------------------------------------------------------------------
 

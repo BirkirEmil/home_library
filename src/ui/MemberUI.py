@@ -29,7 +29,7 @@ class MemberUI:
                                         memberID = member.memberID)
 
             if selection == "back":
-                self.fancyTerminal.removeCrumb()
+                #self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 return
 
@@ -53,7 +53,6 @@ class MemberUI:
                 self.fancyTerminal.bannerClear()
                 change: str = self._prompt("Please enter new Email Address: ")
                 if change == "back":
-                    self.fancyTerminal.removeCrumb()
                     continue
                 tempMember.memberEmail = change
 
@@ -195,9 +194,10 @@ class MemberUI:
                         f"└{"─"*16}┴{"─"*30}┘\n")
 
                 input("Press anything to go back: ")
+                self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 self.menuMember()
-                inMotion = False                    # do i need?
+                #inMotion = False                    # do i need?
 
 #-----------------------------------------------------------------------------------------------------
 
