@@ -1,7 +1,8 @@
 from models.book import Book
+from models.author import Author
 from models.physicalCopy import PhysicalCopy
 
-from models.exceptions import NotFoundError
+from models.exceptions import NotFoundError, AlreadyExistsError
 
 
 class BookLogic:
@@ -43,18 +44,25 @@ class BookLogic:
         return copyList
 
 
-    # def registerBook(self, newBranch):
-    #     """Checks, sends and returns a new branch.
+    def registerBook(self, newBook):
+        """Checks, sends and returns a new book.
 
-    #     and sends information to the data wrapper so it can make the ID,
-    #     save the  new branch and send it to the UI layer for confirmation"""
-    #     newBranch = newBranch
+        and sends information to the data wrapper so it can make the ID,
+        save the  new branch and send it to the UI layer for confirmation"""
 
-    #     existingBranches: list[Branch] = self.dataWrapper.listBooks()
-    #     existingAuthors: list[Author] = self.dataWrapper.listAuthors()
-    #     newBranch.bookID = str(max((int(branch.bookID) for branch in existingBranches), default=0) + 1)
-    #     newBranch.authorID = str(max((int(branch.authorID) for branch in existingAuthors), default=0) + 1)
-    #     return self.dataWrapper.registerBook(newBranch)
+        existingAuthors: list[Author] = self.dataWrapper.listAuthors()
+        for author in existingAuthors:
+            if newBook.bookAuthor == author.authorName:
+                newBook.authorID = author.authorID
+            else:
+                newBook.authorID = str(max((int(branch.authorID) for branch in existingAuthors), default=0) + 1)
+        existingBooks: list[Book] = self.dataWrapper.listBooks()
+        for book in existingBooks:
+            if newBook.bookTitle == book.bookTitle:
+                raise AlreadyExistsError("Book is already in the system")
+            else:
+                newBook.bookID = str(max((int(branch.bookID) for branch in existingBooks), default=0) + 1)
+        return self.dataWrapper.registerBook(newBook)
 
 
 

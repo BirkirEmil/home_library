@@ -8,7 +8,7 @@ from data.Helper import Helpers
 class BookData:
     def __init__(self):
         self.helpers = Helpers()
-        self.fileName = "../dataFiles/bookData.json"
+        self.fileName = "bookData.json"
 
 
     def loadBooks(self) -> list[Book]: #listbooks, infoBook, listBookCopies
