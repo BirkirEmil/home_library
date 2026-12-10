@@ -251,10 +251,10 @@ class BookUI:
                     return
 
                 book: Book = Book(
-                    bookName=bookTitle,
+                    bookTitle=bookTitle,
                     bookYear=bookPublicationYear,
                     bookAuthor=bookAuthor,
-                    authorID=authorID,
+                    AuthorID=authorID,
                     bookISBN=bookISBN,
                     bookCategory=bookCategory,
                 )
