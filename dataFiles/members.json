@@ -9,7 +9,7 @@
                 "CopyID": 5,
                 "loanDate": "09-12-26",
                 "dueDate": "08-11-26",
-                "fineStatus": "Inactive"
+                "fineStatus": "Active"
             },
             {
                 "CopyID": 10,
@@ -21,6 +21,18 @@
                 "CopyID": 25,
                 "loanDate": "09-12-26",
                 "dueDate": "08-01-27",
+                "fineStatus": "Inactive"
+            },
+            {
+                "CopyID": 1,
+                "loanDate": "10-12-26",
+                "dueDate": "09-01-27",
+                "fineStatus": "Inactive"
+            },
+            {
+                "CopyID": 2,
+                "loanDate": "10-12-26",
+                "dueDate": "09-01-27",
                 "fineStatus": "Inactive"
             }
         ]

@@ -6,13 +6,7 @@
         "Category": "Classic",
         "Author": "George Orwell",
         "AuthorID": 1,
-        "Year": 1949,
-        "Copies": [
-            1,
-            2,
-            3,
-            4
-        ]
+        "Year": 1949
     },
     {
         "Title": "Animal Farm",
@@ -21,12 +15,7 @@
         "Category": "Classic",
         "Author": "George Orwell",
         "AuthorID": 1,
-        "Year": 1945,
-        "Copies": [
-            5,
-            6,
-            7
-        ]
+        "Year": 1945
     },
     {
         "Title": "Pride and Prejudice",
@@ -35,12 +24,7 @@
         "Category": "Romance",
         "Author": "Jane Austen",
         "AuthorID": 2,
-        "Year": 1813,
-        "Copies": [
-            8,
-            9,
-            10
-        ]
+        "Year": 1813
     },
     {
         "Title": "To Kill a Mockingbird",
@@ -49,12 +33,7 @@
         "Category": "Classic",
         "Author": "Harper Lee",
         "AuthorID": 3,
-        "Year": 1960,
-        "Copies": [
-            11,
-            12,
-            13
-        ]
+        "Year": 1960
     },
     {
         "Title": "The Great Gatsby",
@@ -63,11 +42,7 @@
         "Category": "Classic",
         "Author": "F. Scott Fitzgerald",
         "AuthorID": 4,
-        "Year": 1925,
-        "Copies": [
-            14,
-            15
-        ]
+        "Year": 1925
     },
     {
         "Title": "Brave New World",
@@ -76,11 +51,7 @@
         "Category": "Science Fiction",
         "Author": "Aldous Huxley",
         "AuthorID": 5,
-        "Year": 1932,
-        "Copies": [
-            16,
-            17
-        ]
+        "Year": 1932
     },
     {
         "Title": "Fahrenheit 451",
@@ -89,11 +60,7 @@
         "Category": "Science Fiction",
         "Author": "Ray Bradbury",
         "AuthorID": 6,
-        "Year": 1953,
-        "Copies": [
-            18,
-            19
-        ]
+        "Year": 1953
     },
     {
         "Title": "The Catcher in the Rye",
@@ -102,11 +69,7 @@
         "Category": "Classic",
         "Author": "J. D. Salinger",
         "AuthorID": 7,
-        "Year": 1951,
-        "Copies": [
-            20,
-            21
-        ]
+        "Year": 1951
     },
     {
         "Title": "Frankenstein",
@@ -115,11 +78,7 @@
         "Category": "Horror",
         "Author": "Mary Shelley",
         "AuthorID": 8,
-        "Year": 1818,
-        "Copies": [
-            22,
-            23
-        ]
+        "Year": 1818
     },
     {
         "Title": "Rebecca",
@@ -128,11 +87,7 @@
         "Category": "Mystery",
         "Author": "Daphne du Maurier",
         "AuthorID": 9,
-        "Year": 1938,
-        "Copies": [
-            24,
-            25
-        ]
+        "Year": 1938
     },
     {
         "Title": "The Hobbit",
@@ -141,14 +96,7 @@
         "Category": "Fantasy",
         "Author": "J. R. R. Tolkien",
         "AuthorID": 10,
-        "Year": 1937,
-        "Copies": [
-            26,
-            27,
-            28,
-            29,
-            30
-        ]
+        "Year": 1937
     },
     {
         "Title": "The Fellowship of the Ring",
@@ -157,12 +105,7 @@
         "Category": "Fantasy",
         "Author": "J. R. R. Tolkien",
         "AuthorID": 10,
-        "Year": 1954,
-        "Copies": [
-            31,
-            32,
-            33
-        ]
+        "Year": 1954
     },
     {
         "Title": "Harry Potter and the Philosopher's Stone",
@@ -171,15 +114,7 @@
         "Category": "Children",
         "Author": "J. K. Rowling",
         "AuthorID": 11,
-        "Year": 1997,
-        "Copies": [
-            34,
-            35,
-            36,
-            37,
-            38,
-            39
-        ]
+        "Year": 1997
     },
     {
         "Title": "Harry Potter and the Chamber of Secrets",
@@ -188,13 +123,7 @@
         "Category": "Children",
         "Author": "J. K. Rowling",
         "AuthorID": 11,
-        "Year": 1998,
-        "Copies": [
-            40,
-            41,
-            42,
-            43
-        ]
+        "Year": 1998
     },
     {
         "Title": "Dune",
@@ -203,12 +132,7 @@
         "Category": "Science Fiction",
         "Author": "Frank Herbert",
         "AuthorID": 12,
-        "Year": 1965,
-        "Copies": [
-            44,
-            45,
-            46
-        ]
+        "Year": 1965
     },
     {
         "Title": "The Hitchhiker's Guide to the Galaxy",
@@ -217,12 +141,7 @@
         "Category": "Science Fiction",
         "Author": "Douglas Adams",
         "AuthorID": 13,
-        "Year": 1979,
-        "Copies": [
-            47,
-            48,
-            49
-        ]
+        "Year": 1979
     },
     {
         "Title": "The Name of the Wind",
@@ -231,11 +150,7 @@
         "Category": "Fantasy",
         "Author": "Patrick Rothfuss",
         "AuthorID": 14,
-        "Year": 2007,
-        "Copies": [
-            50,
-            51
-        ]
+        "Year": 2007
     },
     {
         "Title": "Project Hail Mary",
@@ -244,14 +159,7 @@
         "Category": "Science Fiction",
         "Author": "Andy Weir",
         "AuthorID": 15,
-        "Year": 2021,
-        "Copies": [
-            52,
-            53,
-            54,
-            55,
-            56
-        ]
+        "Year": 2021
     },
     {
         "Title": "The Martian",
@@ -260,12 +168,7 @@
         "Category": "Science Fiction",
         "Author": "Andy Weir",
         "AuthorID": 15,
-        "Year": 2011,
-        "Copies": [
-            57,
-            58,
-            59
-        ]
+        "Year": 2011
     },
     {
         "Title": "A Game of Thrones",
@@ -274,12 +177,7 @@
         "Category": "Fantasy",
         "Author": "George R. R. Martin",
         "AuthorID": 16,
-        "Year": 1996,
-        "Copies": [
-            60,
-            61,
-            62
-        ]
+        "Year": 1996
     },
     {
         "Title": "The Girl with the Dragon Tattoo",
@@ -288,12 +186,7 @@
         "Category": "Thriller",
         "Author": "Stieg Larsson",
         "AuthorID": 17,
-        "Year": 2005,
-        "Copies": [
-            63,
-            64,
-            65
-        ]
+        "Year": 2005
     },
     {
         "Title": "Gone Girl",
@@ -302,13 +195,7 @@
         "Category": "Thriller",
         "Author": "Gillian Flynn",
         "AuthorID": 18,
-        "Year": 2012,
-        "Copies": [
-            66,
-            67,
-            68,
-            69
-        ]
+        "Year": 2012
     },
     {
         "Title": "The Da Vinci Code",
@@ -317,12 +204,7 @@
         "Category": "Thriller",
         "Author": "Dan Brown",
         "AuthorID": 19,
-        "Year": 2003,
-        "Copies": [
-            70,
-            71,
-            72
-        ]
+        "Year": 2003
     },
     {
         "Title": "Murder on the Orient Express",
@@ -331,12 +213,7 @@
         "Category": "Mystery",
         "Author": "Agatha Christie",
         "AuthorID": 20,
-        "Year": 1934,
-        "Copies": [
-            73,
-            74,
-            75
-        ]
+        "Year": 1934
     },
     {
         "Title": "Jar City",
@@ -345,14 +222,7 @@
         "Category": "Mystery",
         "Author": "Arnaldur Indriðason",
         "AuthorID": 21,
-        "Year": 2000,
-        "Copies": [
-            76,
-            77,
-            78,
-            79,
-            80
-        ]
+        "Year": 2000
     },
     {
         "Title": "Silence of the Grave",
@@ -361,13 +231,7 @@
         "Category": "Mystery",
         "Author": "Arnaldur Indriðason",
         "AuthorID": 21,
-        "Year": 2001,
-        "Copies": [
-            81,
-            82,
-            83,
-            84
-        ]
+        "Year": 2001
     },
     {
         "Title": "Independent People",
@@ -376,13 +240,7 @@
         "Category": "Fiction",
         "Author": "Halldór Laxness",
         "AuthorID": 22,
-        "Year": 1934,
-        "Copies": [
-            85,
-            86,
-            87,
-            88
-        ]
+        "Year": 1934
     },
     {
         "Title": "Iceland's Bell",
@@ -391,11 +249,7 @@
         "Category": "Fiction",
         "Author": "Halldór Laxness",
         "AuthorID": 22,
-        "Year": 1943,
-        "Copies": [
-            89,
-            90
-        ]
+        "Year": 1943
     },
     {
         "Title": "Sapiens: A Brief History of Humankind",
@@ -404,13 +258,7 @@
         "Category": "History",
         "Author": "Yuval Noah Harari",
         "AuthorID": 23,
-        "Year": 2011,
-        "Copies": [
-            91,
-            92,
-            93,
-            94
-        ]
+        "Year": 2011
     },
     {
         "Title": "SPQR: A History of Ancient Rome",
@@ -419,11 +267,7 @@
         "Category": "History",
         "Author": "Mary Beard",
         "AuthorID": 24,
-        "Year": 2015,
-        "Copies": [
-            95,
-            96
-        ]
+        "Year": 2015
     },
     {
         "Title": "Cosmos",
@@ -432,11 +276,7 @@
         "Category": "Science",
         "Author": "Carl Sagan",
         "AuthorID": 25,
-        "Year": 1980,
-        "Copies": [
-            97,
-            98
-        ]
+        "Year": 1980
     },
     {
         "Title": "A Brief History of Time",
@@ -445,11 +285,7 @@
         "Category": "Science",
         "Author": "Stephen Hawking",
         "AuthorID": 26,
-        "Year": 1988,
-        "Copies": [
-            99,
-            100
-        ]
+        "Year": 1988
     },
     {
         "Title": "Atomic Habits",
@@ -458,14 +294,7 @@
         "Category": "Self-help",
         "Author": "James Clear",
         "AuthorID": 27,
-        "Year": 2018,
-        "Copies": [
-            101,
-            102,
-            103,
-            104,
-            105
-        ]
+        "Year": 2018
     },
     {
         "Title": "Educated",
@@ -474,12 +303,7 @@
         "Category": "Biography",
         "Author": "Tara Westover",
         "AuthorID": 28,
-        "Year": 2018,
-        "Copies": [
-            106,
-            107,
-            108
-        ]
+        "Year": 2018
     },
     {
         "Title": "The Diary of a Young Girl",
@@ -488,11 +312,7 @@
         "Category": "Biography",
         "Author": "Anne Frank",
         "AuthorID": 29,
-        "Year": 1947,
-        "Copies": [
-            109,
-            110
-        ]
+        "Year": 1947
     },
     {
         "Title": "Clean Code",
@@ -501,11 +321,7 @@
         "Category": "Computer Science",
         "Author": "Robert C. Martin",
         "AuthorID": 30,
-        "Year": 2008,
-        "Copies": [
-            111,
-            112
-        ]
+        "Year": 2008
     },
     {
         "Title": "Code Complete",
@@ -514,11 +330,7 @@
         "Category": "Computer Science",
         "Author": "Steve McConnell",
         "AuthorID": 31,
-        "Year": 1993,
-        "Copies": [
-            113,
-            114
-        ]
+        "Year": 1993
     },
     {
         "Title": "Working Effectively with Legacy Code",
@@ -527,10 +339,7 @@
         "Category": "Computer Science",
         "Author": "Michael Feathers",
         "AuthorID": 32,
-        "Year": 2004,
-        "Copies": [
-            115
-        ]
+        "Year": 2004
     },
     {
         "Title": "Refactoring",
@@ -539,11 +348,7 @@
         "Category": "Computer Science",
         "Author": "Martin Fowler",
         "AuthorID": 33,
-        "Year": 1999,
-        "Copies": [
-            116,
-            117
-        ]
+        "Year": 1999
     },
     {
         "Title": "Grokking Algorithms",
@@ -552,11 +357,7 @@
         "Category": "Computer Science",
         "Author": "Aditya Bhargava",
         "AuthorID": 34,
-        "Year": 2016,
-        "Copies": [
-            118,
-            119
-        ]
+        "Year": 2016
     },
     {
         "Title": "Python Crash Course",
@@ -565,12 +366,7 @@
         "Category": "Computer Science",
         "Author": "Eric Matthes",
         "AuthorID": 35,
-        "Year": 2015,
-        "Copies": [
-            120,
-            121,
-            122
-        ]
+        "Year": 2015
     },
     {
         "Title": "Automate the Boring Stuff with Python",
@@ -579,11 +375,7 @@
         "Category": "Computer Science",
         "Author": "Al Sweigart",
         "AuthorID": 36,
-        "Year": 2015,
-        "Copies": [
-            123,
-            124
-        ]
+        "Year": 2015
     },
     {
         "Title": "Fluent Python",
@@ -592,10 +384,7 @@
         "Category": "Computer Science",
         "Author": "Luciano Ramalho",
         "AuthorID": 37,
-        "Year": 2015,
-        "Copies": [
-            125
-        ]
+        "Year": 2015
     },
     {
         "Title": "The Little Prince",
@@ -604,13 +393,7 @@
         "Category": "Children",
         "Author": "Antoine de Saint-Exupéry",
         "AuthorID": 38,
-        "Year": 1943,
-        "Copies": [
-            126,
-            127,
-            128,
-            129
-        ]
+        "Year": 1943
     },
     {
         "Title": "Matilda",
@@ -619,12 +402,7 @@
         "Category": "Children",
         "Author": "Roald Dahl",
         "AuthorID": 39,
-        "Year": 1988,
-        "Copies": [
-            130,
-            131,
-            132
-        ]
+        "Year": 1988
     },
     {
         "Title": "Charlotte's Web",
@@ -633,12 +411,7 @@
         "Category": "Children",
         "Author": "E. B. White",
         "AuthorID": 40,
-        "Year": 1952,
-        "Copies": [
-            133,
-            134,
-            135
-        ]
+        "Year": 1952
     },
     {
         "Title": "The Very Hungry Caterpillar",
@@ -647,13 +420,7 @@
         "Category": "Children",
         "Author": "Eric Carle",
         "AuthorID": 41,
-        "Year": 1969,
-        "Copies": [
-            136,
-            137,
-            138,
-            139
-        ]
+        "Year": 1969
     },
     {
         "Title": "The Alchemist",
@@ -662,12 +429,7 @@
         "Category": "Fiction",
         "Author": "Paulo Coelho",
         "AuthorID": 42,
-        "Year": 1988,
-        "Copies": [
-            140,
-            141,
-            142
-        ]
+        "Year": 1988
     },
     {
         "Title": "Where the Crawdads Sing",
@@ -676,14 +438,7 @@
         "Category": "Fiction",
         "Author": "Delia Owens",
         "AuthorID": 43,
-        "Year": 2018,
-        "Copies": [
-            143,
-            144,
-            145,
-            146,
-            147
-        ]
+        "Year": 2018
     },
     {
         "Title": "The Midnight Library",
@@ -692,12 +447,6 @@
         "Category": "Fiction",
         "Author": "Matt Haig",
         "AuthorID": 44,
-        "Year": 2020,
-        "Copies": [
-            148,
-            149,
-            150,
-            151
-        ]
+        "Year": 2020
     }
 ]
