@@ -7,53 +7,83 @@ class MemberLogic:
     def __init__(self, dataWrapper: DataWrapper):
         self.dataWrapper = dataWrapper
 
+    def _validPhone(self, memberPhone: Member) -> bool:
+        """Checks if phone number is all digits and the length of 7"""
+        return memberPhone.isdigit() and len(memberPhone) != 7
+
+    def _validEmail(self, memberEmail: Member) -> bool:
+        """Checks if an email address is legit / valid"""
+        return re.match(r"[^@]+@[^@]+\.[^@]+", memberEmail)
+
 #-----------------------------------------------------------------------------------------------------
 
     def registerMember(self, member: Member):
-        members = self.dataWrapper.listMembers()
+        members: list[Member] = self.dataWrapper.listMembers()
 
-        if not member.memberPhone.isdigit() or len(member.memberPhone) != 7:
+        if not self._validPhone(member.memberPhone):
             raise ValueError("Phone number must contain exactly 7 digits!")
 
-        if not re.match(r"[^@]+@[^@]+\.[^@]+", member.memberEmail):
+        if not self._validEmail(member.memberEmail):
             raise ValueError("Please enter a valid email address!")
 
-        for existMember in members:
-            if existMember.memberID != member.memberID:
-                if existMember.memberPhone == member.memberPhone:
-                    raise AlreadyExistsError("ERROR: Phone Number enterd already exists!")
-
-                if existMember.memberEmail == member.memberEmail:
-                    raise AlreadyExistsError("ERROR: Email addres enterd already exists!")
-
         return self.dataWrapper.registerMember(member)
+
+
+        # members = self.dataWrapper.listMembers()
+
+        # if not member.memberPhone.isdigit() or len(member.memberPhone) != 7:
+        #     raise ValueError("Phone number must contain exactly 7 digits!")
+
+        # if not re.match(r"[^@]+@[^@]+\.[^@]+", member.memberEmail):
+        #     raise ValueError("Please enter a valid email address!")
     
 #-----------------------------------------------------------------------------------------------------
 
     def listMembers(self):
+        """Gets and returns information about all members.
+        Does not need to touch the information being passed along."""
+
         return self.dataWrapper.listMembers()
 
 #-----------------------------------------------------------------------------------------------------
 
     def infoMember(self, memberID: Member):
-        try:
-           return self.dataWrapper.infoMember(memberID)
+        """Gets a list with information about all members.
+        Goes through the list of members, finds the right one and returns it."""
 
-        except NotFoundError:
-            return None
+        members: list[Member] = self.dataWrapper.listMembers()
+
+        for member in members:
+            if member.memberID == memberID:
+                return member
+
+        raise NotFoundError("ID does not exist, please try again")
+
+    
+        # try:
+        #    return self.dataWrapper.infoMember(memberID)
+
+        # except NotFoundError:
+        #     return None
 
 #-----------------------------------------------------------------------------------------------------
 
     def editMember(self, member: Member):
-        members = self.dataWrapper.listMembers()
+        # members = self.dataWrapper.listMembers()
 
-        for existMember in members:
-            if existMember.memberID != member.memberID:
-                if existMember.memberPhone == member.memberPhone:
-                    raise AlreadyExistsError("ERROR: Phone Number enterd already exists!")
+        # if not member.memberPhone.isdigit() or len(member.memberPhone) != 7:
+        #     raise ValueError("Phone number must contain exactly 7 digits!")
 
-                if existMember.memberEmail == member.memberEmail:
-                    raise AlreadyExistsError("ERROR: Email addres enterd already exists!")
+        # if not re.match(r"[^@]+@[^@]+\.[^@]+", member.memberEmail):
+        #     raise ValueError("Please enter a valid email address!")
+
+        members: list[Member] = self.dataWrapper.listMembers()
+
+        if not self._validPhone(member.memberPhone):
+            raise ValueError("Phone number must contain exactly 7 digits!")
+
+        if not self._validEmail(member.memberEmail):
+            raise ValueError("Please enter a valid email address!")
 
         return self.dataWrapper.editMember(member)
 
@@ -66,15 +96,3 @@ class MemberLogic:
 
         except NotFoundError:
             return False
-
-
-    # def validID(self, inputs: str) -> int | None:
-    #     try:
-    #         inputID = int(input(inputs).strip())
-
-    #         if inputID > 0:
-    #             return inputID
-    #         else:
-    #             print("IDs must be greater than 0")
-    #     except ValueError:
-    #         print("Please enter a valid ID (must be a number)")

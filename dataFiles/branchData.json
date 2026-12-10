@@ -1,6 +1,6 @@
 {
     "1": {
-        "Name": "yes",
+        "Name": "Miðbær",
         "Address": "Laugavegur 77",
         "Zip": 101,
         "Books": [
@@ -1399,53 +1399,5 @@
                 "copyID": 147
             }
         ]
-    },
-    "7": {
-        "Name": "test",
-        "Address": "test",
-        "Zip": 111,
-        "Books": []
-    },
-    "8": {
-        "Name": "test",
-        "Address": "test",
-        "Zip": 111,
-        "Books": []
-    },
-    "9": {
-        "Name": "1",
-        "Address": "1",
-        "Zip": 111,
-        "Books": []
-    },
-    "10": {
-        "Name": "1",
-        "Address": "1",
-        "Zip": 111,
-        "Books": []
-    },
-    "11": {
-        "Name": "1",
-        "Address": "1",
-        "Zip": 111,
-        "Books": []
-    },
-    "12": {
-        "Name": "1",
-        "Address": "1",
-        "Zip": 111,
-        "Books": []
-    },
-    "13": {
-        "Name": "1",
-        "Address": "1",
-        "Zip": 111,
-        "Books": []
-    },
-    "14": {
-        "Name": "1",
-        "Address": "1",
-        "Zip": 111,
-        "Books": []
     }
 }

@@ -8,7 +8,7 @@ class ReservationData:
     reservationCache:list = None
 
     def __init__(self):
-        pass        
+        self.resFile = "../dataFiles/reservations.json"
     
     def saveReserve(self, reservation):
         """Adds a new reservation to the end of the file"""
@@ -17,17 +17,19 @@ class ReservationData:
         self._writeFile(saved)
         return reservation
         
-    def loadBookReserve(self, bookID):
-        """Gets actie reservations for a book, oldest first"""
+    def loadBookReserve(self):
+        """Gets active reservations for a book, oldest first"""
         result = []
+        # NOTE: replace with enumerate in UI
         position = 1
         for res in self._readFile():
-            if res["bookID"] == bookID and res["status"] == Reservation.ACTIVE:
-                reservation = self._fromDict(res)
-                reservation.inQueue = position
-                position += 1
-                result.append(reservation)
+            #if res["bookID"] == bookID and res["status"] == Reservation.ACTIVE:
+            reservation = self._fromDict(res)
+            reservation.inQueue = position
+            position += 1
+            result.append(reservation)
         return result
+
     
     def loadMemberReserve(self, memberID):
         """Gets active reservations for a member"""
@@ -53,16 +55,14 @@ class ReservationData:
     def _readFile(self) -> list:
         if self.reservationCache != None:
             return self.reservationCache
-        try:
-            with open("jsonData/reservations.json", "r", newline="", encoding="utf-8")as file:
-                reservationDataJSON = json.load(file)
-            self.reservationCache = reservationDataJSON
-            return reservationDataJSON
-        except FileNotFoundError:
-            return []
+        with open(self.resFile, "r", newline="", encoding="utf-8")as file:
+            resDataJSON = json.load(file)
+        self.reservationCache = resDataJSON
+        return resDataJSON
+
 
     def _writeFile(self, saved):
-        with open("jsonData/reservations.json", "w", encoding="utf-8") as file:
+        with open(self.resFile, "w", encoding="utf-8") as file:
             json.dump(saved, file, indent=4, ensure_ascii=False)
         self.reservationCache = saved
 
