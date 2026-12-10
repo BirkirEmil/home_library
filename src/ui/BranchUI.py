@@ -1,13 +1,15 @@
 #from logic.LogicWrapper import LogicWrapper as LogicWrapper_Type_hint #TA approved - for type hints only
 from models.branch import Branch
 from models.exceptions import LibraryError, NotFoundError
+from ui.Terminal import FancyTerminal
+from logic.LogicWrapper import LogicWrapper
 
 class BranchUI:
-    def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
-        self.menuMainMenu: Callable = menuMainMenu
-        self._prompt: Callable = _prompt
-        self.fancyTerminal: FancyTerminal = fancyTerminal
-        self.logicWrapper: LogicWrapper = logicWrapper #TA approved
+    def __init__(self, _prompt, menuMainMenu, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
+        self.menuMainMenu  = menuMainMenu
+        self._prompt = _prompt
+        self.fancyTerminal = fancyTerminal
+        self.logicWrapper = logicWrapper #TA approved
 
     def menuBranch(self) -> None:
         while True:

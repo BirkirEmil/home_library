@@ -4,7 +4,6 @@ from models.book import Book
 from models.branch import Branch
 from models.category import Category
 from models.exceptions import QuitInput, LibraryError
-from models.fine import Fine
 from models.loan import Loan
 from models.member import Member
 from models.physicalCopy import PhysicalCopy
@@ -15,7 +14,6 @@ from data.AuthorData import AuthorData
 from data.BookData import BookData
 from data.BranchData import BranchData
 from data.CategoryData import CategoryData
-from data.FineData import FineData
 from data.LoanData import LoanData
 from data.MemberData import MemberData
 from data.PhysicalCopyData import PhysicalCopyData
@@ -36,7 +34,6 @@ class DataWrapper:
 
     def __init__(self) -> None:
         self.branchData = BranchData()
-        self.fineData = FineData()
         self.bookData = BookData()
         self.reservationData = ReservationData()
         self.loanData = LoanData()
@@ -91,18 +88,22 @@ class DataWrapper:
         """Calls upon PhysicalCopy and returns a list of all copies of a book"""
         return self.branchData.loadCopiesOfBook(bookID)
 
-    # Loans
-    def registerLoan(self, memberID: int, copyID: int) -> Loan:
-        """Calls upon loan and returns a newly registered loan"""
-        return self.loanData.saveLoan(memberID, copyID)
+    # Loans & Fines
+    def getLoanData(self) -> list[Loan]:
+        """Returns loanData for processing"""
+        return self.loanData.getLoanData()
+
+    def getBookData(self)-> list[Book]:
+        """Returns bookdata for processing"""
+        return self.loanData.getBookData()
+
+    def saveLoan(self,data:list[Loan])-> None:
+        """Register a loan in the system"""
+        return self.loanData.saveLoan(data)
 
     def listLoans(self) -> list[Loan]:
         """Calls upon loan and returns a list of loans"""
         return self.loanData.loadLoans()
-
-    def listLoanMember(self, memberID: int) -> list[Loan]:
-        """Calls upon loan and returns a list of loans for a member"""
-        return self.loanData.loadLoanMember(memberID)
 
     def infoLoanCopy(self, copyID: int) -> list[Loan]:
         """Calls upon loan and returns info on loaned copy"""

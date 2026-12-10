@@ -3,14 +3,9 @@ from logic.LogicWrapper import LogicWrapper
 from ui.Terminal import FancyTerminal
 
 class LoanUI:
-    def __init__(self,
-                _prompt: Callable,
-                menuMainMenu: Callable,
-                fancyTerminal: FancyTerminal,
-                logicWrapper: LogicWrapper,
-                ) -> None:
-        self._prompt: Callable = _prompt
-        self.menuMainMenu: Callable = menuMainMenu
+    def __init__(self, _prompt: None, menuMainMenu:None, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None:
+        self._prompt = _prompt
+        self.menuMainMenu = menuMainMenu
         self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper
 
@@ -21,12 +16,13 @@ class LoanUI:
             self.fancyTerminal.topBanner()
             print("Loans: \n"
                   "[1] Register Loan\n"
-                  "[2] Member with Loans\n"
+                  "[2] List all loans for a member\n"
                   "[3] List all loans\n"
                   "[4] Information of Loaned Copy\n"
-                  "[5] Return Loan")
-            choice = input("Please choose an action [1-4]:\t").strip()
-            print()
+                  "[5] Return Loan\n"
+                  "[6] View all current overdue loans"
+                  )
+            choice: str = self._prompt("Please choose an action [1-6]:")
 
             if choice == "1":
                 self.fancyTerminal.addCrumb("Register")
@@ -58,9 +54,6 @@ class LoanUI:
                 self.fancyTerminal.bannerClear()
                 self.listCurrentOverdues()
                 break
-            elif choice == "7":
-                self.editFineStatus()
-                break
             else:
                 print("Invalid input, Please try again")       
 
@@ -71,10 +64,9 @@ class LoanUI:
         print("Register New Loan:")
         memberID = int(input("Enter Member ID:"))
         copyID = int(input("Enter Copy ID:"))
-        print()
 
         while True:
-            confirmation = input("Please enter (Y/N):")
+            confirmation = input("Please confirm registeration (Y/N):")
 
             if confirmation.lower() == "y":
                 newLoan = self.logicWrapper.registerLoan(memberID, copyID)
@@ -82,6 +74,8 @@ class LoanUI:
                 if isinstance(newLoan, Loan):
                     print("Loan successfully added!")
                     print(f"Loan date: {newLoan.loanDate} | Due date: {newLoan.loanDueDate}")
+                else:
+                    print(newLoan)
             
 
             elif confirmation.lower() == "n":
@@ -92,20 +86,6 @@ class LoanUI:
                 return self.registerLoan()
             else:
                 return self.menuMainMenu()
-
-
-    def listLoans(self):
-        self.fancyTerminal.topBanner()
-        print("View all Current Loans:")
-        loanList: list[Loan] = self.logicWrapper.listLoans()
-
-        for items in loanList:
-            print(items["Title"],
-                  items["CopyID"],
-                  items["loanDate"],
-                  items["dueDate"],
-                  items["Name"],
-                  items["MemberID"])
 
     def listLoanMember(self):
         self.fancyTerminal.topBanner()
@@ -120,35 +100,51 @@ class LoanUI:
         for info in getList:
             print(f"{info["CopyID"]}, {info["loanDate"]} {info["dueDate"]}")
 
+        input("Literally press anything to continue")
 
+    def listLoans(self):
+        self.fancyTerminal.topBanner()
+        print("View all Current Loans:")
+        loanList: list[Loan] = self.logicWrapper.listLoans()
+
+        for items in loanList:
+            print(
+                items["CopyID"],
+                items["loanDate"],
+                items["dueDate"],
+                items["fineStatus"]
+                )
+        input("Literally press anything to continue")
 
     def infoLoanCopy(self):
         self.fancyTerminal.topBanner()
         print("Information of Loaned Copy:")
         
         copyID = int(input("Please enter Copy ID:"))
-        print()
 
         copy = self.logicWrapper.infoLoanCopy(copyID)
 
         if not copy:
-            print(f"{copy.copyID} is available!")
+            print(f"{copyID} is available!")
 
         else:
             print(f"Copy ID: {copy.copyID}, Loan date: {copy.loanDate}, Due date: {copy.loanDueDate}, Fine Status: {copy.status}")
+        input("Literally press anything to continue")
 
 
     def registerReturnCopy(self):
         self.fancyTerminal.topBanner()
         print("Register Return:")
         copyID = int(input("Please enter Copy ID:"))
-        print()
 
         registerReturn = self.logicWrapper.registerReturnCopy(copyID)
 
-        print(registerReturn)
+        if registerReturn == True:
+            print("Copy has been returned!")
+        else:
+            print("Copy isnt loaned currently")
 
-
+        input("Literally press anything to continue")
 
 
     def listCurrentOverdues(self):
@@ -156,13 +152,8 @@ class LoanUI:
 
         getList:list[Loan] = self.logicWrapper.listCurrentOverdues()
 
-        
-        for i in getList:
-            print(i)
-
-    def editFineStatus(self):
-        data = self.logicWrapper.editFineStatus()
-
-        print(data)
+        for item in getList:
+            print(item["CopyID"], item["loanDate"], item["dueDate"], item["fineStatus"])
+        input("Literally press anything to continue")
 
 

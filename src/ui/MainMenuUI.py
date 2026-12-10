@@ -22,7 +22,6 @@ class MainMenuUI:
         self.loanMenu = LoanUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
         self.reservationMenu = ReservationUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
         self.branchMenu = BranchUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
-#        self.fineMenu = FinesUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
 
     def _prompt(self, question: any) -> str:
         answer = input(f"{question}").strip()

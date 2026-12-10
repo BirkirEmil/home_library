@@ -4,7 +4,6 @@ from models.book import Book
 from models.branch import Branch
 from models.category import Category
 from models.exceptions import QuitInput, LibraryError
-from models.fine import Fine
 from models.loan import Loan
 from models.member import Member
 from models.physicalCopy import PhysicalCopy
@@ -14,12 +13,10 @@ from models.reservation import Reservation
 from logic.BookLogic import BookLogic
 from logic.BranchLogic import BranchLogic
 from logic.CategoryLogic import CategoryLogic
-from logic.FineLogic import FineLogic
 from logic.LoanLogic import LoanLogic
 from logic.MemberLogic import MemberLogic
 from logic.PhysicalCopyLogic import PhysicalCopyLogic
 from logic.ReservationLogic import ReservationLogic
-# from logic.UserIDLogic import ...
 
 # DataWrapper
 from data.DataWrapper import DataWrapper
@@ -41,7 +38,6 @@ class LogicWrapper:
         self.datawrapper = DataWrapper()
         self.bookLogic = BookLogic(self.datawrapper)
         self.branchLogic = BranchLogic(self.datawrapper)
-        self.fineLogic = FineLogic(self.datawrapper)
         self.reservationLogic = ReservationLogic(self.datawrapper, self)
         self.loanLogic = LoanLogic(self.datawrapper)
         self.memberLogic = MemberLogic(self.datawrapper)
@@ -207,8 +203,5 @@ class LogicWrapper:
     def editAuthor(self, author: Author) -> bool:
         """Updeate a author name and return wether it suceeded."""
         return self.datawrapper.editAuthor(author)
-
-    #def expentions(exceptions) -> Exception:
-        #return exceptions
 
     

@@ -19,43 +19,112 @@ class LoanLogic:
             status = "Active"
         )
 
-        result = self.dataWrapper.registerLoan(memberID, copyID)
+        getLoanData = self.dataWrapper.getLoanData()
+        getBookData = self.dataWrapper.getBookData()
 
-        if result is True:
-            return loan
-        return result
+        copyFound = False
 
+        for copy in getBookData:
+            if copyID in copy["Copies"]:
+                    copyFound = True
+
+        if not copyFound:
+            return("Copy does not exist")
+
+        for info in getLoanData:
+            for loanInfo in info["Loans"]:
+                if loanInfo["CopyID"] == copyID:
+                    return "Copy already on a loan! Sorry!"
+
+        for info in getLoanData:
+            if memberID == info["ID"]:
+                info["Loans"].append({
+                    "CopyID": copyID,
+                    "loanDate": loanDate.strftime("%d-%m-%y"),
+                    "dueDate": loanDueDate.strftime("%d-%m-%y"),
+                    "fineStatus": "Inactive"
+                })
+                self.dataWrapper.saveLoan(getLoanData)
+                return loan
 
     def listLoans(self):
-        return self.dataWrapper.listLoans()
+        loanData = self.dataWrapper.getLoanData()
 
+        returnList = []
+
+        for data in loanData:
+            for loan in data["Loans"]:
+                returnList.append(loan)
+        return returnList
 
     def listLoanMember(self, memberID):
-        return self.dataWrapper.listLoanMember(memberID)
+            loanData = self.dataWrapper.getLoanData()
 
+            returnList = []
+            for loan in loanData:
+                if memberID == loan["ID"]:
+                    for loanInfo in loan["Loans"]:
+                        returnList.append({
+                            "Name": loan["Name"],
+                            "MemberID": loan["ID"],
+                            "CopyID": loanInfo["CopyID"],
+                            "loanDate": loanInfo["loanDate"],
+                            "dueDate": loanInfo["dueDate"],
+                            "fineStatus": loanInfo["fineStatus"]
+                        })
+            return returnList
 
     def infoLoanCopy(self, copyID):
-        return self.dataWrapper.infoLoanCopy(copyID)
+        getloanData = self.dataWrapper.getLoanData()
+
+        for info in getloanData:
+            for infoLoan in info["Loans"]:
+                if copyID == infoLoan["CopyID"]:
+                    loan = Loan(
+                        copyID = infoLoan["CopyID"],
+                        loanDate = infoLoan["loanDate"],
+                        loanDueDate = infoLoan["dueDate"],
+                        status = infoLoan["fineStatus"]
+                    )
+                    return loan
+        return False
 
 
     def registerReturnCopy(self, copyID):
-        data = self.dataWrapper.registerReturnCopy(copyID)
+        getLoanData = self.dataWrapper.getLoanData()
 
-        if data == True:
-            return "Copy return success!"
-        else:
-            return "Copy not loaned!"
+        copyFound = False
+
+        for checkCopy in getLoanData:
+            for data in checkCopy["Loans"]:
+                if copyID == data["CopyID"]:
+                    copyFound = True
+
+        if not copyFound:
+            return False
+
+        for loanData in getLoanData:
+            itemList = []
+            for data in loanData["Loans"]:
+                if copyID == data["CopyID"]:
+                    continue
+                else:
+                    itemList.append(data)
+            loanData["Loans"] = itemList
+        self.dataWrapper.saveLoan(getLoanData)
+        return True
 
 
     def listCurrentOverdues(self):
-        data = self.dataWrapper.listCurrentOverdues()
-        print(data)
+        getLoanData = self.dataWrapper.getLoanData()
 
-        today = date.today().strftime("%d-%m-%y")
-        for i in data:
-            print(i)
-
-        return data
+        currentOverDues: list[Loan] = []
+        for info in getLoanData:
+            for loanInfo in info["Loans"]:
+                if loanInfo["fineStatus"] == "Active":
+                    currentOverDues.append(loanInfo)
+        return currentOverDues
+    
 
     def editFineStatus(self):
         getLoanInfo = self.dataWrapper.listLoans()
