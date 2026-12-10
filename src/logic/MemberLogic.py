@@ -18,6 +18,7 @@ class MemberLogic:
 #-----------------------------------------------------------------------------------------------------
 
     def registerMember(self, member: Member):
+        """Registers a new member and adds them to Members. """
         members: list[Member] = self.dataWrapper.listMembers()
 
         if not self._validPhone(member.memberPhone):
@@ -90,6 +91,7 @@ class MemberLogic:
 #-----------------------------------------------------------------------------------------------------
 
     def existsMemberIDMember(self, memberID: int):
+        """Checking wether the member alredy exists by inputing his member ID."""
         try:
             self.dataWrapper.infoMember(memberID)
             return True

@@ -9,6 +9,7 @@ class BookData:
 
     
     def saveFile(self, data):
+        """"""
 
         with open(bookData, "r", encoding="utf-8") as bookFile:
             oldBooks = json.load(bookFile)
@@ -82,37 +83,7 @@ class BookData:
 
     def loadBooks(self):
         """Load all books from JSON file and returning them as a list."""
-        try:
-            with open(self.bookData, encoding="utf-8") as file:
-                savedBooks = json.load(file)
-
-        except FileNotFoundError:
-            with open(self.bookData, encoding="utf-8") as file:
-                savedBooks = json.load(file)
-
-                if savedBooks and "bookID" in savedBooks[0]:
-                    return [Book(**entry) for entry in savedBooks]
-
-            return [
-                # Hér heldur núverandi Book(...) kóðinn áfram.
-                Book(
-                    bookID=entry["ID"],
-                    bookName=entry["Title"],
-                    bookYear=entry["Year"],
-                    bookISBN=str(entry["ISBN"]),
-                    bookCategory=entry["Category"],
-                    bookAuthor=entry["Author"],
-                    authorID=entry.get("AuthorID"),
-                )
-                for entry in savedBooks
-            ]
-
-        books = []
-        for savedBook in savedBooks:
-            book = Book(**savedBook)
-            books.append(book)
-
-        return books
+        
 
     def loadBookInfo(self, bookID):
         """Find a saved book book by its ID."""

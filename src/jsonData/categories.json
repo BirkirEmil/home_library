@@ -1,0 +1,53 @@
+[
+    {
+        "categoryName": "Biography"
+    },
+    {
+        "categoryName": "Children"
+    },
+    {
+        "categoryName": "Classic"
+    },
+    {
+        "categoryName": "Computer Science"
+    },
+    {
+        "categoryName": "Fantasy"
+    },
+    {
+        "categoryName": "Fiction"
+    },
+    {
+        "categoryName": "History"
+    },
+    {
+        "categoryName": "Horror"
+    },
+    {
+        "categoryName": "Mystery"
+    },
+    {
+        "categoryName": "Romance"
+    },
+    {
+        "categoryName": "Science"
+    },
+    {
+        "categoryName": "Science Fiction"
+    },
+    {
+        "categoryName": "Self-help"
+    },
+    {
+        "categoryName": "Thriller"
+    },
+    {
+        "categoryName": "Young Adult"
+    },
+    {
+        "categoryName": "Dystopian"
+    },
+    {
+        "categoryName": "Sci-Fi"
+    }
+]

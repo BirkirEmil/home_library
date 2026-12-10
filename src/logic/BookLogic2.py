@@ -18,7 +18,6 @@ class BookLogic:
         """Gets and returns information about all branches.
         Does not need to touch the information being passed along.
         """
-
         return self.dataWrapper.listBooks()
 
 

@@ -318,5 +318,23 @@
         "Name": "Veronica Roth",
         "Books": [],
         "authorYear": 1988
+    },
+    {
+        "ID": 46,
+        "Name": "Veronica Roth",
+        "Books": [],
+        "authorYear": 1988
+    },
+    {
+        "ID": 47,
+        "Name": "Astrid Lindgren",
+        "Books": [],
+        "authorYear": 1907
+    },
+    {
+        "ID": 48,
+        "Name": "Victoria Aveyard",
+        "Books": [],
+        "authorYear": 1990
     }
 ]
