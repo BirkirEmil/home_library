@@ -8,7 +8,7 @@ class BranchLogic:
         self.dataWrapper = dataWrapper
 
     def _validZip(self, branchZip) -> bool:
-        """Checks if Zip code conforms to the Icelandic standard"""
+        """Checks if Zip code conforms to the Icelandic standard."""
         return len(str(branchZip)) == 3 and str(branchZip).isdigit()
 
 
@@ -52,7 +52,7 @@ class BranchLogic:
         """Checks, sends and returns a new branch.
 
         and sends information to the data wrapper so it can make the ID,
-        save the  new branch and send it to the UI layer for confirmation"""
+        save the  new branch and send it to the UI layer for confirmation."""
         newBranch = newBranch
 
         if self._validZip(newBranch.branchZip):

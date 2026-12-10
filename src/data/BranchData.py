@@ -43,6 +43,7 @@ class BranchData:
 
 
     def loadCopiesOfBook(self, bookID): # wtf is this doing here? needs docstring and type hints
+        """Returns how many physical copies are of a physical copy and at whatt branch they are at."""
         branches: dict[str, dict[str, str, int, list[PhysicalCopy]]] = self.helpers._readFile(self.fileName)
         copies = []
 
@@ -75,7 +76,7 @@ class BranchData:
 
 
     def updateBranch(self, newBranchInfo) -> Branch:
-        """Updates a specific branch with new information"""
+        """Updates a specific branch with new information."""
         branches: dict[str, dict[str, str, int, list[PhysicalCopy]]] = self.helpers._readFile(self.fileName)
 
         branch: Branch = branches[str(newBranchInfo.branchID)]

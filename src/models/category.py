@@ -1,5 +1,5 @@
 class Category:
     """Reprisents thematical distinctions between books in the system"""
 
-    def __init__(self, category: str) -> None:
-        self.category = category
+    def __init__(self, categoryName: str) -> None:
+        self.categoryName = categoryName

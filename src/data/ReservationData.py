@@ -11,14 +11,14 @@ class ReservationData:
         self.resFile = "../dataFiles/reservations.json"
     
     def saveReserve(self, reservation):
-        """Adds a new reservation to the end of the file"""
+        """Adds a new reservation to the end of the file."""
         saved = self._readFile()
         saved.append(self._toDict(reservation))
         self._writeFile(saved)
         return reservation
         
     def loadBookReserve(self):
-        """Gets active reservations for a book, oldest first"""
+        """Gets active reservations for a book, oldest first."""
         result = []
         # NOTE: replace with enumerate in UI
         position = 1
@@ -32,7 +32,7 @@ class ReservationData:
 
     
     def loadMemberReserve(self, memberID):
-        """Gets active reservations for a member"""
+        """Gets active reservations for a member."""
         result = []
         for res in self._readFile():
             if res["memberID"] == memberID and res["status"] == Reservation.ACTIVE:
@@ -40,7 +40,7 @@ class ReservationData:
         return result
         
     def updateReserve(self, reservation):
-        """Replaces a member's active resesrvation with updated one (used when cancelling)"""
+        """Replaces a member's active resesrvation with updated one (used when cancelling)."""
         saved = self._readFile()
         for i in range (len(saved)):
             res = saved[i]
@@ -53,6 +53,7 @@ class ReservationData:
     
 #hjálparararar
     def _readFile(self) -> list:
+        """Returns reservations already loaded or reads them from the file."""
         if self.reservationCache != None:
             return self.reservationCache
         with open(self.resFile, "r", newline="", encoding="utf-8")as file:
@@ -62,11 +63,13 @@ class ReservationData:
 
 
     def _writeFile(self, saved):
+        """Saves the updated reservations to the file."""
         with open(self.resFile, "w", encoding="utf-8") as file:
             json.dump(saved, file, indent=4, ensure_ascii=False)
         self.reservationCache = saved
 
     def _toDict(self, reservation):
+        """Turns a reservation into a dictionary and its dates into strings."""
         expiration = None
         if reservation.expirationDate is not None:
             expiration = reservation.expirationDate.isoformat()
@@ -78,6 +81,7 @@ class ReservationData:
             "expirationDate": expiration,
         }
     def _fromDict(self, res):
+        """Creates a Reservation from a dictionary and converts the date strings back to dates."""
         expiration = None
         if res["expirationDate"] is not None:
             expiration = date.fromisoformat(res["expirationDate"])

@@ -89,7 +89,8 @@ class BookUI:
             print(f"└{"─"*9}┴{"─"*46}┴{"─"*9}┴{"─"*26}┘")
 
 
-    def _bookEdit(self, book: Book) -> None:
+    def _bookEdit(self, branch: Branch) -> None:
+        """"""
         inMotion = True
         while inMotion:
             print(
@@ -156,7 +157,7 @@ class BookUI:
 
     def listAllBooks(self) -> None:
         """Lists all books.
-        Shows their ID, category and year as well as a modification prompt"""
+        Shows their ID, category and year as well as a modification prompt."""
         self.fancyTerminal.bannerClear()
         self._printBooks()
         input("Press 'Enter' to go back: ")

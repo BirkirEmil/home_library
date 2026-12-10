@@ -42,7 +42,7 @@ class FancyTerminal:
             self.trail.pop()
 
     def resetCrumbs(self) -> None:
-        """Removes everything from the crumb list"""
+        """Removes everything from the crumb list."""
 
         self.trail = ["Main Menu"]
 
@@ -54,7 +54,7 @@ class FancyTerminal:
 
 # Screen
     def clearScreen(self) -> None:
-            """Removes everything from the terminal"""
+            """Removes everything from the terminal."""
 
             if os.name =="nt":
                 os.system("cls")
@@ -62,7 +62,7 @@ class FancyTerminal:
                 os.system("clear")
 
     def topBanner(self) -> None:
-        """Shows the banner and breadcrumbs on top"""
+        """Shows the banner and breadcrumbs on top."""
         
         print(
             f"┌{"─"*12}┬{"─"*55}┐\n"
@@ -82,7 +82,7 @@ class FancyTerminal:
 #Bottom     └       ┴       ┘
 
     def bannerClear(self) -> None:
-        """"Clears the screen and shows the banner and breadcrumbs on top"""
+        """"Clears the screen and shows the banner and breadcrumbs on top."""
 
         self.clearScreen()
         self.topBanner()
