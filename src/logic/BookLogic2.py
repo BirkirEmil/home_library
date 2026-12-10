@@ -23,7 +23,7 @@ class BookLogic:
         books: list[Book] = self.dataWrapper.listBooks()
 
         for book in books:
-            if book.bookID == bookID:
+            if book.bookID == int(bookID):
                 return book
 
         raise NotFoundError("ID does not exist, please try again")

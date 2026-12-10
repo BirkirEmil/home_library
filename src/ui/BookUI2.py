@@ -216,49 +216,49 @@ class BookUI:
                 return
 
 
-    # def listBookCopies(self) -> None:
-    #     """list of all physical copies from a particular book"""
-    #     inMotion = True
-    #     while inMotion:
-    #         checkIfMissing = self._printBooks()
-    #         if checkIfMissing:
-    #             input("Press 'Enter' to go back: ")
-    #             self.fancyTerminal.removeCrumb()
-    #             return
-    #         bookID: str = self._prompt("Please enter book ID: ")
-    #         if bookID == "back":
-    #             self.fancyTerminal.removeCrumb()
-    #             return
-    #         try:
-    #             book: Book = self.logicWrapper.infoBook(bookID)
-    #         except NotFoundError as error:
-    #             self.fancyTerminal.resetAfterError(error)
-    #             self.listCopiesInBranch()
-    #         except ValueError as error:
-    #             self.fancyTerminal.resetAfterError(error)
-    #             continue
-    #         bookCopies: list[PhysicalCopy] = self.logicWrapper.listBookCopies(bookID)
-    #         if not bookCopies:
-    #             self.fancyTerminal.resetAfterError("This book does not have physical copies yet")
-    #             input("Press 'Enter' to go back to the book menu: ")
-    #             self.fancyTerminal.removeCrumb()
-    #             continue
-    #         else:
-    #             self.fancyTerminal.bannerClear()
-    #             print(
-    #                 f"All physical copies at: {book.bookTitle}\n\n"
-    #                 f"┌{"─"*10}┬{"─"*45}┬{"─"*11}┐\n"
-    #                 f"│ {"COPY ID": <9}│ {"TITLE": <44}│ {"STATUS": <10}│\n"
-    #                 f"├{"─"*10}┼{"─"*45}┼{"─"*11}┤"
-    #                 )
-    #             for copy in branchCopies:
-    #                 print(f"│ {copy.copyID:<9}│ {copy.copyTitle:<44}│ {copy.copyStatus:<10}│")
-    #             print(f"└{"─"*10}┴{"─"*45}┴{"─"*11}┘\n")
-    #             print()
-    #             input("Press 'Enter' to go back: ")
-    #             self.fancyTerminal.removeCrumb()
-    #             self.fancyTerminal.bannerClear()
-    #             continue
+    def listBookCopies(self) -> None:
+        """list of all physical copies from a particular book"""
+        inMotion = True
+        while inMotion:
+            checkIfMissing = self._printBooks()
+            if checkIfMissing:
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
+                return
+            bookID: str = self._prompt("Please enter book ID: ")
+            if bookID == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            try:
+                book: Book = self.logicWrapper.infoBook(bookID)
+            except NotFoundError as error:
+                self.fancyTerminal.resetAfterError(error)
+                self.listBookCopies()
+            except ValueError as error:
+                self.fancyTerminal.resetAfterError(error)
+                continue
+            bookCopies: list[PhysicalCopy] = self.logicWrapper.listBookCopies(bookID)
+            if not bookCopies:
+                self.fancyTerminal.resetAfterError("This book does not have physical copies yet")
+                input("Press 'Enter' to go back to the book menu: ")
+                self.fancyTerminal.removeCrumb()
+                continue
+            else:
+                self.fancyTerminal.bannerClear()
+                print(
+                    f"All physical copies at: {book.bookTitle}\n\n"
+                    f"┌{"─"*10}┬{"─"*45}┬{"─"*11}┐\n"
+                    f"│ {"COPY ID": <9}│ {"TITLE": <44}│ {"STATUS": <10}│\n"
+                    f"├{"─"*10}┼{"─"*45}┼{"─"*11}┤"
+                    )
+                for copy in branchCopies:
+                    print(f"│ {copy.copyID:<9}│ {copy.copyTitle:<44}│ {copy.copyStatus:<10}│")
+                print(f"└{"─"*10}┴{"─"*45}┴{"─"*11}┘\n")
+                print()
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
+                continue
 
 
     def registerBook(self) -> None:
