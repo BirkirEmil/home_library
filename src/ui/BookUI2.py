@@ -1,0 +1,321 @@
+#from logic.LogicWrapper import LogicWrapper as LogicWrapper_Type_hint #TA approved - for type hints only
+from models.book import Book
+from models.exceptions import LibraryError, NotFoundError
+
+class BookUI:
+    def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
+        self.menuMainMenu: Callable = menuMainMenu
+        self._prompt: Callable = _prompt
+        self.fancyTerminal: FancyTerminal = fancyTerminal
+        self.logicWrapper: LogicWrapper = logicWrapper #TA approved
+
+    def menuBook(self) -> None:
+        while True:
+            self.fancyTerminal.bannerClear()
+            print(
+                "Books: \n\n"
+                "[1] List all Books\n"
+                "[2] View Info on Any Book\n"
+                "[3] List all Copies of a Book\n"
+                "[4] Add a New Book\n"
+                "[5] Update Info on an Existing Book\n"
+                "[6] \n"
+            )
+
+            choice: str = self._prompt("Please choose an Action [1-5]: ")
+            print()
+
+            if choice == "1":
+                self.fancyTerminal.addCrumb("List")
+                self.fancyTerminal.bannerClear()
+                self.listAllBooks()
+
+            elif choice == "2":
+                self.fancyTerminal.addCrumb("Info")
+                self.fancyTerminal.bannerClear()
+                self.infoBook()
+
+            elif choice == "3":
+                self.fancyTerminal.addCrumb("Copies")
+                self.fancyTerminal.bannerClear()
+                self.listBookCopies()
+
+            elif choice == "4":
+                self.fancyTerminal.addCrumb("Register")
+                self.fancyTerminal.bannerClear()
+                self.registerBranch()
+
+            elif choice == "5":
+                self.fancyTerminal.addCrumb("Edit")
+                self.fancyTerminal.bannerClear()
+                self.editBranch()
+
+            elif choice == "back":
+                return
+
+            else:
+                self.fancyTerminal.resetAfterError("Invalid input, please try again")
+
+
+    def _printBooks(self) -> None:
+            try:
+                booklist: list[Book] = self.logicWrapper.listBook()
+            except FileNotFoundError as error:
+                self.fancyTerminal.resetAfterError(error)
+                self.fancyTerminal.removeCrumb()
+                return True
+
+
+            print("List of all books: \n")
+            print(
+                f"┌{"─"*10}┬{"─"*25}┬{"─"*31}┐\n"
+                f"│ {"Branch ID": <9}│ {"Branch name": <24}│ {"Branch address": <30}│"
+                )
+            print(f"├{"─"*10}┼{"─"*25}┼{"─"*31}┤")
+            for book in booklist:
+                print(f"│ {book.bookID: <9}│ {book.bookTitle: <24}│ {book.bookISBN: <30}│{book.bookAuthor: <30}{book.bookCategory: <30}{book.bookYear: <30}          ")
+            print(f"└{"─"*10}┴{"─"*25}┴{"─"*31}┘")
+
+    def _bookEdit(self, branch: Branch) -> None:
+        inMotion = True
+        while inMotion:
+            print(
+                f"Modifying branch with the ID {branch.bookID}:\n\n"
+                f"[1] Name: {branch.bookTitle} \n"
+                f"[2] ISBN: {branch.bookISBN}\n"
+                f"[3] Author: {branch.bookAuthor} \n"
+                f"[4] Category: {branch.bookCategory} \n"
+                f"[5] Year: {branch.bookYear} \n"
+                )
+            selection: str = self._prompt("Please Select What You Would Like to Modify [1-5]: ")
+            if selection == "back":
+                self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
+                return
+            elif selection in ("1", "2", "3", "4", "5"):
+                original = (branch.bookTitle, branch.bookISBN, branch.bookAuthor, branch.bookCategory, branch.bookYear)
+                if selection == "1":
+                    change: str = self._prompt("Please enter new Title: ")
+                    if change == "back":
+                        self.fancyTerminal.removeCrumb()
+                        return
+                    branch.bookTitle = change
+                elif selection == "2":
+                    change: str = self._prompt("Please enter new ISBN: ")
+                    if change == "back":
+                        self.fancyTerminal.removeCrumb()
+                        return
+                    branch.bookISBN = change
+                elif selection == "3":
+                    change: str = self._prompt("Please enter new Author: ")
+                    if change == "back":
+                        self.fancyTerminal.removeCrumb()
+                        return
+                    branch.bookAuthor = change
+                elif selection == "4":
+                    change: str = self._prompt("Please enter new Category: ")
+                    if change == "back":
+                        self.fancyTerminal.removeCrumb()
+                        return
+                    branch.bookCategory = change
+                else:
+                    change: str = self._prompt("Please enter new Year: ")
+                    if change == "back":
+                        self.fancyTerminal.removeCrumb()
+                        return
+                    branch.bookYear = change
+                try:
+                    editedBranch: Book = self.logicWrapper.editBook(branch)
+                except NotFoundError as error:
+                    branch.bookTitle, branch.bookISBN, branch.bookAuthor, branch.bookCategory, branch.bookYear = original
+                    self.fancyTerminal.resetAfterError(error)
+                    continue
+                editedBranch: Branch = self.logicWrapper.editBook(branch)
+                self.fancyTerminal.bannerClear()
+                print(f"Information Successfully Updated!")
+                print()
+            else:
+                self.fancyTerminal.bannerClear()
+                print("Wrong input, try again")
+                print()
+
+
+    def listAllBooks(self) -> None:
+        """Lists all books.
+        Shows their ID, category and year as well as a modification prompt"""
+        self.fancyTerminal.bannerClear()
+        self._printBooks()
+        input("Press 'Enter' to go back: ")
+        self.fancyTerminal.removeCrumb()
+        return
+
+
+    def infoBook(self) -> None:
+        """Get information about a specific branch"""
+        inMotion = True
+        while inMotion:
+            checkIfMissing = self._printBooks()
+            if checkIfMissing:
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
+                return
+            branchID: str = self._prompt("Please enter branch ID for more information: ")
+            if branchID == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            
+            if branchID.isdigit():
+                try:
+                    branch_info: Book = self.logicWrapper.infoBook(int(branchID))
+                except NotFoundError as error:
+                    self.fancyTerminal.resetAfterError(error)
+                    continue
+                self.fancyTerminal.bannerClear()
+                print(
+                    f"Information for {branch_info.bookTitle} \n\n"
+                    f"┌{"─"*20}┬{"─"*47}┐\n"
+                    f"│ {"ID:": <19}│ {branch_info.bookID: <46}│\n"
+                    f"│ {"Name:": <19}│ {branch_info.bookTitle: <46}│\n"
+                    f"│ {"Author:": <19}│ {branch_info.bookAuthor: <46}│\n"
+                    f"│ {"Zip code:": <19}│ {branch_info.bookISBN: <46}{branch_info.bookCategory: <30}{branch_info.bookYear: <30}│\n"
+                    f"└{"─"*20}┴{"─"*47}┘\n"
+                    )
+                print()
+                choice = self._prompt("Do you want to edit branch? y/n ")
+                if choice.lower() == "y":
+                    self.fancyTerminal.removeCrumb()
+                    self.fancyTerminal.addCrumb("Edit")
+                    self.fancyTerminal.bannerClear()
+                    self._bookEdit(branch_info)
+                else:
+                    self.fancyTerminal.removeCrumb()
+                    return
+            else:
+                self.fancyTerminal.resetAfterError("Wrong input, try again")
+            
+
+
+    def listBookCopies(self) -> None:
+        """list of all physical copies at a particular branch"""
+        inMotion = True
+        while inMotion:
+            checkIfMissing = self._printBooks()
+            if checkIfMissing:
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
+                return
+            branchID: str = self._prompt("Please enter branch ID: ")
+            if branchID == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            if branchID.isdigit():
+                try:
+                    branch: Branch = self.logicWrapper.infoBook(branchID)
+                except NotFoundError as error:
+                    self.fancyTerminal.resetAfterError(error)
+                    self.listCopiesInBranch()
+                branchCopies: list[PhysicalCopy] = self.logicWrapper.listBookCopies(branchID)
+                if not branchCopies:
+                    self.fancyTerminal.resetAfterError("Branch does not have physical copies yet")
+                    input("Press 'Enter' to go back to the branch menu: ")
+                    self.fancyTerminal.removeCrumb()
+                    continue
+                else:
+                    self.fancyTerminal.bannerClear()
+                    print(
+                        f"All physical copies at: {branch.branchName}\n\n"
+                        f"┌{"─"*10}┬{"─"*45}┬{"─"*11}┐\n"
+                        f"│ {"Copy ID": <9}│ {"Title": <44}│ {"Status": <10}│\n"
+                        f"├{"─"*10}┼{"─"*45}┼{"─"*11}┤"
+                        )
+                    for copy in branchCopies:
+                        print(f"│ {copy.copyID:<9}│ {copy.copyTitle:<44}│ {copy.copyStatus:<10}│")
+                    print(f"└{"─"*10}┴{"─"*45}┴{"─"*11}┘\n")
+                    print()
+                    input("Press 'Enter' to go back: ")
+                    self.fancyTerminal.removeCrumb()
+                    self.fancyTerminal.bannerClear()
+                    continue
+            else:
+                self.fancyTerminal.resetAfterError("Wrong input, try again")
+
+
+    def registerBranch(self) -> None:
+        """Create a new branch.
+        Gets information about the new branch and sends it to the wrapper."""
+        inMotion = True
+        while inMotion:
+            try:
+                self.logicWrapper.infoBranch("1")
+            except FileNotFoundError as error:
+                self.fancyTerminal.resetAfterError(error)
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
+                return
+            print("Add a new branch: ")
+            branchName = self._prompt("Name of branch: ")
+            if branchName == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            branchAddress = self._prompt("Address of branch: ")
+            if branchAddress == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            branchZip = self._prompt("Branch zip code: ")
+            if branchZip == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            branch: Branch = Branch(branchName = branchName,
+                                    branchAddress = branchAddress,
+                                    branchZip = branchZip)
+            try:
+                newBranch: Branch = self.logicWrapper.registerBranch(branch)
+            except FileNotFoundError as error: # does this work as intended?
+                self.fancyTerminal.resetAfterError(error)
+            if newBranch.branchID is not None:
+                self.fancyTerminal.bannerClear()
+                print(f"{newBranch.branchName} successfully added!\n")
+                print(
+                    f"┌{"─"*18}┬{"─"*49}┐\n"
+                    f"│ {"ID:": <17}│ {newBranch.branchID: <48}│\n"
+                    f"│ {"Name:": <17}│ {newBranch.branchName: <48}│\n"
+                    f"│ {"Address:": <17}│ {newBranch.branchAddress: <48}│\n"
+                    f"│ {"Zip code:": <17}│ {newBranch.branchZip: <48}│\n"
+                    f"└{"─"*18}┴{"─"*49}┘\n"
+                    )
+                print()
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
+                return
+            self.fancyTerminal.resetAfterError("Incorrect zip code format")
+            
+
+
+    def editBranch(self) -> None:
+        """Modify branch info"""
+        inMotion = True
+        while inMotion:
+            print("Update info on an existing branch")
+            checkIfMissing = self._printBooks()
+            if checkIfMissing:
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
+                return
+            branchID: str = self._prompt("Please enter branch ID to modify: ")
+            if branchID == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            if branchID.isdigit():
+                try:
+                    branch: Branch = self.logicWrapper.infoBranch(branchID)
+                except NotFoundError as error:
+                    self.fancyTerminal.resetAfterError(error)
+                    input("Press 'Enter' to go back: ")
+                    self.fancyTerminal.removeCrumb()
+                    continue
+                self.fancyTerminal.bannerClear()
+                self._bookEdit(branch)
+            else:
+                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                continue

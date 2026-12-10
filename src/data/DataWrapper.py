@@ -12,7 +12,7 @@ from models.reservation import Reservation
 
 # data layer
 from data.AuthorData import AuthorData
-from data.BookData import BookData
+from data.BookData2 import BookData
 from data.BranchData import BranchData
 from data.CategoryData import CategoryData
 from data.FineData import FineData
@@ -37,7 +37,7 @@ class DataWrapper:
     def __init__(self) -> None:
         self.branchData = BranchData()
         self.fineData = FineData()
-        self.bookData = BookData()
+        self.bookData2 = BookData()
         self.reservationData = ReservationData()
         self.loanData = LoanData()
         self.memberData = MemberData()
@@ -69,7 +69,7 @@ class DataWrapper:
 
     def listBooks(self) -> list[Book]:
         """Calls upon book and returns a list of all books"""
-        return self.bookData.loadBooks()
+        return self.bookData2.loadBooks()
 
     def infoBook(self, bookID: int) -> Book | None:
         """Return the book with this ID, if it exists."""
@@ -77,7 +77,7 @@ class DataWrapper:
 
     def editBook(self, book: Book) -> bool:
         """Save changes to an existing book."""
-        return self.bookData.updateBook(book)
+        return self.bookData2.updateBook(book)
 
     # Copies
     def registerCopy(self, book, branchID) -> int:
