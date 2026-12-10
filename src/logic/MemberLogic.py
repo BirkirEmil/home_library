@@ -9,11 +9,15 @@ class MemberLogic:
 
     def _validPhone(self, memberPhone: Member) -> bool:
         """Checks if phone number is all digits and the length of 7"""
-        return memberPhone.isdigit() and len(memberPhone) != 7
+        return memberPhone.isdigit() and len(memberPhone) == 7
 
     def _validEmail(self, memberEmail: Member) -> bool:
         """Checks if an email address is legit / valid"""
         return re.match(r"[^@]+@[^@]+\.[^@]+", memberEmail)
+
+    def _isDigit(self, inputs: str) -> bool:
+        """Checks if an input is a digit / int"""
+        return inputs.isdigit()
 
 #-----------------------------------------------------------------------------------------------------
 
@@ -52,6 +56,11 @@ class MemberLogic:
         Goes through the list of members, finds the right one and returns it."""
 
         members: list[Member] = self.dataWrapper.listMembers()
+
+        if not self._isDigit(memberID):
+            raise ValueError("Please enter a valid ID!")
+
+        return self.dataWrapper.registerMember(member)
 
         for member in members:
             if member.memberID == memberID:

@@ -182,22 +182,22 @@ class MemberUI:
                 self.fancyTerminal.bannerClear()
                 continue
             
-                if newMember:
-                    self.fancyTerminal.bannerClear()
-                    print(f"{newMember.memberName} successfully added!")
-                    print()
+            if newMember:
+                self.fancyTerminal.bannerClear()
+                print(f"{newMember.memberName} successfully added!")
+                print()
 
-                    print(f"┌{"─"*19}┬{"─"*50}┐\n"
-                            f"│ ID:            │ {newMember.memberID: <18}│\n"
-                            f"│ Name:          │ {newMember.memberName: <18}│\n"
-                            f"│ Phone Number:  │ {newMember.memberPhone: <18}│\n"
-                            f"│ Email Address: │ {newMember.memberEmail: <18}│\n"
-                            f"└{"─"*19}┴{"─"*50}┘\n")
+                print(f"┌{"─"*16}┬{"─"*30}┐\n"
+                        f"│ ID:            │ {newMember.memberID: <29}│\n"
+                        f"│ Name:          │ {newMember.memberName: <29}│\n"
+                        f"│ Phone Number:  │ {newMember.memberPhone: <29}│\n"
+                        f"│ Email Address: │ {newMember.memberEmail: <29}│\n"
+                        f"└{"─"*16}┴{"─"*30}┘\n")
 
-                    input("Press anything to go back: ")
-                    self.fancyTerminal.bannerClear()
-                    self.menuMember()
-                    inMotion = False                    # do i need?
+                input("Press anything to go back: ")
+                self.fancyTerminal.bannerClear()
+                self.menuMember()
+                inMotion = False                    # do i need?
 
 #-----------------------------------------------------------------------------------------------------
 
@@ -216,8 +216,15 @@ class MemberUI:
                 self.fancyTerminal.bannerClear()
                 return
 
-            if memberID.isdigit():
+            #if memberID.isdigit():
+            try:
                 member = self.logicWrapper.infoMember(memberID)
+            except ValueError as error:
+                self.fancyTerminal.resetAfterError(error)
+                self.registerMember()
+                self._prompt("Press any key to continue")
+                self.fancyTerminal.bannerClear()
+                continue
 
                 if member:
                     self.fancyTerminal.bannerClear()
@@ -295,8 +302,15 @@ class MemberUI:
                 self.fancyTerminal.bannerClear()
                 return
 
-            if memberID.isdigit():
-                member: Member = self.logicWrapper.infoMember(int(memberID))
+            #if memberID.isdigit():
+            try:
+                member = self.logicWrapper.infoMember(memberID)
+            except ValueError as error:
+                self.fancyTerminal.resetAfterError(error)
+                self.registerMember()
+                self._prompt("Press any key to continue")
+                self.fancyTerminal.bannerClear()
+                continue
 
                 if member:
                     self._editMember(member)
