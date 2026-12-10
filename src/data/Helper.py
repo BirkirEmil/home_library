@@ -17,7 +17,7 @@ class Helpers:
 
 
     def _writeFile(self, fileName: str, writeData: dict) -> None:
-        fileStructure = Path.cwd().parent / "dataFiles"
+        fileStructure = Path(__file__).parent.parent.parent / "dataFiles"
         with open(f"{fileStructure}/{fileName}",
                      "w", newline="", encoding="utf-8")as write_file:
             json.dump(writeData, write_file, indent=4, ensure_ascii=False)
