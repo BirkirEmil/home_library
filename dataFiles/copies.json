@@ -1076,5 +1076,12 @@
         "copyID": 154,
         "copyTitle": "1984",
         "copyStatus": "available"
+    },
+    {
+        "bookID": 4,
+        "branchID": 2,
+        "copyID": 155,
+        "copyTitle": "To Kill a Mockingbird",
+        "copyStatus": "available"
     }
 ]
