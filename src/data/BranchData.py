@@ -35,8 +35,8 @@ class BranchData:
                                 copyTitle = book["Title"],
                                 copyStatus = "Available", #branchCopies["Status"]?
                             # not needed for the copies, needed for the model
-                                copyOfBookID = book["copyID"],
-                                copyLoc = branchIdentifier
+                                bookID = book["bookID"],
+                                branchID = branchIdentifier
                                 )
                 copyList.append(copy)
         return copyList
@@ -50,8 +50,8 @@ class BranchData:
             for book in branch["Books"]:
                 if book["bookID"] == bookID: # LOGIC LAYER
                     copy = PhysicalCopy(
-                        copyOfBookID=bookID,
-                        copyLoc=int(branchID),
+                        bookID=bookID,
+                        branchID=int(branchID),
                         copyID=book["copyID"],
                         copyTitle=book["Title"],
                     )
@@ -85,3 +85,10 @@ class BranchData:
 
         self.helpers._writeFile(self.fileName, branches)
         return newBranchInfo
+
+    def saveCopytoBranch(self, copy: PhysicalCopy) -> PhysicalCopy:
+        branches = self.loadBranches()
+        for branch in branches:
+            if copy.branchID == branch:
+                branch["Books"].append(copy)
+        return copy

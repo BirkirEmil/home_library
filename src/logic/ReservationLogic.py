@@ -2,17 +2,18 @@ from models.reservation import Reservation
 from data.DataWrapper import DataWrapper
 from datetime import date, timedelta
 from models.exceptions import NotFoundError, MemberAlreadyInQueue
+from logic.BookLogic2 import BookLogic
 
 class ReservationLogic:
-    def __init__(self, dataWrapper : DataWrapper, logicWrapper : LogicWrapper) -> None:
+    def __init__(self, dataWrapper : DataWrapper, bookLogic2 : BookLogic) -> None:
         self.dataWrapper = dataWrapper
-        self.logicWrapper = logicWrapper
+        self.bookLogic2 = bookLogic2
 
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
         '''Registers a member's new reservation for book'''
         if self.dataWrapper.infoMember(memberID) is None:
             raise NotFoundError(f"No member with ID {memberID}")
-        if self.dataWrapper.infoBook(bookID) is None:
+        if self.bookLogic2.infoBook(bookID) is None:
             raise NotFoundError(f"No book with ID {bookID}")
 
         queue = self.dataWrapper.listBookReserve(bookID)
@@ -31,7 +32,7 @@ class ReservationLogic:
 
     def listBookReserve(self, bookID: int) -> list[Reservation]:
         """Lists active reservations for a book, oldest first"""
-        self.logicWrapper.infoBook(bookID)
+        self.bookLogic.infoBook(bookID)
         resi = self.dataWrapper.listBookReserve()
         resultList = []
         for res in resi:

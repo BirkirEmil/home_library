@@ -29,7 +29,7 @@ class BookLogic:
         branches: list[Book] = self.dataWrapper.listBooks()
 
         for book in branches:
-            if book.bookID == bookID:
+            if book.bookID == int(bookID):
                 return book
 
         raise NotFoundError("ID does not exist, please try again")
@@ -74,3 +74,35 @@ class BookLogic:
             if oldBook.bookID == int(book.bookID):
                 return self.dataWrapper.editBook(oldBook.bookID, book)
         raise NotFoundError("ID does not exist, please try again")
+    
+    def registerCopy(self, bookID: int, branchID:int) -> PhysicalCopy:
+        books = self.dataWrapper.listBooks()
+        highestCopyID = 1
+        for book in books:
+            for ID in book.copies:
+                if highestCopyID < ID:
+                    highestCopyID = ID
+        for book in books:
+            if book.bookID == bookID:
+                book.copies.append(highestCopyID)
+                newCopyTitle = book.bookTitle
+                self.dataWrapper.editBook(bookID, book)
+                break
+        copy = PhysicalCopy(
+            bookID= bookID,
+            branchID= branchID,
+            copyID= highestCopyID,
+            copyStatus= PhysicalCopy.AVAILABLE,
+            copyTitle= newCopyTitle,
+        )
+        self.dataWrapper.saveCopytoBranch(copy)
+        # branches = self.dataWrapper.listBranches()
+        # for branch in branches:
+        #     if branch.branchID == branchID:
+        #         branch.books.append(copy)
+        #         self.dataWrapper.editBranch(branch)
+        #         break
+                
+
+
+

@@ -20,7 +20,7 @@ class BookUI:
                 "[3] List all Copies of a Book\n"
                 "[4] Add a New Book\n"
                 "[5] Update Info on an Existing Book\n"
-                "[6] \n"
+                "[6] Add a new Copy\n"
             )
 
             choice: str = self._prompt("Please choose an Action [1-5]: ")
@@ -50,6 +50,12 @@ class BookUI:
                 self.fancyTerminal.addCrumb("Edit")
                 self.fancyTerminal.bannerClear()
                 self.editBook()
+
+            elif choice == "6":
+                bookID = int(input("Enter bookID:"))
+                branchID = int(input("Enter branchID:"))
+                print(self.logicWrapper.registerCopy(bookID, branchID))
+                print("bíddu")
 
             elif choice == "back":
                 return
@@ -211,15 +217,13 @@ class BookUI:
                 return
             if bookID.isdigit():
                 try:
-                    bookID = int(bookID)
                     book: Book = self.logicWrapper.infoBook(bookID)
                 except NotFoundError as error:
                     self.fancyTerminal.resetAfterError(error)
-                    print("WTF")
-                    #self.listBookCopies()
+                    self.listBookCopies()
                 bookCopies: list[int] = self.logicWrapper.listBookCopies(bookID)
                 if not bookCopies:
-                    #self.fancyTerminal.resetAfterError("Book does not have physical copies yet")
+                    self.fancyTerminal.resetAfterError("Book does not have physical copies yet")
                     input("Press 'Enter' to go back to the book menu: ")
                     self.fancyTerminal.removeCrumb()
                     continue

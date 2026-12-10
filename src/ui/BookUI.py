@@ -552,7 +552,7 @@ class BookUI:
 
         print("\nCopy ID | Branch ID")
         for copy in copies:
-            print(f"{copy.copyID} | {copy.copyLoc}")
+            print(f"{copy.copyID} | {copy.branchID}")
 
     def registerNewAuthor(self):
         """"""  ## obvious

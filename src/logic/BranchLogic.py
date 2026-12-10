@@ -42,7 +42,7 @@ class BranchLogic:
         copyList: list[PhysicalCopy] = []
 
         for copy in all_copies:
-            if copy.copyLoc == branchID:
+            if copy.branchID == branchID:
                 copyList.append(copy)
 
         return copyList
