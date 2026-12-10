@@ -70,9 +70,9 @@ class BranchLogic:
         branches: list[Branch] = self.dataWrapper.listBranches()
 
         for oldBranch in branches:
-            if oldBranch.branchID == str(branch.branchID):
-                if not self._validZip(branch.branchZip):
-                    raise NotFoundError("Incorrect zip code format, try again")
+            if oldBranch.branchID == str(branch.bookID):
+                #if not self._validZip(branch.branchZip):
+                    #raise NotFoundError("Incorrect zip code format, try again")
                 return self.dataWrapper.editBranch(branch)
 
         raise NotFoundError("ID does not exist, please try again")
