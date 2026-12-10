@@ -213,6 +213,7 @@ class LogicWrapper:
         return self.datawrapper.listAuthors()
 
     def findAuthorByID(self, authorID: int) -> Author | None:
+        """Calls author to find if the author exists by ID."""
         for author in self.listAuthors():
             if author.authorID == authorID:
                 return author

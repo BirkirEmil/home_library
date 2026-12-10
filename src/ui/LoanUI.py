@@ -44,6 +44,8 @@ class LoanUI:
 
         
     def registerLoan(self):
+        """Create a new loan.
+                Gets information about the new loan and sends it to the wrapper."""
         self.fancyTerminal.topBanner(self)
 
         print("Register New Loan:")
@@ -74,6 +76,7 @@ class LoanUI:
 
 
     def listLoans(self):
+        """Returns a list of all registered loans."""
         self.fancyTerminal.topBanner(self)
         print("View all Current Loans:")
         loanList: list[Loan] = self.logicWrapper.listLoans()
@@ -87,6 +90,7 @@ class LoanUI:
 
 
     def listLoanMember(self):
+        """Returns a list of all loans for a spesific member."""
         self.fancyTerminal.topBanner(self)
         member = int(input("Please enter member ID: "))
         getList = self.logicWrapper.listLoanMember(member)
@@ -102,6 +106,7 @@ class LoanUI:
 
 
     def infoLoanCopy(self):
+        """Returns all loan information of a book copy."""
         self.fancyTerminal.topBanner(self)
         print("Information of Loaned Copy:")
         
@@ -118,6 +123,7 @@ class LoanUI:
 
 
     def registerReturnCopy(self):
+        """Allows to returns of a book copy by entering a valid physical book copy ID."""
         self.fancyTerminal.topBanner(self)
         print("Register Return:")
         copyID = self.validID("Please enter Copy ID:")
@@ -127,10 +133,8 @@ class LoanUI:
 
         print(registerReturn)
 
-
-
-
     def listCurrentOverdues(self):
+        """Returns a list of all overdue loans."""
         self.fancyTerminal.topBanner()
 
         getList = self.logicWrapper.listCurrentOverdues()

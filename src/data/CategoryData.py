@@ -7,6 +7,7 @@ class CategoryData:
         pass
 
     def loadCategory(self):
+        """Reads and returns all categories."""
         try:
             with open("jsonData/categories.json", encoding="utf-8") as file:
                 savedCategories = json.load(file)
@@ -21,6 +22,7 @@ class CategoryData:
         return categories
 
     def saveCategory(self, category):
+        """Saves new category to file."""
         categories = self.loadCategory()
 
         for savedCategory in categories:
@@ -35,6 +37,9 @@ class CategoryData:
         return category
 
     def updateCategory(self, currentCategoryName, newCategoryName):
+        """Updates the category name and saves it to the file.
+        Returns False if the category is missing or the new name is already in use.
+        """
         categories = self.loadCategory()
         selectedCategory = None
 
@@ -53,6 +58,7 @@ class CategoryData:
         return True
 
     def writeCategories(self, categories):
+        """Overwrite categories.json with the given category names."""
         categoriesToSave = []
         for category in categories:
             categoriesToSave.append({"categoryName": category.categoryName})

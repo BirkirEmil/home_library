@@ -47,7 +47,7 @@ class ReservationUI:
 
 
     def registerReserve(self):
-        """Gets the member's and the book's IDs and registers a reservation"""
+        """Gets the member's and the book's IDs and registers a reservation."""
         try:
             while True:
                 print("Register New Reservation:")
@@ -92,7 +92,7 @@ class ReservationUI:
 
 
     def listBookReserve(self):
-        """Displays active reservations of a particular book"""
+        """Displays active reservations of a particular book."""
         print("View Reservations For a Book:")
         try:
             bookID = self._prompt("Enter Book ID: ")
@@ -120,7 +120,7 @@ class ReservationUI:
 
 
     def listMemberReserve(self):
-        """Displays active reservations of a particular member"""
+        """Displays active reservations of a particular member."""
         print("View Reservations for a Member:")
         try:
             memberID = self._prompt("Enter member ID: ")
@@ -148,7 +148,7 @@ class ReservationUI:
 
 
     def cancelReserve(self):
-        """Cancels a particular active reservation of a particular member"""
+        """Cancels a particular active reservation of a particular member."""
         print("Cancel Reservation:")
         try:
             memberID = self._prompt("Please enter Member ID: ")
@@ -184,7 +184,7 @@ class ReservationUI:
 
 
     def _printBookQueue(self, reservations) -> None:
-        """Prints the reservation queue for a book"""
+        """Prints the reservation queue for a book."""
         print(f"┌{"─"*11}┬{"─"*11}┬{"─"*26}┬{"─"*17}┐")
         print(f"│ {"NO.": <10}│ {"MEMBER ID": <10}│ {"MEMBER NAME": <25}│ {"RESERVED ON": <16}│")
         print(f"├{"─"*11}┼{"─"*11}┼{"─"*26}┼{"─"*17}┤")
@@ -198,7 +198,7 @@ class ReservationUI:
         
         
     def _printMemberReservations(self, reservations) -> None:
-        """"""
+        """Returns a list of  members with reservations. Displays the book ID, book title, the date they reserved it and status shows wether it is canceled or active."""
         print(f"┌{"─"*9}┬{"─"*25}┬{"─"*21}┬{"─"*11}┐")
         print(f"│ {"BOOK ID": <8}│ {"TITLE": <24}│ {"RESERVED ON": <20}│ {"STATUS": <10}│")
         print(f"├{"─"*9}┼{"─"*25}┼{"─"*21}┼{"─"*11}┤")
