@@ -1,6 +1,7 @@
 #from logic.LogicWrapper import LogicWrapper as LogicWrapper_Type_hint #TA approved - for type hints only
 from models.book import Book
 from models.exceptions import LibraryError, NotFoundError
+from typing import Callable
 
 class BookUI:
     def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
@@ -196,7 +197,7 @@ class BookUI:
 
 
     def listBookCopies(self) -> None:
-        """list of all physical copies at a particular branch"""
+        """list of all physical copies of a particular book"""
         inMotion = True
         while inMotion:
             checkIfMissing = self._printBooks()
@@ -204,32 +205,34 @@ class BookUI:
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 return
-            branchID: str = self._prompt("Please enter branch ID: ")
-            if branchID == "back":
+            bookID: str= self._prompt("Please enter book ID: ")
+            if bookID == "back":
                 self.fancyTerminal.removeCrumb()
                 return
-            if branchID.isdigit():
+            if bookID.isdigit():
                 try:
-                    branch: Branch = self.logicWrapper.infoBook(branchID)
+                    bookID = int(bookID)
+                    book: Book = self.logicWrapper.infoBook(bookID)
                 except NotFoundError as error:
                     self.fancyTerminal.resetAfterError(error)
-                    self.listCopiesInBranch()
-                branchCopies: list[PhysicalCopy] = self.logicWrapper.listBookCopies(branchID)
-                if not branchCopies:
-                    self.fancyTerminal.resetAfterError("Branch does not have physical copies yet")
-                    input("Press 'Enter' to go back to the branch menu: ")
+                    print("WTF")
+                    #self.listBookCopies()
+                bookCopies: list[int] = self.logicWrapper.listBookCopies(bookID)
+                if not bookCopies:
+                    #self.fancyTerminal.resetAfterError("Book does not have physical copies yet")
+                    input("Press 'Enter' to go back to the book menu: ")
                     self.fancyTerminal.removeCrumb()
                     continue
                 else:
                     self.fancyTerminal.bannerClear()
                     print(
-                        f"All physical copies at: {branch.branchName}\n\n"
+                        f"All physical copies of: {book.bookTitle}\n\n"
                         f"┌{"─"*10}┬{"─"*45}┬{"─"*11}┐\n"
                         f"│ {"Copy ID": <9}│ {"Title": <44}│ {"Status": <10}│\n"
                         f"├{"─"*10}┼{"─"*45}┼{"─"*11}┤"
                         )
-                    for copy in branchCopies:
-                        print(f"│ {copy.copyID:<9}│ {copy.copyTitle:<44}│ {copy.copyStatus:<10}│")
+                    for copy in bookCopies:
+                        print(copy)
                     print(f"└{"─"*10}┴{"─"*45}┴{"─"*11}┘\n")
                     print()
                     input("Press 'Enter' to go back: ")

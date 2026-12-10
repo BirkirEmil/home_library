@@ -82,9 +82,9 @@ class LogicWrapper:
 
         return self.bookLogic2.listBooks()
 
-    def infoBook(self,book) -> Book:
+    def infoBook(self,bookID) -> Book:
         """Calls upon book and returns info about said book"""
-        return self.bookLogic2.infoBook(book)
+        return self.bookLogic2.infoBook(bookID)
 
     def editBook(self, book: Book) -> bool:
         """Calls upon book and returns newly modified book data"""

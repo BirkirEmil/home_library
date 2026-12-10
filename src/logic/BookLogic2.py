@@ -1,4 +1,5 @@
 from models.book import Book
+from models.physicalCopy import PhysicalCopy
 from models.exceptions import NotFoundError
 
 from data.DataWrapper import DataWrapper as DataWrapper_Type_hint # for type hints only
@@ -34,18 +35,19 @@ class BookLogic:
         raise NotFoundError("ID does not exist, please try again")
 
 
-    def listBookCopies(self, branchID: str) -> list[PhysicalCopy]:
-        """Gets information about all copies in all branches.
-        Returns all copies in a specific branch.
+    def listBookCopies(self, bookID: int) -> list[PhysicalCopy]:
+        """Gets information about all copies of a book and returns them in a list
         """
-        all_copies: list[PhysicalCopy] = self.dataWrapper.listBookCopies()
-        copyList: list[PhysicalCopy] = []
+        #skilar bara lista af copyIDs, ef við viljum meiri gögn, finna undir branches
+        #eða búa til copies.json (með status, copyLoc etc.)
+        allBooks: list[Book] = self.dataWrapper.listBooks()
+        copies = []
+        for book in allBooks:
 
-        for copy in all_copies:
-            if copy.copyLoc == branchID:
-                copyList.append(copy)
-
-        return copyList
+            if  book.bookID == bookID:
+                copies.append(book.copies)
+                break
+        return copies
 
 
     def registerBranch(self, newBranch):
