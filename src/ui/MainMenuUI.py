@@ -40,7 +40,7 @@ class MainMenuUI:
             self.fancyTerminal.resetCrumbs()
             self.fancyTerminal.bannerClear()
             print(
-                "Welcome NAME, what do you want to do:\n\n"
+                "Welcome, what do you want to do?\n\n"
                 "[1] Member\n"
                 "[2] Books \n"
                 "[3] Loans \n"

@@ -238,8 +238,6 @@ class BranchUI:
                     f"├{"─"*10}┼{"─"*45}┼{"─"*11}┤"
                     )
                 for copy in branchCopies:
-                    print(type(copy))
-                    input()
                     print(f"│ {copy.copyID:<9}│ {copy.copyTitle:<44}│ {copy.copyStatus:<10}│")
                 print(f"└{"─"*10}┴{"─"*45}┴{"─"*11}┘\n")
                 print()
