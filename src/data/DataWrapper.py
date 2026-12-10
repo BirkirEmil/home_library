@@ -34,7 +34,6 @@ class DataWrapper:
 
     def __init__(self) -> None:
         self.branchData = BranchData()
-        self.fineData = FineData()
         self.bookData2 = BookData()
         self.reservationData = ReservationData()
         self.loanData = LoanData()
@@ -90,9 +89,12 @@ class DataWrapper:
         return self.branchData.loadCopiesOfBook(bookID)
 
     # Loans
-    def registerLoan(self, memberID: int, copyID: int) -> Loan:
+    def registerLoan(self, data) -> Loan:
         """Calls upon loan and returns a newly registered loan."""
-        return self.loanData.saveLoan(memberID, copyID)
+        return self.loanData.saveLoan(data)
+
+    def readFile(self):
+        return self.loanData.readFile()
 
     def listLoans(self) -> list[Loan]:
         """Calls upon loan and returns a list of loans."""
@@ -113,12 +115,6 @@ class DataWrapper:
     def listCurrentOverdues(self):
         """Calls upon loan and returns a list of all overdue loans."""
         return self.loanData.loadCurrentOverdues()
-
-    def editFineStatus(self):
-        return self.loanData.editFineStatus()
-
-    def saveFineStatus(self, fineStatus:bool, copyID:int)-> bool:
-        return self.loanData.saveFineStatus(fineStatus, copyID)
 
     # Reservations
     def registerReserve(self, reservation) -> Reservation:

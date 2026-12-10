@@ -25,7 +25,7 @@ class LoanLogic:
             status = "Inactive"
         )
         readFile.append(saveLoan)
-        return self.dataWrapper.saveLoan(readFile)
+        return self.dataWrapper.registerLoan(readFile)
 
     def listLoans(self):
         """Returns a list of all current loans."""

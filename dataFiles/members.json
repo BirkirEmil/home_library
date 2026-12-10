@@ -445,7 +445,9 @@
     },
     {
         "Name": "Helgi Einarsson",
-        "Phone": "5557166",
+
+    },
+    "Phone": "5557166",
         "Email": "helgi.einarsson@example.com",
         "ID": 58,
         "Loans": []
@@ -462,6 +464,6 @@
         "Phone": "5558787",
         "Email": "stefan.hauksson@example.org",
         "ID": 60,
-        "Loans": []
-    }
+        "Loans"
+    },
 ]

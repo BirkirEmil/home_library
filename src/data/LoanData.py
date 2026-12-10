@@ -1,16 +1,28 @@
 from models.loan import Loan
+from data.Helper import Helpers
+import json
 
 class LoanData:
 
     def __init__(self):
-        pass
+        self.helper = Helpers()
+        self.fileName = "members.json"
 
-    def getBookData(self):
-        return self.readFile("../dataFiles/members.json")
+    def readFile(self):
+        return self.helper._readFile(self.fileName)
+
+    def saveLoan(self, data):
+        oldFiles = self.helper._readFile(self.fileName)
+
+        oldFiles = {
+            "MemberID" = data.memberID,
+            ""
+        }
+        self.helper._writeFile(self.fileName,data)
 
     def loadLoans(self) -> list[Loan]:
         listMember = []
-        memberList = self.readFile()
+        memberList = self.helper._readFile("members.json")
         for member in memberList:
             for loanInfo in member["Loans"]:
                 loanInfo: Loan = Loan(
@@ -25,7 +37,7 @@ class LoanData:
 
     def loadLoanCopy(self, copyID):
         listMember = []
-        memberList = self.readFile()
+        memberList = self.readFile("members.json")
         for member in memberList:
             for loanInfo in member["Loans"]:
                 loanInfo: Loan = Loan(
