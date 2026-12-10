@@ -63,7 +63,7 @@ class DataWrapper:
 
     # Books
     def registerBook(self, book) -> Book:
-        """Calls upon book and returns a newly registered book"""
+        """Calls upon book and returns a newly registered book."""
         savedBook = self.bookData2.saveNewBook(book)
         return savedBook
 

@@ -44,7 +44,7 @@ class MemberData:
 #-----------------------------------------------------------------------------------------------------
 
     def updateMember(self, newMemberInfo) -> Member:
-        """Updates a specific Member with new information"""
+        """Updates a specific Member with new information."""
 
         members: list[dict[str, str, str, int, list[Loans]]] = self.helpers._readFile(self.fileName)
 
@@ -73,7 +73,7 @@ class MemberData:
 #-----------------------------------------------------------------------------------------------------
 
     def loadMembers(self) -> list[Members]:
-        """Reads and returns information about all Memberz."""
+        """Reads and returns information about all Members."""
 
         memberList: list[None] = []
         members: list[dict[str, str, str, int, list[Loans]]] = self.helpers._readFile(self.fileName)

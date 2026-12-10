@@ -12,7 +12,7 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
 
     def _editMember(self, member: Member) -> None:
-        """when caled apon will allow the user to edit name, phone number and email for a spicifc member"""
+        """When called upon will allow the user to edit name, phone number and email for a spesific member."""
         inMotion = True
         while inMotion:
             self.fancyTerminal.bannerClear()
@@ -87,7 +87,7 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
         
     def _printMembers(self) -> None:
-        """When called apon will print a list of all members."""
+        """When called upon will print a list of all members."""
         members: list[Member] = self.logicWrapper.listMembers()
 
 # if and else useles?

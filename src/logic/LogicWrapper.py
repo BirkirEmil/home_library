@@ -50,151 +50,145 @@ class LogicWrapper:
 
     # Members
     def registerMember(self, member: Member) -> Member:
-        """Calls upon member data and returns newly made member data"""
+        """Calls upon member data and returns newly made member data."""
         return self.memberLogic.registerMember(member)
 
     def listMembers(self) -> list[Member]:
-        """Calls upon all members and returns a list"""
+        """Calls upon all members and returns a list."""
         return self.memberLogic.listMembers()
 
     def infoMember(self, memberID: int) -> Member:
-        """Calls upon the given member and returns appropriate info"""
+        """Calls upon the given member and returns appropriate info."""
         return self.memberLogic.infoMember(memberID)
 
     def editMember(self, member: Member) -> Member:
-        """Calls upon member and returns newly modified member data"""
+        """Calls upon member and returns newly modified member data."""
         return self.memberLogic.editMember(member)
 
     def existsMemberIDMember(self, memberID: int):
+        """Checks if a member with the given ID already exists."""
         return self.memberLogic.existsMemberIDMember(memberID)
 
     # Books
     def registerBook(self, book):
-        """Calls upon book and returns newly made book data"""
-
+        """Calls upon book and returns newly made book data."""
         return self.bookLogic2.registerBook(book)
 
     def listBook(self) -> list[Book]:
-        """Calls upon book and returns list of books"""
-
+        """Calls upon book and returns list of books."""
         return self.bookLogic2.listBooks()
 
     def infoBook(self,bookID) -> Book:
-        """Calls upon book and returns info about said book"""
+        """Calls upon book and returns info about said book."""
         return self.bookLogic2.infoBook(bookID)
 
     def editBook(self, book: Book) -> bool:
-        """Calls upon book and returns newly modified book data"""
-
+        """Calls upon book and returns newly modified book data."""
         return self.bookLogic2.editBook(book)
 
-
     def registerCopy(self, book, branchID) -> int:
-        """Calls upon book and registers a new copy of a book"""
+        """Calls upon book and registers a new copy of a book."""
         return self.datawrapper.registerCopy(book, branchID)
 
     def listBookCopies(self, bookID):
-        """Calls upon book and list copies of books"""
+        """Calls upon book and list copies of books."""
         return self.bookLogic2.listBookCopies(bookID)
 
     # Loans
     def registerLoan(self, memberID: int, copyID:int) -> Loan:
-        """Calls upon loan and registers a new loan"""
+        """Calls upon loan and registers a new loan."""
         return self.loanLogic.registerLoan(memberID, copyID)
 
     def listLoans(self) -> list[Loan]:
-        """Calls upon loan and returns a list of all current loans"""
+        """Calls upon loan and returns a list of all current loans."""
         return self.loanLogic.listLoans()
 
     def listLoanMember(self, memberID) -> list[Loan]:
-        """Calls upon loan and returns a list of all member's current loan"""
+        """Calls upon loan and returns a list of all member's current loan."""
         return self.loanLogic.listLoanMember(memberID)
 
     def infoLoanCopy(self, copyID: int) -> Loan:
-        """Calls upon loan and returns info loaned copy"""
+        """Calls upon loan and returns info loaned copy."""
         return self.loanLogic.infoLoanCopy(copyID)
 
     def registerReturnCopy(self, copyID: int) -> Loan:
-        """Calls upon loan and registers new return for copy"""
+        """Calls upon loan and registers new return for copy."""
         return self.loanLogic.registerReturnCopy(copyID)
 
     def listCurrentOverdues(self)-> list[Loan]:
-        """Calls upon loan and returns a list of all current loans that are overdue"""
+        """Calls upon loan and returns a list of all current loans that are overdue."""
         return self.loanLogic.listCurrentOverdues()
+    
     # Reservations
     def registerReserve(self, memberID: int, bookID: int) -> Reservation:
-        '''Calls reservation and registers new reservation for book'''
+        """Calls reservation and registers new reservation for book."""
         return self.reservationLogic.registerReserve(memberID, bookID)
 
     def listBookReserve(self, bookID: int) -> list[Reservation]:
-        '''Calls reservation and returns a list of reservations made for a book'''
+        """Calls reservation and returns a list of reservations made for a book."""
         return self.reservationLogic.listBookReserve(bookID)
 
     def listMemberReserve(self, memberID: int) -> list[Reservation]:
-        '''Calls reservation and returns a list of reservation for a member'''
+        """Calls reservation and returns a list of reservation for a member."""
         return self.reservationLogic.listMemberReserve(memberID)
 
     def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
-        '''Calls reservation and cancels reservation for a member'''
+        """Calls reservation and cancels reservation for a member."""
         return self.reservationLogic.cancelReserve(memberID, bookID)
     
     def notifyCopyAvailable(self, bookID):
+        """Sets an expiration date for the first waiting reservation when a copy becomes available."""
         return self.reservationLogic.notifyCopyAvailable(bookID)
 
     # Fines
     def listCurrentOverdues(fine) -> list[Fine]:
-        """Calls fine and returns a list of all current overdue's and fines"""
+        """Calls fine and returns a list of all current overdue's and fines."""
         return fine
 
     def listFinesMember(self, memberID: int) -> list[Fine]:
-        """Calls fine and returns a list of fines for a member"""
+        """Calls fine and returns a list of fines for a member."""
         return self.fineLogic.listFinesMember(memberID)
 
     def listPaidFines(fine) -> list[Fine]:
-        """Calls fine and returns a list of all paid fines"""
+        """Calls fine and returns a list of all paid fines."""
         return fine
 
     def calcFine(self,memberID)-> int:
+        """Calculates and returns the fine for the member with the given ID."""
         return self.fineLogic.calcFine(memberID)
 
     def payFines(fine) -> Fine:
+        """Placeholder for paying fines. Currently returns fine."""
         return fine
-
 
     # Branches
     def listBranches(self) -> list[Branch]:
-        """Calls branch and returns a list of branches"""
+        """Calls branch and returns a list of branches."""
         return self.branchLogic.listBranches()
 
-
     def infoBranch(self, branchID) -> Branch:
-        """Calls branch and returns information on said branch"""
+        """Calls branch and returns information on said branch."""
         return self.branchLogic.infoBranch(branchID)
 
-
     def listCopiesInBranch(self, branchID) -> list[Branch]:
-        """Calls upon copy and returns a list of physicalCopies in a given branch"""
+        """Calls upon copy and returns a list of physicalCopies in a given branch."""
         return self.branchLogic.listCopiesInBranch(branchID)
 
-
     def registerBranch(self, branch) -> Branch:
-        """Calls branch and returns a newly registered branch"""
-
+        """Calls branch and returns a newly registered branch."""
         return self.branchLogic.registerBranch(branch)
 
-
     def editBranch(self, branch) -> Branch:
-        """Calls branch and returns a modified branch"""
+        """Calls branch and returns a modified branch."""
         return self.branchLogic.editBranch(branch)
 
-    
     # Categories & Authors
     def registerCategory(self, category: Category) -> Category:
-        """Calls category and returns a newly registered category"""
+        """Calls category and returns a newly registered category."""
         return self.categoryLogic.registerCategory(category)
 
     def listCategories(self) -> list[Category]:
-        """Returns a list of the categories"""
+        """Returns a list of the categories."""
         return self.categoryLogic.listCategories()
     
     def editCategory(self, currentCategoryName: str, newCategoryName: str) -> bool:

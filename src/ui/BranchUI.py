@@ -57,6 +57,8 @@ class BranchUI:
 
 
     def _printBranches(self) -> None:
+            """Returns a list of all registered branches
+            shows their ID, branch name as well as their adress."""
             try:
                 branchlist: list[Branch] = self.logicWrapper.listBranches()
             except FileNotFoundError as error:
@@ -76,6 +78,8 @@ class BranchUI:
             print(f"└{"─"*10}┴{"─"*25}┴{"─"*31}┘")
 
     def _branchEdit(self, branch: Branch) -> None:
+        """Saves all the modifications on branch information.
+        You are able to modify the branch name, adress and zip code."""
         inMotion = True
         while inMotion:
             print(
@@ -128,7 +132,7 @@ class BranchUI:
 
     def listBranches(self) -> None:
         """Lists all branches.
-        Shows their ID, name and address as well as a modification prompt"""
+        Shows their ID, name and address as well as a modification prompt."""
         self.fancyTerminal.bannerClear()
         self._printBranches()
         input("Press 'Enter' to go back: ")
@@ -137,7 +141,7 @@ class BranchUI:
 
 
     def infoBranch(self) -> None:
-        """Get information about a specific branch"""
+        """Get information about a specific branch."""
         inMotion = True
         while inMotion:
             checkIfMissing = self._printBranches()
@@ -182,7 +186,9 @@ class BranchUI:
 
 
     def listCopiesInBranch(self) -> None:
-        """list of all physical copies at a particular branch"""
+        """List of all physical copies at a particular branch.
+        Displays a spesific physical copies id, title and their status,
+        wether they are available or not."""
         inMotion = True
         while inMotion:
             checkIfMissing = self._printBranches()
@@ -279,7 +285,7 @@ class BranchUI:
 
 
     def editBranch(self) -> None:
-        """Modify branch info"""
+        """Modify branch info and saves the modifications."""
         inMotion = True
         while inMotion:
             print("Update info on an existing branch")

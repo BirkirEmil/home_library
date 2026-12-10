@@ -11,7 +11,7 @@ class FineLogic:
         pass
 
     def listFinesMember(self, memberID:int)-> list[Fine]:
-        '''Calls fine and returns a list of fines for a member'''
+        """Calls fine and returns a list of fines for a member."""
         getMember = self.dataWrapper.listFinesMember(memberID)
 
         if not getMember[2]:
@@ -23,7 +23,7 @@ class FineLogic:
         
 
     def calcFine(self, memberID):
-        '''Calculates the fine for a member'''
+        """Calculates the fine for a member."""
         FINE_RATE = 100
 
         getInfo = self.dataWrapper.listFinesMember(memberID)
@@ -51,7 +51,7 @@ class FineLogic:
         return totalOwed
 
     def dayLogic(self,d,m,y):
-        '''Date logic'''
+        """Date logic"""
 
         totalDays = 0
         if y % 4 != 0:
