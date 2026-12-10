@@ -59,6 +59,7 @@ class BookUI:
 
 
     def _printBooks(self) -> None:
+            """Returns list of all registere books."""
             try:
                 booklist: list[Book] = self.logicWrapper.listBook()
             except FileNotFoundError as error:
@@ -78,6 +79,7 @@ class BookUI:
             print(f"└{"─"*10}┴{"─"*25}┴{"─"*31}┘")
 
     def _bookEdit(self, branch: Branch) -> None:
+        """"""
         inMotion = True
         while inMotion:
             print(
@@ -143,7 +145,7 @@ class BookUI:
 
     def listAllBooks(self) -> None:
         """Lists all books.
-        Shows their ID, category and year as well as a modification prompt"""
+        Shows their ID, category and year as well as a modification prompt."""
         self.fancyTerminal.bannerClear()
         self._printBooks()
         input("Press 'Enter' to go back: ")
@@ -152,7 +154,7 @@ class BookUI:
 
 
     def infoBook(self) -> None:
-        """Get information about a specific branch"""
+        """Get information about a specific branch."""
         inMotion = True
         while inMotion:
             checkIfMissing = self._printBooks()
@@ -197,7 +199,7 @@ class BookUI:
 
 
     def listBookCopies(self) -> None:
-        """list of all physical copies of a particular book"""
+        """List of all physical copies of a particular book."""
         inMotion = True
         while inMotion:
             checkIfMissing = self._printBooks()
@@ -306,7 +308,7 @@ class BookUI:
 
 
     def editBook(self) -> None:
-        """Modify branch info"""
+        """Modify branch info, and seaves the changes."""
         inMotion = True
         while inMotion:
             print("Update info on an existing branch")

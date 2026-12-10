@@ -111,7 +111,7 @@ class MemberData:
 #-----------------------------------------------------------------------------------------------------
 
     def loadMembers(self) -> list[Members]:
-        """Reads and returns information about all Memberz."""
+        """Reads and returns information about all Members."""
 
         memberList = []
         for member in self.helpers._readFile(self.fileName):

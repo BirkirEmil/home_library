@@ -12,7 +12,7 @@ class MemberLogic:
         return memberPhone.isdigit() and len(memberPhone) == 7
 
     def _validEmail(self, memberEmail: Member) -> bool:
-        """Checks if an email address is legit / valid"""
+        """Checks if an email address is legit / valid."""
         return re.match(r"[^@]+@[^@]+\.[^@]+", memberEmail)
 
     def _isDigit(self, inputs: str) -> bool:
@@ -22,6 +22,7 @@ class MemberLogic:
 #-----------------------------------------------------------------------------------------------------
 
     def registerMember(self, member: Member):
+        """Registers a new member and adds them to Members."""
         members: list[Member] = self.dataWrapper.listMembers()
 
         if not self._validPhone(member.memberPhone):
@@ -78,6 +79,9 @@ class MemberLogic:
 #-----------------------------------------------------------------------------------------------------
 
     def editMember(self, member: Member):
+        """Recieves information about what to change, changes it and sends the changes.
+                Does not need to touch the information being passed along.
+                """
         # members = self.dataWrapper.listMembers()
 
         # if not member.memberPhone.isdigit() or len(member.memberPhone) != 7:
@@ -99,6 +103,7 @@ class MemberLogic:
 #-----------------------------------------------------------------------------------------------------
 
     def existsMemberIDMember(self, memberID: int):
+        """Checking wether the member alredy exists by inputing his member ID."""
         try:
             self.dataWrapper.infoMember(memberID)
             return True

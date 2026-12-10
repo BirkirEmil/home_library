@@ -7,6 +7,10 @@ class AuthorData:
         self.authorFile = "../dataFiles/authors.json"
 
     def saveAuthor(self, author):
+        """Returns a list of informations to fill to save author, 
+        users have to fill in the authors ID, name, books and their birth year.
+        The author is given a author ID and is their information is saved.  
+        """
         with open(self.authorFile, "r", encoding="utf-8") as file:
             authors = json.load(file)
 
@@ -31,6 +35,7 @@ class AuthorData:
         return author
 
     def updateAuthor(self, author):
+        """Updeate authors information and saves the modifications. """
         with open(self.authorFile, "r", encoding="utf-8") as file:
             authors = json.load(file)
 
@@ -47,6 +52,7 @@ class AuthorData:
         return True
 
     def loadAuthor(self):
+        """Reads and returns athors information."""
         with open(self.authorFile, "r", encoding="utf-8") as file:
             savedAuthors = json.load(file)
 

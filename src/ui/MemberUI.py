@@ -12,7 +12,7 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
 
     def _editMember(self, member: Member) -> None:
-        """when caled apon will allow the user to edit name, phone number and email for a spicifc member"""
+        """When called upon will allow the user to edit name, phone number and email for a spesific member."""
         inMotion = True
         while inMotion:
             self.fancyTerminal.bannerClear()
@@ -87,7 +87,7 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
         
     def _printMembers(self) -> None:
-        """when caled apon will print a list of all members"""
+        """When called upon will print a list of all members."""
         members: list[Member] = self.logicWrapper.listMembers()
 
 # if and else useles?
@@ -105,7 +105,7 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
 
     def menuMember(self) -> None:
-        """Shows all actions related to member"""
+        """Shows all actions related to member."""
         inMotion = True
         while inMotion:
             self.fancyTerminal.bannerClear()
@@ -202,7 +202,7 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
 
     def findAndViewMember(self) -> None:
-        """Get information about a specific member by serching up their id, after werds being able to edit that spisifc member info"""
+        """Get information about a specific member by serching up their id, after werds being able to edit that spisifc member info."""
         inMotion = True
         while inMotion:
             print("Find and View Member: \n")
@@ -278,7 +278,7 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
 
     def listMembers(self) -> None:
-        """list of all members"""
+        """Returns a list of all registered members."""
         self.fancyTerminal.bannerClear()
         print("All Members: \n")
 
@@ -289,7 +289,7 @@ class MemberUI:
 #-----------------------------------------------------------------------------------------------------
 
     def findEditMember(self) -> None:
-        """edit a specific member by serching up their id."""
+        """Edit a specific member by serching up their id, modifying their information and saving the new information."""
         inMotion = True
         while inMotion:
             print("Update Info on an Existing Member: \n")
