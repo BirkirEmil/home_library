@@ -8,8 +8,7 @@ class Helpers:
     def _readFile(self, fileName: str) -> dict:
             try:
                 with open(f"../dataFiles/{fileName}", "r", newline="", encoding="utf-8")as read_file:
-                    branchDataJSON = json.load(read_file)
-                return branchDataJSON
+                    return json.load(read_file)
             except FileNotFoundError:
                 raise FileNotFoundError("Json file is missing")
 
