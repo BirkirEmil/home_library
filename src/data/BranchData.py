@@ -4,7 +4,6 @@ from models.physicalCopy import PhysicalCopy
 # data
 from data.Helper import Helpers
 
-
 class BranchData:
     def __init__(self):
         self.helpers = Helpers()
@@ -49,7 +48,7 @@ class BranchData:
 
         for branchID, branch in branches.items():
             for book in branch["Books"]:
-                if book["bookID"] == bookID:  # LOGIC LAYER
+                if book["bookID"] == bookID: # LOGIC LAYER
                     copy = PhysicalCopy(
                         copyOfBookID=bookID,
                         copyLoc=int(branchID),
@@ -66,11 +65,11 @@ class BranchData:
         existingBranches: dict[str, dict[str, str, int, list[PhysicalCopy]]] = self.helpers._readFile(self.fileName)
 
         existingBranches[str(branch.branchID)] = {
-            "Name": branch.branchName,
-            "Address": branch.branchAddress,
-            "Zip": int(branch.branchZip),
-            "Books": [],
-        }
+                                "Name": branch.branchName,
+                                "Address": branch.branchAddress,
+                                "Zip": int(branch.branchZip),
+                                "Books": []
+                                }
         self.helpers._writeFile(self.fileName, existingBranches)
         return branch
 
@@ -84,38 +83,5 @@ class BranchData:
         branch["Address"] = newBranchInfo.branchAddress
         branch["Zip"] = int(newBranchInfo.branchZip)
 
-                branch["Name"] = newBranchInfo.branchName
-                branch["Address"] = newBranchInfo.branchAddress
-                branch["Zip"] = int(newBranchInfo.branchZip)
-
-                self.helpers._writeFile(self.fileName, branches)
-                return newBranchInfo
-
-    def saveCopy(self, book, branchID):
-        branches = self.helpers._readFile(self.fileName)
-        branchID = str(branchID)
-
-        if branchID not in branches:
-            raise NotFoundError("Branch not found.")
-
-        copyID = (
-            max(
-                (
-                    int(copy["copyID"])
-                    for branch in branches.values()
-                    for copy in branch["Books"]
-                ),
-                default=0,
-            )
-            + 1
-        )
-
-        branches[branchID]["Books"].append(
-            {
-                "copyID": copyID,
-                "bookID": book.bookID,
-                "Title": book.bookName,
-            }
-        )
         self.helpers._writeFile(self.fileName, branches)
         return newBranchInfo
