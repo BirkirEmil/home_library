@@ -1,7 +1,6 @@
 from pathlib import Path
 import json
 
-
 class Helpers:
     """Helper functions for Json.
     Help with reading and writing into Json files.
@@ -9,7 +8,7 @@ class Helpers:
 
     def _readFile(self, fileName: str) -> dict:
             try:
-                fileStructure = Path.cwd().parent / "dataFiles"
+                fileStructure = Path(__file__).parent.parent.parent / "dataFiles"
                 with open(f"{fileStructure}/{fileName}",
                             "r", newline="", encoding="utf-8")as read_file:
                     return json.load(read_file)
