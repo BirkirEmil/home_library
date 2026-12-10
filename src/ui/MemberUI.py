@@ -76,7 +76,7 @@ class MemberUI:
                 member = updatedMember
                 self.fancyTerminal.bannerClear()
                 print("Member successfully updated!\n")
-                self._prompt("Press any key to continue")
+                self._prompt("Press anything to continue")
                 self.fancyTerminal.bannerClear()
 
             else:
@@ -93,7 +93,6 @@ class MemberUI:
 # if and else useles?
 
         if members:
-            #print("List of all members: \n")
             print(f"┌{"─"*11}┬{"─"*29}┬{"─"*14}┬{"─"*41}┐")
             print(f"│ {"MEMBER ID": <10}│ {"MEMBER NAME": <28}│ {"PHONE NUMBER": <13}│ {"EMAIL ADDRESS": <40}│")
             print(f"├{"─"*11}┼{"─"*29}┼{"─"*14}┼{"─"*41}┤")
@@ -143,7 +142,7 @@ class MemberUI:
             elif choice == "back":
                 return
             else:
-                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                self.fancyTerminal.resetAfterError("Invalid input, please try again")
                 input("Press anything to try again: ")
                 self.fancyTerminal.bannerClear()
 
@@ -218,9 +217,9 @@ class MemberUI:
                 return
 
             if memberID.isdigit():
-                member = self.logicWrapper.infoMember(int(memberID))
+                member = self.logicWrapper.infoMember(memberID)
 
-                if member is not None:
+                if member:
                     self.fancyTerminal.bannerClear()
 
                     while True:
@@ -276,10 +275,9 @@ class MemberUI:
         self.fancyTerminal.bannerClear()
         print("All Members: \n")
 
-        while True:
-            self._printMembers()
-            input("\nPress anything to go back: ")
-            return
+        self._printMembers()
+        input("\nPress anything to go back: ")
+        return
    
 #-----------------------------------------------------------------------------------------------------
 
@@ -287,7 +285,7 @@ class MemberUI:
         """edit a specific member by serching up their id."""
         inMotion = True
         while inMotion:
-            print("Edit Member: \n")
+            print("Update Info on an Existing Member: \n")
             self._printMembers()
         
             memberID: str = self._prompt("\nPlease enter Member ID: ")
