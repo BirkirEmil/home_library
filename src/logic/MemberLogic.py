@@ -4,7 +4,7 @@ from models.exceptions import NotFoundError, AlreadyExistsError
 import re
 
 class MemberLogic:
-    def __init__(self, dataWrapper: DataWrapper):
+    def __init__(self, dataWrapper: DataWrapper) -> None:
         self.dataWrapper = dataWrapper
 
     def _validPhone(self, memberPhone: str) -> bool:
@@ -21,7 +21,7 @@ class MemberLogic:
 
 #-----------------------------------------------------------------------------------------------------
 
-    def registerMember(self, member: Member):
+    def registerMember(self, member: Member) -> Member:
         """Registers a new member and adds them to Members."""
         members: list[Member] = self.dataWrapper.listMembers()
 
@@ -44,7 +44,7 @@ class MemberLogic:
     
 #-----------------------------------------------------------------------------------------------------
 
-    def listMembers(self):
+    def listMembers(self) -> None:
         """Gets and returns information about all members.
         Does not need to touch the information being passed along."""
 
@@ -82,8 +82,7 @@ class MemberLogic:
 
     def editMember(self, member: Member):
         """Recieves information about what to change, changes it and sends the changes.
-                Does not need to touch the information being passed along.
-                """
+        Does not need to touch the information being passed along."""
         # members = self.dataWrapper.listMembers()
 
         # if not member.memberPhone.isdigit() or len(member.memberPhone) != 7:
@@ -102,13 +101,3 @@ class MemberLogic:
 
         return self.dataWrapper.editMember(member)
 
-#-----------------------------------------------------------------------------------------------------
-
-    def existsMemberIDMember(self, memberID: int):
-        """Checking wether the member alredy exists by inputing his member ID."""
-        try:
-            self.dataWrapper.infoMember(memberID)
-            return True
-
-        except NotFoundError:
-            return False

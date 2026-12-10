@@ -9,13 +9,15 @@ class MemberData:
         self.helpers = Helpers()
         self.fileName = "members.json"
 
-    def _fromDict(self, member) -> Member:
+    def _fromDict(self, member: Member) -> Member:
+        """Creates a Member from a dictionary."""
         return Member(memberName = member["Name"],
                       memberPhone = member["Phone"],
                       memberEmail = member["Email"],
                       memberID = member["ID"])
 
-    def _toDict(self, member) -> Member:
+    def _toDict(self, member: Member) -> Member:
+        """Turns a member into a dictionary"""
         return {"Name": member.memberName,
                 "Phone": member.memberPhone,
                 "Email": member.memberEmail,
@@ -24,7 +26,7 @@ class MemberData:
 
 #-----------------------------------------------------------------------------------------------------
 
-    def saveMember(self, member) -> Member:
+    def saveMember(self, member: Member) -> Member:
         """Saves the information about a new Member into a file."""
 
         saved = self.helpers._readFile(self.fileName)
@@ -113,7 +115,7 @@ class MemberData:
 #-----------------------------------------------------------------------------------------------------
 
     def loadMembers(self, memberID: int = 0) -> Member | list[Member]:
-        """Reads and returns information about all Members."""
+        """Reads and returns information about all Members if memberID = 0 or a specifick member if id is found in file, if nether pply then error meggige."""
 
         memberList = []
         for member in self.helpers._readFile(self.fileName):

@@ -221,7 +221,7 @@ class MemberUI:
                 member = self.logicWrapper.infoMember(memberID)
             except ValueError as error:
                 self.fancyTerminal.resetAfterError(error)
-                self.registerMember()
+                #self.Member()
                 self._prompt("Press any key to continue")
                 self.fancyTerminal.bannerClear()
                 continue
@@ -312,17 +312,17 @@ class MemberUI:
                 self.fancyTerminal.bannerClear()
                 continue
 
-                if member:
-                    self._editMember(member)
-
-                else:
-                    self.fancyTerminal.resetAfterError("This member ID does not exist")
-                    input("Press anything to try again: ")
-                    self.fancyTerminal.bannerClear()
-                    continue
+            if member:
+                self._editMember(member)
 
             else:
-                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                self.fancyTerminal.resetAfterError("This member ID does not exist")
                 input("Press anything to try again: ")
                 self.fancyTerminal.bannerClear()
                 continue
+
+        # else:
+        #     self.fancyTerminal.resetAfterError("Wrong input, try again")
+        #     input("Press anything to try again: ")
+        #     self.fancyTerminal.bannerClear()
+        #     continue
