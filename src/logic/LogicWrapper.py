@@ -11,7 +11,7 @@ from models.physicalCopy import PhysicalCopy
 from models.reservation import Reservation
 
 # Logic Layer
-from logic.BookLogic import BookLogic
+from logic.BookLogic2 import BookLogic
 from logic.BranchLogic import BranchLogic
 from logic.CategoryLogic import CategoryLogic
 from logic.FineLogic import FineLogic
@@ -39,10 +39,10 @@ class LogicWrapper:
 
     def __init__(self) -> None:
         self.datawrapper = DataWrapper()
-        self.bookLogic = BookLogic(self.datawrapper)
+        self.bookLogic2 = BookLogic(self.datawrapper)
         self.branchLogic = BranchLogic(self.datawrapper)
         self.fineLogic = FineLogic(self.datawrapper)
-        self.reservationLogic = ReservationLogic(self.datawrapper)
+        self.reservationLogic = ReservationLogic(self.datawrapper, self)
         self.loanLogic = LoanLogic(self.datawrapper)
         self.memberLogic = MemberLogic(self.datawrapper)
         self.categoryLogic = CategoryLogic(self.datawrapper)
@@ -80,27 +80,25 @@ class LogicWrapper:
     def listBook(self) -> list[Book]:
         """Calls upon book and returns list of books"""
 
-        return self.bookLogic.listBooks()
+        return self.bookLogic2.listBooks()
 
     def infoBook(self,book) -> Book:
         """Calls upon book and returns info about said book"""
-        return self.bookLogic.infoBook(book)
+        return self.bookLogic2.infoBook(book)
 
     def editBook(self, book: Book) -> bool:
         """Calls upon book and returns newly modified book data"""
-        from logic.BookLogic import BookLogic
 
-        bookLogic = BookLogic(self.datawrapper)
-        return bookLogic.editBook(book)
+        return self.bookLogic2.editBook(book)
 
 
-    def registerCopy(copy) -> PhysicalCopy:
-        """Calls upon physicalCopy and returns a newly registered physical copy"""
-        return copy
+    def registerCopy(self, book, branchID) -> int:
+        """Calls upon book and registers a new copy of a book"""
+        return self.datawrapper.registerCopy(book, branchID)
 
-    def listBookCopies(copy) -> list[PhysicalCopy]:
-        """Calls upon copy and returns a list of copy of a book"""
-        return [copy]
+    def listBookCopies(self, bookID):
+        """Calls upon book and list copies of books"""
+        return self.bookLogic2.listBookCopies(bookID)
 
     # Loans & Fines
     def registerLoan(self, memberID: int, copyID:int) -> Loan:
@@ -146,6 +144,9 @@ class LogicWrapper:
     def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
         '''Calls reservation and cancels reservation for a member'''
         return self.reservationLogic.cancelReserve(memberID, bookID)
+    
+    def notifyCopyAvailable(self, bookID):
+        return self.reservationLogic.notifyCopyAvailable(bookID)
 
     # Branches
     def listBranches(self) -> list[Branch]:
@@ -195,9 +196,17 @@ class LogicWrapper:
         """Returns a list of the authors."""
         return self.datawrapper.listAuthors()
 
+    def findAuthorByID(self, authorID: int) -> Author | None:
+        for author in self.listAuthors():
+            if author.authorID == authorID:
+                return author
+        return None
+
     def editAuthor(self, author: Author) -> bool:
         """Updeate a author name and return wether it suceeded."""
         return self.datawrapper.editAuthor(author)
 
     #def expentions(exceptions) -> Exception:
         #return exceptions
+
+    
