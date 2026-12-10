@@ -57,14 +57,15 @@ class PhysicalCopyData:
             "bookID": copy.bookID,
             "branchID": copy.branchID,
             "copyID": copy.copyID,
-            "copystatus": copy.copyStatus,
             "copyTitle": copy.copyTitle,
+            "copyStatus": copy.copyStatus,
         }
     def _fromDict(self, copy):
+        status = PhysicalCopy.AVAILABLE
         return PhysicalCopy(
             bookID= copy["bookID"],
             branchID= copy["branchID"],
             copyID= copy["copyID"],
-            copyStatus= copy["copyStatus"],
             copyTitle= copy["copyTitle"],
+            copyStatus= status,
         )

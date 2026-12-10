@@ -63,8 +63,9 @@ class BookUI:
             elif choice == "6":
                 bookID = int(input("Enter bookID:"))
                 branchID = int(input("Enter branchID:"))
-                print(self.logicWrapper.registerCopy(bookID, branchID))
-                print("bíddu")
+                newCopy = self.logicWrapper.registerCopy(bookID, branchID)
+                print(f"A new copy of {newCopy.copyTitle} has been registered")
+                input("fucker")
 
             elif choice == "back":
                 return
@@ -246,14 +247,14 @@ class BookUI:
             else:
                 self.fancyTerminal.bannerClear()
                 print(
-                    f"All physical copies at: {book.bookTitle}\n\n"
-                    f"┌{"─"*10}┬{"─"*45}┬{"─"*11}┐\n"
-                    f"│ {"COPY ID": <9}│ {"TITLE": <44}│ {"STATUS": <10}│\n"
-                    f"├{"─"*10}┼{"─"*45}┼{"─"*11}┤"
+                    f"All physical copies for {book.bookTitle}\n\n"
+                    f"┌{"─"*10}┬{"─"*11}┐\n"
+                    f"│ {"COPY ID": <9}│ {"STATUS": <10}│\n"
+                    f"├{"─"*10}┼{"─"*11}┤"
                     )
-                for copy in branchCopies:
-                    print(f"│ {copy.copyID:<9}│ {copy.copyTitle:<44}│ {copy.copyStatus:<10}│")
-                print(f"└{"─"*10}┴{"─"*45}┴{"─"*11}┘\n")
+                for copy in bookCopies:
+                    print(f"│ {copy.copyID:<9}│ {copy.copyStatus:<10}│")
+                print(f"└{"─"*10}┴{"─"*11}┘\n")
                 print()
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()

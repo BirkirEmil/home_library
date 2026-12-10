@@ -1055,5 +1055,33 @@
         "branchID": "5",
         "copyTitle": "The Midnight Library",
         "copyStatus": "available"
+    },
+    {
+        "bookID": 1,
+        "branchID": 2,
+        "copyID": 152,
+        "copystatus": "available",
+        "copyTitle": "1984"
+    },
+    {
+        "bookID": 1,
+        "branchID": 2,
+        "copyID": 153,
+        "copyTitle": "1984",
+        "copyStatus": "available"
+    },
+    {
+        "bookID": 1,
+        "branchID": 2,
+        "copyID": 154,
+        "copyTitle": "1984",
+        "copyStatus": "available"
+    },
+    {
+        "bookID": 4,
+        "branchID": 2,
+        "copyID": 155,
+        "copyTitle": "To Kill a Mockingbird",
+        "copyStatus": "available"
     }
 ]
