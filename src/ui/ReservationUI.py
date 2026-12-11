@@ -228,11 +228,11 @@ class ReservationUI:
         
     def _printMemberReservations(self, reservations) -> None:
         """Print a member's reservations with book titles, dates, and statuses."""
-        print(f"┌{"─"*9}┬{"─"*25}┬{"─"*21}┬{"─"*11}┐")
-        print(f"│ {"BOOK ID": <8}│ {"TITLE": <24}│ {"RESERVED ON": <20}│ {"STATUS": <10}│")
-        print(f"├{"─"*9}┼{"─"*25}┼{"─"*21}┼{"─"*11}┤")
+        print(f"┌{"─"*9}┬{"─"*45}┬{"─"*21}┬{"─"*11}┐")
+        print(f"│ {"BOOK ID": <8}│ {"TITLE": <44}│ {"RESERVED ON": <20}│ {"STATUS": <10}│")
+        print(f"├{"─"*9}┼{"─"*45}┼{"─"*21}┼{"─"*11}┤")
         for reservation in reservations:
             book = self.logicWrapper.infoBook(reservation.bookID)
-            print(f"│ {book.bookID:<8}│ {book.bookTitle:<24}│ {reservation.startDate!s:<20}│ {reservation.status: <10}│")
-        print(f"└{"─"*9}┴{"─"*25}┴{"─"*21}┴{"─"*11}┘")
+            print(f"│ {book.bookID:<8}│ {book.bookTitle:<44}│ {reservation.startDate!s:<20}│ {reservation.status: <10}│")
+        print(f"└{"─"*9}┴{"─"*45}┴{"─"*21}┴{"─"*11}┘")
         print()
