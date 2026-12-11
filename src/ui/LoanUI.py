@@ -35,7 +35,7 @@ class LoanUI:
                   "[7] Return Loan\n"
                   "[8] View all current overdue loans\n"
                   )
-            choice: str = self._prompt("Please choose an action [1-8]:")
+            choice: str = self._prompt("Please choose an action [1-8]: ")
             if choice == "back":
                 self.fancyTerminal.removeCrumb()
                 return
@@ -85,7 +85,6 @@ class LoanUI:
     def registerLoan(self) -> None:
         """Create a new loan.
         Gets information about the new loan and sends it to the wrapper."""
-        self.fancyTerminal.topBanner()
 
         print("Register New Loan:")
         memberID = self._prompt("Enter Member ID:")
