@@ -133,10 +133,6 @@ class DataWrapper:
         """Calls upon reservation and cancels out a reservation."""
         return self.reservationData.updateReserve(reservation)
 
-    def listFinesMember(self, memberFineData: int) -> list[Loan]:
-        """Calls upon fines and lists all fines attatched to a member"""
-        return self.fineData.loadFinesMember(memberFineData)
-
     # Branches
     def listBranches(self) -> list[Branch]:
         """Calls upon branch and lists all branches."""
