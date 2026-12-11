@@ -1,7 +1,7 @@
 from models.loan import Loan
 from data.DataWrapper import DataWrapper
 from datetime import date, timedelta
-from models.exceptions import AlreadyExistsError
+from models.exceptions import AlreadyExistsError, NotFoundError
 
 class LoanLogic:
     def __init__(self, dataWrapper: DataWrapper) -> None:
@@ -23,7 +23,7 @@ class LoanLogic:
                     raise AlreadyExistsError("Copy is already on loan! Try another copy")
 
         saveLoan: Loan = Loan(
-            memberID = memberID,
+            memberID= memberID,
             copyID = copyID,
             loanDate = dateToday.strftime("%d-%m-%y"),
             loanDueDate = returnDate.strftime("%d-%m-%y"),
@@ -80,12 +80,19 @@ class LoanLogic:
         self.dataWrapper.returnCopy(copyID)
 
     def listCurrentOverdues(self):
-        getLoanData = self.dataWrapper.getLoanData()
+        getLoanData = self.dataWrapper.listCurrentOverdues()
 
         currentOverDues: list[Loan] = []
         for info in getLoanData:
             for loanInfo in info["Loans"]:
-                if loanInfo["Status"] == "Active":
+                if loanInfo["fineStatus"] == "Active":
                     currentOverDues.append(loanInfo)
+        print(currentOverDues)
+        if currentOverDues == []:
+            raise NotFoundError("No current overdues found!")
         return currentOverDues
-            
+
+    def listLoanCopyHistory(self, copyID:int):
+        copyID = int(copyID)
+        return self.dataWrapper.loadLoanCopyHistory(copyID)
+

@@ -3,7 +3,7 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
-from models.exceptions import QuitInput, LibraryError
+from models.exceptions import LibraryError
 from models.loan import Loan
 from models.member import Member
 from models.physicalCopy import PhysicalCopy
@@ -93,9 +93,9 @@ class DataWrapper:
         return self.copyData.loadCopies()
 
     # Loans
-    def registerLoan(self,data) -> Loan:
+    def registerLoan(self, loan: Loan) -> Loan:
         """Calls upon loan and returns a newly registered loan."""
-        return self.loanData.saveLoan(data)
+        return self.loanData.saveLoan(loan)
 
     def readFile(self):
         return self.loanData.readFile()
@@ -112,13 +112,17 @@ class DataWrapper:
         """Calls upon loan and returns info on loaned copy."""
         return self.loanData.loadLoanCopy(copyID)
 
+    def loadLoanCopyHistory(self, copyID:int) -> list[Loan]:
+        """Calls upon loan and returns a list of all loans for a copy"""
+        return self.loanData.loadLoanCopyHistory(copyID)
+    
     def returnCopy(self, copyID):
         """Calls upon loan and returns a list of all loans except the one with matching copyIDs"""
         return self.loanData.returnCopy(copyID)
 
     def listCurrentOverdues(self)-> list[Loan]:
         """Calls upon loan and returns a list of all overdue loans"""
-        return self.loanData.loadCurrentOverdues()
+        return self.loanData.readFile()
 
     # Reservations
     def registerReserve(self, reservation) -> Reservation:

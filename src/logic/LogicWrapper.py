@@ -3,7 +3,7 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
-from models.exceptions import QuitInput, LibraryError
+from models.exceptions import LibraryError
 from models.loan import Loan
 from models.member import Member
 from models.physicalCopy import PhysicalCopy
@@ -39,11 +39,10 @@ class LogicWrapper:
         self.bookLogic2 = BookLogic(self.datawrapper)
         self.memberLogic = MemberLogic(self.datawrapper)
         self.branchLogic = BranchLogic(self.datawrapper)
-        self.reservationLogic = ReservationLogic(self.datawrapper, self)
+        self.reservationLogic = ReservationLogic(self.datawrapper, self.bookLogic2, self.memberLogic)
         self.loanLogic = LoanLogic(self.datawrapper)
         self.categoryLogic = CategoryLogic(self.datawrapper)
         self.copyLogic = PhysicalCopyLogic(self.datawrapper, self.bookLogic2)
-        # logic classes hér
 
     # Members
     def registerMember(self, member: Member) -> Member:
@@ -109,7 +108,11 @@ class LogicWrapper:
         """Calls upon loan and returns a list of loans for a specified member"""
         return self.loanLogic.listLoanHistory(memberID)
 
-    def infoLoanCopy(self, copyID: int) -> Loan:
+    def listLoanCopyHistory(self, copyID: str) -> list[Loan]:
+        """Calls upon archived loans and returns a list of all loans registerd for a copy"""
+        return self.loanLogic.listLoanCopyHistory(copyID)
+    
+    def infoLoanCopy(self, copyID: str) -> Loan:
         """Calls upon loan and returns info loaned copy."""
         return self.loanLogic.infoLoanCopy(copyID)
 

@@ -18,10 +18,11 @@ class LoanUI:
                   "[1] Register Loan\n"
                   "[2] List all current loans for a member\n"
                   "[3] List loan hisory for a member\n"
-                  "[4] List all loans\n"
-                  "[5] Information of Loaned Copy\n"
-                  "[6] Return Loan\n"
-                  "[7] View all current overdue loans"
+                  "[4] View loan history for a copy\n"
+                  "[5] List all loans\n"
+                  "[6] Information of Loaned Copy\n"
+                  "[7] Return Loan\n"
+                  "[8] View all current overdue loans\n"
                   )
             choice: str = self._prompt("Please choose an action [1-7]:")
             if choice == "back":
@@ -46,23 +47,27 @@ class LoanUI:
             elif choice == "4":
                 self.fancyTerminal.addCrumb("List")
                 self.fancyTerminal.bannerClear()
-                self.listLoans()
+                self.listLoanCopyHistory()
                 break
             elif choice == "5":
+                self.fancyTerminal.addCrumb("List")
+                self.fancyTerminal.bannerClear()
+                self.listLoans()
+                break
+            elif choice == "6":
                 self.fancyTerminal.addCrumb("Info")
                 self.fancyTerminal.bannerClear()
                 self.infoLoanCopy()
                 break
-            elif choice == "6":
+            elif choice == "7":
                 self.fancyTerminal.addCrumb("Return")
                 self.fancyTerminal.bannerClear()
                 self.registerReturnCopy()
                 break
-            elif choice == "7":
+            elif choice == "8":
                 self.fancyTerminal.addCrumb("List")
                 self.fancyTerminal.bannerClear()
                 self.listCurrentOverdues()
-                break
             else:
                 print("Invalid input, Please try again")       
 
@@ -150,12 +155,26 @@ class LoanUI:
         for info in getList:
             print(f"│{info.copyID:<14} │ {info.loanDate:<24} │ {info.loanDueDate:<24}│")
         print(f"└{"─"*15}┴{"─"*26}┴{"─"*25}┘")
-
         input("Press 'Enter' to continue")
+
+    def listLoanCopyHistory(self):
+        self.fancyTerminal.topBanner()
+        """Returns a list of all  loans for a given copy"""
+        copyID = self._prompt("Please enter copyID: ")
+        loanList: list[Loan] = self.logicWrapper.listLoanCopyHistory(copyID)
+
+        print(f"┌{"─"*15}┬{"─"*17}┬{"─"*17}┬{"─"*15}┐")
+        print(f"│{"CopyID":<15}│{"Loan Date":<17}│{"Due Date":<17}│{"Fine Status":<15}│")
+        print(f"├{"─"*15}┼{"─"*17}┼{"─"*17}┼{"─"*15}┤")
+        for info in loanList:
+            print(f"│{info["copyID"]:<15}│{info["loanDate"]:<17}│{info["loanDueDate"]:<17}│{info["fineStatus"]:<15}│")
+        print(f"└{"─"*15}┴{"─"*17}┴{"─"*17}┴{"─"*15}┘")
+        
+        input("Press Enter to continue")
+
 
     def listLoans(self):
         """Returns a list of all registered loans."""
-        self.fancyTerminal.topBanner()
         self.fancyTerminal.topBanner()
         print("View all Current Loans:")
         loanList: list[Loan] = self.logicWrapper.listLoans()
@@ -208,13 +227,18 @@ class LoanUI:
         """Returns a list of all overdue loans."""
         self.fancyTerminal.topBanner()
 
-        getList:list[Loan] = self.logicWrapper.listCurrentOverdues()
+        try:        
+            getList:list[Loan] = self.logicWrapper.listCurrentOverdues()
+            print(f"┌{"─"*15}┬{"─"*17}┬{"─"*17}┬{"─"*15}┐")
+            print(f"│{"CopyID":<15}│{"Loan Date":<17}│{"Due Date":<17}│{"Fine Status":<15}│")
+            print(f"├{"─"*15}┼{"─"*17}┼{"─"*17}┼{"─"*15}┤")
+            for info in getList:
+                print(f"│{info["copyID"]:<15}│{info["loanDate"]:<17}│{info["loanDueDate"]:<17}│{info["status"]:<15}│")
+            print(f"└{"─"*15}┴{"─"*17}┴{"─"*17}┴{"─"*15}┘")
+            input("Press Enter to continue")
 
-        print(f"┌{"─"*15}┬{"─"*17}┬{"─"*17}┬{"─"*15}┐")
-        print(f"│{"CopyID":<15}│{"Loan Date":<17}│{"Due Date":<17}│{"Fine Status":<15}│")
-        print(f"├{"─"*15}┼{"─"*17}┼{"─"*17}┼{"─"*15}┤")
-        for info in getList:
-            print(f"│{info["CopyID"]:<15}│{info["loanDate"]:<17}│{info["dueDate"]:<17}│{info["fineStatus"]:<15}│")
-        print(f"└{"─"*15}┴{"─"*17}┴{"─"*17}┴{"─"*15}┘")
-        input("Press Enter to continue")
+        except NotFoundError as error:
+            self.fancyTerminal.resetAfterError(error)
+            input("Press 'Enter' to go back")
+            return
 
