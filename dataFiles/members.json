@@ -4,7 +4,32 @@
         "Phone": "5551780",
         "Email": "helga.thorsteinsdottir@example.com",
         "ID": 1,
-        "Loans": []
+        "Loans": [
+            {
+                "memberID": 1,
+                "copyID": 2,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "fineStatus": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 67,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "fineStatus": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 16,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "fineStatus": "Inactive"
+            }
+        ]
     },
     {
         "Name": "Þórður Þórðarson",
