@@ -126,7 +126,7 @@ class LoanUI:
 
     def listLoans(self):
         """Returns a list of all registered loans."""
-        self.fancyTerminal.topBanner(self)
+        self.fancyTerminal.topBanner()
         print("View all Current Loans:")
         loanList: list[Loan] = self.logicWrapper.listLoans()
 
@@ -141,7 +141,7 @@ class LoanUI:
 
     def infoLoanCopy(self):
         """Returns all loan information of a book copy."""
-        self.fancyTerminal.topBanner(self)
+        self.fancyTerminal.topBanner()
         print("Information of Loaned Copy:")
         
         copyID = int(input("Please enter Copy ID:"))

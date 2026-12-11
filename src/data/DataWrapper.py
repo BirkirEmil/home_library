@@ -89,9 +89,9 @@ class DataWrapper:
         return self.branchData.loadCopiesOfBook(bookID)
 
     # Loans
-    def registerLoan(self, data) -> Loan:
+    def registerLoan(self) -> Loan:
         """Calls upon loan and returns a newly registered loan."""
-        return self.loanData.saveLoan(data)
+        return self.loanData.saveLoan()
 
     def readFile(self):
         return self.loanData.readFile()

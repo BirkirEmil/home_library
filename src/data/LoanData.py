@@ -9,16 +9,14 @@ class LoanData:
         self.fileName = "members.json"
 
     def readFile(self):
-        return self.helper._readFile(self.fileName)
-
+        returnData = self.helper._readFile(self.fileName)
+        return returnData
+    
     def saveLoan(self, data):
         oldFiles = self.helper._readFile(self.fileName)
+        oldFiles.append(data)
 
-        oldFiles = {
-            "MemberID" = data.memberID,
-            ""
-        }
-        self.helper._writeFile(self.fileName,data)
+        self.helper._writeFile(oldFiles)
 
     def loadLoans(self) -> list[Loan]:
         listMember = []
