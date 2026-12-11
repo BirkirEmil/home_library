@@ -70,6 +70,6 @@ class MemberData:
                 memberList.append(self._fromDict(member))
 
         if memberID != 0:
-            raise ValueError("sdfbhjsdbfj")
+            raise ValueError("Member does not exist")
 
         return memberList

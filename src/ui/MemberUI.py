@@ -197,7 +197,7 @@ class MemberUI:
             print("Find and View Member: \n")
             try:
                 self._printMembers()
-            except FileNotFoundError as error:
+            except FileNotFoundError:
                 self.fancyTerminal.resetAfterError("Json file not found")
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
@@ -275,7 +275,7 @@ class MemberUI:
         print("All Members: \n")
         try:
             self._printMembers()
-        except FileNotFoundError as error:
+        except FileNotFoundError:
             self.fancyTerminal.resetAfterError("Json file not found")
             input("Press 'Enter' to go back: ")
             self.fancyTerminal.removeCrumb()
@@ -292,7 +292,7 @@ class MemberUI:
             print("Update Info on an Existing Member: \n")
             try:
                 self._printMembers()
-            except FileNotFoundError as error:
+            except FileNotFoundError:
                 self.fancyTerminal.resetAfterError("Json file not found")
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
