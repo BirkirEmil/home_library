@@ -1,6 +1,5 @@
 from models.member import Member
 from logic.LogicWrapper import LogicWrapper
-from models.exceptions import LibraryError, QuitInput, AlreadyExistsError
 
 class MemberUI:
     def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None:
@@ -21,7 +20,7 @@ class MemberUI:
                   f"[3] Email Address: {member.memberEmail}\n")
 
             selection: str = self._prompt("Please select what you would like to modify [1-3]: ")
-            
+
             tempMember: Member = Member(memberName = member.memberName,
                                         memberPhone = member.memberPhone,
                                         memberEmail = member.memberEmail,
@@ -39,7 +38,7 @@ class MemberUI:
                     self.fancyTerminal.removeCrumb()
                     continue
                 tempMember.memberName = change
-                
+
             elif selection == "2":
                 self.fancyTerminal.bannerClear()
                 change: str = self._prompt("Please enter new Phone Number: ")
@@ -47,21 +46,21 @@ class MemberUI:
                     self.fancyTerminal.removeCrumb()
                     continue
                 tempMember.memberPhone = change
-            
+
             elif selection == "3":
                 self.fancyTerminal.bannerClear()
                 change: str = self._prompt("Please enter new Email Address: ")
                 if change == "back":
+                    self.fancyTerminal.removeCrumb()
                     continue
                 tempMember.memberEmail = change
 
             else:
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
                 input("Press 'Enter' to try again: ")
-                input("Press 'Enter' to try again: ")
                 self.fancyTerminal.bannerClear()
                 continue
-                
+
             try:
                 updatedMember: Member = self.logicWrapper.editMember(tempMember)
             except ValueError as error:
@@ -83,10 +82,10 @@ class MemberUI:
                 input("Press 'Enter' to try again: ")
                 self.fancyTerminal.bannerClear()
 
-        
+
     def _printMembers(self) -> None:
         """When called upon will print a list of all members."""
-        
+
         members: list[Member] = self.logicWrapper.listMembers()
 
         print(f"┌{"─"*11}┬{"─"*29}┬{"─"*14}┬{"─"*41}┐")

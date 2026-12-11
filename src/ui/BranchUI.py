@@ -151,7 +151,7 @@ class BranchUI:
                 self.fancyTerminal.bannerClear()
             else:
                 self.fancyTerminal.bannerClear()
-                print("Wrong input, try again\n")
+                self.fancyTerminal.resetAfterError("Wrong input, try again")
                 self._prompt("Press 'Enter' to continue: ")
                 self.fancyTerminal.bannerClear()
 
