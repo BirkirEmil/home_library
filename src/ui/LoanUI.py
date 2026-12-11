@@ -167,7 +167,6 @@ class LoanUI:
         input("Press 'Enter' to continue")
 
     def listLoanCopyHistory(self):
-        self.fancyTerminal.topBanner()
         """Returns a list of all  loans for a given copy"""
         copyID = self._prompt("Please enter copyID: ")
         loanList: list[Loan] = self.logicWrapper.listLoanCopyHistory(copyID)
