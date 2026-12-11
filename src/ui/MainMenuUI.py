@@ -50,7 +50,7 @@ class MainMenuUI:
                 "[6] Fines\n"
             )
 
-            choice = self._prompt("Please choose an action [1-6]:\t")
+            choice = self._prompt("Please choose an action [1-6]:")
 
 
             if choice == "1":

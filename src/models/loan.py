@@ -5,13 +5,15 @@ class Loan:
     A particular member borrows a particular physical copy of a book.
     """
 
-    def __init__(self,
-                memberID: int | None = None,
-                copyID: int | None = None,
-                loanDate: date = None,
-                loanDueDate: date = None,
-                returnDate: date = None,
-                status: str = "Active") -> None:
+    def __init__(
+            self,
+            memberID: int | None = None,
+            copyID: int | None = None,
+            loanDate: date = None,
+            loanDueDate: date = None,
+            returnDate: date = None,
+            status: str = "Active"
+            ) -> None:
         self.memberID = memberID
         self.copyID = copyID
         self.loanDate = loanDate

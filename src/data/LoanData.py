@@ -1,11 +1,13 @@
-import json
-from datetime import datetime, timedelta
 from models.loan import Loan
+from data.Helper import Helpers
+import json
 
 class LoanData:
     """Saves loan information to loan file and retrieves information and returns to logic layer"""
 
-    cache:list = None
+    def __init__(self) -> None:
+        self.helper = Helpers()
+        self.fileName = "members.json"
     
     def bookFile(self):
         """Reads and returns book data from bookData.json."""
@@ -15,125 +17,79 @@ class LoanData:
         return bookDataJSON
 
     def readFile(self):
-        """Returns member data if it was already loaded, otherwise reads it from members.json."""
-        if self.loanCache != None:
-            return self.loanCache
-        
-        memberData = "jsonData/members.json"
-        with open(memberData, "r", newline="", encoding="utf-8")as memberFile:
-            memberDataJSON = json.load(memberFile)
-        self.loanCache = memberDataJSON
-        print(self.loanCache)
-        return memberDataJSON
+        return self.helper._readFile(self.fileName)
     
-    def saveFile(self, data):
-        """Saves the updated member data to members.json."""
-        memberData = "jsonData/members.json"
+    def saveLoan(self, loan: Loan):
+        loan = {
+            "memberID" : loan.memberID,
+            "copyID" : loan.copyID,
+            "loanDate" : loan.loanDate,
+            "loanDueDate" : loan.loanDueDate,
+            "returnDate" : loan.returnDate,
+            "fineStatus" : loan.status,
+        }
 
-        with open(memberData, "w", newline="", encoding="utf-8")as memberFile:
-            json.dump(data, memberFile, indent=4, ensure_ascii=False)
-        self.loanCache = data
-        print(self.loanCache)
+        savedLoans = self.helper._readFile("loans.json")
+        savedLoans.append(loan)
+        self.helper._writeFile("loans.json", savedLoans)
 
-    def saveLoan(self, memberID, copyID):
-        """Records a 30-day loan for the given member and copy."""
-        data = self.readFile()
-        books = self.bookFile()
+        allMembers = self.helper._readFile("members.json")
+        for member in allMembers:
+            if loan["memberID"] == member["ID"]:
+                member["Loans"].append(loan)
+        self.helper._writeFile(self.fileName,allMembers)
+        return loan
 
-        today = datetime.today()
-        dueDate = datetime.today() + timedelta(days=30)
+    def loadLoans(self) -> list[Loan]:
+        listMember = []
+        memberList = self.helper._readFile("members.json")
+        for member in memberList:
+            for loanInfo in member["Loans"]:
+                loanInfo: Loan = Loan(
+                    memberID = member["ID"],
+                    copyID = loanInfo["copyID"],
+                    loanDate = loanInfo["loanDate"],
+                    loanDueDate = loanInfo["loanDueDate"],
+                    status = loanInfo["fineStatus"]
+                )
+                listMember.append(loanInfo)
+        return listMember
 
-        copyFound = False
+    def loadLoanCopy(self, copyID):
+        listMember = []
+        memberList = self.readFile()
+        for member in memberList:
+            for loanInfo in member["Loans"]:
+                loanInfo: Loan = Loan(
+                    memberID = member["ID"],
+                    copyID = copyID,
+                    loanDate = loanInfo["loanDate"],
+                    loanDueDate = loanInfo["loanDueDate"],
+                    status = loanInfo["fineStatus"]
+                )
+                listMember.append(loanInfo)
+        return listMember
 
-        for book in books:
-            if copyID in book["Copies"]:
-                copyFound = True
-
-        if not copyFound:
-            return("Copy does not exist")
-
-        for info in data:
-            for loan in info["Loans"]:
-                if copyID == loan["CopyID"]:
-                    return("Copy already on a loan! Sorry!")
-                
-            if memberID == info["ID"] and copyID != info["Loans"]:
-                info["Loans"].append({
-                    "CopyID": copyID,
-                    "loanDate": today.strftime("%d-%m-%y"),
-                    "dueDate": dueDate.strftime("%d-%m-%y"),
-                    "fineStatus": "Inactive"
-                })
-                self.saveFile(data)
-                return True
-        
-    def loadLoans(self):
-        """Loads member loans and adds the matching book titles."""
-        loans = self.readFile()
-        books = self.bookFile()
-
-        returnList = []
-        for loanInfo in loans:
-            for getLoan in loanInfo["Loans"]:
-                for book in books:
-                    if getLoan["CopyID"] in book["Copies"]:
-                        returnList.append({
-                            "Name": loanInfo["Name"],
-                            "MemberID": loanInfo["ID"],
-                            "Title": book["Title"],
-                            "CopyID": getLoan["CopyID"],
-                            "Date": getLoan["Date"],
-                            "fineStatus": getLoan["fineStatus"]
-                        })
-        return returnList
-
-    def loadLoanMember(self, memberID):
-        """Returns all loans for the member with the given ID."""
-        loans = self.readFile()
-        returnList = []
-        for loan in loans:
-            if memberID == loan["ID"]:
-                for loanInfo in loan["Loans"]:
-                    returnList.append({
-                        "Name": loan["Name"],
-                        "MemberID": loan["ID"],
-                        "CopyID": loanInfo["CopyID"],
-                        "Date": loanInfo["Date"],
-                        "fineStatus": loanInfo["fineStatus"]
-                    })
-        return returnList
-
-    def loadLoanCopy(self, copyID: int):
-        """Returns the first loan for the given copy, or None if no loan is found."""
-        for info in self.readFile():
-            for infoLoan in info["Loans"]:
-                if copyID == infoLoan["CopyID"]:
-                    loan = Loan(
-                        copyID = infoLoan["CopyID"],
-                        loanDate = infoLoan["loanDate"],
-                        loanDueDate = infoLoan["dueDate"],
-                        status = infoLoan["fineStatus"]
-                    )
-                    return loan
-
-    def saveReturnCopy(self, copyID):
-        """Removes loans for the returned copy and saves the updated member data."""
-        readFile = self.readFile()
-        for info in readFile:
-            itemList = []
-            for infoLoan in info["Loans"]:
-                if copyID == infoLoan["CopyID"]:
+    def returnCopy(self, copyID):
+        memberList = self.helper._readFile("members.json")
+        for member in memberList:
+            newLoanList = []
+            for loanInfo in member["Loans"]:
+                if loanInfo["copyID"] == copyID:
                     continue
                 else:
-                    itemList.append(infoLoan)
-            info["Loans"] = itemList
+                    newLoanList.append(loanInfo)
+                    
+            member["Loans"] = newLoanList
+                    
+        self.helper._writeFile(self.fileName,memberList)
+        return memberList
 
-        self.saveFile(readFile)
+    def loadLoanCopyHistory(self, copyID:int):
+        listLoans: list[Loan] = self.helper._readFile("loans.json")
 
-    def loadCurrentOverdues(self):
-        """Returns all current loans that are overdue."""
-        readFile = self.readFile()
-
-        currentOverDues: list[Loan] = []
-        for info in readFile:
-            currentOverDues.append(info)
+        returnListi = []
+        for loan in listLoans:
+            if loan["copyID"] == copyID:
+                returnListi.append(loan)
+        return returnListi

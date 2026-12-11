@@ -28,7 +28,6 @@ class DataWrapper:
 
     def __init__(self) -> None:
         self.branchData = BranchData()
-        self.fineData = FineData()
         self.bookData2 = BookData()
         self.reservationData = ReservationData()
         self.loanData = LoanData()
@@ -86,29 +85,36 @@ class DataWrapper:
         return self.copyData.loadCopies()
 
     # Loans
-    def registerLoan(self, memberID: int, copyID: int) -> Loan:
+    def registerLoan(self, loan: Loan) -> Loan:
         """Calls upon loan and returns a newly registered loan."""
-        return self.loanData.saveLoan(memberID, copyID)
+        return self.loanData.saveLoan(loan)
+
+    def readFile(self):
+        return self.loanData.readFile()
 
     def listLoans(self) -> list[Loan]:
         """Calls upon loan and returns a list of loans."""
         return self.loanData.loadLoans()
 
-    def listLoanMember(self, memberID: int) -> list[Loan]:
+    def listLoanMember(self) -> list[Loan]:
         """Calls upon loan and returns a list of loans for a member."""
-        return self.loanData.loadLoanMember(memberID)
+        return self.loanData.loadLoans()
 
     def infoLoanCopy(self, copyID: int) -> list[Loan]:
         """Calls upon loan and returns info on loaned copy."""
         return self.loanData.loadLoanCopy(copyID)
 
-    def registerReturnCopy(self, loan) -> Loan:
-        """Calls upon loan and returns a newly registered return."""
-        return self.loanData.saveReturnCopy(loan)
+    def loadLoanCopyHistory(self, copyID:int) -> list[Loan]:
+        """Calls upon loan and returns a list of all loans for a copy"""
+        return self.loanData.loadLoanCopyHistory(copyID)
+    
+    def returnCopy(self, copyID):
+        """Calls upon loan and returns a list of all loans except the one with matching copyIDs"""
+        return self.loanData.returnCopy(copyID)
 
-    def listCurrentOverdues(self):
-        """Calls upon loan and returns a list of all overdue loans."""
-        return self.loanData.loadCurrentOverdues()
+    def listCurrentOverdues(self)-> list[Loan]:
+        """Calls upon loan and returns a list of all overdue loans"""
+        return self.loanData.readFile()
 
     # Reservations
     def registerReserve(self, reservation) -> Reservation:
@@ -126,31 +132,6 @@ class DataWrapper:
     def updateReserve(self, reservation) -> Reservation:
         """Calls upon reservation and cancels out a reservation."""
         return self.reservationData.updateReserve(reservation)
-
-    # Fines
-    def listCurrentOverdues(self) -> list[Fine]:
-        """Calls upon fines and lists all overdue loans."""
-        return self
-
-    def listFinesMember(self, memberFineData: int) -> list[Fine]:
-        """Calls upon fines and lists all fines attatched to a member."""
-        return self.fineData.loadFinesMember(memberFineData)
-
-    def calcFine(self) -> Fine:
-        """Calls upon fines and calculates fines from day of overdue."""
-        return self
-
-    def registerFine(self) -> Fine:
-        """Calls upon fines and registers a fine in the system."""
-        return self
-
-    def listPaidFines(self) -> list[Fine]:
-        """Calls upon fines and lists all paid fines."""
-        return self
-
-    def payFines(self) -> Fine:
-        """Calls upon fines and registers a paid fine into the data layer."""
-        return self
 
     # Branches
     def listBranches(self) -> list[Branch]:
