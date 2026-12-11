@@ -147,7 +147,6 @@ class LoanUI:
             for info in getList:
                 print(f"│{info.copyID:<14} │ {info.loanDate:<24} │ {info.loanDueDate:<24}│")
             print(f"└{"─"*15}┴{"─"*26}┴{"─"*25}┘")
-
             input("Press 'Enter' to continue")
             return
 
@@ -178,7 +177,6 @@ class LoanUI:
         for info in loanList:
             print(f"│{info["copyID"]:<15}│{info["loanDate"]:<17}│{info["loanDueDate"]:<17}│{info["fineStatus"]:<15}│")
         print(f"└{"─"*15}┴{"─"*17}┴{"─"*17}┴{"─"*15}┘")
-        
         input("Press Enter to continue")
 
 
@@ -227,7 +225,7 @@ class LoanUI:
             self.fancyTerminal.removeCrumb()
             return
 
-        registerReturn = self.logicWrapper.registerReturnCopy(copyID)
+        self.logicWrapper.registerReturnCopy(copyID)
 
         print(f"Copy: {copyID} succesfully returned")
         input("Press Enter to continue")

@@ -24,7 +24,6 @@ class BookData:
                     bookISBN=str(book["ISBN"]),
                     bookCategory=book["Category"],
                     bookAuthor=book["Author"],
-                    Copies=book["Copies"]
                 )
             bookList.append(book)
         return bookList
@@ -41,7 +40,6 @@ class BookData:
             "Author": book.bookAuthor,
             "AuthorID": int(book.authorID),
             "Year": int(book.bookYear),
-            "Copies": []
         })
 
         self.helpers._writeFile(self.fileName, existingBooks)
