@@ -13,10 +13,20 @@ class LoanData:
         return returnData
     
     def saveLoan(self, data):
-        oldFiles = self.helper._readFile(self.fileName)
-        oldFiles.append(data)
-
-        self.helper._writeFile(oldFiles)
+        loan = {
+            "memberID" : data.memberID,
+            "copyID" : data.copyID,
+            "loanDate" : data.loanDate,
+            "loanDueDate" : data.loanDueDate,
+            "returnDate" : data.returnDate,
+            "status" : data.status,
+        }
+        allLoans = self.helper._readFile("members.json")
+        for member in allLoans:
+            if loan["memberID"] == member["ID"]:
+                member["Loans"].append(loan)
+        self.helper._writeFile(self.fileName,allLoans)
+        return loan
 
     def loadLoans(self) -> list[Loan]:
         listMember = []
@@ -25,25 +35,41 @@ class LoanData:
             for loanInfo in member["Loans"]:
                 loanInfo: Loan = Loan(
                     memberID = member["ID"],
-                    copyID = loanInfo["CopyID"],
+                    copyID = loanInfo["copyID"],
                     loanDate = loanInfo["loanDate"],
-                    loanDueDate = loanInfo["dueDate"],
-                    status = loanInfo["fineStatus"]
+                    loanDueDate = loanInfo["loanDueDate"],
+                    status = loanInfo["status"]
                 )
                 listMember.append(loanInfo)
         return listMember
 
     def loadLoanCopy(self, copyID):
         listMember = []
-        memberList = self.readFile("members.json")
+        memberList = self.readFile()
         for member in memberList:
             for loanInfo in member["Loans"]:
                 loanInfo: Loan = Loan(
                     memberID = member["ID"],
                     copyID = copyID,
                     loanDate = loanInfo["loanDate"],
-                    loanDueDate = loanInfo["dueDate"],
-                    status = loanInfo["fineStatus"]
+                    loanDueDate = loanInfo["loanDueDate"],
+                    status = loanInfo["status"]
                 )
                 listMember.append(loanInfo)
         return listMember
+
+    def returnCopy(self, copyID):
+        
+        memberList = self.helper._readFile("members.json")
+        for member in memberList:
+            newLoanList = []
+            for loanInfo in member["Loans"]:
+                if loanInfo["copyID"] == copyID:
+                    continue
+                else:
+                    newLoanList.append(loanInfo)
+                    
+            member["Loans"] = newLoanList
+                    
+        self.helper._writeFile(self.fileName,memberList)
+        return memberList

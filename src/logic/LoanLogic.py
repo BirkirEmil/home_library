@@ -1,21 +1,27 @@
 from models.loan import Loan
 from data.DataWrapper import DataWrapper
 from datetime import date, timedelta
+from models.exceptions import AlreadyExistsError
 
 class LoanLogic:
     def __init__(self, dataWrapper: DataWrapper) -> None:
         self.dataWrapper = dataWrapper
 
     def registerLoan(self, memberID, copyID):
-        dateToday = date.today()
-        returnDate = dateToday + timedelta(days=30)
         """Register a 30 day loan for the given member and copy of book. 
         Return the loan on success. Otherwhise, return the data wrappers result. """
-
-        readFile = self.dataWrapper.readFile()
-
+        dateToday = date.today()
+        returnDate = dateToday + timedelta(days=30)
+        
         memberID = int(memberID)
         copyID = int(copyID)
+        readFile = self.dataWrapper.readFile()
+
+        for member in readFile:
+            for loan in member["Loans"]:
+                if loan["copyID"] == copyID:
+                    raise AlreadyExistsError("Copy is already on loan! Try another copy")
+
         saveLoan: Loan = Loan(
             memberID = memberID,
             copyID = copyID,
@@ -24,8 +30,7 @@ class LoanLogic:
             returnDate = None,
             status = "Inactive"
         )
-        readFile.append(saveLoan)
-        return self.dataWrapper.registerLoan(readFile)
+        return self.dataWrapper.registerLoan(saveLoan)
 
     def listLoans(self):
         """Returns a list of all current loans."""
@@ -54,26 +59,11 @@ class LoanLogic:
 
     def listLoanHistory(self, memberID):
         memberID = int(memberID)
+        memberData = self.dataWrapper.listLoanMember()
         returnList = []
+        for member in memberData:
+            returnList.append(member)
         """Returns the loans for the given member."""
-        loans = self.dataWrapper.listLoanMember(memberID)
-        return loans
-
-    
-    def registerReturnCopy(self, copyID: int) -> str:
-        """Record the copy's return and report whether it was on loan. """
-        data = self.dataWrapper.registerReturnCopy(copyID)
-
-        if data == True:
-            return "Copy return success!"
-        else:
-            return "Copy not loaned!"
-        
-        loanData = self.dataWrapper.listLoans()
-        
-        for loans in loanData:
-            if memberID == loans.memberID:
-                returnList.append(loans)
         return returnList
 
     def infoLoanCopy(self, copyID):
@@ -86,29 +76,8 @@ class LoanLogic:
 
 
     def registerReturnCopy(self, copyID):
-        getLoanData = self.dataWrapper.getLoanData()
-
-        copyFound = False
-
-        for checkCopy in getLoanData:
-            for data in checkCopy["Loans"]:
-                if copyID == data["CopyID"]:
-                    copyFound = True
-
-        if not copyFound:
-            return False
-
-        for loanData in getLoanData:
-            itemList = []
-            for data in loanData["Loans"]:
-                if copyID == data["CopyID"]:
-                    continue
-                else:
-                    itemList.append(data)
-            loanData["Loans"] = itemList
-        self.dataWrapper.saveLoan(getLoanData)
-        return True
-
+        copyID = int(copyID)
+        self.dataWrapper.returnCopy(copyID)
 
     def listCurrentOverdues(self):
         getLoanData = self.dataWrapper.getLoanData()
@@ -116,7 +85,7 @@ class LoanLogic:
         currentOverDues: list[Loan] = []
         for info in getLoanData:
             for loanInfo in info["Loans"]:
-                if loanInfo["fineStatus"] == "Active":
+                if loanInfo["Status"] == "Active":
                     currentOverDues.append(loanInfo)
         return currentOverDues
             

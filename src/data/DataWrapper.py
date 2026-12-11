@@ -93,9 +93,12 @@ class DataWrapper:
         return self.copyData.loadCopies()
 
     # Loans
-    def registerLoan(self) -> Loan:
+    def registerLoan(self,data) -> Loan:
         """Calls upon loan and returns a newly registered loan."""
-        return self.loanData.saveLoan()
+        return self.loanData.saveLoan(data)
+    
+    def registerLoanHistory(self,data) -> Loan:
+        return self.loanData.saveLoanHistory(data)
 
     def readFile(self):
         return self.loanData.readFile()
@@ -104,17 +107,17 @@ class DataWrapper:
         """Calls upon loan and returns a list of loans."""
         return self.loanData.loadLoans()
 
-    def listLoanMember(self, memberID: int) -> list[Loan]:
+    def listLoanMember(self) -> list[Loan]:
         """Calls upon loan and returns a list of loans for a member."""
-        return self.loanData.loadLoanMember(memberID)
+        return self.loanData.loadLoans()
 
     def infoLoanCopy(self, copyID: int) -> list[Loan]:
         """Calls upon loan and returns info on loaned copy."""
         return self.loanData.loadLoanCopy(copyID)
 
-    def registerReturnCopy(self, loan) -> Loan:
-        """Calls upon loan and returns a newly registered return."""
-        return self.loanData.saveReturnCopy(loan)
+    def returnCopy(self, copyID):
+        """Calls upon loan and returns a list of all loans except the one with matching copyIDs"""
+        return self.loanData.returnCopy(copyID)
 
     def listCurrentOverdues(self):
         """Calls upon loan and returns a list of all overdue loans."""
