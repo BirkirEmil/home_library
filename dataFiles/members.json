@@ -4,38 +4,7 @@
         "Phone": "5551780",
         "Email": "helga.thorsteinsdottir@example.com",
         "ID": 1,
-        "Loans": [
-            {
-                "CopyID": 5,
-                "loanDate": "09-12-26",
-                "dueDate": "08-11-26",
-                "fineStatus": "Active"
-            },
-            {
-                "CopyID": 10,
-                "loanDate": "09-12-26",
-                "dueDate": "08-01-27",
-                "fineStatus": "Inactive"
-            },
-            {
-                "CopyID": 25,
-                "loanDate": "09-12-26",
-                "dueDate": "08-01-27",
-                "fineStatus": "Inactive"
-            },
-            {
-                "CopyID": 1,
-                "loanDate": "10-12-26",
-                "dueDate": "09-01-27",
-                "fineStatus": "Inactive"
-            },
-            {
-                "CopyID": 2,
-                "loanDate": "10-12-26",
-                "dueDate": "09-01-27",
-                "fineStatus": "Inactive"
-            }
-        ]
+        "Loans": []
     },
     {
         "Name": "Þórður Þórðarson",
@@ -98,14 +67,7 @@
         "Phone": "5555973",
         "Email": "sigridur.olafsdottir@example.com",
         "ID": 10,
-        "Loans": [
-            {
-                "CopyID": 100,
-                "loanDate": "09-12-26",
-                "dueDate": "08-01-27",
-                "fineStatus": "Inactive"
-            }
-        ]
+        "Loans": []
     },
     {
         "Name": "Hildur Snorradóttir",
@@ -231,14 +193,7 @@
         "Phone": "5552274",
         "Email": "haukur.hallgrimsson@example.com",
         "ID": 28,
-        "Loans": [
-            {
-                "CopyID": 130,
-                "loanDate": "09-12-26",
-                "dueDate": "08-01-27",
-                "fineStatus": "Inactive"
-            }
-        ]
+        "Loans": []
     },
     {
         "Name": "Edda Sigurðardóttir",
@@ -445,9 +400,7 @@
     },
     {
         "Name": "Helgi Einarsson",
-
-    },
-    "Phone": "5557166",
+        "Phone": "5557166",
         "Email": "helgi.einarsson@example.com",
         "ID": 58,
         "Loans": []
@@ -464,6 +417,6 @@
         "Phone": "5558787",
         "Email": "stefan.hauksson@example.org",
         "ID": 60,
-        "Loans"
-    },
+        "Loans": []
+    }
 ]
