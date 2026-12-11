@@ -115,6 +115,7 @@ class BookUI:
             selection: str = self._prompt("Please Select What You Would Like to Modify [1-5]: ")
             if selection == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.addCrumb("Info")
                 self.fancyTerminal.bannerClear()
                 return
             elif selection in ("1", "2", "3", "4", "5"):
@@ -124,30 +125,40 @@ class BookUI:
                     change: str = self._prompt("Please enter new Title: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
+                        self.fancyTerminal.bannerClear()
                         return
                     book.bookTitle = change
                 elif selection == "2":
                     change: str = self._prompt("Please enter new ISBN: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
+                        self.fancyTerminal.bannerClear()
                         return
                     book.bookISBN = change
                 elif selection == "3":
                     change: str = self._prompt("Please enter new Author: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
+                        self.fancyTerminal.bannerClear()
                         return
                     book.bookAuthor = change
                 elif selection == "4":
                     change: str = self._prompt("Please enter new Category: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
+                        self.fancyTerminal.bannerClear()
                         return
                     book.bookCategory = change
                 else:
                     change: str = self._prompt("Please enter new Year: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
+                        self.fancyTerminal.bannerClear()
                         return
                     book.bookYear = change
                 try:
@@ -218,6 +229,7 @@ class BookUI:
                 self._bookEdit(bookInfo)
             else:
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.addCrumb("Info")
                 return
 
 

@@ -5,12 +5,18 @@ from models.exceptions import LibraryError, QuitInput
 
 class ReservationUI:
 
-    def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None:
+    def __init__(
+        self,
+        _prompt: Callable,
+        menuMainMenu: Callable,
+        fancyTerminal: FancyTerminal,
+        logicWrapper: LogicWrapper
+        ) -> None:
         self._prompt: Callable = _prompt
         self.menuMainMenu: Callable = menuMainMenu
         self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper
-    
+
     def menuReservation(self) -> None:
 
         while True:
@@ -27,7 +33,7 @@ class ReservationUI:
                 if choice == "1":
                     self.fancyTerminal.bannerClear()
                     self.registerReserve()
-                    break        
+                    break
                 elif choice == "2":
                     self.fancyTerminal.bannerClear()
                     self.listBookReserve()
@@ -43,7 +49,7 @@ class ReservationUI:
                 else:
                     print("Invalid input, Please try again")
             except QuitInput:
-                self.menuMainMenu()        
+                self.menuMainMenu()
 
 
     def registerReserve(self) -> None:

@@ -111,6 +111,7 @@ class BranchUI:
             selection: str = self._prompt("Please Select What You Would Like to Modify [1-3]: ")
             if selection == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.addCrumb("info")
                 self.fancyTerminal.bannerClear()
                 return
             elif selection in ("1", "2", "3"):
@@ -120,12 +121,14 @@ class BranchUI:
                     branch.branchName = change
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
                         self.fancyTerminal.bannerClear()
                         return
                 elif selection == "2":
                     change: str = self._prompt("Please enter new Address: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
                         self.fancyTerminal.bannerClear()
                         return
                     branch.branchAddress = change
@@ -133,6 +136,7 @@ class BranchUI:
                     change: str = self._prompt("Please enter new Zip Code: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
                         self.fancyTerminal.bannerClear()
                         return
                     branch.branchZip = change
