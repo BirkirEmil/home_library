@@ -65,9 +65,9 @@ class LogicWrapper:
         """Calls upon member and returns newly modified member data."""
         return self.memberLogic.editMember(member)
 
-    def existsMemberIDMember(self, memberID: str):
-        """Checks if a member with the given ID already exists."""
-        return self.memberLogic.existsMemberIDMember(memberID)
+    # def existsMemberIDMember(self, memberID: str):
+    #     """Checks if a member with the given ID already exists."""
+    #     return self.memberLogic.existsMemberIDMember(memberID)
 
     # Books
     def registerBook(self, book: Book) -> Book:
