@@ -87,7 +87,7 @@ class LoanUI:
         Gets information about the new loan and sends it to the wrapper."""
 
         print("Register New Loan:")
-        memberID = self._prompt("Enter Member ID:")
+        memberID = self._prompt("Enter Member ID: ")
         if memberID == "back":
             self.fancyTerminal.removeCrumb()
             return
@@ -98,7 +98,7 @@ class LoanUI:
 
         inMotion = True
         while inMotion:
-            confirmation = self._prompt("Please confirm registeration (Y/N):")
+            confirmation = self._prompt("Please confirm registeration (Y/N): ")
             if confirmation == "back":
                 self.fancyTerminal.removeCrumb()
                 return
@@ -184,7 +184,7 @@ class LoanUI:
     def listLoans(self):
         """Returns a list of all registered loans."""
         self.fancyTerminal.topBanner()
-        print("View all Current Loans:")
+        print("View all Current Loans: ")
         loanList: list[Loan] = self.logicWrapper.listLoans()
 
         print(f"┌{"─"*15}┬{"─"*17}┬{"─"*17}┬{"─"*15}┐")
@@ -201,7 +201,7 @@ class LoanUI:
         self.fancyTerminal.topBanner()
         print("Information of Loaned Copy:")
         
-        copyID = self._prompt("Please enter Copy ID:")
+        copyID = self._prompt("Please enter Copy ID: ")
         if copyID == "back":
             self.fancyTerminal.removeCrumb()
             return
@@ -221,7 +221,7 @@ class LoanUI:
         self.fancyTerminal.topBanner()
         print("Register Return:")
 
-        copyID = self._prompt("Please enter Copy ID:")
+        copyID = self._prompt("Please enter Copy ID: ")
         if copyID == "back":
             self.fancyTerminal.removeCrumb()
             return
