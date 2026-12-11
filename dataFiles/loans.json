@@ -14,5 +14,21 @@
         "loanDueDate": "10-01-27",
         "returnDate": null,
         "fineStatus": "Inactive"
+    },
+    {
+        "memberID": 1,
+        "copyID": 67,
+        "loanDate": "11-12-26",
+        "loanDueDate": "10-01-27",
+        "returnDate": null,
+        "fineStatus": "Inactive"
+    },
+    {
+        "memberID": 1,
+        "copyID": 16,
+        "loanDate": "11-12-26",
+        "loanDueDate": "10-01-27",
+        "returnDate": null,
+        "fineStatus": "Inactive"
     }
 ]
