@@ -96,9 +96,6 @@ class DataWrapper:
     def registerLoan(self,data) -> Loan:
         """Calls upon loan and returns a newly registered loan."""
         return self.loanData.saveLoan(data)
-    
-    def registerLoanHistory(self,data) -> Loan:
-        return self.loanData.saveLoanHistory(data)
 
     def readFile(self):
         return self.loanData.readFile()
