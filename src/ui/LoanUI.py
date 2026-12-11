@@ -198,7 +198,6 @@ class LoanUI:
 
     def infoLoanCopy(self):
         """Returns all loan information of a book copy."""
-        self.fancyTerminal.topBanner()
         print("Information of Loaned Copy:")
         
         copyID = self._prompt("Please enter Copy ID: ")
@@ -218,7 +217,6 @@ class LoanUI:
 
     def registerReturnCopy(self) -> None:
         """Allows to returns of a book copy by entering a valid physical book copy ID."""
-        self.fancyTerminal.topBanner()
         print("Register Return:")
 
         copyID = self._prompt("Please enter Copy ID: ")
@@ -229,11 +227,10 @@ class LoanUI:
         self.logicWrapper.registerReturnCopy(copyID)
 
         print(f"Copy: {copyID} succesfully returned")
-        input("Press Enter to continue")
+        input("Press 'Enter' to continue")
 
     def listCurrentOverdues(self) -> None:
         """Returns a list of all overdue loans."""
-        self.fancyTerminal.topBanner()
 
         try:        
             getList:list[Loan] = self.logicWrapper.listCurrentOverdues()
@@ -249,4 +246,3 @@ class LoanUI:
             self.fancyTerminal.resetAfterError(error)
             input("Press 'Enter' to go back")
             return
-
