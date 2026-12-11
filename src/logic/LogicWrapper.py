@@ -27,7 +27,6 @@ class LogicWrapper:
     so the UI does not need to know how it is done.
     """
 
-
     def __init__(self) -> None:
         self.datawrapper = DataWrapper()
         self.bookLogic2 = BookLogic(self.datawrapper)

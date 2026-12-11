@@ -63,7 +63,6 @@ class ReservationUI:
 
     def registerReserve(self) -> None:
         """Gets the member's and the book's IDs and registers a reservation"""
-
         inMotion = True
         while inMotion:
             print("Register New Reservation: \n")
@@ -173,8 +172,6 @@ class ReservationUI:
             input("Press anything to go back: ")
             self.menuReservation()
         
-
-
     def cancelReserve(self) -> None:
         """Cancels a particular active reservation of a particular member"""
         print("Cancel Reservation: \n")
@@ -190,7 +187,6 @@ class ReservationUI:
             input("Press 'Enter' to try again: ")
             self.fancyTerminal.bannerClear()
             self.cancelReserve()
-        #Get a list of a member's reservations
         try:
             reservations = self.logicWrapper.listMemberReserve(memberID)
             if not reservations:
@@ -213,8 +209,6 @@ class ReservationUI:
             self.fancyTerminal.resetAfterError(error)
             self.cancelReserve()
         print(f"The reservation for {book.bookName} has been cancelled")
-    
-
 
     def _printBookQueue(self, reservations) -> None:
         """Prints the reservation queue for a book"""
@@ -228,7 +222,6 @@ class ReservationUI:
             num += 1
         print(f"└{"─"*11}┴{"─"*11}┴{"─"*26}┴{"─"*17}┘")
         print()
-        
         
     def _printMemberReservations(self, reservations) -> None:
         """Print a member's reservations with book titles, dates, and statuses."""

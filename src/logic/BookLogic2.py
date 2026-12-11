@@ -5,6 +5,8 @@ from models.exceptions import NotFoundError, AlreadyExistsError
 
 
 class BookLogic:
+    """VANTAR"""
+    
     def __init__(self, dataWrapper) -> None:
         self.dataWrapper = dataWrapper
 

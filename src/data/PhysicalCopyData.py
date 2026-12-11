@@ -3,6 +3,7 @@ from models.exceptions import NotFoundError
 from data.Helper import Helpers
 
 class PhysicalCopyData:
+    """VANTAR"""
 
     copyCache: list = None
 
@@ -38,6 +39,7 @@ class PhysicalCopyData:
         return result
 
     def _toDict(self, copy: PhysicalCopy) -> dict:
+        """VANTAR"""
         return {
             "bookID": copy.bookID,
             "branchID": copy.branchID,
@@ -47,6 +49,7 @@ class PhysicalCopyData:
         }
     
     def _fromDict(self, copy: dict) -> PhysicalCopy:
+        """VANTAR"""
         status = PhysicalCopy.AVAILABLE
         return PhysicalCopy(
             bookID= copy["bookID"],

@@ -6,6 +6,8 @@ from data.Helper import Helpers
 
 
 class BranchData:
+    """VANTAR"""
+
     def __init__(self):
         self.helpers = Helpers()
         self.fileName = "branchData.json"
@@ -41,6 +43,7 @@ class BranchData:
         return copyList
 
     def loadCopiesOfBook(self, bookID: int) -> list[PhysicalCopy]:
+        """VANTAR"""
         branches: dict[str, dict[str, str, int, list[PhysicalCopy]]] = self.helpers._readFile(self.fileName)
         copies = []
 
@@ -83,6 +86,7 @@ class BranchData:
         return newBranchInfo
 
     def saveCopytoBranch(self, copy: PhysicalCopy) -> PhysicalCopy:
+        """VANTAR"""
         branches = self.loadBranches()
         for branch in branches:
             if copy.branchID == branch:

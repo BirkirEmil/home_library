@@ -2,15 +2,15 @@
 from ui.Terminal import FancyTerminal
 from ui.BookUI2 import BookUI
 from ui.BranchUI import BranchUI
-#from ui.FinesUI import FinesUI # gives and error when run
-from ui.LoanUI import LoanUI # gives and error when run
+from ui.LoanUI import LoanUI
 from ui.MemberUI import MemberUI
 from ui.ReservationUI import ReservationUI
-
 # Wrapper
 from logic.LogicWrapper import LogicWrapper
 
 class MainMenuUI:
+    """VANTAR"""
+
     def __init__(self) -> None:
         self.fancyTerminal = FancyTerminal()
         self.logicWrapper = LogicWrapper()
@@ -25,8 +25,6 @@ class MainMenuUI:
                                     self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
         self.branchMenu = BranchUI(self._prompt, self.menuMainMenu,
                                     self.fancyTerminal, self.logicWrapper)
-#        self.fineMenu = FinesUI(self._prompt, self.menuMainMenu,
-#                                   self.fancyTerminal, self.logicWrapper)
 
     def _prompt(self, question: str) -> str:
         """Read a stripped response and return 'back' when the user enters 'q'."""

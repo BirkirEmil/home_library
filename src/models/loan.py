@@ -8,8 +8,6 @@ class Loan:
     def __init__(self,
                 memberID: int | None = None,
                 copyID: int | None = None,
-                #pæla að hafa default none á bæði member og copy því það er 
-                #hægt að leita að láni út frá öðru hvoru og sleppa þá hinu
                 loanDate: date = None,
                 loanDueDate: date = None,
                 returnDate: date = None,
@@ -22,4 +20,5 @@ class Loan:
         self.status = status
 
     def __repr__(self):
+        """VANTAR"""
         return f"Loan info: {self.memberID},{self.copyID},{self.loanDate},{self.loanDueDate},{self.returnDate}, {self.status}"

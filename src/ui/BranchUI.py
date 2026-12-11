@@ -10,6 +10,8 @@ if TYPE_CHECKING:
 
 
 class BranchUI:
+    """VANTAR"""
+
     def __init__(
         self,
         _prompt: Callable,
@@ -23,6 +25,7 @@ class BranchUI:
         self.logicWrapper: LogicWrapper = logicWrapper
 
     def menuBranch(self) -> None:
+        """VANTAR"""
         while True:
             self.fancyTerminal.bannerClear()
             print(

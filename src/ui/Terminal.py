@@ -1,7 +1,6 @@
 import os
 
 
-
 class Colours:
     HEADER = '\033[95m'
     GRAY = '\033[90m'

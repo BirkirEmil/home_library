@@ -3,6 +3,8 @@ from data.DataWrapper import DataWrapper
 from datetime import date, timedelta
 
 class LoanLogic:
+    """VANTAR"""
+
     def __init__(self, dataWrapper: DataWrapper) -> None:
         self.dataWrapper = dataWrapper
 
@@ -26,29 +28,20 @@ class LoanLogic:
         if result is True:
             return loan
         return result
-#-----------------------------------------------------------------------------------------------------
     
     def listLoans(self)  -> list[Loan]:
         """Returns a list of all current loans."""
         loans = self.dataWrapper.listLoans()
         return loans
 
-#-----------------------------------------------------------------------------------------------------
-
     def listLoanMember(self, memberID: str) -> list[Loan]:
         """Returns the loans for the given member."""
         loans = self.dataWrapper.listLoanMember(memberID)
         return loans
 
-#-----------------------------------------------------------------------------------------------------
-    
-    # Combined infoLoanCopy and listLoanCopyHistory to one
     def infoLoanCopy(self, copyID: str) -> Loan | None:
         """Returns the loan history for the given copy."""
         return self.dataWrapper.infoLoanCopy(copyID)
-
-
-#-----------------------------------------------------------------------------------------------------
     
     def registerReturnCopy(self, copyID: int) -> str:
         """Record the copy's return and report whether it was on loan. """
@@ -58,9 +51,6 @@ class LoanLogic:
             return "Copy return success!"
         else:
             return "Copy not loaned!"
-        
-
-#-----------------------------------------------------------------------------------------------------
 
     def updateLoanStatus(self, loan: Loan) -> Loan:
         """Update the loan status based on its due date and return the loan.
@@ -75,9 +65,6 @@ class LoanLogic:
                 loan.status = "Active"
 
         return loan
-    # is this suposed to be here?
-
-#-----------------------------------------------------------------------------------------------------
 
     def existsMemberIDLoan(self, memberID: int) -> bool:
         """Returns wether a member with the given ID exists.
@@ -94,6 +81,4 @@ class LoanLogic:
 
         if copy is not None:
             return True
-        return False
-    
-    
+        return False 

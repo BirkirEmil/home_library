@@ -5,6 +5,8 @@ import re
 
 
 class MemberLogic:
+    """VANTAR"""
+    
     def __init__(self, dataWrapper: DataWrapper) -> None:
         self.dataWrapper = dataWrapper
 

@@ -4,6 +4,8 @@ from logic.BookLogic2 import BookLogic
 
 
 class PhysicalCopyLogic:
+    """VANTAR"""
+    
     def __init__(self, dataWrapper: DataWrapper, bookLogic2: BookLogic) -> None:
         self.dataWrapper = dataWrapper
         self.bookLogic2 = bookLogic2

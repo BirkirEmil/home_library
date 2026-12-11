@@ -7,6 +7,8 @@ from logic.MemberLogic import MemberLogic
 
 
 class ReservationLogic:
+    """VANTAR"""
+    
     def __init__(self, dataWrapper : DataWrapper, bookLogic2 : BookLogic, memberLogic : MemberLogic) -> None:
         self.dataWrapper = dataWrapper
         self.bookLogic2 = bookLogic2

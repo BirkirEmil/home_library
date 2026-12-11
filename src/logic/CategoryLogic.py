@@ -2,6 +2,8 @@ from models.category import Category
 
 
 class CategoryLogic:
+    """VANTAR"""
+    
     def __init__(self, dataWrapper) -> None:
         self.dataWrapper = dataWrapper
 

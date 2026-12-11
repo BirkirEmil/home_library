@@ -106,7 +106,6 @@ class MemberUI:
 
     def _printMembers(self) -> None:
         """Print a list of all members."""
-
         members: list[Member] = self.logicWrapper.listMembers()
 
         print(f"┌{"─"*11}┬{"─"*29}┬{"─"*14}┬{"─"*41}┐")
