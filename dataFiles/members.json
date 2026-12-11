@@ -6,22 +6,164 @@
         "ID": 1,
         "Loans": [
             {
-                "CopyID": 5,
-                "loanDate": "09-12-26",
-                "dueDate": "08-11-26",
-                "fineStatus": "Inactive"
+                "memberID": 1,
+                "copyID": 6,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
             },
             {
-                "CopyID": 10,
-                "loanDate": "09-12-26",
-                "dueDate": "08-01-27",
-                "fineStatus": "Inactive"
+                "memberID": 1,
+                "copyID": 8,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
             },
             {
-                "CopyID": 25,
-                "loanDate": "09-12-26",
-                "dueDate": "08-01-27",
-                "fineStatus": "Inactive"
+                "memberID": 1,
+                "copyID": 11,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 123,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 13,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 15,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 18,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 20,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 25,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 26,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 35,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 36,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 37,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 39,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 40,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 41,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 46,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 49,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 69,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 1,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
             }
         ]
     },
@@ -86,14 +228,7 @@
         "Phone": "5555973",
         "Email": "sigridur.olafsdottir@example.com",
         "ID": 10,
-        "Loans": [
-            {
-                "CopyID": 100,
-                "loanDate": "09-12-26",
-                "dueDate": "08-01-27",
-                "fineStatus": "Inactive"
-            }
-        ]
+        "Loans": []
     },
     {
         "Name": "Hildur Snorradóttir",
@@ -219,14 +354,7 @@
         "Phone": "5552274",
         "Email": "haukur.hallgrimsson@example.com",
         "ID": 28,
-        "Loans": [
-            {
-                "CopyID": 130,
-                "loanDate": "09-12-26",
-                "dueDate": "08-01-27",
-                "fineStatus": "Inactive"
-            }
-        ]
+        "Loans": []
     },
     {
         "Name": "Edda Sigurðardóttir",

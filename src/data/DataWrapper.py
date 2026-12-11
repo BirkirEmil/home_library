@@ -3,7 +3,7 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
-from models.fine import Fine
+from models.exceptions import QuitInput, LibraryError
 from models.loan import Loan
 from models.member import Member
 from models.physicalCopy import PhysicalCopy
@@ -14,7 +14,6 @@ from data.AuthorData import AuthorData
 from data.BookData2 import BookData
 from data.BranchData import BranchData
 from data.CategoryData import CategoryData
-from data.FineData import FineData
 from data.LoanData import LoanData
 from data.MemberData import MemberData
 from data.PhysicalCopyData import PhysicalCopyData
@@ -35,7 +34,6 @@ class DataWrapper:
 
     def __init__(self) -> None:
         self.branchData = BranchData()
-        self.fineData = FineData()
         self.bookData2 = BookData()
         self.reservationData = ReservationData()
         self.loanData = LoanData()
@@ -95,32 +93,32 @@ class DataWrapper:
         return self.copyData.loadCopies()
 
     # Loans
-    def registerLoan(self, memberID: int, copyID: int) -> Loan:
+    def registerLoan(self,data) -> Loan:
         """Calls upon loan and returns a newly registered loan."""
-        return self.loanData.saveLoan(memberID, copyID)
+        return self.loanData.saveLoan(data)
+
+    def readFile(self):
+        return self.loanData.readFile()
 
     def listLoans(self) -> list[Loan]:
         """Calls upon loan and returns a list of loans."""
         return self.loanData.loadLoans()
 
-    def listLoanMember(self, memberID: int) -> list[Loan]:
+    def listLoanMember(self) -> list[Loan]:
         """Calls upon loan and returns a list of loans for a member."""
-        return self.loanData.loadLoanMember(memberID)
+        return self.loanData.loadLoans()
 
     def infoLoanCopy(self, copyID: int) -> list[Loan]:
         """Calls upon loan and returns info on loaned copy."""
         return self.loanData.loadLoanCopy(copyID)
 
-    def registerReturnCopy(self, loan) -> Loan:
-        """Calls upon loan and returns a newly registered return."""
-        return self.loanData.saveReturnCopy(loan)
+    def returnCopy(self, copyID):
+        """Calls upon loan and returns a list of all loans except the one with matching copyIDs"""
+        return self.loanData.returnCopy(copyID)
 
     def listCurrentOverdues(self)-> list[Loan]:
         """Calls upon loan and returns a list of all overdue loans"""
         return self.loanData.loadCurrentOverdues()
-
-    def editFineStatus(self):
-        return self.loanData.editFineStatus()
 
     # Reservations
     def registerReserve(self, reservation) -> Reservation:
@@ -139,8 +137,8 @@ class DataWrapper:
         """Calls upon reservation and cancels out a reservation."""
         return self.reservationData.updateReserve(reservation)
 
-    def listFinesMember(self, memberFineData: int) -> list[Fine]:
-        """Calls upon fines and lists all fines attatched to a member."""
+    def listFinesMember(self, memberFineData: int) -> list[Loan]:
+        """Calls upon fines and lists all fines attatched to a member"""
         return self.fineData.loadFinesMember(memberFineData)
 
     # Branches

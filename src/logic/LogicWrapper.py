@@ -3,7 +3,7 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
-from models.fine import Fine
+from models.exceptions import QuitInput, LibraryError
 from models.loan import Loan
 from models.member import Member
 from models.physicalCopy import PhysicalCopy
@@ -13,12 +13,10 @@ from models.reservation import Reservation
 from logic.BookLogic2 import BookLogic
 from logic.BranchLogic import BranchLogic
 from logic.CategoryLogic import CategoryLogic
-from logic.FineLogic import FineLogic
 from logic.LoanLogic import LoanLogic
 from logic.MemberLogic import MemberLogic
 from logic.PhysicalCopyLogic import PhysicalCopyLogic
 from logic.ReservationLogic import ReservationLogic
-# from logic.UserIDLogic import ...
 
 # DataWrapper
 from data.DataWrapper import DataWrapper
@@ -41,8 +39,7 @@ class LogicWrapper:
         self.bookLogic2 = BookLogic(self.datawrapper)
         self.memberLogic = MemberLogic(self.datawrapper)
         self.branchLogic = BranchLogic(self.datawrapper)
-        self.fineLogic = FineLogic(self.datawrapper)
-        self.reservationLogic = ReservationLogic(self.datawrapper, self.bookLogic2, self.memberLogic)
+        self.reservationLogic = ReservationLogic(self.datawrapper, self)
         self.loanLogic = LoanLogic(self.datawrapper)
         self.categoryLogic = CategoryLogic(self.datawrapper)
         self.copyLogic = PhysicalCopyLogic(self.datawrapper, self.bookLogic2)
@@ -108,8 +105,12 @@ class LogicWrapper:
         """Calls upon loan and returns a list of all member's current loans."""
         return self.loanLogic.listLoanMember(memberID)
 
-    def infoLoanCopy(self, copyID: str) -> Loan| None:
-        """Calls upon loan and returns info on a loaned copy."""
+    def listLoanHistory(self, memberID)-> list[Loan]:
+        """Calls upon loan and returns a list of loans for a specified member"""
+        return self.loanLogic.listLoanHistory(memberID)
+
+    def infoLoanCopy(self, copyID: int) -> Loan:
+        """Calls upon loan and returns info loaned copy."""
         return self.loanLogic.infoLoanCopy(copyID)
 
     def registerReturnCopy(self, copyID: str) -> str:
@@ -193,3 +194,5 @@ class LogicWrapper:
     def editAuthor(self, author: Author) -> bool:
         """Update an author name and return whether it succeeded."""
         return self.datawrapper.editAuthor(author)
+
+    
