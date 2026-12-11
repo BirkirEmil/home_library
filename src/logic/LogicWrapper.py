@@ -39,11 +39,11 @@ class LogicWrapper:
     def __init__(self) -> None:
         self.datawrapper = DataWrapper()
         self.bookLogic2 = BookLogic(self.datawrapper)
+        self.memberLogic = MemberLogic(self.datawrapper)
         self.branchLogic = BranchLogic(self.datawrapper)
         self.fineLogic = FineLogic(self.datawrapper)
         self.reservationLogic = ReservationLogic(self.datawrapper, self.bookLogic2, self.memberLogic)
         self.loanLogic = LoanLogic(self.datawrapper)
-        self.memberLogic = MemberLogic(self.datawrapper)
         self.categoryLogic = CategoryLogic(self.datawrapper)
         self.copyLogic = PhysicalCopyLogic(self.datawrapper, self.bookLogic2)
         # logic classes hér

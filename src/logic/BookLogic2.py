@@ -1,6 +1,5 @@
 from models.book import Book
 from models.author import Author
-from models.physicalCopy import PhysicalCopy
 
 from models.exceptions import NotFoundError, AlreadyExistsError
 
@@ -15,7 +14,7 @@ class BookLogic:
         """
         return self.dataWrapper.listBooks()
 
-    def infoBook(self, bookID: int) -> Book:
+    def infoBook(self, bookID: str) -> Book:
         """Gets a list with information about all books.
         Goes through the list of books, finds the right one and returns it.
         """
@@ -27,24 +26,24 @@ class BookLogic:
 
         raise NotFoundError("ID does not exist, please try again")
 
-    def listBookCopies(self, bookID: str) -> list[PhysicalCopy]:
-        """Gets information about all copies from all books.
-        Returns all copies from specific book.
-        """
-        all_copies: list[PhysicalCopy] = self.dataWrapper.listBookCopies()
-        copyList: list[PhysicalCopy] = []
+    # def listBookCopies(self, bookID: str) -> list[PhysicalCopy]:
+    #     """Gets information about all copies from all books.
+    #     Returns all copies from specific book.
+    #     """
+    #     all_copies: list[PhysicalCopy] = self.dataWrapper.listBookCopies()
+    #     copyList: list[PhysicalCopy] = []
 
-        for copy in all_copies:
-            if copy.copyLoc == bookID:
-                copyList.append(copy)
+    #     for copy in all_copies:
+    #         if copy.copyLoc == bookID:
+    #             copyList.append(copy)
 
-        return copyList
+    #     return copyList
 
     def registerBook(self, newBook: Book) -> Book:
         """Checks, sends and returns a new book.
 
-        and sends information to the data wrapper so it can make the ID,
-        save the  new branch and send it to the UI layer for confirmation"""
+        and sends information to the data wrapper so it can
+        save the  new book and send it to the UI layer for confirmation"""
 
         existingAuthors: list[Author] = self.dataWrapper.listAuthors()
         for author in existingAuthors:
@@ -52,7 +51,7 @@ class BookLogic:
                 newBook.authorID = author.authorID
             else:
                 newBook.authorID = str(
-                    max((int(branch.authorID) for branch in existingAuthors), default=0)
+                    max((int(author.authorID) for author in existingAuthors), default=0)
                     + 1
                 )
         existingBooks: list[Book] = self.dataWrapper.listBooks()
@@ -61,7 +60,7 @@ class BookLogic:
                 raise AlreadyExistsError("Book is already in the system")
             else:
                 newBook.bookID = str(
-                    max((int(branch.bookID) for branch in existingBooks), default=0) + 1
+                    max((int(book.bookID) for book in existingBooks), default=0) + 1
                 )
         return self.dataWrapper.registerBook(newBook)
 
