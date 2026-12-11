@@ -46,27 +46,27 @@ class LoanUI:
                 self.registerLoan()
                 break
             elif choice == "2":
-                self.fancyTerminal.addCrumb("List")
+                self.fancyTerminal.addCrumb("Member Loans")
                 self.fancyTerminal.bannerClear()
                 self.listLoanMember()
                 break
             elif choice == "3":
-                self.fancyTerminal.addCrumb("List")
+                self.fancyTerminal.addCrumb("Member History")
                 self.fancyTerminal.bannerClear()
                 self.listLoanHistory()
                 break
             elif choice == "4":
-                self.fancyTerminal.addCrumb("List")
+                self.fancyTerminal.addCrumb("Copy History")
                 self.fancyTerminal.bannerClear()
                 self.listLoanCopyHistory()
                 break
             elif choice == "5":
-                self.fancyTerminal.addCrumb("List")
+                self.fancyTerminal.addCrumb("All Loans")
                 self.fancyTerminal.bannerClear()
                 self.listLoans()
                 break
             elif choice == "6":
-                self.fancyTerminal.addCrumb("Info")
+                self.fancyTerminal.addCrumb("Copy Info")
                 self.fancyTerminal.bannerClear()
                 self.infoLoanCopy()
                 break
@@ -76,7 +76,7 @@ class LoanUI:
                 self.registerReturnCopy()
                 break
             elif choice == "8":
-                self.fancyTerminal.addCrumb("List")
+                self.fancyTerminal.addCrumb("Overdue Loans")
                 self.fancyTerminal.bannerClear()
                 self.listCurrentOverdues()
             else:
