@@ -43,7 +43,7 @@ class BranchData:
         return copyList
 
     def loadCopiesOfBook(self, bookID: int) -> list[PhysicalCopy]:
-        """VANTAR"""
+        """Loads all books, """
         branches: dict[str, dict[str, str, int, list[PhysicalCopy]]] = self.helpers._readFile(self.fileName)
         copies = []
 
