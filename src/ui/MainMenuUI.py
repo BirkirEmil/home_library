@@ -1,5 +1,3 @@
-# Models
-from models.exceptions import LibraryError, QuitInput
 # UI layer
 from ui.Terminal import FancyTerminal
 from ui.BookUI2 import BookUI
@@ -13,30 +11,38 @@ from ui.ReservationUI import ReservationUI
 from logic.LogicWrapper import LogicWrapper
 
 class MainMenuUI:
-    def __init__(self):
+    def __init__(self) -> None:
         self.fancyTerminal = FancyTerminal()
         self.logicWrapper = LogicWrapper()
 
-        self.memberMenu = MemberUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
-        self.bookMenu2 = BookUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
-        self.loanMenu = LoanUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
-        self.reservationMenu = ReservationUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
-        self.branchMenu = BranchUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
-#        self.fineMenu = FinesUI(self._prompt, self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
+        self.memberMenu = MemberUI(self._prompt, self.menuMainMenu,
+                                    self.fancyTerminal, self.logicWrapper)
+        self.bookMenu2 = BookUI(self._prompt, self.menuMainMenu,
+                                    self.fancyTerminal, self.logicWrapper)
+        self.loanMenu = LoanUI(self._prompt, self.menuMainMenu,
+                                    self.fancyTerminal, self.logicWrapper)
+        self.reservationMenu = ReservationUI(self._prompt,
+                                    self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
+        self.branchMenu = BranchUI(self._prompt, self.menuMainMenu,
+                                    self.fancyTerminal, self.logicWrapper)
+#        self.fineMenu = FinesUI(self._prompt, self.menuMainMenu,
+#                                   self.fancyTerminal, self.logicWrapper)
 
-    def _prompt(self, question: any) -> str:
+    def _prompt(self, question: str) -> str:
+        """Read a stripped response and return 'back' when the user enters 'q'."""
         answer = input(f"{question}").strip()
         if answer.lower() == "q":
             return "back"
-        else:   
+        else:
             return answer
 
     def menuMainMenu(self) -> None:
+        """Display the main menu and open the selected submenu."""
         while True:
             self.fancyTerminal.resetCrumbs()
             self.fancyTerminal.bannerClear()
             print(
-                "Welcome NAME, what do you want to do:\n\n"
+                "Welcome, what do you want to do?\n\n"
                 "[1] Member\n"
                 "[2] Books \n"
                 "[3] Loans \n"
@@ -45,8 +51,8 @@ class MainMenuUI:
                 "[6] Fines\n"
             )
 
-            choice = input("Please choose an action [1-6]:\t")
-            
+            choice = self._prompt("Please choose an action [1-6]:\t")
+
 
             if choice == "1":
                 self.fancyTerminal.addCrumb("Members")
@@ -71,10 +77,10 @@ class MainMenuUI:
             elif choice == "6":
                 self.fancyTerminal.addCrumb("Fines")
                 self.fineMenu.memberFines()
-            
-            elif choice == "q":
+
+            elif choice == "back":
                 raise quit()
-                
+
             else:
                 self.fancyTerminal.bannerClear()
                 print("Invalid input, Please try again \n")

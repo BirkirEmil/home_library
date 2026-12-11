@@ -2,7 +2,7 @@
     {
         "Title": "1984",
         "ID": 1,
-        "ISBN": 9780451524935,
+        "ISBN": "9780451524935",
         "Category": "Classic",
         "Author": "George Orwell",
         "AuthorID": 1,
@@ -17,7 +17,7 @@
     {
         "Title": "Animal Farm",
         "ID": 2,
-        "ISBN": 9780451526342,
+        "ISBN": "9780451526342",
         "Category": "Classic",
         "Author": "George Orwell",
         "AuthorID": 1,
@@ -31,7 +31,7 @@
     {
         "Title": "Pride and Prejudice",
         "ID": 3,
-        "ISBN": 9780141439518,
+        "ISBN": "9780141439518",
         "Category": "Romance",
         "Author": "Jane Austen",
         "AuthorID": 2,
@@ -45,7 +45,7 @@
     {
         "Title": "To Kill a Mockingbird",
         "ID": 4,
-        "ISBN": 9780061120084,
+        "ISBN": "9780061120084",
         "Category": "Classic",
         "Author": "Harper Lee",
         "AuthorID": 3,
@@ -59,7 +59,7 @@
     {
         "Title": "The Great Gatsby",
         "ID": 5,
-        "ISBN": 9780743273565,
+        "ISBN": "9780743273565",
         "Category": "Classic",
         "Author": "F. Scott Fitzgerald",
         "AuthorID": 4,
@@ -72,7 +72,7 @@
     {
         "Title": "Brave New World",
         "ID": 6,
-        "ISBN": 9780060850524,
+        "ISBN": "9780060850524",
         "Category": "Science Fiction",
         "Author": "Aldous Huxley",
         "AuthorID": 5,
@@ -85,7 +85,7 @@
     {
         "Title": "Fahrenheit 451",
         "ID": 7,
-        "ISBN": 9781451673319,
+        "ISBN": "9781451673319",
         "Category": "Science Fiction",
         "Author": "Ray Bradbury",
         "AuthorID": 6,
@@ -98,7 +98,7 @@
     {
         "Title": "The Catcher in the Rye",
         "ID": 8,
-        "ISBN": 9780316769488,
+        "ISBN": "9780316769488",
         "Category": "Classic",
         "Author": "J. D. Salinger",
         "AuthorID": 7,
@@ -111,7 +111,7 @@
     {
         "Title": "Frankenstein",
         "ID": 9,
-        "ISBN": 9780141439471,
+        "ISBN": "9780141439471",
         "Category": "Horror",
         "Author": "Mary Shelley",
         "AuthorID": 8,
@@ -124,7 +124,7 @@
     {
         "Title": "Rebecca",
         "ID": 10,
-        "ISBN": 9780380730407,
+        "ISBN": "9780380730407",
         "Category": "Mystery",
         "Author": "Daphne du Maurier",
         "AuthorID": 9,
@@ -137,7 +137,7 @@
     {
         "Title": "The Hobbit",
         "ID": 11,
-        "ISBN": 9780547928227,
+        "ISBN": "9780547928227",
         "Category": "Fantasy",
         "Author": "J. R. R. Tolkien",
         "AuthorID": 10,
@@ -153,7 +153,7 @@
     {
         "Title": "The Fellowship of the Ring",
         "ID": 12,
-        "ISBN": 9780547928210,
+        "ISBN": "9780547928210",
         "Category": "Fantasy",
         "Author": "J. R. R. Tolkien",
         "AuthorID": 10,
@@ -167,7 +167,7 @@
     {
         "Title": "Harry Potter and the Philosopher's Stone",
         "ID": 13,
-        "ISBN": 9781408855652,
+        "ISBN": "9781408855652",
         "Category": "Children",
         "Author": "J. K. Rowling",
         "AuthorID": 11,
@@ -184,7 +184,7 @@
     {
         "Title": "Harry Potter and the Chamber of Secrets",
         "ID": 14,
-        "ISBN": 9781408855669,
+        "ISBN": "9781408855669",
         "Category": "Children",
         "Author": "J. K. Rowling",
         "AuthorID": 11,
@@ -199,7 +199,7 @@
     {
         "Title": "Dune",
         "ID": 15,
-        "ISBN": 9780441172719,
+        "ISBN": "9780441172719",
         "Category": "Science Fiction",
         "Author": "Frank Herbert",
         "AuthorID": 12,
@@ -213,7 +213,7 @@
     {
         "Title": "The Hitchhiker's Guide to the Galaxy",
         "ID": 16,
-        "ISBN": 9780345391803,
+        "ISBN": "9780345391803",
         "Category": "Science Fiction",
         "Author": "Douglas Adams",
         "AuthorID": 13,
@@ -227,7 +227,7 @@
     {
         "Title": "The Name of the Wind",
         "ID": 17,
-        "ISBN": 9780756404741,
+        "ISBN": "9780756404741",
         "Category": "Fantasy",
         "Author": "Patrick Rothfuss",
         "AuthorID": 14,
@@ -256,7 +256,7 @@
     {
         "Title": "The Martian",
         "ID": 19,
-        "ISBN": 9780553418026,
+        "ISBN": "9780553418026",
         "Category": "Science Fiction",
         "Author": "Andy Weir",
         "AuthorID": 15,
@@ -270,7 +270,7 @@
     {
         "Title": "A Game of Thrones",
         "ID": 20,
-        "ISBN": 9780553593716,
+        "ISBN": "9780553593716",
         "Category": "Fantasy",
         "Author": "George R. R. Martin",
         "AuthorID": 16,
@@ -284,7 +284,7 @@
     {
         "Title": "The Girl with the Dragon Tattoo",
         "ID": 21,
-        "ISBN": 9780307454546,
+        "ISBN": "9780307454546",
         "Category": "Thriller",
         "Author": "Stieg Larsson",
         "AuthorID": 17,
@@ -298,7 +298,7 @@
     {
         "Title": "Gone Girl",
         "ID": 22,
-        "ISBN": 9780307588371,
+        "ISBN": "9780307588371",
         "Category": "Thriller",
         "Author": "Gillian Flynn",
         "AuthorID": 18,
@@ -313,7 +313,7 @@
     {
         "Title": "The Da Vinci Code",
         "ID": 23,
-        "ISBN": 9780307474278,
+        "ISBN": "9780307474278",
         "Category": "Thriller",
         "Author": "Dan Brown",
         "AuthorID": 19,
@@ -327,7 +327,7 @@
     {
         "Title": "Murder on the Orient Express",
         "ID": 24,
-        "ISBN": 9780062693662,
+        "ISBN": "9780062693662",
         "Category": "Mystery",
         "Author": "Agatha Christie",
         "AuthorID": 20,
@@ -341,7 +341,7 @@
     {
         "Title": "Jar City",
         "ID": 25,
-        "ISBN": 9780099541837,
+        "ISBN": "9780099541837",
         "Category": "Mystery",
         "Author": "Arnaldur Indriðason",
         "AuthorID": 21,
@@ -357,7 +357,7 @@
     {
         "Title": "Silence of the Grave",
         "ID": 26,
-        "ISBN": 9780312427320,
+        "ISBN": "9780312427320",
         "Category": "Mystery",
         "Author": "Arnaldur Indriðason",
         "AuthorID": 21,
@@ -372,7 +372,7 @@
     {
         "Title": "Independent People",
         "ID": 27,
-        "ISBN": 9780679767923,
+        "ISBN": "9780679767923",
         "Category": "Fiction",
         "Author": "Halldór Laxness",
         "AuthorID": 22,
@@ -387,7 +387,7 @@
     {
         "Title": "Iceland's Bell",
         "ID": 28,
-        "ISBN": 9781400034253,
+        "ISBN": "9781400034253",
         "Category": "Fiction",
         "Author": "Halldór Laxness",
         "AuthorID": 22,
@@ -400,7 +400,7 @@
     {
         "Title": "Sapiens: A Brief History of Humankind",
         "ID": 29,
-        "ISBN": 9780062316097,
+        "ISBN": "9780062316097",
         "Category": "History",
         "Author": "Yuval Noah Harari",
         "AuthorID": 23,
@@ -415,7 +415,7 @@
     {
         "Title": "SPQR: A History of Ancient Rome",
         "ID": 30,
-        "ISBN": 9781631492228,
+        "ISBN": "9781631492228",
         "Category": "History",
         "Author": "Mary Beard",
         "AuthorID": 24,
@@ -428,7 +428,7 @@
     {
         "Title": "Cosmos",
         "ID": 31,
-        "ISBN": 9780345539434,
+        "ISBN": "9780345539434",
         "Category": "Science",
         "Author": "Carl Sagan",
         "AuthorID": 25,
@@ -441,7 +441,7 @@
     {
         "Title": "A Brief History of Time",
         "ID": 32,
-        "ISBN": 9780553380163,
+        "ISBN": "9780553380163",
         "Category": "Science",
         "Author": "Stephen Hawking",
         "AuthorID": 26,
@@ -454,7 +454,7 @@
     {
         "Title": "Atomic Habits",
         "ID": 33,
-        "ISBN": 9780735211292,
+        "ISBN": "9780735211292",
         "Category": "Self-help",
         "Author": "James Clear",
         "AuthorID": 27,
@@ -470,7 +470,7 @@
     {
         "Title": "Educated",
         "ID": 34,
-        "ISBN": 9780399590504,
+        "ISBN": "9780399590504",
         "Category": "Biography",
         "Author": "Tara Westover",
         "AuthorID": 28,
@@ -484,7 +484,7 @@
     {
         "Title": "The Diary of a Young Girl",
         "ID": 35,
-        "ISBN": 9780553296983,
+        "ISBN": "9780553296983",
         "Category": "Biography",
         "Author": "Anne Frank",
         "AuthorID": 29,
@@ -497,7 +497,7 @@
     {
         "Title": "Clean Code",
         "ID": 36,
-        "ISBN": 9780132350884,
+        "ISBN": "9780132350884",
         "Category": "Computer Science",
         "Author": "Robert C. Martin",
         "AuthorID": 30,
@@ -510,7 +510,7 @@
     {
         "Title": "Code Complete",
         "ID": 37,
-        "ISBN": 9780735619678,
+        "ISBN": "9780735619678",
         "Category": "Computer Science",
         "Author": "Steve McConnell",
         "AuthorID": 31,
@@ -523,7 +523,7 @@
     {
         "Title": "Working Effectively with Legacy Code",
         "ID": 38,
-        "ISBN": 9780131177055,
+        "ISBN": "9780131177055",
         "Category": "Computer Science",
         "Author": "Michael Feathers",
         "AuthorID": 32,
@@ -535,7 +535,7 @@
     {
         "Title": "Refactoring",
         "ID": 39,
-        "ISBN": 9780134757599,
+        "ISBN": "9780134757599",
         "Category": "Computer Science",
         "Author": "Martin Fowler",
         "AuthorID": 33,
@@ -548,7 +548,7 @@
     {
         "Title": "Grokking Algorithms",
         "ID": 40,
-        "ISBN": 9781617292231,
+        "ISBN": "9781617292231",
         "Category": "Computer Science",
         "Author": "Aditya Bhargava",
         "AuthorID": 34,
@@ -561,7 +561,7 @@
     {
         "Title": "Python Crash Course",
         "ID": 41,
-        "ISBN": 9781718502703,
+        "ISBN": "9781718502703",
         "Category": "Computer Science",
         "Author": "Eric Matthes",
         "AuthorID": 35,
@@ -575,7 +575,7 @@
     {
         "Title": "Automate the Boring Stuff with Python",
         "ID": 42,
-        "ISBN": 9781593279929,
+        "ISBN": "9781593279929",
         "Category": "Computer Science",
         "Author": "Al Sweigart",
         "AuthorID": 36,
@@ -588,7 +588,7 @@
     {
         "Title": "Fluent Python",
         "ID": 43,
-        "ISBN": 9781492056355,
+        "ISBN": "9781492056355",
         "Category": "Computer Science",
         "Author": "Luciano Ramalho",
         "AuthorID": 37,
@@ -600,7 +600,7 @@
     {
         "Title": "The Little Prince",
         "ID": 44,
-        "ISBN": 9780156012195,
+        "ISBN": "9780156012195",
         "Category": "Children",
         "Author": "Antoine de Saint-Exupéry",
         "AuthorID": 38,
@@ -615,7 +615,7 @@
     {
         "Title": "Matilda",
         "ID": 45,
-        "ISBN": 9780142410370,
+        "ISBN": "9780142410370",
         "Category": "Children",
         "Author": "Roald Dahl",
         "AuthorID": 39,
@@ -629,7 +629,7 @@
     {
         "Title": "Charlotte's Web",
         "ID": 46,
-        "ISBN": 9780064400558,
+        "ISBN": "9780064400558",
         "Category": "Children",
         "Author": "E. B. White",
         "AuthorID": 40,
@@ -643,7 +643,7 @@
     {
         "Title": "The Very Hungry Caterpillar",
         "ID": 47,
-        "ISBN": 9780399226908,
+        "ISBN": "9780399226908",
         "Category": "Children",
         "Author": "Eric Carle",
         "AuthorID": 41,
@@ -658,7 +658,7 @@
     {
         "Title": "The Alchemist",
         "ID": 48,
-        "ISBN": 9780062315007,
+        "ISBN": "9780062315007",
         "Category": "Fiction",
         "Author": "Paulo Coelho",
         "AuthorID": 42,
@@ -672,7 +672,7 @@
     {
         "Title": "Where the Crawdads Sing",
         "ID": 49,
-        "ISBN": 9780735219090,
+        "ISBN": "9780735219090",
         "Category": "Fiction",
         "Author": "Delia Owens",
         "AuthorID": 43,
@@ -688,7 +688,7 @@
     {
         "Title": "The Midnight Library",
         "ID": 50,
-        "ISBN": 9780525559474,
+        "ISBN": "9780525559474",
         "Category": "Fiction",
         "Author": "Matt Haig",
         "AuthorID": 44,
@@ -699,5 +699,25 @@
             150,
             151
         ]
+    },
+    {
+        "Title": "Ret Queen",
+        "ID": 51,
+        "ISBN": "9780062310644",
+        "Category": "Young Adult",
+        "Author": "Victoria Aveyard",
+        "AuthorID": 48,
+        "Year": 2016,
+        "Copies": []
+    },
+    {
+        "Title": "Ronja Ræningjadóttir",
+        "ID": 52,
+        "ISBN": 896756,
+        "Category": "Children",
+        "Author": "Astrid Lindgren",
+        "AuthorID": 47,
+        "Year": 1981,
+        "Copies": []
     }
 ]

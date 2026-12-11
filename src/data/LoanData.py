@@ -6,18 +6,20 @@ class LoanData:
 
     cache:list = None
 
-    def __init__(self):
+    def __init__(self) -> None:
         pass
     
     def bookFile(self):
+        """Reads and returns book data from bookData.json."""
         bookData = "jsonData/bookData.json"
         with open(bookData, "r", newline="", encoding="utf-8")as bookFile:
             bookDataJSON = json.load(bookFile)
         return bookDataJSON
 
     def readFile(self):
-        if self.cache != None:
-            return self.cache
+        """Returns member data if it was already loaded, otherwise reads it from members.json."""
+        if self.loanCache != None:
+            return self.loanCache
         
         memberData = "jsonData/members.json"
         with open(memberData, "r", newline="", encoding="utf-8")as memberFile:
@@ -26,6 +28,7 @@ class LoanData:
         return memberDataJSON
     
     def saveFile(self, data):
+        """Saves the updated member data to members.json."""
         memberData = "jsonData/members.json"
 
         with open(memberData, "w", newline="", encoding="utf-8")as memberFile:
@@ -33,7 +36,7 @@ class LoanData:
         self.cache = data
 
     def saveLoan(self, memberID, copyID):
-        
+        """Records a 30-day loan for the given member and copy."""
         data = self.readFile()
         books = self.bookFile()
 
@@ -67,6 +70,7 @@ class LoanData:
             
 
     def loadLoans(self):
+        """Loads member loans and adds the matching book titles."""
         loans = self.readFile()
         books = self.bookFile()
 
@@ -88,6 +92,7 @@ class LoanData:
 
 
     def loadLoanMember(self, memberID):
+        """Returns all loans for the member with the given ID."""
         loans = self.readFile()
         returnList = []
         for loan in loans:
@@ -105,6 +110,7 @@ class LoanData:
 
 
     def loadLoanCopy(self, copyID: int):
+        """Returns the first loan for the given copy, or None if no loan is found."""
         for info in self.readFile():
             for infoLoan in info["Loans"]:
                 if copyID == infoLoan["CopyID"]:
@@ -117,6 +123,7 @@ class LoanData:
                     return loan
 
     def saveReturnCopy(self, copyID):
+        """Removes loans for the returned copy and saves the updated member data."""
         readFile = self.readFile()
         for info in readFile:
             itemList = []
@@ -130,6 +137,7 @@ class LoanData:
         self.saveFile(readFile)
 
     def loadCurrentOverdues(self):
+        """Returns all current loans that are overdue."""
         readFile = self.readFile()
 
         currentOverDues: list[Loan] = []

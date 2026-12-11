@@ -10,8 +10,8 @@ class FineLogic:
     def listCurrentOverdues(self):
         pass
 
-    def listFinesMember(self, memberID:int)-> list[Fine]:
-        '''Calls fine and returns a list of fines for a member'''
+    def listFinesMember(self, memberID: int) -> list[Fine]:
+        """Calls fine and returns a list of fines for a member."""
         getMember = self.dataWrapper.listFinesMember(memberID)
 
         if not getMember[2]:
@@ -22,8 +22,8 @@ class FineLogic:
             return calcFine
         
 
-    def calcFine(self, memberID):
-        '''Calculates the fine for a member'''
+    def calcFine(self, memberID: int) -> int:
+        """Calculates the fine for a member."""
         FINE_RATE = 100
 
         getInfo = self.dataWrapper.listFinesMember(memberID)
@@ -50,8 +50,8 @@ class FineLogic:
                 totalOwed += dayDifference * FINE_RATE
         return totalOwed
 
-    def dayLogic(self,d,m,y):
-        '''Date logic'''
+    def dayLogic(self, d: int, m: int, y: int) -> int:
+        """Date logic"""
 
         totalDays = 0
         if y % 4 != 0:

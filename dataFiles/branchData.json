@@ -309,6 +309,11 @@
                 "Year": 2020,
                 "bookID": 50,
                 "copyID": 148
+            },
+            {
+                "copyID": 152,
+                "bookID": 1,
+                "Title": "1984"
             }
         ]
     },
@@ -582,7 +587,7 @@
     },
     "3": {
         "Name": "Breiðholt",
-        "Address": "Arnarbakki 2",
+        "Address": "Arnarsskratti 2",
         "Zip": 109,
         "Books": [
             {
@@ -1399,5 +1404,11 @@
                 "copyID": 147
             }
         ]
+    },
+    "7": {
+        "Name": "Hafnarfjörður",
+        "Address": "Strandgata 1",
+        "Zip": 220,
+        "Books": []
     }
 }

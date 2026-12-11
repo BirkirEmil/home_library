@@ -2,28 +2,29 @@ from models.reservation import Reservation
 import json
 from datetime import date
 from models.exceptions import NotFoundError
+from data.Helper import Helpers
 
 class ReservationData:
 
     reservationCache:list = None
 
     def __init__(self):
-        self.resFile = "../dataFiles/reservations.json"
+        self.fileName = "reservations.json"
+        self.helpers = Helpers()
     
-    def saveReserve(self, reservation):
-        """Adds a new reservation to the end of the file"""
-        saved = self._readFile()
+    def saveReserve(self, reservation: Reservation) -> Reservation:
+        """Adds a new reservation to the end of the file."""
+        saved = self.helpers._readFile(self.fileName)
         saved.append(self._toDict(reservation))
-        self._writeFile(saved)
+        self.helpers._writeFile(self.fileName, saved)
         return reservation
         
-    def loadBookReserve(self):
-        """Gets active reservations for a book, oldest first"""
+    def loadBookReserve(self) -> list[Reservation]:
+        """Gets active reservations for a book, oldest first."""
         result = []
         # NOTE: replace with enumerate in UI
         position = 1
-        for res in self._readFile():
-            #if res["bookID"] == bookID and res["status"] == Reservation.ACTIVE:
+        for res in self.helpers._readFile(self.fileName):
             reservation = self._fromDict(res)
             reservation.inQueue = position
             position += 1
@@ -31,42 +32,29 @@ class ReservationData:
         return result
 
     
-    def loadMemberReserve(self, memberID):
-        """Gets active reservations for a member"""
+    def loadMemberReserve(self):
+        """Gets active reservations for a member."""
         result = []
-        for res in self._readFile():
-            if res["memberID"] == memberID and res["status"] == Reservation.ACTIVE:
-                result.append(self._fromDict(res))
+        for res in self.helpers._readFile(self.fileName):
+            #if res["memberID"] == memberID and res["status"] == Reservation.ACTIVE:
+            result.append(self._fromDict(res))
         return result
         
-    def updateReserve(self, reservation):
-        """Replaces a member's active resesrvation with updated one (used when cancelling)"""
-        saved = self._readFile()
+    def updateReserve(self, reservation: Reservation) -> Reservation:
+        """Replaces a member's active resesrvation with updated one (used when cancelling)."""
+        saved = self.helpers_readFile(self.fileName)
         for i in range (len(saved)):
             res = saved[i]
             if res["memberID"] == reservation.memberID and res["bookID"] == reservation.bookID and res["status"] == Reservation.ACTIVE:
                saved[i] = self._toDict(reservation)
-               self._writeFile(saved)
+               self.helpers._writeFile(self.fileName, saved)
                return reservation
         raise NotFoundError("Reservation not found")
 
-    
-#hjálparararar
-    def _readFile(self) -> list:
-        if self.reservationCache != None:
-            return self.reservationCache
-        with open(self.resFile, "r", newline="", encoding="utf-8")as file:
-            resDataJSON = json.load(file)
-        self.reservationCache = resDataJSON
-        return resDataJSON
 
-
-    def _writeFile(self, saved):
-        with open(self.resFile, "w", encoding="utf-8") as file:
-            json.dump(saved, file, indent=4, ensure_ascii=False)
-        self.reservationCache = saved
-
-    def _toDict(self, reservation):
+    def _toDict(self, reservation: Reservation) -> dict:
+        """Turns a reservation into a dictionary and its dates into strings."""
+        #isoformat eða dd/mm/yy ????
         expiration = None
         if reservation.expirationDate is not None:
             expiration = reservation.expirationDate.isoformat()
@@ -77,7 +65,8 @@ class ReservationData:
             "status": reservation.status,
             "expirationDate": expiration,
         }
-    def _fromDict(self, res):
+    def _fromDict(self, res: dict) -> Reservation:
+        """Creates a Reservation from a dictionary and converts the date strings back to dates."""
         expiration = None
         if res["expirationDate"] is not None:
             expiration = date.fromisoformat(res["expirationDate"])

@@ -6,7 +6,8 @@ class FinesUI:
     def __init__(self, logicWrapper: LogicWrapper)-> None:
         self.logicWrapper = logicWrapper
         
-    def menuFines(self):
+    def menuFines(self) -> None:
+        """Gives 2 options to choose from, you can check member fines or their record."""
         while True:
             print("Fine menu: \n"
             "[1] Member Fines \n"
@@ -25,8 +26,8 @@ class FinesUI:
             else:
                 print("Invalid input, Please try again")
 
-    def memberFines(self):
-        ''''Á að skila lista af fines fyrir ákveðin member'''
+    def memberFines(self) -> None:
+        """Returns a list of fines for a chosen member."""
         memberID = int(input("Please enter member's ID: "))
         getLoanInfo = self.logicWrapper.listFinesMember(memberID)
 

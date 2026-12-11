@@ -3,12 +3,13 @@ import json
 
 
 class CategoryData:
-    def __init__(self):
+    def __init__(self) -> None:
         pass
 
-    def loadCategory(self):
+    def loadCategory(self) -> list[Category]:
+        """Reads and returns all categories."""
         try:
-            with open("data_files/categories.json", encoding="utf-8") as file:
+            with open("jsonData/categories.json", encoding="utf-8") as file:
                 savedCategories = json.load(file)
         except FileNotFoundError:
             return []
@@ -20,7 +21,8 @@ class CategoryData:
 
         return categories
 
-    def saveCategory(self, category):
+    def saveCategory(self, category: Category) -> Category:
+        """Saves new category to file."""
         categories = self.loadCategory()
 
         for savedCategory in categories:
@@ -34,7 +36,10 @@ class CategoryData:
         self.writeCategories(categories)
         return category
 
-    def updateCategory(self, currentCategoryName, newCategoryName):
+    def updateCategory(self, currentCategoryName: str, newCategoryName: str) -> bool:
+        """Updates the category name and saves it to the file.
+        Returns False if the category is missing or the new name is already in use.
+        """
         categories = self.loadCategory()
         selectedCategory = None
 
@@ -52,10 +57,11 @@ class CategoryData:
         self.writeCategories(categories)
         return True
 
-    def writeCategories(self, categories):
+    def writeCategories(self, categories: Category) -> Category:
+        """Overwrite categories.json with the given category names."""
         categoriesToSave = []
         for category in categories:
             categoriesToSave.append({"categoryName": category.categoryName})
 
-        with open("data_files/categories.json", "w", encoding="utf-8") as file:
+        with open("jsonData/categories.json", "w", encoding="utf-8") as file:
             json.dump(categoriesToSave, file, indent=4, ensure_ascii=False)

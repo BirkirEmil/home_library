@@ -1,14 +1,18 @@
-import json
+from data.Helper import Helpers
 from models.author import Author
 
 
 class AuthorData:
-    def __init__(self):
-        self.authorFile = "../dataFiles/authors.json"
+    def __init__(self) -> None:
+        self.helpers = Helpers()
+        self.authorFile = "authors.json"
 
-    def saveAuthor(self, author):
-        with open(self.authorFile, "r", encoding="utf-8") as file:
-            authors = json.load(file)
+    def saveAuthor(self, author: Author) -> Author:
+        """Returns a list of informations to fill to save author,
+        users have to fill in the authors ID, name, books and their birth year.
+        The author is given a author ID and is their information is saved.
+        """
+        authors = self.helpers._readFile(self.authorFile)
 
         highestID = 0
         for savedAuthor in authors:
@@ -25,14 +29,12 @@ class AuthorData:
             }
         )
 
-        with open(self.authorFile, "w", encoding="utf-8") as file:
-            json.dump(authors, file, indent=4, ensure_ascii=False)
-
+        self.helpers._writeFile(self.authorFile, authors)
         return author
 
-    def updateAuthor(self, author):
-        with open(self.authorFile, "r", encoding="utf-8") as file:
-            authors = json.load(file)
+    def updateAuthor(self, author: Author) -> bool:
+        """Updeate authors information and saves the modifications."""
+        authors = self.helpers._readFile(self.authorFile)
 
         for savedAuthor in authors:
             if savedAuthor["ID"] == author.authorID:
@@ -41,14 +43,13 @@ class AuthorData:
         else:
             return False
 
-        with open(self.authorFile, "w", encoding="utf-8") as file:
-            json.dump(authors, file, indent=4, ensure_ascii=False)
+        self.helpers._writeFile(self.authorFile, authors)
 
         return True
 
-    def loadAuthor(self):
-        with open(self.authorFile, "r", encoding="utf-8") as file:
-            savedAuthors = json.load(file)
+    def loadAuthor(self) -> list[Author]:
+        """Reads and returns athors information."""
+        savedAuthors = self.helpers._readFile(self.authorFile)
 
         authors = []
         for savedAuthor in savedAuthors:
