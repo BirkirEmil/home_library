@@ -6,7 +6,7 @@ from models.exceptions import NotFoundError
 from data.Helper import Helpers
 
 class BookData:
-    def __init__(self):
+    def __init__(self) -> None:
         self.helpers = Helpers()
         self.fileName = "bookData.json"
 
@@ -83,7 +83,7 @@ class BookData:
         return book
 
 
-    def updateBook(self, newBookInfo):
+    def updateBook(self, newBookInfo: Book) -> Book:
         """Updates a specific book with new information"""
         books = self.helpers._readFile(self.fileName)
 

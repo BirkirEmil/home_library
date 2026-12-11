@@ -5,7 +5,7 @@ from data.Helper import Helpers
 #from models.loan import Loan
 
 class MemberData:
-    def __init__(self):
+    def __init__(self) -> None:
         self.helpers = Helpers()
         self.fileName = "members.json"
 

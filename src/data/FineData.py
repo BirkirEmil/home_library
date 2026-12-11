@@ -8,21 +8,21 @@ class FineData:
     def __init__(self) -> None:
         pass
 
-    def bookFile(self):
+    def bookFile(self) -> list:
         """Reads and returns book data from bookData.json."""
         bookDataFile = "jsonData/bookData.json"
         with open(bookDataFile, "r", newline="", encoding="utf-8") as bookFile:
             bookData = json.load(bookFile)
         return bookData
 
-    def readFile(self):
+    def readFile(self) -> list:
         """Reads and returns member data from members.json."""
         memberDataFile = "jsonData/members.json"
         with open(memberDataFile, "r", newline="", encoding="utf-8") as memberFile:
             memberData = json.load(memberFile)
         return memberData
 
-    def saveFile(self, data):
+    def saveFile(self, data) -> None:
         """Saves member data to members.json."""
         memberData = "jsonData/members.json"
         with open(memberData, "w", newline="", encoding="utf-8") as f:
@@ -44,7 +44,7 @@ class FineData:
         else:
             return overDueLoans
 
-    def loadFinesMember(self, memberID):
+    def loadFinesMember(self, memberID: int) -> list[object]:
         """Returns the member's ID, name, loans and any matching book details."""
         memberInfo = self.readFile()
 
