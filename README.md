@@ -126,4 +126,4 @@ classes are shared by all layers.
 
 ## Design report
 
-See [docs/Design-report_Group-2_11-dec.pdf](Design-report_Group-2_11-dec.pdf).
+See [docs/Design-report_Group-2_11-dec.pdf](./docs/Design-report_Group-2_11-dec.pdf).
