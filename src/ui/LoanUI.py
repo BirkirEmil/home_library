@@ -2,6 +2,7 @@ from models.loan import Loan
 from logic.LogicWrapper import LogicWrapper
 from ui.Terminal import FancyTerminal
 from models.exceptions import NotFoundError, AlreadyExistsError
+from typing import Callable
 
 class LoanUI:
     """Displays the user's loan-related options in the system, such as 
