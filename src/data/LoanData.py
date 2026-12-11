@@ -12,9 +12,7 @@ class LoanData:
     def bookFile(self):
         """Reads and returns book data from bookData.json."""
         bookData = "jsonData/bookData.json"
-        with open(bookData, "r", newline="", encoding="utf-8")as bookFile:
-            bookDataJSON = json.load(bookFile)
-        return bookDataJSON
+        self.helper._readFile(bookData)
 
     def readFile(self):
         return self.helper._readFile(self.fileName)
