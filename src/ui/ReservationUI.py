@@ -95,7 +95,7 @@ class ReservationUI:
                 queue = self.logicWrapper.listBookReserve(bookID)
             except LibraryError as error:
                 self.fancyTerminal.resetAfterError(error)
-                self._prompt("Press 'Enter' to continue: ")
+                ("Press 'Enter' to continue: ")
                 self.fancyTerminal.bannerClear()
                 continue
 
@@ -121,11 +121,14 @@ class ReservationUI:
         print("View Reservations For a Book: \n")
 
         bookID: str = self._prompt("Enter Book ID: ")
+        if bookID == "back":
+            self.fancyTerminal.removeCrumb()
+            return
+
         if not bookID.isdigit():
             self.fancyTerminal.resetAfterError("Wrong input, try again")
             input("Press 'Enter' to try again: ")
             self.fancyTerminal.bannerClear()
-            self.listBookReserve()
         try:
             book = self.logicWrapper.infoBook(bookID)
             reservations = self.logicWrapper.listBookReserve(bookID)
@@ -133,7 +136,6 @@ class ReservationUI:
             self.fancyTerminal.resetAfterError(error)
             self._prompt("Press 'Enter' to continue: ")
             self.fancyTerminal.bannerClear()
-            self.listBookReserve()
         
         if not reservations: 
             print(f"No active reservations for {book.bookTitle}")
@@ -142,7 +144,6 @@ class ReservationUI:
             print(f"All reservations for {book.bookTitle}:\n")
             self._printBookQueue(reservations)
             input("Press 'Enter' to go back: ")
-            self.menuReservation()
 
     def listMemberReserve(self) -> None:
         """Displays active reservations of a particular member"""
@@ -197,6 +198,7 @@ class ReservationUI:
             self._printMemberReservations(reservations)
             try:
                 bookID = self._prompt("Please enter the book ID of the reservation to cancel: ")
+                self.fancyTerminal.removeCrumb()
             except:
                 self.menuReservation()
             if not bookID.isdigit():
