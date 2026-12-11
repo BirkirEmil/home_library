@@ -1,5 +1,5 @@
 ## T-113-VLN1 — Practical Project 1 (2026)
-#### Group 2
+### Group 2
 
 ---
 
@@ -32,6 +32,8 @@
   On Windows, use `py --version` (and `py` instead of `python3` in the commands below).
 
 - **Git**, to clone the repository.
+
+---
 
 ### 1. Clone the repository
 
@@ -125,5 +127,3 @@ classes are shared by all layers.
 ## Design report
 
 See [docs/Design-report_Group-2_11-dec.pdf](Design-report_Group-2_11-dec.pdf).
-
-
