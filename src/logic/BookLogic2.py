@@ -26,19 +26,6 @@ class BookLogic:
 
         raise NotFoundError("ID does not exist, please try again")
 
-    # def listBookCopies(self, bookID: str) -> list[PhysicalCopy]:
-    #     """Gets information about all copies from all books.
-    #     Returns all copies from specific book.
-    #     """
-    #     all_copies: list[PhysicalCopy] = self.dataWrapper.listBookCopies()
-    #     copyList: list[PhysicalCopy] = []
-
-    #     for copy in all_copies:
-    #         if copy.copyLoc == bookID:
-    #             copyList.append(copy)
-
-    #     return copyList
-
     def registerBook(self, newBook: Book) -> Book:
         """Checks, sends and returns a new book.
 

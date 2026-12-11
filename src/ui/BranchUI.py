@@ -22,7 +22,6 @@ class BranchUI:
         self.fancyTerminal: FancyTerminal = fancyTerminal
         self.logicWrapper: LogicWrapper = logicWrapper
 
-
     def menuBranch(self) -> None:
         while True:
             self.fancyTerminal.bannerClear()
@@ -71,7 +70,6 @@ class BranchUI:
                 input("Press 'Enter' to try again: ")
                 self.fancyTerminal.bannerClear()
 
-
     def _printBranches(self) -> None:
             """Returns a list of all registered branches
             shows their ID, branch name as well as their adress."""
@@ -81,7 +79,6 @@ class BranchUI:
                 self.fancyTerminal.resetAfterError(error)
                 self.fancyTerminal.removeCrumb()
                 return True
-
 
             print("List of all branches: \n")
             print(
@@ -95,7 +92,6 @@ class BranchUI:
                     f"│ {branch.branchAddress: <30}│"
                     )
             print(f"└{"─"*10}┴{"─"*25}┴{"─"*31}┘")
-
 
     def _branchEdit(self, branch: Branch) -> None:
         """Saves all the modifications on branch information.
@@ -159,7 +155,6 @@ class BranchUI:
                 self._prompt("Press 'Enter' to continue: ")
                 self.fancyTerminal.bannerClear()
 
-
     def listBranches(self) -> None:
         """Lists all branches.
         Shows their ID, name and address as well as a modification prompt."""
@@ -168,7 +163,6 @@ class BranchUI:
         input("\nPress 'Enter' to go back: ")
         self.fancyTerminal.removeCrumb()
         return
-
 
     def infoBranch(self) -> None:
         """Get information about a specific branch."""
@@ -226,7 +220,6 @@ class BranchUI:
                 self.fancyTerminal.bannerClear()
                 continue
 
-
     def listCopiesInBranch(self) -> None:
         """List of all physical copies at a particular branch.
         Displays a spesific physical copies id, title and their status,
@@ -272,7 +265,6 @@ class BranchUI:
                 self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 continue
-
 
     def registerBranch(self) -> None:
         """Create a new branch.
@@ -327,7 +319,6 @@ class BranchUI:
                 self.fancyTerminal.bannerClear()
                 return
             self.fancyTerminal.resetAfterError("Incorrect zip code format")
-
 
     def editBranch(self) -> None:
         """Modify branch info and saves the modifications."""

@@ -18,7 +18,6 @@ class CategoryData:
         for savedCategory in savedCategories:
             category = Category(categoryName=savedCategory["categoryName"])
             categories.append(category)
-
         return categories
 
     def saveCategory(self, category: Category) -> Category:
