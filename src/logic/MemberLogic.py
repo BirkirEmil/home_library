@@ -41,7 +41,7 @@ class MemberLogic:
         return self.dataWrapper.listMembers()
 
 
-    def infoMember(self, memberID: int) -> Member:
+    def infoMember(self, memberID: str) -> Member:
         """Gets a list with information about all members.
         Goes through the list of members, finds the right one and returns it."""
 

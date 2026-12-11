@@ -6,7 +6,7 @@ class LoanLogic:
     def __init__(self, dataWrapper: DataWrapper) -> None:
         self.dataWrapper = dataWrapper
 
-    def registerLoan(self, memberID: int, copyID: int) -> Loan | str | None:
+    def registerLoan(self, memberID: str, copyID: str) -> Loan | str | None:
         """Register a 30 day loan for the given member and copy of book. 
         Return the loan on success. Otherwhise, return the data wrappers result. """
 
@@ -35,7 +35,7 @@ class LoanLogic:
 
 #-----------------------------------------------------------------------------------------------------
 
-    def listLoanMember(self, memberID: int) -> list[Loan]:
+    def listLoanMember(self, memberID: str) -> list[Loan]:
         """Returns the loans for the given member."""
         loans = self.dataWrapper.listLoanMember(memberID)
         return loans
@@ -43,7 +43,7 @@ class LoanLogic:
 #-----------------------------------------------------------------------------------------------------
     
     # Combined infoLoanCopy and listLoanCopyHistory to one
-    def infoLoanCopy(self, copyID: int) -> Loan | None:
+    def infoLoanCopy(self, copyID: str) -> Loan | None:
         """Returns the loan history for the given copy."""
         return self.dataWrapper.infoLoanCopy(copyID)
 
