@@ -177,7 +177,7 @@ class LoanUI:
         for info in loanList:
             print(f"│{info["copyID"]:<15}│{info["loanDate"]:<17}│{info["loanDueDate"]:<17}│{info["fineStatus"]:<15}│")
         print(f"└{"─"*15}┴{"─"*17}┴{"─"*17}┴{"─"*15}┘")
-        input("Press Enter to continue")
+        input("Press 'Enter' to continue")
 
 
     def listLoans(self):
@@ -185,14 +185,14 @@ class LoanUI:
         print("View all Current Loans: ")
         loanList: list[Loan] = self.logicWrapper.listLoans()
 
-        print(f"┌{"─"*15}┬{"─"*17}┬{"─"*17}┬{"─"*15}┐")
+        print(f"┌{"─"*15}┬{"─"*17}┬{"─"*17}┬{"─"*15}┐") 
         print(f"│{"CopyID":<15}│{"Loan Date":<17}│{"Due Date":<17}│{"Fine Status":<15}│")
         print(f"├{"─"*15}┼{"─"*17}┼{"─"*17}┼{"─"*15}┤")
         for info in loanList:
             print(f"│{info.copyID:<15}│{info.loanDate:<17}│{info.loanDueDate:<17}│{info.status:<15}│")
         print(f"└{"─"*15}┴{"─"*17}┴{"─"*17}┴{"─"*15}┘")
         
-        input("Press Enter to continue")
+        input("Press 'Enter' to continue")
 
     def infoLoanCopy(self):
         """Returns all loan information of a book copy."""
@@ -211,7 +211,7 @@ class LoanUI:
         else:
             print(
                 f"Copy ID: {copy.copyID}, Loan date: {copy.loanDate}, Due date: {copy.loanDueDate}, fineStatus: {copy.status}")
-        input("Press Enter to continue")
+        input("Press 'Enter' to continue")
 
     def registerReturnCopy(self) -> None:
         """Allows to returns of a book copy by entering a valid physical book copy ID."""
