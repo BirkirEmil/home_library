@@ -1083,5 +1083,26 @@
         "copyID": 155,
         "copyTitle": "To Kill a Mockingbird",
         "copyStatus": "available"
+    },
+    {
+        "bookID": 18,
+        "branchID": 2,
+        "copyID": 156,
+        "copyTitle": "Project Hail Grace",
+        "copyStatus": "available"
+    },
+    {
+        "bookID": 18,
+        "branchID": 3,
+        "copyID": 157,
+        "copyTitle": "Project Hail Grace",
+        "copyStatus": "available"
+    },
+    {
+        "bookID": 32,
+        "branchID": 3,
+        "copyID": 158,
+        "copyTitle": "A Brief History of Time",
+        "copyStatus": "available"
     }
 ]

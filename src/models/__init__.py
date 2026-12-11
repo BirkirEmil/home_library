@@ -2,7 +2,7 @@ from .author import Author
 from .book import Book
 from .branch import Branch
 from .category import Category
-from .exceptions import LibraryError, QuitInput
+from .exceptions import LibraryError
 from .fine import Fine
 from .loan import Loan
 from .member import Member

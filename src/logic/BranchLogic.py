@@ -7,9 +7,9 @@ class BranchLogic:
     def __init__(self, dataWrapper) -> None:
         self.dataWrapper = dataWrapper
 
-    def _validZip(self, branchZip: int) -> bool:
+    def _validZip(self, branchZip: str) -> bool:
         """Checks if Zip code conforms to the Icelandic standard."""
-        return len(str(branchZip)) == 3 and str(branchZip).isdigit()
+        return len(branchZip) == 3 and branchZip.isdigit()
 
 
     def listBranches(self) -> list[Branch]:
@@ -20,7 +20,7 @@ class BranchLogic:
         return self.dataWrapper.listBranches()
 
 
-    def infoBranch(self, branchID: int) -> Branch:
+    def infoBranch(self, branchID: str) -> Branch:
         """Gets a list with information about all branches.
         Goes through the list of branches, finds the right one and returns it.
         """
@@ -34,7 +34,7 @@ class BranchLogic:
         raise NotFoundError("ID does not exist, please try again")
 
 
-    def listCopiesInBranch(self, branchID: int) -> list[PhysicalCopy]:
+    def listCopiesInBranch(self, branchID: str) -> list[PhysicalCopy]:
         """Gets information about all copies in all branches.
         Returns all copies in a specific branch.
         """

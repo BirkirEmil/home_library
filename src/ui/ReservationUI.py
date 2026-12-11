@@ -1,122 +1,152 @@
 #from models.reservation import Reservation
 from logic.LogicWrapper import LogicWrapper 
 from ui.Terminal import FancyTerminal
-from models.exceptions import LibraryError, QuitInput
+from models.exceptions import LibraryError
 
 class ReservationUI:
 
-    def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None:
+    def __init__(
+        self,
+        _prompt: Callable,
+        menuMainMenu: Callable,
+        fancyTerminal: FancyTerminal,
+        logicWrapper: LogicWrapper
+        ) -> None:
         self._prompt: Callable = _prompt
         self.menuMainMenu: Callable = menuMainMenu
-        self.fancyTerminal = fancyTerminal
-        self.logicWrapper = logicWrapper
+        self.fancyTerminal: FancyTerminal = fancyTerminal
+        self.logicWrapper: LogicWrapper = logicWrapper
     
     def menuReservation(self) -> None:
-
-        while True:
+        """Shows all actions related to Reservation."""
+        inMotion = True
+        while inMotion:
             self.fancyTerminal.bannerClear()
-            print("Reservations:\n\n"
-            "[1] Register New Reservation\n"
-            "[2] View Reservations for a Book\n"
-            "[3] View Reservations for a Member\n"
-            "[4] Cancel Reservation\n"
-        )
-            try:
-                choice = self._prompt("Please choose an action [1-4]:\t").strip()
-                print()
-                if choice == "1":
-                    self.fancyTerminal.bannerClear()
-                    self.registerReserve()
-                    break        
-                elif choice == "2":
-                    self.fancyTerminal.bannerClear()
-                    self.listBookReserve()
-                    break
-                elif choice == "3":
-                    self.fancyTerminal.bannerClear()
-                    self.listMemberReserve()
-                    break
-                elif choice == "4":
-                    self.fancyTerminal.bannerClear()
-                    self.cancelReserve()
-                    break
-                else:
-                    print("Invalid input, Please try again")
-            except QuitInput:
-                self.menuMainMenu()        
 
+            print("Reservations:\n\n"
+                  "[1] Register New Reservation\n"
+                  "[2] View Reservations for a Book\n"
+                  "[3] View Reservations for a Member\n"
+                  "[4] Cancel Reservation\n")
+
+            choice: str = self._prompt("Please choose an action [1-4]: ")
+            print()
+
+            if choice == "1":
+                self.fancyTerminal.addCrumb("Register")
+                self.fancyTerminal.bannerClear()
+                self.registerReserve()
+                        
+            elif choice == "2":
+                self.fancyTerminal.addCrumb("Book")
+                self.fancyTerminal.bannerClear()
+                self.listBookReserve()
+                
+            elif choice == "3":
+                self.fancyTerminal.addCrumb("Member")
+                self.fancyTerminal.bannerClear()
+                self.listMemberReserve()
+                
+            elif choice == "4":
+                self.fancyTerminal.addCrumb("Cancel")
+                self.fancyTerminal.bannerClear()
+                self.cancelReserve()
+
+            elif choice == "back":
+                return
+                
+            else:
+                self.fancyTerminal.resetAfterError("Invalid input, please try again")
+                input("Press 'Enter' to try again: ")
+                self.fancyTerminal.bannerClear()
+     
 
     def registerReserve(self) -> None:
         """Gets the member's and the book's IDs and registers a reservation"""
-        try:
-            while True:
-                print("Register New Reservation:")
 
-                memberID = self._prompt("Please enter Member ID: ")
-                if not memberID.isdigit():
-                    self.fancyTerminal.resetAfterError("Wrong input, try again")
-                    continue
-                bookID = self._prompt("Please enter Book ID: ")
-                if not bookID.isdigit():
-                    self.fancyTerminal.resetAfterError("Wrong input, try again")
-                    continue
-                memberID = int(memberID)
-                bookID = int(bookID)
-                #sending info to logicWrapper
-                try:
-                    reservation = self.logicWrapper.registerReserve(memberID, bookID)
-                    #Getting information on the member and the book to print memberName and bookName
-                    member = self.logicWrapper.infoMember(memberID)
-                    book = self.logicWrapper.infoBook(bookID)
-                    queue = self.logicWrapper.listBookReserve(bookID)
-                except LibraryError as error:
-                    self.fancyTerminal.resetAfterError(error)
-                    continue
+        inMotion = True
+        while inMotion:
+            print("Register New Reservation: \n")
 
+            memberID: str = self._prompt("Please enter Member ID: ")
+            if memberID == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            if not memberID.isdigit(): # cant be -------------------------------
+                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                input("Press 'Enter' to try again: ")
                 self.fancyTerminal.bannerClear()
-                print("Reservation successfully made!\n") ## the look of this needs to be tested
-                print(
-                    f"┌{"─"*20}┬{"─"*47}┐\n"
-                    f"│ {"Book ID:": <19}│ {bookID: <46}│\n"
-                    f"│ {"Member:": <19}│ {f'{member.memberName} ({memberID})': <46}│\n"
-                    f"│ {"Queue position:": <19}│ {reservation.inQueue: <46}│\n"
-                    f"└{"─"*20}┴{"─"*47}┘\n"
-                    )
-                print("Reservation queue\n")
-                #showing the reservations for the book in order
-                self._printBookQueue(queue)
-                input("Press anything to go back: ")
-                self.menuReservation()
-        except QuitInput:
-                self.menuReservation()
+                continue
+            
+            bookID: str = self._prompt("Please enter Book ID: ")
+            if bookID == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            if not bookID.isdigit(): # cant be -------------------------------
+                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                input("Press 'Enter' to try again: ")
+                self.fancyTerminal.bannerClear()
+                continue
+            #sending info to logicWrapper
+            try:
+                reservation: Reservation = self.logicWrapper.registerReserve(memberID, bookID)
+                #Getting information on the member and the book to print memberName and bookName
+                member = self.logicWrapper.infoMember(memberID)
+                book = self.logicWrapper.infoBook(bookID)
+                queue = self.logicWrapper.listBookReserve(bookID)
+            except LibraryError as error:
+                self.fancyTerminal.resetAfterError(error)
+                self._prompt("Press 'Enter' to continue: ")
+                self.fancyTerminal.bannerClear()
+                continue
+
+            self.fancyTerminal.bannerClear()
+            print("Reservation successfully made!\n") ## the look of this needs to be tested
+            print(
+                f"┌{"─"*20}┬{"─"*47}┐\n"
+                f"│ {"Book ID:": <19}│ {bookID: <46}│\n"
+                f"│ {"Member:": <19}│ {f'{member.memberName} ({memberID})': <46}│\n"
+                f"│ {"Queue position:": <19}│ {reservation.inQueue: <46}│\n"
+                f"└{"─"*20}┴{"─"*47}┘\n"
+                )
+            print("Reservation queue\n")
+            #showing the reservations for the book in order
+            self._printBookQueue(queue)
+            input("Press 'Enter' to go back: ")
+            self.fancyTerminal.removeCrumb()
+            self.fancyTerminal.bannerClear()
+            self.menuReservation()
+
 
 
     def listBookReserve(self) -> None:
         """Displays active reservations of a particular book"""
-        print("View Reservations For a Book:")
+        self.fancyTerminal.bannerClear()
+        print("View Reservations For a Book: \n")
+
+        bookID: str = self._prompt("Enter Book ID: ")
+        if not bookID.isdigit():
+            self.fancyTerminal.resetAfterError("Wrong input, try again")
+            input("Press 'Enter' to try again: ")
+            self.fancyTerminal.bannerClear()
+            self.listBookReserve()
         try:
-            bookID = self._prompt("Enter Book ID: ")
-            if not bookID.isdigit():
-                self.fancyTerminal.resetAfterError("Wrong input, try again")
-                self.listBookReserve()
-            bookID = int(bookID)
-            try:
-                book = self.logicWrapper.infoBook(bookID)
-                reservations = self.logicWrapper.listBookReserve(bookID)
-            except LibraryError as error:
-                self.fancyTerminal.resetAfterError(error)
-                self.listBookReserve()
-            
-            if not reservations: 
-                print(f"No active reservations for {book.bookName}")
-            else:
-                self.fancyTerminal.bannerClear()
-                print(f"All reservations for {book.bookName}:\n")
-                self._printBookQueue(reservations)
-                input("Press anything to go back: ")
-                self.menuReservation()
-        except QuitInput:
-                self.menuReservation()
+            book = self.logicWrapper.infoBook(bookID)
+            reservations = self.logicWrapper.listBookReserve(bookID)
+        except LibraryError as error:
+            self.fancyTerminal.resetAfterError(error)
+            self._prompt("Press 'Enter' to continue: ")
+            self.fancyTerminal.bannerClear()
+            self.listBookReserve()
+        
+        if not reservations: 
+            print(f"No active reservations for {book.bookName}")
+        else:
+            self.fancyTerminal.bannerClear()
+            print(f"All reservations for {book.bookName}:\n")
+            self._printBookQueue(reservations)
+            input("Press 'Enter' to go back: ")
+            self.menuReservation()
 
 
     def listMemberReserve(self) -> None:
@@ -128,13 +158,16 @@ class ReservationUI:
                 self.menuReservation()
         if not memberID.isdigit():
             self.fancyTerminal.resetAfterError("Wrong input, try again")
+            input("Press 'Enter' to try again: ")
+            self.fancyTerminal.bannerClear()
             self.listMemberReserve()
-        memberID = int(memberID)
         try:
             self.logicWrapper.infoMember(memberID) #logic ætti að raise ef memberid ekki til
             reservations = self.logicWrapper.listMemberReserve(memberID)
         except LibraryError as error:
             self.fancyTerminal.resetAfterError(error)
+            self._prompt("Press 'Enter' to continue: ")
+            self.fancyTerminal.bannerClear()
             self.listMemberReserve()
         if not reservations:
             print(f"No active reservations for {memberID}")
@@ -149,15 +182,19 @@ class ReservationUI:
 
     def cancelReserve(self) -> None:
         """Cancels a particular active reservation of a particular member"""
-        print("Cancel Reservation:")
-        try:
-            memberID = self._prompt("Please enter Member ID: ")
-        except QuitInput:
-                self.menuReservation()
-        if not memberID.isdigit():
+        print("Cancel Reservation: \n")
+
+        memberID = self._prompt("Please enter Member ID: ")
+        if memberID == "back":
+            self.fancyTerminal.removeCrumb()
+            self.fancyTerminal.bannerClear()
+            return
+
+        elif not memberID.isdigit():
             self.fancyTerminal.resetAfterError("Wrong input, try again")
+            input("Press 'Enter' to try again: ")
+            self.fancyTerminal.bannerClear()
             self.cancelReserve()
-        memberID = int(memberID)
         #Get a list of a member's reservations
         try:
             reservations = self.logicWrapper.listMemberReserve(memberID)
@@ -172,8 +209,9 @@ class ReservationUI:
                 self.menuReservation()
             if not bookID.isdigit():
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
+                input("Press 'Enter' to try again: ")
+                self.fancyTerminal.bannerClear()
                 self.cancelReserve()
-            bookID = int(bookID)
             self.logicWrapper.cancelReserve(memberID, bookID)
             book = self.logicWrapper.infoBook(bookID)
         except LibraryError as error:

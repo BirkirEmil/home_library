@@ -15,7 +15,7 @@ class PhysicalCopyData:
         """Adds a new physical copy to the end of the file"""
         saved = self.helpers._readFile(self.fileName)
         saved.append(self._toDict(copy))
-        self._writeFile(saved)
+        self.helpers._writeFile(self.fileName, saved)
         return copy
         
     def updateCopy(self, physicalCopy: PhysicalCopy) -> PhysicalCopy:
@@ -25,8 +25,9 @@ class PhysicalCopyData:
             copy = saved[i]
             if copy["copyID"] == physicalCopy.copyID:
                 copy = self._toDict(physicalCopy)
-                self._writeFile(saved)
+                self.helpers._writeFile(self.fileName, copy)
                 return physicalCopy
+            
         raise NotFoundError("Physical copy not found")
     
     def loadCopies(self) -> list[PhysicalCopy]:
@@ -38,19 +39,19 @@ class PhysicalCopyData:
         return result
     
 
-    def _readFile(self) -> list:
-        if self.copyCache != None:
-            return self.copyCache
-        with open("../dataFiles/copies.json", "r", newline="", encoding="utf-8")as file:
-            copyDataJSON = json.load(file)
-        self.copyCache = copyDataJSON
-        return copyDataJSON
+    # def _readFile(self) -> list:
+    #     if self.copyCache != None:
+    #         return self.copyCache
+    #     with open("../dataFiles/copies.json", "r", newline="", encoding="utf-8")as file:
+    #         copyDataJSON = json.load(file)
+    #     self.copyCache = copyDataJSON
+    #     return copyDataJSON
 
 
-    def _writeFile(self, saved: list) -> None:
-        with open("../dataFiles/copies.json", "w", encoding="utf-8") as file:
-            json.dump(saved, file, indent=4, ensure_ascii=False)
-        self.copyCache = saved
+    # def _writeFile(self, saved):
+    #     with open("../dataFiles/copies.json", "w", encoding="utf-8") as file:
+    #         json.dump(saved, file, indent=4, ensure_ascii=False)
+    #     self.copyCache = saved
 
     def _toDict(self, copy: PhysicalCopy) -> dict:
         return {
