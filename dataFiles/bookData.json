@@ -240,7 +240,7 @@
     {
         "Title": "Project Hail Mary",
         "ID": 18,
-        "ISBN": "9780593135204",
+        "ISBN": 9780593135204,
         "Category": "Science Fiction",
         "Author": "Andy Weir",
         "AuthorID": 15,
@@ -708,6 +708,16 @@
         "Author": "Victoria Aveyard",
         "AuthorID": 48,
         "Year": 2016,
+        "Copies": []
+    },
+    {
+        "Title": "Ronja Ræningjadóttir",
+        "ID": 52,
+        "ISBN": 896756,
+        "Category": "Children",
+        "Author": "Astrid Lindgren",
+        "AuthorID": 47,
+        "Year": 1981,
         "Copies": []
     }
 ]

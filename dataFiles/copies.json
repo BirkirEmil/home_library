@@ -1085,17 +1085,24 @@
         "copyStatus": "available"
     },
     {
-        "bookID": 3,
-        "branchID": 5,
+        "bookID": 18,
+        "branchID": 2,
         "copyID": 156,
-        "copyTitle": "Pride and Prejudice",
+        "copyTitle": "Project Hail Grace",
         "copyStatus": "available"
     },
     {
-        "bookID": 6,
-        "branchID": 4,
+        "bookID": 18,
+        "branchID": 3,
         "copyID": 157,
-        "copyTitle": "Brave New World",
+        "copyTitle": "Project Hail Grace",
+        "copyStatus": "available"
+    },
+    {
+        "bookID": 32,
+        "branchID": 3,
+        "copyID": 158,
+        "copyTitle": "A Brief History of Time",
         "copyStatus": "available"
     }
 ]
