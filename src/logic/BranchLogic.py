@@ -7,7 +7,7 @@ class BranchLogic:
     def __init__(self, dataWrapper) -> None:
         self.dataWrapper = dataWrapper
 
-    def _validZip(self, branchZip: int) -> bool:
+    def _validZip(self, branchZip: str) -> bool:
         """Checks if Zip code conforms to the Icelandic standard."""
         return len(str(branchZip)) == 3 and str(branchZip).isdigit()
 
@@ -20,7 +20,7 @@ class BranchLogic:
         return self.dataWrapper.listBranches()
 
 
-    def infoBranch(self, branchID: int) -> Branch:
+    def infoBranch(self, branchID: str) -> Branch:
         """Gets a list with information about all branches.
         Goes through the list of branches, finds the right one and returns it.
         """

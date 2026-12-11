@@ -50,7 +50,7 @@ class BookLogic:
             if newBook.bookAuthor == author.authorName:
                 newBook.authorID = author.authorID
         if newBook.authorID is None:
-            newBook.authorID = str(max((int(branch.authorID) for branch in existingAuthors), default=0) + 1)
+            newBook.authorID = str(max((int(author.authorID) for author in existingAuthors), default=0) + 1)
             newAuthor: Author = Author(authorID = newBook.authorID,
                                     authorName = newBook.bookAuthor)
             self.dataWrapper.registerAuthor(newAuthor)
@@ -58,7 +58,7 @@ class BookLogic:
         for book in existingBooks:
             if newBook.bookTitle == book.bookTitle:
                 raise AlreadyExistsError("This book is already in the system")
-        newBook.bookID = str(max((int(branch.bookID) for branch in existingBooks), default=0) + 1)
+        newBook.bookID = str(max((int(author.bookID) for author in existingBooks), default=0) + 1)
         return self.dataWrapper.registerBook(newBook)
 
     def editBook(self, newBookInfo: Book) -> Book:
