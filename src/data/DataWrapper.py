@@ -28,7 +28,6 @@ class DataWrapper:
 
     def __init__(self) -> None:
         self.branchData = BranchData()
-        self.fineData = FineData()
         self.bookData2 = BookData()
         self.reservationData = ReservationData()
         self.loanData = LoanData()
@@ -126,31 +125,6 @@ class DataWrapper:
     def updateReserve(self, reservation) -> Reservation:
         """Calls upon reservation and cancels out a reservation."""
         return self.reservationData.updateReserve(reservation)
-
-    # Fines
-    def listCurrentOverdues(self) -> list[Fine]:
-        """Calls upon fines and lists all overdue loans."""
-        return self
-
-    def listFinesMember(self, memberFineData: int) -> list[Fine]:
-        """Calls upon fines and lists all fines attatched to a member."""
-        return self.fineData.loadFinesMember(memberFineData)
-
-    def calcFine(self) -> Fine:
-        """Calls upon fines and calculates fines from day of overdue."""
-        return self
-
-    def registerFine(self) -> Fine:
-        """Calls upon fines and registers a fine in the system."""
-        return self
-
-    def listPaidFines(self) -> list[Fine]:
-        """Calls upon fines and lists all paid fines."""
-        return self
-
-    def payFines(self) -> Fine:
-        """Calls upon fines and registers a paid fine into the data layer."""
-        return self
 
     # Branches
     def listBranches(self) -> list[Branch]:
