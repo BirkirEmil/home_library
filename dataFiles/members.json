@@ -4,7 +4,168 @@
         "Phone": "5551780",
         "Email": "helga.thorsteinsdottir@example.com",
         "ID": 1,
-        "Loans": []
+        "Loans": [
+            {
+                "memberID": 1,
+                "copyID": 6,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 8,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 11,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 123,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 13,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 15,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 18,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 20,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 25,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 26,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 35,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 36,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 37,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 39,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 40,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 41,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 46,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 49,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 69,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            },
+            {
+                "memberID": 1,
+                "copyID": 1,
+                "loanDate": "11-12-26",
+                "loanDueDate": "10-01-27",
+                "returnDate": null,
+                "status": "Inactive"
+            }
+        ]
     },
     {
         "Name": "Þórður Þórðarson",
