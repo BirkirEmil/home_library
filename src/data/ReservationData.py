@@ -2,19 +2,21 @@ from models.reservation import Reservation
 import json
 from datetime import date
 from models.exceptions import NotFoundError
+from data.Helper import Helpers
 
 class ReservationData:
 
     reservationCache:list = None
 
     def __init__(self):
-        self.resFile = "../dataFiles/reservations.json"
+        self.fileName = "reservations.json"
+        self.helpers = Helpers()
     
     def saveReserve(self, reservation):
         """Adds a new reservation to the end of the file."""
-        saved = self._readFile()
+        saved = self.helpers._readFile(self.fileName)
         saved.append(self._toDict(reservation))
-        self._writeFile(saved)
+        self.helpers._writeFile(self.fileName, saved)
         return reservation
         
     def loadBookReserve(self):
@@ -22,8 +24,7 @@ class ReservationData:
         result = []
         # NOTE: replace with enumerate in UI
         position = 1
-        for res in self._readFile():
-            #if res["bookID"] == bookID and res["status"] == Reservation.ACTIVE:
+        for res in self.helpers._readFile(self.fileName):
             reservation = self._fromDict(res)
             reservation.inQueue = position
             position += 1
@@ -31,42 +32,42 @@ class ReservationData:
         return result
 
     
-    def loadMemberReserve(self, memberID):
+    def loadMemberReserve(self):
         """Gets active reservations for a member."""
         result = []
-        for res in self._readFile():
-            if res["memberID"] == memberID and res["status"] == Reservation.ACTIVE:
-                result.append(self._fromDict(res))
+        for res in self.helpers._readFile(self.fileName):
+            #if res["memberID"] == memberID and res["status"] == Reservation.ACTIVE:
+            result.append(self._fromDict(res))
         return result
         
     def updateReserve(self, reservation):
         """Replaces a member's active resesrvation with updated one (used when cancelling)."""
-        saved = self._readFile()
+        saved = self.helpers_readFile(self.fileName)
         for i in range (len(saved)):
             res = saved[i]
             if res["memberID"] == reservation.memberID and res["bookID"] == reservation.bookID and res["status"] == Reservation.ACTIVE:
                saved[i] = self._toDict(reservation)
-               self._writeFile(saved)
+               self.helpers._writeFile(self.fileName, saved)
                return reservation
         raise NotFoundError("Reservation not found")
 
     
 #hjálparararar
-    def _readFile(self) -> list:
-        """Returns reservations already loaded or reads them from the file."""
-        if self.reservationCache != None:
-            return self.reservationCache
-        with open(self.resFile, "r", newline="", encoding="utf-8")as file:
-            resDataJSON = json.load(file)
-        self.reservationCache = resDataJSON
-        return resDataJSON
+    # def _readFile(self) -> list:
+    #     """Returns reservations already loaded or reads them from the file."""
+    #     if self.reservationCache != None:
+    #         return self.reservationCache
+    #     with open(self.resFile, "r", newline="", encoding="utf-8")as file:
+    #         resDataJSON = json.load(file)
+    #     self.reservationCache = resDataJSON
+    #     return resDataJSON
 
 
-    def _writeFile(self, saved):
-        """Saves the updated reservations to the file."""
-        with open(self.resFile, "w", encoding="utf-8") as file:
-            json.dump(saved, file, indent=4, ensure_ascii=False)
-        self.reservationCache = saved
+    # def _writeFile(self, saved):
+    #     """Saves the updated reservations to the file."""
+    #     with open(self.resFile, "w", encoding="utf-8") as file:
+    #         json.dump(saved, file, indent=4, ensure_ascii=False)
+    #     self.reservationCache = saved
 
     def _toDict(self, reservation):
         """Turns a reservation into a dictionary and its dates into strings."""

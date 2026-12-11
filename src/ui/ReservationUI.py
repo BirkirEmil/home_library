@@ -60,8 +60,6 @@ class ReservationUI:
                 if not bookID.isdigit():
                     self.fancyTerminal.resetAfterError("Wrong input, try again")
                     continue
-                memberID = int(memberID)
-                bookID = int(bookID)
                 #sending info to logicWrapper
                 try:
                     reservation = self.logicWrapper.registerReserve(memberID, bookID)
@@ -99,7 +97,6 @@ class ReservationUI:
             if not bookID.isdigit():
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
                 self.listBookReserve()
-            bookID = int(bookID)
             try:
                 book = self.logicWrapper.infoBook(bookID)
                 reservations = self.logicWrapper.listBookReserve(bookID)
@@ -129,7 +126,6 @@ class ReservationUI:
         if not memberID.isdigit():
             self.fancyTerminal.resetAfterError("Wrong input, try again")
             self.listMemberReserve()
-        memberID = int(memberID)
         try:
             self.logicWrapper.infoMember(memberID) #logic ætti að raise ef memberid ekki til
             reservations = self.logicWrapper.listMemberReserve(memberID)
@@ -157,7 +153,6 @@ class ReservationUI:
         if not memberID.isdigit():
             self.fancyTerminal.resetAfterError("Wrong input, try again")
             self.cancelReserve()
-        memberID = int(memberID)
         #Get a list of a member's reservations
         try:
             reservations = self.logicWrapper.listMemberReserve(memberID)
@@ -173,7 +168,6 @@ class ReservationUI:
             if not bookID.isdigit():
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
                 self.cancelReserve()
-            bookID = int(bookID)
             self.logicWrapper.cancelReserve(memberID, bookID)
             book = self.logicWrapper.infoBook(bookID)
         except LibraryError as error:
