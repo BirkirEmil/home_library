@@ -7,18 +7,19 @@ class PhysicalCopyData:
 
     copyCache: list = None
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.helpers = Helpers()
         self.fileName = "copies.json"
 
-    def saveCopy(self, copy):
+    def saveCopy(self, copy: PhysicalCopyCopy) -> PhysicalCopyCopy:
         """Adds a new physical copy to the end of the file"""
         saved = self.helpers._readFile(self.fileName)
         saved.append(self._toDict(copy))
         self._writeFile(saved)
         return copy
         
-    def updateCopy(self, physicalCopy):
+    def updateCopy(self, physicalCopy: PhysicalCopy) -> PhysicalCopy:
+        """Updeates new information about copy info"""
         saved = self.helpers._readFile(self.fileName)
         for i in range(len(saved)):
             copy = saved[i]
@@ -28,8 +29,8 @@ class PhysicalCopyData:
                 return physicalCopy
         raise NotFoundError("Physical copy not found")
     
-    def loadCopies(self):
-        """Gets all copies"""
+    def loadCopies(self) -> list[PhysicalCopy]:
+        """Gets all physical copies"""
         result = []
         for c in self.helpers._readFile(self.fileName):
             copy = self._fromDict(c)
@@ -46,12 +47,12 @@ class PhysicalCopyData:
         return copyDataJSON
 
 
-    def _writeFile(self, saved):
+    def _writeFile(self, saved: list) -> None:
         with open("../dataFiles/copies.json", "w", encoding="utf-8") as file:
             json.dump(saved, file, indent=4, ensure_ascii=False)
         self.copyCache = saved
 
-    def _toDict(self, copy):
+    def _toDict(self, copy: PhysicalCopy) -> dict:
         return {
             "bookID": copy.bookID,
             "branchID": copy.branchID,
@@ -59,7 +60,7 @@ class PhysicalCopyData:
             "copyTitle": copy.copyTitle,
             "copyStatus": copy.copyStatus,
         }
-    def _fromDict(self, copy):
+    def _fromDict(self, copy: dict) -> PhysicalCopy:
         status = PhysicalCopy.AVAILABLE
         return PhysicalCopy(
             bookID= copy["bookID"],

@@ -42,7 +42,7 @@ class BranchData:
         return copyList
 
 
-    def loadCopiesOfBook(self, bookID): # wtf is this doing here? needs docstring and type hints
+    def loadCopiesOfBook(self, bookID: int) -> list[PhysicalCopy]: # wtf is this doing here? needs docstring and type hints
         """Returns how many physical copies are of a physical copy and at whatt branch they are at."""
         branches: dict[str, dict[str, str, int, list[PhysicalCopy]]] = self.helpers._readFile(self.fileName)
         copies = []
