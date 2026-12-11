@@ -21,6 +21,7 @@ class BookUI:
 
 
     def menuBook(self) -> None:
+        """Shows the book menu and handles the selected action."""
         while True:
             self.fancyTerminal.bannerClear()
             print(
@@ -98,7 +99,7 @@ class BookUI:
 
 
     def _bookEdit(self, book: Book) -> None:
-        """"""
+        """Lets the user edit and save a book's details."""
         inMotion = True
         while inMotion:
             print(

@@ -11,7 +11,7 @@ from ui.ReservationUI import ReservationUI
 from logic.LogicWrapper import LogicWrapper
 
 class MainMenuUI:
-    def __init__(self):
+    def __init__(self) -> None:
         self.fancyTerminal = FancyTerminal()
         self.logicWrapper = LogicWrapper()
 
@@ -28,7 +28,8 @@ class MainMenuUI:
 #        self.fineMenu = FinesUI(self._prompt, self.menuMainMenu,
 #                                   self.fancyTerminal, self.logicWrapper)
 
-    def _prompt(self, question: any) -> str:
+    def _prompt(self, question: str) -> str:
+        """Read a stripped response and return 'back' when the user enters 'q'."""
         answer = input(f"{question}").strip()
         if answer.lower() == "q":
             return "back"
@@ -36,6 +37,7 @@ class MainMenuUI:
             return answer
 
     def menuMainMenu(self) -> None:
+        """Display the main menu and open the selected submenu."""
         while True:
             self.fancyTerminal.resetCrumbs()
             self.fancyTerminal.bannerClear()

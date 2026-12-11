@@ -6,18 +6,16 @@ from models.exceptions import NotFoundError, AlreadyExistsError
 
 
 class BookLogic:
-    def __init__(self, dataWrapper):
+    def __init__(self, dataWrapper) -> None:
         self.dataWrapper = dataWrapper
 
-
-    def listBooks(self):
+    def listBooks(self) -> list[Book]:
         """Gets and returns information about all books.
         Does not need to touch the information being passed along.
         """
         return self.dataWrapper.listBooks()
 
-
-    def infoBook(self, bookID):
+    def infoBook(self, bookID: int) -> Book:
         """Gets a list with information about all books.
         Goes through the list of books, finds the right one and returns it.
         """
@@ -28,7 +26,6 @@ class BookLogic:
                 return book
 
         raise NotFoundError("ID does not exist, please try again")
-
 
     def listBookCopies(self, bookID: str) -> list[PhysicalCopy]:
         """Gets information about all copies from all books.
@@ -43,8 +40,7 @@ class BookLogic:
 
         return copyList
 
-
-    def registerBook(self, newBook):
+    def registerBook(self, newBook: Book) -> Book:
         """Checks, sends and returns a new book.
 
         and sends information to the data wrapper so it can make the ID,
@@ -55,21 +51,23 @@ class BookLogic:
             if newBook.bookAuthor == author.authorName:
                 newBook.authorID = author.authorID
             else:
-                newBook.authorID = str(max((int(branch.authorID) for branch in existingAuthors), default=0) + 1)
+                newBook.authorID = str(
+                    max((int(branch.authorID) for branch in existingAuthors), default=0)
+                    + 1
+                )
         existingBooks: list[Book] = self.dataWrapper.listBooks()
         for book in existingBooks:
             if newBook.bookTitle == book.bookTitle:
                 raise AlreadyExistsError("Book is already in the system")
             else:
-                newBook.bookID = str(max((int(branch.bookID) for branch in existingBooks), default=0) + 1)
+                newBook.bookID = str(
+                    max((int(branch.bookID) for branch in existingBooks), default=0) + 1
+                )
         return self.dataWrapper.registerBook(newBook)
 
-
-
-    def editBook(self, newBookInfo):
+    def editBook(self, newBookInfo: Book) -> Book:
         """Recieves information about what to change, changes it and sends the changes.
         Does not need to touch the information being passed along.
         """
 
         return self.dataWrapper.editBook(newBookInfo)
-

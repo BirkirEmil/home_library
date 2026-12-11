@@ -58,7 +58,7 @@ class ReservationLogic:
                 return reservation
         raise NotFoundError("No active reservation found for that member and book")
     
-    def notifyCopyAvailable(self, bookID: int) -> Reservation:
+    def notifyCopyAvailable(self, bookID: int) -> Reservation | None:
         """Called when a copy of a book is available, sets expiration date for the first waiting reservation."""
         for reservation in self.dataWrapper.listBookReserve(bookID):
             if reservation.expirationDate is None:

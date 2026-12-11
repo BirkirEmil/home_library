@@ -16,7 +16,8 @@ class LoanUI:
 
 
 
-    def menuLoan(self):
+    def menuLoan(self) -> None:
+        """Show the loan menu and run the selected action."""
         while True:
             self.fancyTerminal.topBanner(self)
             print("Loans: \n"
@@ -43,7 +44,7 @@ class LoanUI:
                 print("Invalid input, Please try again")        
 
         
-    def registerLoan(self):
+    def registerLoan(self) -> None:
         """Create a new loan.
                 Gets information about the new loan and sends it to the wrapper."""
         self.fancyTerminal.topBanner(self)
@@ -75,7 +76,7 @@ class LoanUI:
                 return
 
 
-    def listLoans(self):
+    def listLoans(self) -> None:
         """Returns a list of all registered loans."""
         self.fancyTerminal.topBanner(self)
         print("View all Current Loans:")
@@ -89,7 +90,7 @@ class LoanUI:
                   items["MemberID"])
 
 
-    def listLoanMember(self):
+    def listLoanMember(self) -> None:
         """Returns a list of all loans for a spesific member."""
         self.fancyTerminal.topBanner(self)
         member = int(input("Please enter member ID: "))
@@ -105,7 +106,7 @@ class LoanUI:
 
 
 
-    def infoLoanCopy(self):
+    def infoLoanCopy(self) -> None:
         """Returns all loan information of a book copy."""
         self.fancyTerminal.topBanner(self)
         print("Information of Loaned Copy:")
@@ -122,7 +123,7 @@ class LoanUI:
             print(f"Copy ID: {copy.copyID}, Loan date: {copy.loanDate}, Due date: {copy.loanDueDate}, fineStatus: {copy.status}")
 
 
-    def registerReturnCopy(self):
+    def registerReturnCopy(self) -> None:
         """Allows to returns of a book copy by entering a valid physical book copy ID."""
         self.fancyTerminal.topBanner(self)
         print("Register Return:")
@@ -133,7 +134,7 @@ class LoanUI:
 
         print(registerReturn)
 
-    def listCurrentOverdues(self):
+    def listCurrentOverdues(self) -> None:
         """Returns a list of all overdue loans."""
         self.fancyTerminal.topBanner()
 

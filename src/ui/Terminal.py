@@ -25,7 +25,7 @@ class FancyTerminal:
     It clears the screen, builds the banner, handles printing errors and makes bread crumbs.
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.trail = ["Main Menu"]
 
 
@@ -88,6 +88,7 @@ class FancyTerminal:
         self.topBanner()
 
     def resetAfterError(self, errorMessage) -> None:
+        """Redraw the banner and display the error message."""
         self.bannerClear()
         print(f"{Colours.WARNING}{errorMessage}{Colours.ENDC}")
         print()
