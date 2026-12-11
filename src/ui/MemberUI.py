@@ -133,6 +133,7 @@ class MemberUI:
 
             elif choice == "back":
                 return
+
             else:
                 self.fancyTerminal.resetAfterError("Invalid input, please try again")
                 input("Press 'Enter' to try again: ")
@@ -184,7 +185,7 @@ class MemberUI:
                         f"│ Email Address: │ {newMember.memberEmail: <29}│\n"
                         f"└{"─"*16}┴{"─"*30}┘\n")
 
-                input("Press 'Enter' to try again: ")
+                input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 self.menuMember()
@@ -197,7 +198,7 @@ class MemberUI:
             print("Find and View Member: \n")
             try:
                 self._printMembers()
-            except FileNotFoundError as error:
+            except FileNotFoundError:
                 self.fancyTerminal.resetAfterError("Json file not found")
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
@@ -275,7 +276,7 @@ class MemberUI:
         print("All Members: \n")
         try:
             self._printMembers()
-        except FileNotFoundError as error:
+        except FileNotFoundError:
             self.fancyTerminal.resetAfterError("Json file not found")
             input("Press 'Enter' to go back: ")
             self.fancyTerminal.removeCrumb()
@@ -292,7 +293,7 @@ class MemberUI:
             print("Update Info on an Existing Member: \n")
             try:
                 self._printMembers()
-            except FileNotFoundError as error:
+            except FileNotFoundError:
                 self.fancyTerminal.resetAfterError("Json file not found")
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()

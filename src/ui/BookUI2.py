@@ -76,7 +76,8 @@ class BookUI:
 
             else:
                 self.fancyTerminal.resetAfterError("Invalid input, please try again")
-
+                input("Press 'Enter' to try again: ")
+                self.fancyTerminal.bannerClear()
 
     def _printBooks(self) -> None:
             """Prints a list of all books in system"""
@@ -124,30 +125,35 @@ class BookUI:
                     change: str = self._prompt("Please enter new Title: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.bannerClear()
                         return
                     book.bookTitle = change
                 elif selection == "2":
                     change: str = self._prompt("Please enter new ISBN: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.bannerClear()
                         return
                     book.bookISBN = change
                 elif selection == "3":
                     change: str = self._prompt("Please enter new Author: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.bannerClear()
                         return
                     book.bookAuthor = change
                 elif selection == "4":
                     change: str = self._prompt("Please enter new Category: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.bannerClear()
                         return
                     book.bookCategory = change
                 else:
                     change: str = self._prompt("Please enter new Year: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.bannerClear()
                         return
                     book.bookYear = change
                 try:
@@ -156,14 +162,18 @@ class BookUI:
                     (book.bookTitle, book.bookISBN, book.bookAuthor,
                     book.bookCategory, book.bookYear) = original
                     self.fancyTerminal.resetAfterError(error)
+                    self._prompt("Press 'Enter' to continue: ")
+                    self.fancyTerminal.bannerClear()
                     continue
                 self.fancyTerminal.bannerClear()
                 print("Information Successfully Updated!")
-                print()
+                self._prompt("Press 'Enter' to continue: ")
+                self.fancyTerminal.bannerClear()
             else:
                 self.fancyTerminal.bannerClear()
                 print("Wrong input, try again")
-                print()
+                self._prompt("Press 'Enter' to continue: ")
+                self.fancyTerminal.bannerClear()
 
 
     def listAllBooks(self) -> None:
@@ -193,9 +203,13 @@ class BookUI:
                 bookInfo: Book = self.logicWrapper.infoBook(bookID)
             except NotFoundError as error:
                 self.fancyTerminal.resetAfterError(error)
+                self._prompt("Press 'Enter' to continue: ")
+                self.fancyTerminal.bannerClear()
                 continue
             except ValueError as error:
                 self.fancyTerminal.resetAfterError(error)
+                self._prompt("Press 'Enter' to continue: ")
+                self.fancyTerminal.bannerClear()
                 continue
             self.fancyTerminal.bannerClear()
             print(
@@ -211,14 +225,24 @@ class BookUI:
                 )
             print()
             choice = self._prompt("Do you want to edit the book? y/n ")
-            if choice.lower() == "y":
+            if choice == "back":
+                self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
+                return
+            elif choice.lower() == "y":
                 self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.addCrumb("Edit")
                 self.fancyTerminal.bannerClear()
                 self._bookEdit(bookInfo)
-            else:
+            elif choice.lower() == "n":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
+            else:
+                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                input("Press 'Enter' to try again: ")
+                self.fancyTerminal.bannerClear()
+                continue
 
 
     def listBookCopies(self) -> None:
@@ -245,7 +269,7 @@ class BookUI:
             bookCopies: list[PhysicalCopy] = self.logicWrapper.listBookCopies(bookID)
             if not bookCopies:
                 self.fancyTerminal.resetAfterError("This book does not have physical copies yet")
-                input("Press 'Enter' to go back to the book menu: ")
+                input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 continue
             else:
@@ -278,27 +302,33 @@ class BookUI:
                 self.fancyTerminal.resetAfterError(error)
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
             print("Register a new book: ")
             bookTitle = self._prompt("Book title: ")
             if bookTitle == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
             bookYear = self._prompt("Book Year: ")
             if bookYear == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
             bookISBN = self._prompt("Book ISBN: ")
             if bookISBN == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
             bookCategory = self._prompt("Book Category: ")
             if bookCategory == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
             bookAuthor = self._prompt("Book Author: ")
             if bookAuthor == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
             book: Book = Book(bookTitle = bookTitle,
                                 bookYear = bookYear,
@@ -342,10 +372,12 @@ class BookUI:
             if checkIfMissing:
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
             bookID: str = self._prompt("Please enter book ID to modify: ")
             if bookID == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
             try:
                 book: Book = self.logicWrapper.infoBook(bookID)
@@ -353,9 +385,12 @@ class BookUI:
                 self.fancyTerminal.resetAfterError(error)
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 continue
             except ValueError as error:
                 self.fancyTerminal.resetAfterError(error)
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.bannerClear()
                 continue
             self.fancyTerminal.bannerClear()
             self._bookEdit(book)
@@ -376,12 +411,14 @@ class BookUI:
             bookID = self._prompt("Enter bookID: ")
             if bookID == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
             self.fancyTerminal.bannerClear()
             self.branchUI._printBranches(self)
             branchID = self._prompt("Enter branchID: ")
             if branchID == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
             newCopy = self.logicWrapper.registerCopy(bookID, branchID)
 
