@@ -1,5 +1,6 @@
 from typing import Callable, TYPE_CHECKING
 from models.book import Book
+from models.physicalCopy import PhysicalCopy
 from models.exceptions import NotFoundError, AlreadyExistsError
 
 from ui.BranchUI import BranchUI
@@ -24,6 +25,7 @@ class BookUI:
 
 
     def menuBook(self) -> None:
+        """Shows the book menu and handles the selected action."""
         while True:
             self.fancyTerminal.bannerClear()
             print(
@@ -99,7 +101,7 @@ class BookUI:
 
 
     def _bookEdit(self, book: Book) -> None:
-        """"""
+        """Lets the user edit and save a book's details."""
         inMotion = True
         while inMotion:
             print(
@@ -188,7 +190,7 @@ class BookUI:
                 self.fancyTerminal.removeCrumb()
                 return
             try:
-                bookInfo: Book = self.logicWrapper.infoBook(int(bookID))
+                bookInfo: Book = self.logicWrapper.infoBook(bookID)
             except NotFoundError as error:
                 self.fancyTerminal.resetAfterError(error)
                 continue
@@ -346,7 +348,7 @@ class BookUI:
                 self.fancyTerminal.removeCrumb()
                 return
             try:
-                book: Book = self.logicWrapper.infoBook(int(bookID))
+                book: Book = self.logicWrapper.infoBook(bookID)
             except NotFoundError as error:
                 self.fancyTerminal.resetAfterError(error)
                 input("Press 'Enter' to go back: ")

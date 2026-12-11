@@ -46,7 +46,7 @@ class ReservationUI:
                 self.menuMainMenu()        
 
 
-    def registerReserve(self):
+    def registerReserve(self) -> None:
         """Gets the member's and the book's IDs and registers a reservation"""
         try:
             while True:
@@ -91,7 +91,7 @@ class ReservationUI:
                 self.menuReservation()
 
 
-    def listBookReserve(self):
+    def listBookReserve(self) -> None:
         """Displays active reservations of a particular book"""
         print("View Reservations For a Book:")
         try:
@@ -119,7 +119,7 @@ class ReservationUI:
                 self.menuReservation()
 
 
-    def listMemberReserve(self):
+    def listMemberReserve(self) -> None:
         """Displays active reservations of a particular member"""
         print("View Reservations for a Member:")
         try:
@@ -147,7 +147,7 @@ class ReservationUI:
         
 
 
-    def cancelReserve(self):
+    def cancelReserve(self) -> None:
         """Cancels a particular active reservation of a particular member"""
         print("Cancel Reservation:")
         try:
@@ -198,7 +198,7 @@ class ReservationUI:
         
         
     def _printMemberReservations(self, reservations) -> None:
-        """"""
+        """Print a member's reservations with book titles, dates, and statuses."""
         print(f"┌{"─"*9}┬{"─"*25}┬{"─"*21}┬{"─"*11}┐")
         print(f"│ {"BOOK ID": <8}│ {"TITLE": <24}│ {"RESERVED ON": <20}│ {"STATUS": <10}│")
         print(f"├{"─"*9}┼{"─"*25}┼{"─"*21}┼{"─"*11}┤")

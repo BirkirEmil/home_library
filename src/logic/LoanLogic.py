@@ -3,10 +3,10 @@ from data.DataWrapper import DataWrapper
 from datetime import date, timedelta
 
 class LoanLogic:
-    def __init__(self, dataWrapper: DataWrapper):
+    def __init__(self, dataWrapper: DataWrapper) -> None:
         self.dataWrapper = dataWrapper
 
-    def registerLoan(self, memberID, copyID):
+    def registerLoan(self, memberID: int, copyID: int) -> Loan | str | None:
         """Register a 30 day loan for the given member and copy of book. 
         Return the loan on success. Otherwhise, return the data wrappers result. """
 
@@ -28,14 +28,14 @@ class LoanLogic:
         return result
 #-----------------------------------------------------------------------------------------------------
     
-    def listLoans(self):
+    def listLoans(self)  -> list[Loan]:
         """Returns a list of all current loans."""
         loans = self.dataWrapper.listLoans()
         return loans
 
 #-----------------------------------------------------------------------------------------------------
 
-    def listLoanMember(self, memberID):
+    def listLoanMember(self, memberID: int) -> list[Loan]:
         """Returns the loans for the given member."""
         loans = self.dataWrapper.listLoanMember(memberID)
         return loans
@@ -43,14 +43,14 @@ class LoanLogic:
 #-----------------------------------------------------------------------------------------------------
     
     # Combined infoLoanCopy and listLoanCopyHistory to one
-    def infoLoanCopy(self, copyID):
+    def infoLoanCopy(self, copyID: int) -> Loan | None:
         """Returns the loan history for the given copy."""
         return self.dataWrapper.infoLoanCopy(copyID)
 
 
 #-----------------------------------------------------------------------------------------------------
     
-    def registerReturnCopy(self, copyID):
+    def registerReturnCopy(self, copyID: int) -> str:
         """Record the copy's return and report whether it was on loan. """
         data = self.dataWrapper.registerReturnCopy(copyID)
 
@@ -62,7 +62,7 @@ class LoanLogic:
 
 #-----------------------------------------------------------------------------------------------------
 
-    def updateLoanStatus(self, loan):
+    def updateLoanStatus(self, loan: Loan) -> Loan:
         """Update the loan status based on its due date and return the loan.
 
         Returned loans keep their status. Other loans are Late after the
@@ -79,7 +79,7 @@ class LoanLogic:
 
 #-----------------------------------------------------------------------------------------------------
 
-    def existsMemberIDLoan(self, memberID):
+    def existsMemberIDLoan(self, memberID: int) -> bool:
         """Returns wether a member with the given ID exists.
         Asks the dataWrapper whether the ID exists."""
         member = self.dataWrapper.infoMember(memberID)
@@ -92,7 +92,7 @@ class LoanLogic:
 
 #-----------------------------------------------------------------------------------------------------
 
-    def existsCopyIDLoan(self, copyID):
+    def existsCopyIDLoan(self, copyID: int) -> bool:
         """Asks the dataWrapper whether the ID exists."""
         copy = self.dataWrapper.infoCopy()
 

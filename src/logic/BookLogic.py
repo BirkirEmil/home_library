@@ -17,6 +17,6 @@ class BookLogic:
         """Returns the book with the given ID, or None if none is found."""
         return self.dataWrapper.infoBook(bookID)
 
-    def editBook(self, book: Book) -> bool:
-        """Updates an existing book and returns whether the update succeeded."""
+    def editBook(self, book: Book) -> Book:
+        """Updates an existing book and returns the updated book."""
         return self.dataWrapper.editBook(book)

@@ -73,7 +73,7 @@ class DataWrapper:
 
     def infoBook(self, bookID: int) -> Book | None:
         """Return the book with this ID, if it exists."""
-        return self.bookData.loadBookInfo(bookID)
+        return self.bookData2.loadBookInfo(bookID)
 
     def editBook(self, newBookInfo: Book) -> bool:
         """Save changes to an existing book."""
