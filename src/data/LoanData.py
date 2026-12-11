@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 from models.loan import Loan
 
 class LoanData:
+    """Saves loan information to loan file and retrieves information and returns to logic layer"""
 
     cache:list = None
     

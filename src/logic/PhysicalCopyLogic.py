@@ -4,8 +4,8 @@ from logic.BookLogic2 import BookLogic
 
 
 class PhysicalCopyLogic:
-    """VANTAR"""
-    
+    """Sorts and edits physical copy data and sends to the data layer for saving and the UI layer to display"""
+
     def __init__(self, dataWrapper: DataWrapper, bookLogic2: BookLogic) -> None:
         self.dataWrapper = dataWrapper
         self.bookLogic2 = bookLogic2

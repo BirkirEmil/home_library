@@ -3,7 +3,7 @@ from data.DataWrapper import DataWrapper
 from datetime import date, timedelta
 
 class LoanLogic:
-    """VANTAR"""
+    """Sorts and edits loan data and sends to the data layer for saving and the UI layer to display"""
 
     def __init__(self, dataWrapper: DataWrapper) -> None:
         self.dataWrapper = dataWrapper

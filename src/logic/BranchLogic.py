@@ -5,13 +5,12 @@ from models.exceptions import NotFoundError
 
 
 class BranchLogic:
-    """VANTAR"""
+    """Sorts and edits branch data and sends to the data layer for saving and the UI layer to display"""
     
     def __init__(self, dataWrapper) -> None:
         self.dataWrapper = dataWrapper
 
     def _validZip(self, branchZip: str) -> bool:
-        branchZip = str(branchZip)
         """Checks if Zip code conforms to the Icelandic standard."""
         return len(branchZip) == 3 and branchZip.isdigit()
 

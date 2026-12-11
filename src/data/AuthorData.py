@@ -3,7 +3,7 @@ from models.author import Author
 
 
 class AuthorData:
-    """VANTAR"""
+    """Saves author information to author file and retrieves information and returns to logic layer"""
 
     def __init__(self) -> None:
         self.helpers = Helpers()

@@ -2,7 +2,7 @@ from models.category import Category
 
 
 class CategoryLogic:
-    """VANTAR"""
+    """Sorts and edits category data and sends to the data layer for saving and the UI layer to display"""
     
     def __init__(self, dataWrapper) -> None:
         self.dataWrapper = dataWrapper

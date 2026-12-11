@@ -5,7 +5,7 @@ from models.exceptions import NotFoundError, AlreadyExistsError
 
 
 class BookLogic:
-    """VANTAR"""
+    """Sorts and edits book data and sends to the data layer for saving and the UI layer to display"""
     
     def __init__(self, dataWrapper) -> None:
         self.dataWrapper = dataWrapper

@@ -10,8 +10,9 @@ if TYPE_CHECKING:
     from logic.LogicWrapper import LogicWrapper
 
 class BookUI:
-    """VANTAR"""
-    
+    """Displays the user's book-related options in the system, such as 
+    registering a book, removing a book and viewing information related to them"""
+
     def __init__(
         self, _prompt: Callable,
         menuMainMenu: Callable,
@@ -35,7 +36,7 @@ class BookUI:
                 "[1] List all Books\n"
                 "[2] View Info on Any Book\n"
                 "[3] List all Copies of a Book\n"
-                "[4] Register a New Book\n"
+                "[4] Register a new Book\n"
                 "[5] Update Info on an Existing Book\n"
                 "[6] Register a new Copy\n"
             )

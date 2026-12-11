@@ -5,8 +5,8 @@ import re
 
 
 class MemberLogic:
-    """VANTAR"""
-    
+    """Sorts and edits member data and sends to the data layer for saving and the UI layer to display"""
+
     def __init__(self, dataWrapper: DataWrapper) -> None:
         self.dataWrapper = dataWrapper
 

@@ -9,7 +9,8 @@ from ui.ReservationUI import ReservationUI
 from logic.LogicWrapper import LogicWrapper
 
 class MainMenuUI:
-    """VANTAR"""
+    """Displays the systems main menu and gives access to all its operations.
+     Acts as the program's main loop."""
 
     def __init__(self) -> None:
         self.fancyTerminal = FancyTerminal()
@@ -41,7 +42,7 @@ class MainMenuUI:
             self.fancyTerminal.bannerClear()
             print(
                 "Welcome, what do you want to do?\n\n"
-                "[1] Member\n"
+                "[1] Members\n"
                 "[2] Books \n"
                 "[3] Loans \n"
                 "[4] Reservations\n"

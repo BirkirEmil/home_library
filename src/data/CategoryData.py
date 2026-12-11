@@ -3,7 +3,7 @@ from data.Helper import Helpers
 
 
 class CategoryData:
-    """VANTAR"""
+    """Saves category information to category file and retrieves information and returns to logic layer"""
 
     def __init__(self) -> None:
         self.helpers = Helpers()

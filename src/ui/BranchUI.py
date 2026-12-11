@@ -10,7 +10,8 @@ if TYPE_CHECKING:
 
 
 class BranchUI:
-    """VANTAR"""
+    """Displays the user's branch-related options in the system, such as 
+    registering a branch, editing and viewing information related to them"""
 
     def __init__(
         self,

@@ -1,11 +1,11 @@
 from models.reservation import Reservation
-import json
 from datetime import date
 from models.exceptions import NotFoundError
 from data.Helper import Helpers
 
 
 class ReservationData:
+    """Saves reservation information to reservation file and retrieves information and returns to logic layer"""
 
     reservationCache:list = None
 

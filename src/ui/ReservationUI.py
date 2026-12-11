@@ -4,6 +4,8 @@ from ui.Terminal import FancyTerminal
 from models.exceptions import LibraryError
 
 class ReservationUI:
+    """Displays the user's options regarding reservations in the system, such as 
+    registering or cancelling a reservation and viewing information related to them"""
 
     def __init__(
         self,

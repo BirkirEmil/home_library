@@ -6,8 +6,8 @@ from data.Helper import Helpers
 
 
 class BookData:
-    """VANTAR"""
-    
+    """Saves book information to book file and retrieves information and returns to logic layer"""
+
     def __init__(self) -> None:
         self.helpers = Helpers()
         self.fileName = "bookData.json"

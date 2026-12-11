@@ -7,8 +7,8 @@ from logic.MemberLogic import MemberLogic
 
 
 class ReservationLogic:
-    """VANTAR"""
-    
+    """Sorts and edits reservation data and sends to the data layer for saving and the UI layer to display"""
+
     def __init__(self, dataWrapper : DataWrapper, bookLogic2 : BookLogic, memberLogic : MemberLogic) -> None:
         self.dataWrapper = dataWrapper
         self.bookLogic2 = bookLogic2

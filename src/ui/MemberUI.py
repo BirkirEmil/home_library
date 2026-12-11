@@ -8,6 +8,9 @@ if TYPE_CHECKING:
 
 
 class MemberUI:
+    """Displays the user's member-related options in the system, such as 
+    registering a member, editing and viewing information related to them"""
+
     def __init__(
         self,
         _prompt: Callable,

@@ -3,7 +3,7 @@ from models.exceptions import NotFoundError
 from data.Helper import Helpers
 
 class PhysicalCopyData:
-    """VANTAR"""
+    """Saves physical copy information to physical copy file and retrieves information and returns to logic layer"""
 
     copyCache: list = None
 

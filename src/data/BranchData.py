@@ -6,7 +6,7 @@ from data.Helper import Helpers
 
 
 class BranchData:
-    """VANTAR"""
+    """Saves branch information to branch file and retrieves information and returns to logic layer"""
 
     def __init__(self):
         self.helpers = Helpers()

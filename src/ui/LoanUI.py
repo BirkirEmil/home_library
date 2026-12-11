@@ -4,6 +4,9 @@ from ui.Terminal import FancyTerminal
 
 
 class LoanUI:
+    """Displays the user's loan-related options in the system, such as 
+    registering a loan or return of a copy and viewing information related to them"""
+    
     def __init__(
         self,
         _prompt: Callable,
@@ -25,7 +28,7 @@ class LoanUI:
                 "[1] Register Loan\n"
                 "[2] Member with Loans\n"
                 "[3] Information of Loaned Copy\n"
-                "[4] Return Loan"
+                "[4] Return Loaned Copy"
             )
             choice = input("Please choose an action [1-4]:\t").strip()
             print()
