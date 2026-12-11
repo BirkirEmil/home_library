@@ -1,0 +1,1087 @@
+[
+    {
+        "copyID": "1",
+        "bookID": "1",
+        "branchID": "1",
+        "copyTitle": "1984",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "2",
+        "bookID": "1",
+        "branchID": "2",
+        "copyTitle": "1984",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "3",
+        "bookID": "1",
+        "branchID": "3",
+        "copyTitle": "1984",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "4",
+        "bookID": "1",
+        "branchID": "5",
+        "copyTitle": "1984",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "5",
+        "bookID": "2",
+        "branchID": "1",
+        "copyTitle": "Animal Farm",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "6",
+        "bookID": "2",
+        "branchID": "3",
+        "copyTitle": "Animal Farm",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "7",
+        "bookID": "2",
+        "branchID": "5",
+        "copyTitle": "Animal Farm",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "8",
+        "bookID": "3",
+        "branchID": "2",
+        "copyTitle": "Pride and Prejudice",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "9",
+        "bookID": "3",
+        "branchID": "4",
+        "copyTitle": "Pride and Prejudice",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "10",
+        "bookID": "3",
+        "branchID": "6",
+        "copyTitle": "Pride and Prejudice",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "11",
+        "bookID": "4",
+        "branchID": "1",
+        "copyTitle": "To Kill a Mockingbird",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "12",
+        "bookID": "4",
+        "branchID": "3",
+        "copyTitle": "To Kill a Mockingbird",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "13",
+        "bookID": "4",
+        "branchID": "4",
+        "copyTitle": "To Kill a Mockingbird",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "14",
+        "bookID": "5",
+        "branchID": "1",
+        "copyTitle": "The Great Gatsby",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "15",
+        "bookID": "5",
+        "branchID": "6",
+        "copyTitle": "The Great Gatsby",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "16",
+        "bookID": "6",
+        "branchID": "1",
+        "copyTitle": "Brave New World",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "17",
+        "bookID": "6",
+        "branchID": "3",
+        "copyTitle": "Brave New World",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "18",
+        "bookID": "7",
+        "branchID": "4",
+        "copyTitle": "Fahrenheit 451",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "19",
+        "bookID": "7",
+        "branchID": "5",
+        "copyTitle": "Fahrenheit 451",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "20",
+        "bookID": "8",
+        "branchID": "3",
+        "copyTitle": "The Catcher in the Rye",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "21",
+        "bookID": "8",
+        "branchID": "5",
+        "copyTitle": "The Catcher in the Rye",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "22",
+        "bookID": "9",
+        "branchID": "2",
+        "copyTitle": "Frankenstein",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "23",
+        "bookID": "9",
+        "branchID": "3",
+        "copyTitle": "Frankenstein",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "24",
+        "bookID": "10",
+        "branchID": "2",
+        "copyTitle": "Rebecca",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "25",
+        "bookID": "10",
+        "branchID": "5",
+        "copyTitle": "Rebecca",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "26",
+        "bookID": "11",
+        "branchID": "1",
+        "copyTitle": "The Hobbit",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "27",
+        "bookID": "11",
+        "branchID": "2",
+        "copyTitle": "The Hobbit",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "28",
+        "bookID": "11",
+        "branchID": "4",
+        "copyTitle": "The Hobbit",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "29",
+        "bookID": "11",
+        "branchID": "5",
+        "copyTitle": "The Hobbit",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "30",
+        "bookID": "11",
+        "branchID": "6",
+        "copyTitle": "The Hobbit",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "31",
+        "bookID": "12",
+        "branchID": "1",
+        "copyTitle": "The Fellowship of the Ring",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "32",
+        "bookID": "12",
+        "branchID": "3",
+        "copyTitle": "The Fellowship of the Ring",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "33",
+        "bookID": "12",
+        "branchID": "6",
+        "copyTitle": "The Fellowship of the Ring",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "34",
+        "bookID": "13",
+        "branchID": "1",
+        "copyTitle": "Harry Potter and the Philosopher's Stone",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "35",
+        "bookID": "13",
+        "branchID": "2",
+        "copyTitle": "Harry Potter and the Philosopher's Stone",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "36",
+        "bookID": "13",
+        "branchID": "3",
+        "copyTitle": "Harry Potter and the Philosopher's Stone",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "37",
+        "bookID": "13",
+        "branchID": "4",
+        "copyTitle": "Harry Potter and the Philosopher's Stone",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "38",
+        "bookID": "13",
+        "branchID": "5",
+        "copyTitle": "Harry Potter and the Philosopher's Stone",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "39",
+        "bookID": "13",
+        "branchID": "6",
+        "copyTitle": "Harry Potter and the Philosopher's Stone",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "40",
+        "bookID": "14",
+        "branchID": "1",
+        "copyTitle": "Harry Potter and the Chamber of Secrets",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "41",
+        "bookID": "14",
+        "branchID": "2",
+        "copyTitle": "Harry Potter and the Chamber of Secrets",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "42",
+        "bookID": "14",
+        "branchID": "4",
+        "copyTitle": "Harry Potter and the Chamber of Secrets",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "43",
+        "bookID": "14",
+        "branchID": "6",
+        "copyTitle": "Harry Potter and the Chamber of Secrets",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "44",
+        "bookID": "15",
+        "branchID": "1",
+        "copyTitle": "Dune",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "45",
+        "bookID": "15",
+        "branchID": "4",
+        "copyTitle": "Dune",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "46",
+        "bookID": "15",
+        "branchID": "5",
+        "copyTitle": "Dune",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "47",
+        "bookID": "16",
+        "branchID": "1",
+        "copyTitle": "The Hitchhiker's Guide to the Galaxy",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "48",
+        "bookID": "16",
+        "branchID": "2",
+        "copyTitle": "The Hitchhiker's Guide to the Galaxy",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "49",
+        "bookID": "16",
+        "branchID": "4",
+        "copyTitle": "The Hitchhiker's Guide to the Galaxy",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "50",
+        "bookID": "17",
+        "branchID": "4",
+        "copyTitle": "The Name of the Wind",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "51",
+        "bookID": "17",
+        "branchID": "5",
+        "copyTitle": "The Name of the Wind",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "52",
+        "bookID": "18",
+        "branchID": "1",
+        "copyTitle": "Project Hail Mary",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "53",
+        "bookID": "18",
+        "branchID": "2",
+        "copyTitle": "Project Hail Mary",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "54",
+        "bookID": "18",
+        "branchID": "3",
+        "copyTitle": "Project Hail Mary",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "55",
+        "bookID": "18",
+        "branchID": "4",
+        "copyTitle": "Project Hail Mary",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "56",
+        "bookID": "18",
+        "branchID": "6",
+        "copyTitle": "Project Hail Mary",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "57",
+        "bookID": "19",
+        "branchID": "2",
+        "copyTitle": "The Martian",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "58",
+        "bookID": "19",
+        "branchID": "3",
+        "copyTitle": "The Martian",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "59",
+        "bookID": "19",
+        "branchID": "5",
+        "copyTitle": "The Martian",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "60",
+        "bookID": "20",
+        "branchID": "2",
+        "copyTitle": "A Game of Thrones",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "61",
+        "bookID": "20",
+        "branchID": "3",
+        "copyTitle": "A Game of Thrones",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "62",
+        "bookID": "20",
+        "branchID": "4",
+        "copyTitle": "A Game of Thrones",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "63",
+        "bookID": "21",
+        "branchID": "1",
+        "copyTitle": "The Girl with the Dragon Tattoo",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "64",
+        "bookID": "21",
+        "branchID": "2",
+        "copyTitle": "The Girl with the Dragon Tattoo",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "65",
+        "bookID": "21",
+        "branchID": "3",
+        "copyTitle": "The Girl with the Dragon Tattoo",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "66",
+        "bookID": "22",
+        "branchID": "1",
+        "copyTitle": "Gone Girl",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "67",
+        "bookID": "22",
+        "branchID": "2",
+        "copyTitle": "Gone Girl",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "68",
+        "bookID": "22",
+        "branchID": "3",
+        "copyTitle": "Gone Girl",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "69",
+        "bookID": "22",
+        "branchID": "5",
+        "copyTitle": "Gone Girl",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "70",
+        "bookID": "23",
+        "branchID": "2",
+        "copyTitle": "The Da Vinci Code",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "71",
+        "bookID": "23",
+        "branchID": "3",
+        "copyTitle": "The Da Vinci Code",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "72",
+        "bookID": "23",
+        "branchID": "4",
+        "copyTitle": "The Da Vinci Code",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "73",
+        "bookID": "24",
+        "branchID": "1",
+        "copyTitle": "Murder on the Orient Express",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "74",
+        "bookID": "24",
+        "branchID": "2",
+        "copyTitle": "Murder on the Orient Express",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "75",
+        "bookID": "24",
+        "branchID": "3",
+        "copyTitle": "Murder on the Orient Express",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "76",
+        "bookID": "25",
+        "branchID": "1",
+        "copyTitle": "Jar City",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "77",
+        "bookID": "25",
+        "branchID": "2",
+        "copyTitle": "Jar City",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "78",
+        "bookID": "25",
+        "branchID": "3",
+        "copyTitle": "Jar City",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "79",
+        "bookID": "25",
+        "branchID": "5",
+        "copyTitle": "Jar City",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "80",
+        "bookID": "25",
+        "branchID": "6",
+        "copyTitle": "Jar City",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "81",
+        "bookID": "26",
+        "branchID": "1",
+        "copyTitle": "Silence of the Grave",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "82",
+        "bookID": "26",
+        "branchID": "2",
+        "copyTitle": "Silence of the Grave",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "83",
+        "bookID": "26",
+        "branchID": "5",
+        "copyTitle": "Silence of the Grave",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "84",
+        "bookID": "26",
+        "branchID": "6",
+        "copyTitle": "Silence of the Grave",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "85",
+        "bookID": "27",
+        "branchID": "1",
+        "copyTitle": "Independent People",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "86",
+        "bookID": "27",
+        "branchID": "2",
+        "copyTitle": "Independent People",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "87",
+        "bookID": "27",
+        "branchID": "4",
+        "copyTitle": "Independent People",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "88",
+        "bookID": "27",
+        "branchID": "5",
+        "copyTitle": "Independent People",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "89",
+        "bookID": "28",
+        "branchID": "3",
+        "copyTitle": "Iceland's Bell",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "90",
+        "bookID": "28",
+        "branchID": "6",
+        "copyTitle": "Iceland's Bell",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "91",
+        "bookID": "29",
+        "branchID": "2",
+        "copyTitle": "Sapiens: A Brief History of Humankind",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "92",
+        "bookID": "29",
+        "branchID": "3",
+        "copyTitle": "Sapiens: A Brief History of Humankind",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "93",
+        "bookID": "29",
+        "branchID": "4",
+        "copyTitle": "Sapiens: A Brief History of Humankind",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "94",
+        "bookID": "29",
+        "branchID": "5",
+        "copyTitle": "Sapiens: A Brief History of Humankind",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "95",
+        "bookID": "30",
+        "branchID": "2",
+        "copyTitle": "SPQR: A History of Ancient Rome",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "96",
+        "bookID": "30",
+        "branchID": "5",
+        "copyTitle": "SPQR: A History of Ancient Rome",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "97",
+        "bookID": "31",
+        "branchID": "4",
+        "copyTitle": "Cosmos",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "98",
+        "bookID": "31",
+        "branchID": "6",
+        "copyTitle": "Cosmos",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "99",
+        "bookID": "32",
+        "branchID": "1",
+        "copyTitle": "A Brief History of Time",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "100",
+        "bookID": "32",
+        "branchID": "5",
+        "copyTitle": "A Brief History of Time",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "101",
+        "bookID": "33",
+        "branchID": "1",
+        "copyTitle": "Atomic Habits",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "102",
+        "bookID": "33",
+        "branchID": "2",
+        "copyTitle": "Atomic Habits",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "103",
+        "bookID": "33",
+        "branchID": "3",
+        "copyTitle": "Atomic Habits",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "104",
+        "bookID": "33",
+        "branchID": "4",
+        "copyTitle": "Atomic Habits",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "105",
+        "bookID": "33",
+        "branchID": "5",
+        "copyTitle": "Atomic Habits",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "106",
+        "bookID": "34",
+        "branchID": "1",
+        "copyTitle": "Educated",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "107",
+        "bookID": "34",
+        "branchID": "2",
+        "copyTitle": "Educated",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "108",
+        "bookID": "34",
+        "branchID": "4",
+        "copyTitle": "Educated",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "109",
+        "bookID": "35",
+        "branchID": "2",
+        "copyTitle": "The Diary of a Young Girl",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "110",
+        "bookID": "35",
+        "branchID": "3",
+        "copyTitle": "The Diary of a Young Girl",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "111",
+        "bookID": "36",
+        "branchID": "1",
+        "copyTitle": "Clean Code",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "112",
+        "bookID": "36",
+        "branchID": "6",
+        "copyTitle": "Clean Code",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "113",
+        "bookID": "37",
+        "branchID": "1",
+        "copyTitle": "Code Complete",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "114",
+        "bookID": "37",
+        "branchID": "3",
+        "copyTitle": "Code Complete",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "115",
+        "bookID": "38",
+        "branchID": "1",
+        "copyTitle": "Working Effectively with Legacy Code",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "116",
+        "bookID": "39",
+        "branchID": "1",
+        "copyTitle": "Refactoring",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "117",
+        "bookID": "39",
+        "branchID": "4",
+        "copyTitle": "Refactoring",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "118",
+        "bookID": "40",
+        "branchID": "1",
+        "copyTitle": "Grokking Algorithms",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "119",
+        "bookID": "40",
+        "branchID": "3",
+        "copyTitle": "Grokking Algorithms",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "120",
+        "bookID": "41",
+        "branchID": "1",
+        "copyTitle": "Python Crash Course",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "121",
+        "bookID": "41",
+        "branchID": "3",
+        "copyTitle": "Python Crash Course",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "122",
+        "bookID": "41",
+        "branchID": "6",
+        "copyTitle": "Python Crash Course",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "123",
+        "bookID": "42",
+        "branchID": "1",
+        "copyTitle": "Automate the Boring Stuff with Python",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "124",
+        "bookID": "42",
+        "branchID": "2",
+        "copyTitle": "Automate the Boring Stuff with Python",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "125",
+        "bookID": "43",
+        "branchID": "1",
+        "copyTitle": "Fluent Python",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "126",
+        "bookID": "44",
+        "branchID": "3",
+        "copyTitle": "The Little Prince",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "127",
+        "bookID": "44",
+        "branchID": "4",
+        "copyTitle": "The Little Prince",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "128",
+        "bookID": "44",
+        "branchID": "5",
+        "copyTitle": "The Little Prince",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "129",
+        "bookID": "44",
+        "branchID": "6",
+        "copyTitle": "The Little Prince",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "130",
+        "bookID": "45",
+        "branchID": "1",
+        "copyTitle": "Matilda",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "131",
+        "bookID": "45",
+        "branchID": "5",
+        "copyTitle": "Matilda",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "132",
+        "bookID": "45",
+        "branchID": "6",
+        "copyTitle": "Matilda",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "133",
+        "bookID": "46",
+        "branchID": "1",
+        "copyTitle": "Charlotte's Web",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "134",
+        "bookID": "46",
+        "branchID": "2",
+        "copyTitle": "Charlotte's Web",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "135",
+        "bookID": "46",
+        "branchID": "6",
+        "copyTitle": "Charlotte's Web",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "136",
+        "bookID": "47",
+        "branchID": "1",
+        "copyTitle": "The Very Hungry Caterpillar",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "137",
+        "bookID": "47",
+        "branchID": "2",
+        "copyTitle": "The Very Hungry Caterpillar",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "138",
+        "bookID": "47",
+        "branchID": "3",
+        "copyTitle": "The Very Hungry Caterpillar",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "139",
+        "bookID": "47",
+        "branchID": "4",
+        "copyTitle": "The Very Hungry Caterpillar",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "140",
+        "bookID": "48",
+        "branchID": "2",
+        "copyTitle": "The Alchemist",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "141",
+        "bookID": "48",
+        "branchID": "3",
+        "copyTitle": "The Alchemist",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "142",
+        "bookID": "48",
+        "branchID": "5",
+        "copyTitle": "The Alchemist",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "143",
+        "bookID": "49",
+        "branchID": "1",
+        "copyTitle": "Where the Crawdads Sing",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "144",
+        "bookID": "49",
+        "branchID": "2",
+        "copyTitle": "Where the Crawdads Sing",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "145",
+        "bookID": "49",
+        "branchID": "3",
+        "copyTitle": "Where the Crawdads Sing",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "146",
+        "bookID": "49",
+        "branchID": "5",
+        "copyTitle": "Where the Crawdads Sing",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "147",
+        "bookID": "49",
+        "branchID": "6",
+        "copyTitle": "Where the Crawdads Sing",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "148",
+        "bookID": "50",
+        "branchID": "1",
+        "copyTitle": "The Midnight Library",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "149",
+        "bookID": "50",
+        "branchID": "2",
+        "copyTitle": "The Midnight Library",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "150",
+        "bookID": "50",
+        "branchID": "3",
+        "copyTitle": "The Midnight Library",
+        "copyStatus": "available"
+    },
+    {
+        "copyID": "151",
+        "bookID": "50",
+        "branchID": "5",
+        "copyTitle": "The Midnight Library",
+        "copyStatus": "available"
+    },
+    {
+        "bookID": 1,
+        "branchID": 2,
+        "copyID": 152,
+        "copystatus": "available",
+        "copyTitle": "1984"
+    },
+    {
+        "bookID": 1,
+        "branchID": 2,
+        "copyID": 153,
+        "copyTitle": "1984",
+        "copyStatus": "available"
+    },
+    {
+        "bookID": 1,
+        "branchID": 2,
+        "copyID": 154,
+        "copyTitle": "1984",
+        "copyStatus": "available"
+    },
+    {
+        "bookID": 4,
+        "branchID": 2,
+        "copyID": 155,
+        "copyTitle": "To Kill a Mockingbird",
+        "copyStatus": "available"
+    }
+]

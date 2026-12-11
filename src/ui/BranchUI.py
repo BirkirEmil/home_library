@@ -1,15 +1,27 @@
-#from logic.LogicWrapper import LogicWrapper as LogicWrapper_Type_hint #TA approved - for type hints only
+from typing import Callable, TYPE_CHECKING
+
 from models.branch import Branch
-from models.exceptions import LibraryError, NotFoundError
-from ui.Terminal import FancyTerminal
-from logic.LogicWrapper import LogicWrapper
+from models.physicalCopy import PhysicalCopy
+from models.exceptions import NotFoundError
+
+if TYPE_CHECKING:
+    from ui.Terminal import FancyTerminal
+    from logic.LogicWrapper import LogicWrapper
+
 
 class BranchUI:
-    def __init__(self, _prompt, menuMainMenu, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None: #TA approved
-        self.menuMainMenu  = menuMainMenu
-        self._prompt = _prompt
-        self.fancyTerminal = fancyTerminal
-        self.logicWrapper = logicWrapper #TA approved
+    def __init__(
+        self,
+        _prompt: Callable,
+        menuMainMenu: Callable,
+        fancyTerminal: FancyTerminal,
+        logicWrapper: LogicWrapper
+        ) -> None:
+        self.menuMainMenu: Callable = menuMainMenu
+        self._prompt: Callable = _prompt
+        self.fancyTerminal: FancyTerminal = fancyTerminal
+        self.logicWrapper: LogicWrapper = logicWrapper
+
 
     def menuBranch(self) -> None:
         while True:
@@ -72,12 +84,16 @@ class BranchUI:
             print("List of all branches: \n")
             print(
                 f"┌{"─"*10}┬{"─"*25}┬{"─"*31}┐\n"
-                f"│ {"Branch ID": <9}│ {"Branch name": <24}│ {"Branch address": <30}│"
+                f"│ {"BRANCH ID": <9}│ {"BRANCH NAME": <24}│ {"BRANCH ADDRESS": <30}│"
                 )
             print(f"├{"─"*10}┼{"─"*25}┼{"─"*31}┤")
             for branch in branchlist:
-                print(f"│ {branch.branchID: <9}│ {branch.branchName: <24}│ {branch.branchAddress: <30}│")
+                 print(
+                    f"│ {branch.branchID: <9}│ {branch.branchName: <24}"
+                    f"│ {branch.branchAddress: <30}│"
+                    )
             print(f"└{"─"*10}┴{"─"*25}┴{"─"*31}┘")
+
 
     def _branchEdit(self, branch: Branch) -> None:
         """Saves all the modifications on branch information.
@@ -86,9 +102,9 @@ class BranchUI:
         while inMotion:
             print(
                 f"Modifying branch with the ID {branch.branchID}:\n\n"
-                f"[1] Name: {branch.branchName} \n"
-                f"[2] Address: {branch.branchAddress}\n"
-                f"[3] Zip Code: {branch.branchZip} \n"
+                f"[1] NAME: {branch.branchName} \n"
+                f"[2] ADDRESS: {branch.branchAddress}\n"
+                f"[3] ZIP CODE: {branch.branchZip} \n"
                 )
             selection: str = self._prompt("Please Select What You Would Like to Modify [1-3]: ")
             if selection == "back":
@@ -117,14 +133,13 @@ class BranchUI:
                     branch.branchZip = change
 
                 try:
-                    editedBranch: Branch = self.logicWrapper.editBranch(branch)
+                    self.logicWrapper.editBranch(branch)
                 except NotFoundError as error:
                     branch.branchName, branch.branchAddress, branch.branchZip = original
                     self.fancyTerminal.resetAfterError(error)
                     continue
-                editedBranch: Branch = self.logicWrapper.editBranch(branch)
                 self.fancyTerminal.bannerClear()
-                print(f"Information Successfully Updated!")
+                print("Information Successfully Updated!")
                 print()
             else:
                 self.fancyTerminal.bannerClear()
@@ -155,36 +170,34 @@ class BranchUI:
             if branchID == "back":
                 self.fancyTerminal.removeCrumb()
                 return
-            
-            if branchID.isdigit():
-                try:
-                    branch_info: Branch = self.logicWrapper.infoBranch(branchID)
-                except NotFoundError as error:
-                    self.fancyTerminal.resetAfterError(error)
-                    continue
+            try:
+                branchInfo: Branch = self.logicWrapper.infoBranch(branchID)
+            except NotFoundError as error:
+                self.fancyTerminal.resetAfterError(error)
+                continue
+            except ValueError as error:
+                self.fancyTerminal.resetAfterError(error)
+                continue
+            self.fancyTerminal.bannerClear()
+            print(
+                f"Information for {branchInfo.branchName} \n\n"
+                f"┌{"─"*20}┬{"─"*47}┐\n"
+                f"│ {"ID:": <19}│ {branchInfo.branchID: <46}│\n"
+                f"│ {"NAME:": <19}│ {branchInfo.branchName: <46}│\n"
+                f"│ {"ADDRESS:": <19}│ {branchInfo.branchAddress: <46}│\n"
+                f"│ {"ZIP CODE:": <19}│ {branchInfo.branchZip: <46}│\n"
+                f"└{"─"*20}┴{"─"*47}┘\n"
+                )
+            print()
+            choice = self._prompt("Do you want to edit the branch? y/n ")
+            if choice.lower() == "y":
+                self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.addCrumb("Edit")
                 self.fancyTerminal.bannerClear()
-                print(
-                    f"Information for {branch_info.branchName} \n\n"
-                    f"┌{"─"*20}┬{"─"*47}┐\n"
-                    f"│ {"ID:": <19}│ {branch_info.branchID: <46}│\n"
-                    f"│ {"Name:": <19}│ {branch_info.branchName: <46}│\n"
-                    f"│ {"Address:": <19}│ {branch_info.branchAddress: <46}│\n"
-                    f"│ {"Zip code:": <19}│ {branch_info.branchZip: <46}│\n"
-                    f"└{"─"*20}┴{"─"*47}┘\n"
-                    )
-                print()
-                choice = self._prompt("Do you want to edit branch? y/n ")
-                if choice.lower() == "y":
-                    self.fancyTerminal.removeCrumb()
-                    self.fancyTerminal.addCrumb("Edit")
-                    self.fancyTerminal.bannerClear()
-                    self._branchEdit(branch_info)
-                else:
-                    self.fancyTerminal.removeCrumb()
-                    return
+                self._branchEdit(branchInfo)
             else:
-                self.fancyTerminal.resetAfterError("Wrong input, try again")
-            
+                self.fancyTerminal.removeCrumb()
+                return
 
 
     def listCopiesInBranch(self) -> None:
@@ -202,36 +215,36 @@ class BranchUI:
             if branchID == "back":
                 self.fancyTerminal.removeCrumb()
                 return
-            if branchID.isdigit(): 
-                try:
-                    branch: Branch = self.logicWrapper.infoBranch(branchID)
-                except NotFoundError as error:
-                    self.fancyTerminal.resetAfterError(error)
-                    self.listCopiesInBranch()
-                branchCopies: list[PhysicalCopy] = self.logicWrapper.listCopiesInBranch(branchID)
-                if not branchCopies:
-                    self.fancyTerminal.resetAfterError("Branch does not have physical copies yet")
-                    input("Press 'Enter' to go back to the branch menu: ")
-                    self.fancyTerminal.removeCrumb()
-                    continue
-                else:
-                    self.fancyTerminal.bannerClear()
-                    print(
-                        f"All physical copies at: {branch.branchName}\n\n"
-                        f"┌{"─"*10}┬{"─"*45}┬{"─"*11}┐\n"
-                        f"│ {"Copy ID": <9}│ {"Title": <44}│ {"Status": <10}│\n"
-                        f"├{"─"*10}┼{"─"*45}┼{"─"*11}┤"
-                        )
-                    for copy in branchCopies:
-                        print(f"│ {copy.copyID:<9}│ {copy.copyTitle:<44}│ {copy.copyStatus:<10}│")
-                    print(f"└{"─"*10}┴{"─"*45}┴{"─"*11}┘\n")
-                    print()
-                    input("Press 'Enter' to go back: ")
-                    self.fancyTerminal.removeCrumb()
-                    self.fancyTerminal.bannerClear()
-                    continue
+            try:
+                branch: Branch = self.logicWrapper.infoBranch(branchID)
+            except NotFoundError as error:
+                self.fancyTerminal.resetAfterError(error)
+                continue
+            except ValueError as error:
+                self.fancyTerminal.resetAfterError(error)
+                continue
+            branchCopies: list[PhysicalCopy] = self.logicWrapper.listCopiesInBranch(branchID)
+            if not branchCopies:
+                self.fancyTerminal.resetAfterError("Branch does not have physical copies yet")
+                input("Press 'Enter' to go back to the branch menu: ")
+                self.fancyTerminal.removeCrumb()
+                continue
             else:
-                self.fancyTerminal.resetAfterError("Wrong input, try again")
+                self.fancyTerminal.bannerClear()
+                print(
+                    f"All physical copies at: {branch.branchName}\n\n"
+                    f"┌{"─"*10}┬{"─"*45}┬{"─"*11}┐\n"
+                    f"│ {"COPY ID": <9}│ {"TITLE": <44}│ {"STATUS": <10}│\n"
+                    f"├{"─"*10}┼{"─"*45}┼{"─"*11}┤"
+                    )
+                for copy in branchCopies:
+                    print(f"│ {copy.copyID:<9}│ {copy.copyTitle:<44}│ {copy.copyStatus:<10}│")
+                print(f"└{"─"*10}┴{"─"*45}┴{"─"*11}┘\n")
+                print()
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
+                continue
 
 
     def registerBranch(self) -> None:
@@ -264,7 +277,7 @@ class BranchUI:
                                     branchZip = branchZip)
             try:
                 newBranch: Branch = self.logicWrapper.registerBranch(branch)
-            except FileNotFoundError as error: # does this work as intended?
+            except FileNotFoundError as error:
                 self.fancyTerminal.resetAfterError(error)
             if newBranch.branchID is not None:
                 self.fancyTerminal.bannerClear()
@@ -272,9 +285,9 @@ class BranchUI:
                 print(
                     f"┌{"─"*18}┬{"─"*49}┐\n"
                     f"│ {"ID:": <17}│ {newBranch.branchID: <48}│\n"
-                    f"│ {"Name:": <17}│ {newBranch.branchName: <48}│\n"
-                    f"│ {"Address:": <17}│ {newBranch.branchAddress: <48}│\n"
-                    f"│ {"Zip code:": <17}│ {newBranch.branchZip: <48}│\n"
+                    f"│ {"NAME:": <17}│ {newBranch.branchName: <48}│\n"
+                    f"│ {"ADDRESS:": <17}│ {newBranch.branchAddress: <48}│\n"
+                    f"│ {"ZIP CODE:": <17}│ {newBranch.branchZip: <48}│\n"
                     f"└{"─"*18}┴{"─"*49}┘\n"
                     )
                 print()
@@ -283,7 +296,6 @@ class BranchUI:
                 self.fancyTerminal.bannerClear()
                 return
             self.fancyTerminal.resetAfterError("Incorrect zip code format")
-            
 
 
     def editBranch(self) -> None:
@@ -300,16 +312,15 @@ class BranchUI:
             if branchID == "back":
                 self.fancyTerminal.removeCrumb()
                 return
-            if branchID.isdigit():
-                try:
-                    branch: Branch = self.logicWrapper.infoBranch(branchID)
-                except NotFoundError as error:
-                    self.fancyTerminal.resetAfterError(error)
-                    input("Press 'Enter' to go back: ")
-                    self.fancyTerminal.removeCrumb()
-                    continue
-                self.fancyTerminal.bannerClear()
-                self._branchEdit(branch)
-            else:
-                self.fancyTerminal.resetAfterError("Wrong input, try again")
+            try:
+                branch: Branch = self.logicWrapper.infoBranch(branchID)
+            except NotFoundError as error:
+                self.fancyTerminal.resetAfterError(error)
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
                 continue
+            except ValueError as error:
+                self.fancyTerminal.resetAfterError(error)
+                continue
+            self.fancyTerminal.bannerClear()
+            self._branchEdit(branch)

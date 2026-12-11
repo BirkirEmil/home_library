@@ -40,6 +40,7 @@ class DataWrapper:
         self.memberData = MemberData()
         self.authorData = AuthorData()
         self.categoryData = CategoryData()
+        self.copyData = PhysicalCopyData()
 
     # Members
     def registerMember(self, member: Member) -> Member:
@@ -72,21 +73,24 @@ class DataWrapper:
         """Return the book with this ID, if it exists."""
         return self.bookData.loadBookInfo(bookID)
 
-    def editBook(self, bookID, book: Book) -> bool:
+    def editBook(self, newBookInfo: Book) -> bool:
         """Save changes to an existing book."""
-        return self.bookData2.updateBook(bookID, book)
+        return self.bookData2.updateBook(newBookInfo)
 
     # Copies
-    def registerCopy(self, book, branchID) -> int:
-        """Calls upon book copy and returns a newly registered physical copy."""
+    def saveCopy(self, copy: PhysicalCopy) -> PhysicalCopy:
+        return self.copyData.saveCopy(copy)
 
-    def infoCopy(self) -> PhysicalCopy:
-        """Calls upon PhysicalCopy and returns info about said copy."""
-        return self
+    def updateCopy(self, copy: PhysicalCopy) -> PhysicalCopy:
+        return self.copyData.updateCopy(copy)
 
-    def listBookCopies(self, bookID):
-        """Calls upon PhysicalCopy and returns a list of all copies of a book."""
-        return self.branchData.loadCopiesOfBook(bookID)
+    # def infoCopy(self) -> PhysicalCopy:
+    #     """Calls upon PhysicalCopy and returns info about said copy"""
+    #     return self.
+
+    def loadCopies(self) -> list[PhysicalCopy]:
+        """Calls upon PhysicalCopy and returns a list of all copies of a book"""
+        return self.copyData.loadCopies()
 
     # Loans
     def registerLoan(self) -> Loan:
@@ -153,6 +157,9 @@ class DataWrapper:
     def editBranch(self, branch) -> Branch:
         """Calls upon branch and returns modified info on branch."""
         return self.branchData.updateBranch(branch)
+    
+    def saveCopytoBranch(self, copy: PhysicalCopy) -> PhysicalCopy:
+        return self.branchData.saveCopytoBranch(copy)
 
     # Author & Category
     def registerAuthor(self, author: Author) -> Author:

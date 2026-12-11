@@ -42,6 +42,7 @@ class LogicWrapper:
         self.loanLogic = LoanLogic(self.datawrapper)
         self.memberLogic = MemberLogic(self.datawrapper)
         self.categoryLogic = CategoryLogic(self.datawrapper)
+        self.copyLogic = PhysicalCopyLogic(self.datawrapper, self.bookLogic2)
         # logic classes hér
 
     # Members
@@ -66,7 +67,7 @@ class LogicWrapper:
         return self.memberLogic.existsMemberIDMember(memberID)
 
     # Books
-    def registerBook(self, book):
+    def registerBook(self, book: Book) -> Book:
         """Calls upon book and returns newly made book data."""
         return self.bookLogic2.registerBook(book)
 
@@ -74,21 +75,22 @@ class LogicWrapper:
         """Calls upon book and returns list of books."""
         return self.bookLogic2.listBooks()
 
-    def infoBook(self,bookID) -> Book:
+    def infoBook(self, bookID: int) -> Book:
         """Calls upon book and returns info about said book."""
         return self.bookLogic2.infoBook(bookID)
 
-    def editBook(self, book: Book) -> bool:
+    def editBook(self, book: Book) -> Book:
         """Calls upon book and returns newly modified book data."""
         return self.bookLogic2.editBook(book)
 
-    def registerCopy(self, book, branchID) -> int:
-        """Calls upon book and registers a new copy of a book."""
-        return self.datawrapper.registerCopy(book, branchID)
+    # Copies
+    def registerCopy(self, bookID: int, branchID: int) -> PhysicalCopy:
+        """Calls upon book and registers a new copy of a book"""
+        return self.copyLogic.registerCopy(bookID, branchID)
 
-    def listBookCopies(self, bookID):
-        """Calls upon book and list copies of books."""
-        return self.bookLogic2.listBookCopies(bookID)
+    def listBookCopies(self, bookID: int) -> list[PhysicalCopy]:
+        """Calls upon book and list copies of books"""
+        return self.copyLogic.listBookCopies(bookID)
 
     # Loans & Fines
     def registerLoan(self, memberID: int, copyID:int) -> Loan:
@@ -99,7 +101,7 @@ class LogicWrapper:
         """Calls upon loan and returns a list of all current loans."""
         return self.loanLogic.listLoans()
 
-    def listLoanMember(self, memberID) -> list[Loan]:
+    def listLoanMember(self, memberID: int) -> list[Loan]:
         """Calls upon loan and returns a list of all member's current loan."""
         return self.loanLogic.listLoanMember(memberID)
 
@@ -110,7 +112,7 @@ class LogicWrapper:
         """Calls upon loan and returns info loaned copy."""
         return self.loanLogic.infoLoanCopy(copyID)
 
-    def registerReturnCopy(self, copyID: int) -> Loan:
+    def registerReturnCopy(self, copyID: int) -> str:
         """Calls upon loan and registers new return for copy."""
         return self.loanLogic.registerReturnCopy(copyID)
 
@@ -134,8 +136,8 @@ class LogicWrapper:
     def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
         """Calls reservation and cancels reservation for a member."""
         return self.reservationLogic.cancelReserve(memberID, bookID)
-    
-    def notifyCopyAvailable(self, bookID):
+
+    def notifyCopyAvailable(self, bookID: int) -> Reservation | None:
         """Sets an expiration date for the first waiting reservation when a copy becomes available."""
         return self.reservationLogic.notifyCopyAvailable(bookID)
 
@@ -149,19 +151,19 @@ class LogicWrapper:
         """Calls branch and returns a list of branches."""
         return self.branchLogic.listBranches()
 
-    def infoBranch(self, branchID) -> Branch:
+    def infoBranch(self, branchID: int) -> Branch:
         """Calls branch and returns information on said branch."""
         return self.branchLogic.infoBranch(branchID)
 
-    def listCopiesInBranch(self, branchID) -> list[Branch]:
+    def listCopiesInBranch(self, branchID: int) -> list[PhysicalCopy]:
         """Calls upon copy and returns a list of physicalCopies in a given branch."""
         return self.branchLogic.listCopiesInBranch(branchID)
 
-    def registerBranch(self, branch) -> Branch:
+    def registerBranch(self, branch: Branch) -> Branch:
         """Calls branch and returns a newly registered branch."""
         return self.branchLogic.registerBranch(branch)
 
-    def editBranch(self, branch) -> Branch:
+    def editBranch(self, branch: Branch) -> Branch:
         """Calls branch and returns a modified branch."""
         return self.branchLogic.editBranch(branch)
 
@@ -173,13 +175,13 @@ class LogicWrapper:
     def listCategories(self) -> list[Category]:
         """Returns a list of the categories."""
         return self.categoryLogic.listCategories()
-    
+
     def editCategory(self, currentCategoryName: str, newCategoryName: str) -> bool:
         """Update a category name and return whether it succeeded."""
         return self.categoryLogic.editCategory(currentCategoryName, newCategoryName)
 
     def registerAuthor(self, author: Author) -> Author:
-        """Calls author and returns a newly registered category."""
+        """Calls author and returns a new author."""
         return self.datawrapper.registerAuthor(author)
 
     def listAuthors(self) -> list[Author]:
@@ -194,7 +196,7 @@ class LogicWrapper:
         return None
 
     def editAuthor(self, author: Author) -> bool:
-        """Updeate a author name and return wether it suceeded."""
+        """Updeate a author name and return wether it succeeded."""
         return self.datawrapper.editAuthor(author)
 
     

@@ -1,13 +1,14 @@
 # models
 from models.book import Book
 from models.physicalCopy import PhysicalCopy
+from models.exceptions import NotFoundError
 # data
 from data.Helper import Helpers
 
 class BookData:
     def __init__(self):
         self.helpers = Helpers()
-        self.fileName = "../dataFiles/bookData.json"
+        self.fileName = "bookData.json"
 
 
     def loadBooks(self) -> list[Book]: #listbooks, infoBook, listBookCopies
@@ -82,16 +83,20 @@ class BookData:
         return book
 
 
-    def updateBook(self, bookID, newBookInfo) -> Book:
-        """Updates a specific branch with new information"""
+    def updateBook(self, newBookInfo):
+        """Updates a specific book with new information"""
         books = self.helpers._readFile(self.fileName)
 
-        book = next(b for b in books if b["ID"] == bookID)
-        book["Title"] = newBookInfo.bookTitle
-        book["ISBN"] = int(newBookInfo.bookISBN)
-        book["Author"] = newBookInfo.bookAuthor
-        book["Category"] = newBookInfo.bookCategory
-        book["Year"] = int(newBookInfo.bookYear)
+        for book in books:
+            if book["ID"] == int(newBookInfo.bookID):
+                book["Title"] = newBookInfo.bookTitle
+                book["ISBN"] = int(newBookInfo.bookISBN)
+                book["Author"] = newBookInfo.bookAuthor
+                book["Category"] = newBookInfo.bookCategory
+                book["Year"] = int(newBookInfo.bookYear)
+                break
+        else:
+            raise NotFoundError("ID does not exist, please try again")
 
         self.helpers._writeFile(self.fileName, books)
         return newBookInfo

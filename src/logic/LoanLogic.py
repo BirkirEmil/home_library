@@ -3,7 +3,7 @@ from data.DataWrapper import DataWrapper
 from datetime import date, timedelta
 
 class LoanLogic:
-    def __init__(self, dataWrapper: DataWrapper):
+    def __init__(self, dataWrapper: DataWrapper) -> None:
         self.dataWrapper = dataWrapper
 
     def registerLoan(self, memberID, copyID):
@@ -60,7 +60,7 @@ class LoanLogic:
         return loans
 
     
-    def registerReturnCopy(self, copyID):
+    def registerReturnCopy(self, copyID: int) -> str:
         """Record the copy's return and report whether it was on loan. """
         data = self.dataWrapper.registerReturnCopy(copyID)
 

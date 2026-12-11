@@ -44,7 +44,7 @@ class MemberLogic:
     
 #-----------------------------------------------------------------------------------------------------
 
-    def listMembers(self) -> None:
+    def listMembers(self) -> list[Member]:
         """Gets and returns information about all members.
         Does not need to touch the information being passed along."""
 
@@ -52,7 +52,7 @@ class MemberLogic:
 
 #-----------------------------------------------------------------------------------------------------
 
-    def infoMember(self, memberID: str) -> Member:
+    def infoMember(self, memberID: int) -> Member:
         """Gets a list with information about all members.
         Goes through the list of members, finds the right one and returns it."""
 
@@ -80,7 +80,7 @@ class MemberLogic:
 
 #-----------------------------------------------------------------------------------------------------
 
-    def editMember(self, member: Member):
+    def editMember(self, member: Member) -> Member:
         """Recieves information about what to change, changes it and sends the changes.
         Does not need to touch the information being passed along."""
         # members = self.dataWrapper.listMembers()

@@ -10,7 +10,8 @@ class LoanUI:
         self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper
 
-    def menuLoan(self):
+    def menuLoan(self) -> None:
+        """Show the loan menu and run the selected action."""
         while True:
             self.fancyTerminal.topBanner()
             print("Loans: \n"
@@ -62,10 +63,10 @@ class LoanUI:
             else:
                 print("Invalid input, Please try again")       
 
-        
-    def registerLoan(self):
+    def registerLoan(self) -> None:
         """Create a new loan.
-                Gets information about the new loan and sends it to the wrapper."""
+        Gets information about the new loan and sends it to the wrapper."""
+        self.fancyTerminal.topBanner()
 
         print("Register New Loan:")
         memberID = int(input("Enter Member ID:"))
@@ -79,7 +80,9 @@ class LoanUI:
 
                 if isinstance(newLoan, Loan):
                     print("Loan successfully added!")
-                    print(f"Loan date: {newLoan.loanDate} | Due date: {newLoan.loanDueDate}")
+                    print(
+                        f"Loan date: {newLoan.loanDate} | Due date: {newLoan.loanDueDate}"
+                    )
                 else:
                     print(newLoan)
             
@@ -127,6 +130,7 @@ class LoanUI:
     def listLoans(self):
         """Returns a list of all registered loans."""
         self.fancyTerminal.topBanner()
+        self.fancyTerminal.topBanner()
         print("View all Current Loans:")
         loanList: list[Loan] = self.logicWrapper.listLoans()
 
@@ -142,6 +146,7 @@ class LoanUI:
     def infoLoanCopy(self):
         """Returns all loan information of a book copy."""
         self.fancyTerminal.topBanner()
+        self.fancyTerminal.topBanner()
         print("Information of Loaned Copy:")
         
         copyID = int(input("Please enter Copy ID:"))
@@ -152,13 +157,15 @@ class LoanUI:
             print(f"{copyID} is available!")
 
         else:
+            print(
+                f"Copy ID: {copy.copyID}, Loan date: {copy.loanDate}, Due date: {copy.loanDueDate}, fineStatus: {copy.status}"
+            )
             print(f"Copy ID: {copy.copyID}, Loan date: {copy.loanDate}, Due date: {copy.loanDueDate}, Fine Status: {copy.status}")
         input("Press Enter to continue")
 
-
-    def registerReturnCopy(self):
+    def registerReturnCopy(self) -> None:
         """Allows to returns of a book copy by entering a valid physical book copy ID."""
-        self.fancyTerminal.topBanner(self)
+        self.fancyTerminal.topBanner()
         print("Register Return:")
         copyID = int(input("Please enter Copy ID:"))
 
@@ -166,7 +173,7 @@ class LoanUI:
 
         print(registerReturn)
 
-    def listCurrentOverdues(self):
+    def listCurrentOverdues(self) -> None:
         """Returns a list of all overdue loans."""
         self.fancyTerminal.topBanner()
 
