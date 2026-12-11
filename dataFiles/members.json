@@ -418,5 +418,12 @@
         "Email": "stefan.hauksson@example.org",
         "ID": 60,
         "Loans": []
+    },
+    {
+        "Name": "Birkir Emil Ásdísarson",
+        "Phone": "6630051",
+        "Email": "Birkirt20@ru.is",
+        "ID": 61,
+        "Loans": []
     }
 ]

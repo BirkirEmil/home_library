@@ -587,7 +587,7 @@
     },
     "3": {
         "Name": "Breiðholt",
-        "Address": "Arnarbakki 2",
+        "Address": "Arnarsskratti 2",
         "Zip": 109,
         "Books": [
             {
@@ -1404,5 +1404,11 @@
                 "copyID": 147
             }
         ]
+    },
+    "7": {
+        "Name": "Hafnarfjörður",
+        "Address": "Strandgata 1",
+        "Zip": 220,
+        "Books": []
     }
 }

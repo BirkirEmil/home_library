@@ -58,6 +58,7 @@ class MemberUI:
             else:
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
                 input("Press 'Enter' to try again: ")
+                input("Press 'Enter' to try again: ")
                 self.fancyTerminal.bannerClear()
                 continue
                 
@@ -103,15 +104,15 @@ class MemberUI:
             self.fancyTerminal.bannerClear()
 
             print("Member:\n\n"
-                  "[1] Register New Member\n"
+                  "[1] List All Members\n"
                   "[2] View Info on Any Member\n"
-                  "[3] List All Members\n"
+                  "[3] Register a New Member\n"
                   "[4] Update Info on an Existing Member\n")
             
             choice: str = self._prompt("Please choose an action [1-4]: ")
             print()
 
-            if choice == "1":
+            if choice == "3":
                 self.fancyTerminal.addCrumb("Register")
                 self.fancyTerminal.bannerClear()
                 self.registerMember()
@@ -121,7 +122,7 @@ class MemberUI:
                 self.fancyTerminal.bannerClear()
                 self.findAndViewMember()
  
-            elif choice == "3":
+            elif choice == "1":
                 self.fancyTerminal.addCrumb("List")
                 self.fancyTerminal.bannerClear()
                 self.listMembers()

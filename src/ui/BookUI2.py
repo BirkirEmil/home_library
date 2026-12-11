@@ -1,7 +1,9 @@
 from typing import Callable, TYPE_CHECKING
 from models.book import Book
 from models.physicalCopy import PhysicalCopy
-from models.exceptions import NotFoundError
+from models.exceptions import NotFoundError, AlreadyExistsError
+
+from ui.BranchUI import BranchUI
 
 if TYPE_CHECKING:
     from ui.Terminal import FancyTerminal
@@ -19,6 +21,8 @@ class BookUI:
         self.fancyTerminal: FancyTerminal = fancyTerminal
         self.logicWrapper: LogicWrapper = logicWrapper
 
+        self.branchUI: BranchUI = BranchUI
+
 
     def menuBook(self) -> None:
         """Shows the book menu and handles the selected action."""
@@ -29,9 +33,9 @@ class BookUI:
                 "[1] List all Books\n"
                 "[2] View Info on Any Book\n"
                 "[3] List all Copies of a Book\n"
-                "[4] Add a New Book\n"
+                "[4] Register a New Book\n"
                 "[5] Update Info on an Existing Book\n"
-                "[6] Add a new Copy\n"
+                "[6] Register a new Copy\n"
             )
 
             choice: str = self._prompt("Please choose an Action [1-5]: ")
@@ -53,7 +57,7 @@ class BookUI:
                 self.listBookCopies()
 
             elif choice == "4":
-                self.fancyTerminal.addCrumb("Register")
+                self.fancyTerminal.addCrumb("Register Book")
                 self.fancyTerminal.bannerClear()
                 self.registerBook()
 
@@ -63,11 +67,9 @@ class BookUI:
                 self.editBook()
 
             elif choice == "6":
-                bookID: str = input("Enter bookID:")
-                branchID: str = input("Enter branchID:")
-                newCopy = self.logicWrapper.registerCopy(bookID, branchID)
-                print(f"A new copy of {newCopy.copyTitle} has been registered")
-                input("fucker")
+                self.fancyTerminal.addCrumb("Register Copy")
+                self.fancyTerminal.bannerClear()
+                self.registerCopy()
 
             elif choice == "back":
                 return
@@ -266,7 +268,8 @@ class BookUI:
 
     def registerBook(self) -> None:
         """Create a new book.
-        Gets information about the new book and sends it to the wrapper."""
+        Gets information about the new book and sends it to the wrapper.
+        """
         inMotion = True
         while inMotion:
             try:
@@ -276,7 +279,7 @@ class BookUI:
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 return
-            print("Add a new book: ")
+            print("Register a new book: ")
             bookTitle = self._prompt("Book title: ")
             if bookTitle == "back":
                 self.fancyTerminal.removeCrumb()
@@ -304,18 +307,17 @@ class BookUI:
                                 bookAuthor = bookAuthor)
             try:
                 bookInfo: Book = self.logicWrapper.registerBook(book)
-            except FileNotFoundError as error:
-                self.fancyTerminal.resetAfterError(error)
-            if bookInfo.bookID is not None:
                 self.fancyTerminal.bannerClear()
                 print(f"{bookInfo.bookTitle} successfully added!\n")
                 print(
-                     f"┌{"─"*20}┬{"─"*47}┐\n"
+                    f"Information for {bookInfo.bookTitle} \n\n"
+                    f"┌{"─"*20}┬{"─"*47}┐\n"
                     f"│ {"ID:": <19}│ {bookInfo.bookID: <46}│\n"
-                    f"│ {"NAME:": <19}│ {bookInfo.bookTitle: <46}│\n"
+                    f"│ {"TITLE:": <19}│ {bookInfo.bookTitle: <46}│\n"
+                    f"│ {"YEAR:": <19}│ {bookInfo.bookYear: <46}│\n"
                     f"│ {"AUTHOR:": <19}│ {bookInfo.bookAuthor: <46}│\n"
-                    f"│ {"ZIP CODE:": <19}│ {bookInfo.bookISBN: <46}"
-                    f"{bookInfo.bookCategory: <30}{bookInfo.bookYear: <30}│\n"
+                    f"│ {"CATEGORY:": <19}│ {bookInfo.bookCategory: <46}│\n"
+                    f"│ {"ISBN:": <19}│ {bookInfo.bookISBN: <46}│\n"
                     f"└{"─"*20}┴{"─"*47}┘\n"
                     )
                 print()
@@ -323,7 +325,12 @@ class BookUI:
                 self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 return
-            self.fancyTerminal.resetAfterError("Incorrect zip code format")
+            except FileNotFoundError as error:
+                self.fancyTerminal.resetAfterError(error)
+            except AlreadyExistsError as error:
+                self.fancyTerminal.resetAfterError(error)
+
+
 
 
     def editBook(self) -> None:
@@ -352,3 +359,32 @@ class BookUI:
                 continue
             self.fancyTerminal.bannerClear()
             self._bookEdit(book)
+
+
+    def registerCopy(self) -> None:
+        """Create a new book copy.
+        Gets information about the new copy and sends it to the wrapper.
+        """
+        inMotion = True
+        while inMotion:
+            print("Register a new book copy: ")
+            checkIfMissing = self._printBooks()
+            if checkIfMissing:
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
+                return
+            bookID = self._prompt("Enter bookID: ")
+            if bookID == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            self.fancyTerminal.bannerClear()
+            self.branchUI._printBranches(self)
+            branchID = self._prompt("Enter branchID: ")
+            if branchID == "back":
+                self.fancyTerminal.removeCrumb()
+                return
+            newCopy = self.logicWrapper.registerCopy(bookID, branchID)
+
+
+            print(f"A new copy of {newCopy.copyTitle} has been registered")
+            input("Press 'Enter' to go back: ")

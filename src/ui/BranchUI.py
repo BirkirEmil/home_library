@@ -31,7 +31,7 @@ class BranchUI:
                 "[1] List All Branches\n"
                 "[2] View Info on Any Branch \n"
                 "[3] List all Copies in Branch \n"
-                "[4] Add a New Branch\n"
+                "[4] Register a New Branch\n"
                 "[5] Update Info on an Existing Branch\n "
             )
 
@@ -120,17 +120,20 @@ class BranchUI:
                     branch.branchName = change
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.bannerClear()
                         return
                 elif selection == "2":
                     change: str = self._prompt("Please enter new Address: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.bannerClear()
                         return
                     branch.branchAddress = change
                 else:
                     change: str = self._prompt("Please enter new Zip Code: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.bannerClear()
                         return
                     branch.branchZip = change
 
@@ -279,7 +282,7 @@ class BranchUI:
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 return
-            print("Add a new branch: ")
+            print("Register a new branch: ")
             branchName = self._prompt("Name of branch: ")
             if branchName == "back":
                 self.fancyTerminal.removeCrumb()
