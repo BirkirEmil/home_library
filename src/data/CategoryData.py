@@ -1,16 +1,16 @@
 from models.category import Category
-import json
+from data.Helper import Helpers
 
 
 class CategoryData:
     def __init__(self) -> None:
-        pass
+        self.helpers = Helpers()
+        self.fileName = "categories.json"
 
     def loadCategory(self) -> list[Category]:
         """Reads and returns all categories."""
         try:
-            with open("jsonData/categories.json", encoding="utf-8") as file:
-                savedCategories = json.load(file)
+            savedCategories = self.helpers._readFile(self.fileName)
         except FileNotFoundError:
             return []
 
@@ -18,7 +18,6 @@ class CategoryData:
         for savedCategory in savedCategories:
             category = Category(categoryName=savedCategory["categoryName"])
             categories.append(category)
-
         return categories
 
     def saveCategory(self, category: Category) -> Category:
@@ -57,11 +56,10 @@ class CategoryData:
         self.writeCategories(categories)
         return True
 
-    def writeCategories(self, categories: Category) -> Category:
+    def writeCategories(self, categories: list[Category]) -> None:
         """Overwrite categories.json with the given category names."""
         categoriesToSave = []
         for category in categories:
             categoriesToSave.append({"categoryName": category.categoryName})
 
-        with open("jsonData/categories.json", "w", encoding="utf-8") as file:
-            json.dump(categoriesToSave, file, indent=4, ensure_ascii=False)
+        self.helpers._writeFile(self.fileName, categoriesToSave)

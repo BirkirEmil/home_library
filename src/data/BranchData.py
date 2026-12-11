@@ -4,11 +4,11 @@ from models.physicalCopy import PhysicalCopy
 # data
 from data.Helper import Helpers
 
+
 class BranchData:
     def __init__(self):
         self.helpers = Helpers()
         self.fileName = "branchData.json"
-
 
     def loadBranches(self) -> list[Branch]:
         """Reads and returns information about all branches."""
@@ -33,17 +33,14 @@ class BranchData:
                 copy: PhysicalCopy = PhysicalCopy(
                                 copyID = book["copyID"],
                                 copyTitle = book["Title"],
-                                copyStatus = "Available", #branchCopies["Status"]?
-                            # not needed for the copies, needed for the model
+                                copyStatus = "Available",
                                 bookID = book["bookID"],
                                 branchID = branchIdentifier
                                 )
                 copyList.append(copy)
         return copyList
 
-
-    def loadCopiesOfBook(self, bookID: int) -> list[PhysicalCopy]: # wtf is this doing here? needs docstring and type hints
-        """Returns how many physical copies are of a physical copy and at whatt branch they are at."""
+    def loadCopiesOfBook(self, bookID: int) -> list[PhysicalCopy]:
         branches: dict[str, dict[str, str, int, list[PhysicalCopy]]] = self.helpers._readFile(self.fileName)
         copies = []
 
@@ -60,7 +57,6 @@ class BranchData:
 
         return copies
 
-
     def saveNewBranch(self, branch) -> Branch:
         """Saves the information about a new branch into a file."""
         existingBranches: dict[str, dict[str, str, int, list[PhysicalCopy]]] = self.helpers._readFile(self.fileName)
@@ -73,7 +69,6 @@ class BranchData:
                                 }
         self.helpers._writeFile(self.fileName, existingBranches)
         return branch
-
 
     def updateBranch(self, newBranchInfo) -> Branch:
         """Updates a specific branch with new information."""

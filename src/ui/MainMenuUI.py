@@ -84,3 +84,5 @@ class MainMenuUI:
             else:
                 self.fancyTerminal.bannerClear()
                 print("Invalid input, Please try again \n")
+                input("Press 'Enter' to try again: ")
+                self.fancyTerminal.bannerClear()

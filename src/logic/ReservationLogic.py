@@ -5,6 +5,7 @@ from models.exceptions import NotFoundError, MemberAlreadyInQueue
 from logic.BookLogic2 import BookLogic
 from logic.MemberLogic import MemberLogic
 
+
 class ReservationLogic:
     def __init__(self, dataWrapper : DataWrapper, bookLogic2 : BookLogic, memberLogic : MemberLogic) -> None:
         self.dataWrapper = dataWrapper
@@ -75,4 +76,3 @@ class ReservationLogic:
                 reservation.expirationDate = date.today() + timedelta(days= reservation.RESERVATION_PERIOD)
                 self.dataWrapper.updateReserve(reservation)
                 return reservation
-    

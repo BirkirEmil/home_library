@@ -1,10 +1,17 @@
-#from models.reservation import Reservation
+from models.reservation import Reservation
 from logic.LogicWrapper import LogicWrapper 
 from ui.Terminal import FancyTerminal
 from models.exceptions import LibraryError
 
 class ReservationUI:
-    def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None:
+
+    def __init__(
+        self,
+        _prompt: Callable,
+        menuMainMenu: Callable,
+        fancyTerminal: FancyTerminal,
+        logicWrapper: LogicWrapper
+        ) -> None:
         self._prompt: Callable = _prompt
         self.menuMainMenu: Callable = menuMainMenu
         self.fancyTerminal: FancyTerminal = fancyTerminal
@@ -65,7 +72,7 @@ class ReservationUI:
             if memberID == "back":
                 self.fancyTerminal.removeCrumb()
                 return
-            if not memberID.isdigit(): # cant be -------------------------------
+            if not memberID.isdigit():
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
                 input("Press 'Enter' to try again: ")
                 self.fancyTerminal.bannerClear()
@@ -75,12 +82,11 @@ class ReservationUI:
             if bookID == "back":
                 self.fancyTerminal.removeCrumb()
                 return
-            if not bookID.isdigit(): # cant be -------------------------------
+            if not bookID.isdigit():
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
                 input("Press 'Enter' to try again: ")
                 self.fancyTerminal.bannerClear()
                 continue
-            #sending info to logicWrapper
             try:
                 reservation: Reservation = self.logicWrapper.registerReserve(memberID, bookID)
                 #Getting information on the member and the book to print memberName and bookName
@@ -94,7 +100,7 @@ class ReservationUI:
                 continue
 
             self.fancyTerminal.bannerClear()
-            print("Reservation successfully made!\n") ## the look of this needs to be tested
+            print("Reservation successfully made!\n")
             print(
                 f"┌{"─"*20}┬{"─"*47}┐\n"
                 f"│ {"Book ID:": <19}│ {bookID: <46}│\n"
@@ -103,14 +109,11 @@ class ReservationUI:
                 f"└{"─"*20}┴{"─"*47}┘\n"
                 )
             print("Reservation queue\n")
-            #showing the reservations for the book in order
             self._printBookQueue(queue)
             input("Press 'Enter' to go back: ")
             self.fancyTerminal.removeCrumb()
             self.fancyTerminal.bannerClear()
             self.menuReservation()
-
-
 
     def listBookReserve(self) -> None:
         """Displays active reservations of a particular book"""
@@ -140,7 +143,6 @@ class ReservationUI:
             self._printBookQueue(reservations)
             input("Press 'Enter' to go back: ")
             self.menuReservation()
-
 
     def listMemberReserve(self) -> None:
         """Displays active reservations of a particular member"""

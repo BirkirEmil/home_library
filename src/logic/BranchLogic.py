@@ -3,14 +3,15 @@ from models.branch import Branch
 from models.physicalCopy import PhysicalCopy
 from models.exceptions import NotFoundError
 
+
 class BranchLogic:
     def __init__(self, dataWrapper) -> None:
         self.dataWrapper = dataWrapper
 
     def _validZip(self, branchZip: str) -> bool:
+        branchZip = str(branchZip)
         """Checks if Zip code conforms to the Icelandic standard."""
         return len(branchZip) == 3 and branchZip.isdigit()
-
 
     def listBranches(self) -> list[Branch]:
         """Gets and returns information about all branches.
@@ -18,7 +19,6 @@ class BranchLogic:
         """
 
         return self.dataWrapper.listBranches()
-
 
     def infoBranch(self, branchID: str) -> Branch:
         """Gets a list with information about all branches.
@@ -33,7 +33,6 @@ class BranchLogic:
                 return branch
         raise NotFoundError("ID does not exist, please try again")
 
-
     def listCopiesInBranch(self, branchID: str) -> list[PhysicalCopy]:
         """Gets information about all copies in all branches.
         Returns all copies in a specific branch.
@@ -46,7 +45,6 @@ class BranchLogic:
                 copyList.append(copy)
 
         return copyList
-
 
     def registerBranch(self, newBranch: Branch) -> Branch:
         """Checks, sends and returns a new branch.
@@ -62,7 +60,6 @@ class BranchLogic:
             return self.dataWrapper.registerBranch(newBranch)
         else:
             return newBranch
-
 
     def editBranch(self, branch: Branch) -> Branch:
         """Recieves information about what to change, changes it and sends the changes.

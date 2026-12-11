@@ -28,5 +28,3 @@ class CopyStillExistsError(LibraryError):
 
 class MemberAlreadyInQueue(LibraryError):
     """The member is already registered in queue to a certain book"""
-    def __str__(self) -> str:
-        return "Member already has an active reservation for this book."

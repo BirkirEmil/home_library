@@ -1,5 +1,4 @@
 from models.physicalCopy import PhysicalCopy
-import json
 from models.exceptions import NotFoundError
 from data.Helper import Helpers
 
@@ -11,7 +10,7 @@ class PhysicalCopyData:
         self.helpers = Helpers()
         self.fileName = "copies.json"
 
-    def saveCopy(self, copy: PhysicalCopyCopy) -> PhysicalCopyCopy:
+    def saveCopy(self, copy: PhysicalCopy) -> PhysicalCopy:
         """Adds a new physical copy to the end of the file"""
         saved = self.helpers._readFile(self.fileName)
         saved.append(self._toDict(copy))
@@ -37,21 +36,6 @@ class PhysicalCopyData:
             copy = self._fromDict(c)
             result.append(copy)
         return result
-    
-
-    # def _readFile(self) -> list:
-    #     if self.copyCache != None:
-    #         return self.copyCache
-    #     with open("../dataFiles/copies.json", "r", newline="", encoding="utf-8")as file:
-    #         copyDataJSON = json.load(file)
-    #     self.copyCache = copyDataJSON
-    #     return copyDataJSON
-
-
-    # def _writeFile(self, saved):
-    #     with open("../dataFiles/copies.json", "w", encoding="utf-8") as file:
-    #         json.dump(saved, file, indent=4, ensure_ascii=False)
-    #     self.copyCache = saved
 
     def _toDict(self, copy: PhysicalCopy) -> dict:
         return {
@@ -61,6 +45,7 @@ class PhysicalCopyData:
             "copyTitle": copy.copyTitle,
             "copyStatus": copy.copyStatus,
         }
+    
     def _fromDict(self, copy: dict) -> PhysicalCopy:
         status = PhysicalCopy.AVAILABLE
         return PhysicalCopy(

@@ -1,7 +1,7 @@
 from models.physicalCopy import PhysicalCopy
-from models.exceptions import NotFoundError
 from data.DataWrapper import DataWrapper
 from logic.BookLogic2 import BookLogic
+
 
 class PhysicalCopyLogic:
     def __init__(self, dataWrapper: DataWrapper, bookLogic2: BookLogic) -> None:
@@ -9,8 +9,6 @@ class PhysicalCopyLogic:
         self.bookLogic2 = bookLogic2
         self.physicalCopy = PhysicalCopyLogic
         
-
-
     def registerCopy(self, bookID: int, branchID: int) -> PhysicalCopy:
         """Registers and returns a new copy of a book at the given branch."""
         bookID = int(bookID)
@@ -36,4 +34,3 @@ class PhysicalCopyLogic:
             if int(copy.bookID) == bookID:
                 bookCopies.append(copy)
         return bookCopies
-        

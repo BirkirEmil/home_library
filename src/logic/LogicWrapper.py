@@ -1,5 +1,4 @@
 # Models, only for typing
-from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
@@ -8,7 +7,6 @@ from models.loan import Loan
 from models.member import Member
 from models.physicalCopy import PhysicalCopy
 from models.reservation import Reservation
-
 # Logic Layer
 from logic.BookLogic2 import BookLogic
 from logic.BranchLogic import BranchLogic
@@ -20,7 +18,6 @@ from logic.ReservationLogic import ReservationLogic
 
 # DataWrapper
 from data.DataWrapper import DataWrapper
-
 
 
 class LogicWrapper:
@@ -60,10 +57,6 @@ class LogicWrapper:
     def editMember(self, member: Member) -> Member:
         """Calls upon member and returns newly modified member data."""
         return self.memberLogic.editMember(member)
-
-    def existsMemberIDMember(self, memberID: str):
-        """Checks if a member with the given ID already exists."""
-        return self.memberLogic.existsMemberIDMember(memberID)
 
     # Books
     def registerBook(self, book: Book) -> Book:

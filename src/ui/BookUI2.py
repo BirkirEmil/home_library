@@ -38,7 +38,7 @@ class BookUI:
                 "[6] Register a new Copy\n"
             )
 
-            choice: str = self._prompt("Please choose an Action [1-5]: ")
+            choice: str = self._prompt("Please choose an Action [1-6]: ")
             print()
 
             if choice == "1":
@@ -116,6 +116,7 @@ class BookUI:
             selection: str = self._prompt("Please Select What You Would Like to Modify [1-5]: ")
             if selection == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.addCrumb("Info")
                 self.fancyTerminal.bannerClear()
                 return
             elif selection in ("1", "2", "3", "4", "5"):
@@ -125,6 +126,7 @@ class BookUI:
                     change: str = self._prompt("Please enter new Title: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
                         self.fancyTerminal.bannerClear()
                         return
                     book.bookTitle = change
@@ -132,6 +134,7 @@ class BookUI:
                     change: str = self._prompt("Please enter new ISBN: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
                         self.fancyTerminal.bannerClear()
                         return
                     book.bookISBN = change
@@ -139,6 +142,7 @@ class BookUI:
                     change: str = self._prompt("Please enter new Author: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
                         self.fancyTerminal.bannerClear()
                         return
                     book.bookAuthor = change
@@ -146,6 +150,7 @@ class BookUI:
                     change: str = self._prompt("Please enter new Category: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
                         self.fancyTerminal.bannerClear()
                         return
                     book.bookCategory = change
@@ -153,6 +158,7 @@ class BookUI:
                     change: str = self._prompt("Please enter new Year: ")
                     if change == "back":
                         self.fancyTerminal.removeCrumb()
+                        self.fancyTerminal.addCrumb("info")
                         self.fancyTerminal.bannerClear()
                         return
                     book.bookYear = change
@@ -167,12 +173,12 @@ class BookUI:
                     continue
                 self.fancyTerminal.bannerClear()
                 print("Information Successfully Updated!")
-                self._prompt("Press 'Enter' to continue: ")
+                input("Press 'Enter' to continue: ")
                 self.fancyTerminal.bannerClear()
             else:
                 self.fancyTerminal.bannerClear()
                 print("Wrong input, try again")
-                self._prompt("Press 'Enter' to continue: ")
+                input("Press 'Enter' to continue: ")
                 self.fancyTerminal.bannerClear()
 
 
@@ -237,7 +243,7 @@ class BookUI:
                 self._bookEdit(bookInfo)
             elif choice.lower() == "n":
                 self.fancyTerminal.removeCrumb()
-                self.fancyTerminal.bannerClear()
+                self.fancyTerminal.addCrumb("Info")
                 return
             else:
                 self.fancyTerminal.resetAfterError("Wrong input, try again")

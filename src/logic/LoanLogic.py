@@ -95,4 +95,3 @@ class LoanLogic:
     def listLoanCopyHistory(self, copyID:int):
         copyID = int(copyID)
         return self.dataWrapper.loadLoanCopyHistory(copyID)
-
