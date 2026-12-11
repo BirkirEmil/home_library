@@ -133,6 +133,7 @@ class MemberUI:
 
             elif choice == "back":
                 return
+
             else:
                 self.fancyTerminal.resetAfterError("Invalid input, please try again")
                 input("Press 'Enter' to try again: ")
@@ -184,7 +185,7 @@ class MemberUI:
                         f"│ Email Address: │ {newMember.memberEmail: <29}│\n"
                         f"└{"─"*16}┴{"─"*30}┘\n")
 
-                input("Press 'Enter' to try again: ")
+                input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 self.menuMember()
