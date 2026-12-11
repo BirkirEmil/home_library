@@ -175,12 +175,12 @@ class BookUI:
                     continue
                 self.fancyTerminal.bannerClear()
                 print("Information Successfully Updated!")
-                self._prompt("Press 'Enter' to continue: ")
+                input("Press 'Enter' to continue: ")
                 self.fancyTerminal.bannerClear()
             else:
                 self.fancyTerminal.bannerClear()
                 print("Wrong input, try again")
-                self._prompt("Press 'Enter' to continue: ")
+                input("Press 'Enter' to continue: ")
                 self.fancyTerminal.bannerClear()
 
 
