@@ -88,10 +88,6 @@ class LoanLogic:
             return True
         return False
     
-    
-
-#-----------------------------------------------------------------------------------------------------
-
     def existsCopyIDLoan(self, copyID: int) -> bool:
         """Asks the dataWrapper whether the ID exists."""
         copy = self.dataWrapper.infoCopy()

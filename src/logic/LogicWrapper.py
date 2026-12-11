@@ -1,28 +1,20 @@
 # Models, only for typing
-from models.author import Author
 from models.book import Book
 from models.branch import Branch
-from models.category import Category
-from models.fine import Fine
 from models.loan import Loan
 from models.member import Member
 from models.physicalCopy import PhysicalCopy
 from models.reservation import Reservation
-
 # Logic Layer
 from logic.BookLogic2 import BookLogic
 from logic.BranchLogic import BranchLogic
 from logic.CategoryLogic import CategoryLogic
-from logic.FineLogic import FineLogic
 from logic.LoanLogic import LoanLogic
 from logic.MemberLogic import MemberLogic
 from logic.PhysicalCopyLogic import PhysicalCopyLogic
 from logic.ReservationLogic import ReservationLogic
-# from logic.UserIDLogic import ...
-
 # DataWrapper
 from data.DataWrapper import DataWrapper
-
 
 
 class LogicWrapper:
@@ -41,7 +33,6 @@ class LogicWrapper:
         self.bookLogic2 = BookLogic(self.datawrapper)
         self.memberLogic = MemberLogic(self.datawrapper)
         self.branchLogic = BranchLogic(self.datawrapper)
-        self.fineLogic = FineLogic(self.datawrapper)
         self.reservationLogic = ReservationLogic(self.datawrapper, self.bookLogic2, self.memberLogic)
         self.loanLogic = LoanLogic(self.datawrapper)
         self.categoryLogic = CategoryLogic(self.datawrapper)
@@ -64,10 +55,6 @@ class LogicWrapper:
     def editMember(self, member: Member) -> Member:
         """Calls upon member and returns newly modified member data."""
         return self.memberLogic.editMember(member)
-
-    # def existsMemberIDMember(self, memberID: str):
-    #     """Checks if a member with the given ID already exists."""
-    #     return self.memberLogic.existsMemberIDMember(memberID)
 
     # Books
     def registerBook(self, book: Book) -> Book:
@@ -141,25 +128,8 @@ class LogicWrapper:
         """Sets an expiration date for the first waiting reservation when a copy becomes available."""
         return self.reservationLogic.notifyCopyAvailable(bookID)
 
-    # Fines
     def listCurrentOverdues(fine) -> list[Fine]:
         """Calls fine and returns a list of all current overdues and fines."""
-        return fine
-
-    def listFinesMember(self, memberID: str) -> list[Fine]:
-        """Calls fine and returns a list of fines for a member."""
-        return self.fineLogic.listFinesMember(memberID)
-
-    def listPaidFines(fine) -> list[Fine]:
-        """Calls fine and returns a list of all paid fines."""
-        return fine
-
-    def calcFine(self,memberID: str) -> int:
-        """Calculates and returns the fine for the member with the given ID."""
-        return self.fineLogic.calcFine(memberID)
-
-    def payFines(fine) -> Fine:
-        """Placeholder for paying fines. Currently returns fine."""
         return fine
 
     # Branches

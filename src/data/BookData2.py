@@ -1,6 +1,5 @@
 # models
 from models.book import Book
-from models.physicalCopy import PhysicalCopy
 from models.exceptions import NotFoundError
 # data
 from data.Helper import Helpers

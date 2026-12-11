@@ -3,7 +3,6 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
-from models.fine import Fine
 from models.loan import Loan
 from models.member import Member
 from models.physicalCopy import PhysicalCopy
@@ -13,7 +12,6 @@ from data.AuthorData import AuthorData
 from data.BookData2 import BookData
 from data.BranchData import BranchData
 from data.CategoryData import CategoryData
-from data.FineData import FineData
 from data.LoanData import LoanData
 from data.MemberData import MemberData
 from data.PhysicalCopyData import PhysicalCopyData
