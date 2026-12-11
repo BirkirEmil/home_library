@@ -124,5 +124,19 @@
         "startDate": "2026-12-11",
         "status": "active",
         "expirationDate": null
+    },
+    {
+        "memberID": 1,
+        "bookID": 16,
+        "startDate": "2026-12-11",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 1,
+        "bookID": 4,
+        "startDate": "2026-12-11",
+        "status": "active",
+        "expirationDate": null
     }
 ]
