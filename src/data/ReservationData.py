@@ -51,23 +51,6 @@ class ReservationData:
                return reservation
         raise NotFoundError("Reservation not found")
 
-    
-#hjálparararar
-    # def _readFile(self) -> list:
-    #     """Returns reservations already loaded or reads them from the file."""
-    #     if self.reservationCache != None:
-    #         return self.reservationCache
-    #     with open(self.resFile, "r", newline="", encoding="utf-8")as file:
-    #         resDataJSON = json.load(file)
-    #     self.reservationCache = resDataJSON
-    #     return resDataJSON
-
-
-    # def _writeFile(self, saved):
-    #     """Saves the updated reservations to the file."""
-    #     with open(self.resFile, "w", encoding="utf-8") as file:
-    #         json.dump(saved, file, indent=4, ensure_ascii=False)
-    #     self.reservationCache = saved
 
     def _toDict(self, reservation: Reservation) -> dict:
         """Turns a reservation into a dictionary and its dates into strings."""
