@@ -93,9 +93,9 @@ class DataWrapper:
         return self.copyData.loadCopies()
 
     # Loans
-    def registerLoan(self,data) -> Loan:
+    def registerLoan(self, loan: Loan) -> Loan:
         """Calls upon loan and returns a newly registered loan."""
-        return self.loanData.saveLoan(data)
+        return self.loanData.saveLoan(loan)
 
     def readFile(self):
         return self.loanData.readFile()
@@ -118,7 +118,7 @@ class DataWrapper:
 
     def listCurrentOverdues(self):
         """Calls upon loan and returns a list of all overdue loans."""
-        return self.loanData.loadCurrentOverdues()
+        return self.loanData.readFile()
 
     # Reservations
     def registerReserve(self, reservation) -> Reservation:

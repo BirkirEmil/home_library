@@ -23,7 +23,7 @@ class LoanLogic:
                     raise AlreadyExistsError("Copy is already on loan! Try another copy")
 
         saveLoan: Loan = Loan(
-            memberID = memberID,
+            memberID= memberID,
             copyID = copyID,
             loanDate = dateToday.strftime("%d-%m-%y"),
             loanDueDate = returnDate.strftime("%d-%m-%y"),
@@ -80,12 +80,11 @@ class LoanLogic:
         self.dataWrapper.returnCopy(copyID)
 
     def listCurrentOverdues(self):
-        getLoanData = self.dataWrapper.getLoanData()
+        getLoanData = self.dataWrapper.listCurrentOverdues()
 
         currentOverDues: list[Loan] = []
         for info in getLoanData:
             for loanInfo in info["Loans"]:
-                if loanInfo["Status"] == "Active":
+                if loanInfo["status"] == "Active":
                     currentOverDues.append(loanInfo)
         return currentOverDues
-            

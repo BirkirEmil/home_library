@@ -9,23 +9,29 @@ class LoanData:
         self.fileName = "members.json"
 
     def readFile(self):
-        returnData = self.helper._readFile(self.fileName)
-        return returnData
+        return self.helper._readFile(self.fileName)
     
-    def saveLoan(self, data):
+    def saveLoan(self, loan: Loan):
         loan = {
-            "memberID" : data.memberID,
-            "copyID" : data.copyID,
-            "loanDate" : data.loanDate,
-            "loanDueDate" : data.loanDueDate,
-            "returnDate" : data.returnDate,
-            "status" : data.status,
+            "memberID" : loan.memberID,
+            "copyID" : loan.copyID,
+            "loanDate" : loan.loanDate,
+            "loanDueDate" : loan.loanDueDate,
+            "returnDate" : loan.returnDate,
+            "fineStatus" : loan.status,
         }
-        allLoans = self.helper._readFile("members.json")
-        for member in allLoans:
+
+        savedLoans = self.helper._readFile("loans.json")
+        for read_loan in savedLoans:
+            print(read_loan)
+        savedLoans.append(loan)
+        self.helper._writeFile("loans.json", savedLoans)
+
+        allMembers = self.helper._readFile("members.json")
+        for member in allMembers:
             if loan["memberID"] == member["ID"]:
                 member["Loans"].append(loan)
-        self.helper._writeFile(self.fileName,allLoans)
+        self.helper._writeFile(self.fileName,allMembers)
         return loan
 
     def loadLoans(self) -> list[Loan]:
@@ -38,7 +44,7 @@ class LoanData:
                     copyID = loanInfo["copyID"],
                     loanDate = loanInfo["loanDate"],
                     loanDueDate = loanInfo["loanDueDate"],
-                    status = loanInfo["status"]
+                    status = loanInfo["fineStatus"]
                 )
                 listMember.append(loanInfo)
         return listMember
@@ -53,7 +59,7 @@ class LoanData:
                     copyID = copyID,
                     loanDate = loanInfo["loanDate"],
                     loanDueDate = loanInfo["loanDueDate"],
-                    status = loanInfo["status"]
+                    status = loanInfo["fineStatus"]
                 )
                 listMember.append(loanInfo)
         return listMember
