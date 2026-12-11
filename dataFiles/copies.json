@@ -1083,5 +1083,19 @@
         "copyID": 155,
         "copyTitle": "To Kill a Mockingbird",
         "copyStatus": "available"
+    },
+    {
+        "bookID": 3,
+        "branchID": 5,
+        "copyID": 156,
+        "copyTitle": "Pride and Prejudice",
+        "copyStatus": "available"
+    },
+    {
+        "bookID": 6,
+        "branchID": 4,
+        "copyID": 157,
+        "copyTitle": "Brave New World",
+        "copyStatus": "available"
     }
 ]

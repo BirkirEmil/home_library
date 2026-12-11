@@ -6,7 +6,7 @@ class Helpers:
     Help with reading and writing into Json files.
     """
 
-    def _readFile(self, fileName: str) -> dict:
+    def _readFile(self, fileName: str) -> list[dict]:
             try:
                 fileStructure = Path(__file__).parent.parent.parent / "dataFiles"
                 with open(f"{fileStructure}/{fileName}",
