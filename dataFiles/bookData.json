@@ -447,7 +447,6 @@
         "Category": "Fiction",
         "Author": "Matt Haig",
         "AuthorID": 44,
-<<<<<<< HEAD
         "Year": 2020,
         "Copies": [
             148,
@@ -475,8 +474,5 @@
         "AuthorID": 47,
         "Year": 1981,
         "Copies": []
-=======
-        "Year": 2020
->>>>>>> origin/loan
     }
 ]
