@@ -89,7 +89,6 @@ class LoanLogic:
             for loanInfo in info["Loans"]:
                 if loanInfo["fineStatus"] == "Active":
                     currentOverDues.append(loanInfo)
-        print(currentOverDues)
         if currentOverDues == []:
             raise NotFoundError("No current overdues found!")
         return currentOverDues

@@ -24,7 +24,7 @@ class LoanUI:
                   "[7] Return Loan\n"
                   "[8] View all current overdue loans\n"
                   )
-            choice: str = self._prompt("Please choose an action [1-7]:")
+            choice: str = self._prompt("Please choose an action [1-8]:")
             if choice == "back":
                 self.fancyTerminal.removeCrumb()
                 return
@@ -233,7 +233,7 @@ class LoanUI:
             print(f"│{"CopyID":<15}│{"Loan Date":<17}│{"Due Date":<17}│{"Fine Status":<15}│")
             print(f"├{"─"*15}┼{"─"*17}┼{"─"*17}┼{"─"*15}┤")
             for info in getList:
-                print(f"│{info["copyID"]:<15}│{info["loanDate"]:<17}│{info["loanDueDate"]:<17}│{info["status"]:<15}│")
+                print(f"│{info["copyID"]:<15}│{info["loanDate"]:<17}│{info["loanDueDate"]:<17}│{info["fineStatus"]:<15}│")
             print(f"└{"─"*15}┴{"─"*17}┴{"─"*17}┴{"─"*15}┘")
             input("Press Enter to continue")
 

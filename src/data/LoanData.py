@@ -91,5 +91,4 @@ class LoanData:
         for loan in listLoans:
             if loan["copyID"] == copyID:
                 returnListi.append(loan)
-        print(returnListi)
         return returnListi
