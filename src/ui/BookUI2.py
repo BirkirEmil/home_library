@@ -181,7 +181,7 @@ class BookUI:
         Shows their ID, category and year as well as a modification prompt."""
         self.fancyTerminal.bannerClear()
         self._printBooks()
-        input("Press 'Enter' to go back: ")
+        input("\nPress 'Enter' to go back: ")
         self.fancyTerminal.removeCrumb()
         return
 
@@ -195,9 +195,10 @@ class BookUI:
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 return
-            bookID: str = self._prompt("Please enter book ID for more information: ")
+            bookID: str = self._prompt("\nPlease enter book ID for more information: ")
             if bookID == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
             try:
                 bookInfo: Book = self.logicWrapper.infoBook(bookID)
@@ -221,7 +222,7 @@ class BookUI:
                 f"│ {"AUTHOR:": <19}│ {bookInfo.bookAuthor: <46}│\n"
                 f"│ {"CATEGORY:": <19}│ {bookInfo.bookCategory: <46}│\n"
                 f"│ {"ISBN:": <19}│ {bookInfo.bookISBN: <46}│\n"
-                f"└{"─"*20}┴{"─"*47}┘\n"
+                f"└{"─"*20}┴{"─"*47}┘"
                 )
             print()
             choice = self._prompt("Do you want to edit the book? y/n ")
@@ -254,17 +255,22 @@ class BookUI:
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 return
-            bookID: str = self._prompt("Please enter book ID: ")
+            bookID: str = self._prompt("\nPlease enter book ID: ")
             if bookID == "back":
                 self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.bannerClear()
                 return
             try:
                 book: Book = self.logicWrapper.infoBook(bookID)
             except NotFoundError as error:
                 self.fancyTerminal.resetAfterError(error)
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
                 self.listBookCopies()
             except ValueError as error:
                 self.fancyTerminal.resetAfterError(error)
+                input("Press 'Enter' to go back: ")
+                self.fancyTerminal.removeCrumb()
                 continue
             bookCopies: list[PhysicalCopy] = self.logicWrapper.listBookCopies(bookID)
             if not bookCopies:
@@ -282,7 +288,7 @@ class BookUI:
                     )
                 for copy in bookCopies:
                     print(f"│ {copy.copyID:<9}│ {copy.copyStatus:<10}│")
-                print(f"└{"─"*10}┴{"─"*11}┘\n")
+                print(f"└{"─"*10}┴{"─"*11}┘")
                 print()
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
@@ -374,7 +380,7 @@ class BookUI:
                 self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 return
-            bookID: str = self._prompt("Please enter book ID to modify: ")
+            bookID: str = self._prompt("\nPlease enter book ID to modify: ")
             if bookID == "back":
                 self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
@@ -408,7 +414,7 @@ class BookUI:
                 input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 return
-            bookID = self._prompt("Enter bookID: ")
+            bookID = self._prompt("\nEnter bookID: ")
             if bookID == "back":
                 self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
