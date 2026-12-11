@@ -89,5 +89,40 @@
         "startDate": "2026-12-09",
         "status": "active",
         "expirationDate": null
+    },
+    {
+        "memberID": 1,
+        "bookID": 2,
+        "startDate": "2026-12-11",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 1,
+        "bookID": 5,
+        "startDate": "2026-12-11",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 1,
+        "bookID": 6,
+        "startDate": "2026-12-11",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 1,
+        "bookID": 10,
+        "startDate": "2026-12-11",
+        "status": "active",
+        "expirationDate": null
+    },
+    {
+        "memberID": 2,
+        "bookID": 6,
+        "startDate": "2026-12-11",
+        "status": "active",
+        "expirationDate": null
     }
 ]

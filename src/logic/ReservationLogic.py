@@ -16,11 +16,11 @@ class ReservationLogic:
 
     def registerReserve(self, memberID: str, bookID: str) -> Reservation:
         """Registers a member's new reservation for book."""
-        memberID = int(memberID)
-        bookID = int(bookID)
         self.memberLogic.infoMember(memberID)
         self.bookLogic2.infoBook(bookID)
         queue = self.listBookReserve(bookID)
+        memberID = int(memberID)
+        bookID = int(bookID)
         for res in queue:
             if res.memberID == memberID:
                 raise MemberAlreadyInQueue("Member already has a reservation for this book")
@@ -36,8 +36,8 @@ class ReservationLogic:
 
     def listBookReserve(self, bookID: str) -> list[Reservation]:
         """Lists active reservations for a book, oldest first"""
+        self.bookLogic2.infoBook(bookID)
         bookID = int(bookID)
-        self.bookLogic.infoBook(bookID)
         resi = self.dataWrapper.listBookReserve()
         result = []
         for res in resi:
@@ -50,9 +50,9 @@ class ReservationLogic:
           
     def listMemberReserve(self, memberID: str) -> list[Reservation]:
         """Lists active reservations for a member."""
-        memberID = int(memberID)
         self.memberLogic.infoMember(memberID)
         resi = self.dataWrapper.listMemberReserve()
+        memberID = int(memberID)
         result = []
         for res in resi:
             if res.memberID == memberID and res.status == Reservation.ACTIVE:
@@ -61,8 +61,6 @@ class ReservationLogic:
     
     def cancelReserve(self, memberID: str, bookID: str) -> Reservation:
         """Cancels a member's active reservation for a book."""
-        memberID = int(memberID)
-        bookID = int(bookID)
         for reservation in self.listMemberReserve(memberID):
             if reservation.bookID == bookID:
                 reservation.status = Reservation.CANCELLED
@@ -72,7 +70,6 @@ class ReservationLogic:
     
     def notifyCopyAvailable(self, bookID: str) -> Reservation | None:
         """Called when a copy of a book is available, sets expiration date for the first waiting reservation."""
-        bookID = int(bookID)
         for reservation in self.listBookReserve(bookID):
             if reservation.expirationDate is None:
                 reservation.expirationDate = date.today() + timedelta(days= reservation.RESERVATION_PERIOD)

@@ -90,7 +90,6 @@ class ReservationUI:
                 continue
             try:
                 reservation: Reservation = self.logicWrapper.registerReserve(memberID, bookID)
-                #Getting information on the member and the book to print memberName and bookName
                 member = self.logicWrapper.infoMember(memberID)
                 book = self.logicWrapper.infoBook(bookID)
                 queue = self.logicWrapper.listBookReserve(bookID)
@@ -137,10 +136,10 @@ class ReservationUI:
             self.listBookReserve()
         
         if not reservations: 
-            print(f"No active reservations for {book.bookName}")
+            print(f"No active reservations for {book.bookTitle}")
         else:
             self.fancyTerminal.bannerClear()
-            print(f"All reservations for {book.bookName}:\n")
+            print(f"All reservations for {book.bookTitle}:\n")
             self._printBookQueue(reservations)
             input("Press 'Enter' to go back: ")
             self.menuReservation()
@@ -168,8 +167,8 @@ class ReservationUI:
         if not reservations:
             print(f"No active reservations for {memberID}")
         else:
-            self.fancyTerminal.bannerClear()
             print(f"Active reservations for member ID {memberID}:\n")
+            self.fancyTerminal.bannerClear()
             self._printMemberReservations(reservations)
             input("Press anything to go back: ")
             self.menuReservation()
@@ -210,7 +209,7 @@ class ReservationUI:
         except LibraryError as error:
             self.fancyTerminal.resetAfterError(error)
             self.cancelReserve()
-        print(f"The reservation for {book.bookName} has been cancelled")
+        print(f"The reservation for {book.bookTitle} has been cancelled")
 
     def _printBookQueue(self, reservations) -> None:
         """Prints the reservation queue for a book"""
@@ -219,7 +218,7 @@ class ReservationUI:
         print(f"├{"─"*11}┼{"─"*11}┼{"─"*26}┼{"─"*17}┤")
         num = 1
         for reservation in reservations:
-            member = self.logicWrapper.infoMember(reservation.memberID)
+            member = self.logicWrapper.infoMember(str(reservation.memberID))
             print(f"│ {num:<10}│ {reservation.memberID:<10}│ {member.memberName:<25}│ {reservation.startDate!s: <16}│")
             num += 1
         print(f"└{"─"*11}┴{"─"*11}┴{"─"*26}┴{"─"*17}┘")
@@ -232,6 +231,6 @@ class ReservationUI:
         print(f"├{"─"*9}┼{"─"*25}┼{"─"*21}┼{"─"*11}┤")
         for reservation in reservations:
             book = self.logicWrapper.infoBook(reservation.bookID)
-            print(f"│ {book.bookID:<8}│ {book.bookName:<24}│ {reservation.startDate!s:<20}│ {reservation.status: <10}│")
+            print(f"│ {book.bookID:<8}│ {book.bookTitle:<24}│ {reservation.startDate!s:<20}│ {reservation.status: <10}│")
         print(f"└{"─"*9}┴{"─"*25}┴{"─"*21}┴{"─"*11}┘")
         print()
