@@ -43,7 +43,7 @@ class BranchData:
         return copyList
 
     def loadCopiesOfBook(self, bookID: int) -> list[PhysicalCopy]:
-        """Loads all books, """
+        """Loads all books, and returns all copies of a book"""
         branches: dict[str, dict[str, str, int, list[PhysicalCopy]]] = self.helpers._readFile(self.fileName)
         copies = []
 
@@ -86,7 +86,7 @@ class BranchData:
         return newBranchInfo
 
     def saveCopytoBranch(self, copy: PhysicalCopy) -> PhysicalCopy:
-        """VANTAR"""
+        """Loads all branches and then saves new, incoming data in file"""
         branches = self.loadBranches()
         for branch in branches:
             if copy.branchID == branch:

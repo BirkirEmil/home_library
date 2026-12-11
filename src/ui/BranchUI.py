@@ -26,7 +26,10 @@ class BranchUI:
         self.logicWrapper: LogicWrapper = logicWrapper
 
     def menuBranch(self) -> None:
-        """VANTAR"""
+        """Loads menu for branch. In branch menu you can register
+        new branches, update existing info on any branch, and 
+        list all branches and all copies in any branch
+        """
         while True:
             self.fancyTerminal.bannerClear()
             print(

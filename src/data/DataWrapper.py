@@ -73,11 +73,11 @@ class DataWrapper:
 
     # Copies
     def saveCopy(self, copy: PhysicalCopy) -> PhysicalCopy:
-        """VANTAR"""
+        """Saves a newly registered copy in file"""
         return self.copyData.saveCopy(copy)
 
     def updateCopy(self, copy: PhysicalCopy) -> PhysicalCopy:
-        """VANTAR"""
+        """Updates an existing copy with new incoming info"""
         return self.copyData.updateCopy(copy)
 
     def loadCopies(self) -> list[PhysicalCopy]:

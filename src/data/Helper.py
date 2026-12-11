@@ -7,14 +7,18 @@ class Helpers:
     """
 
     def _readFile(self, fileName: str) -> list[dict]:
-        """VANTAR"""
+        """Reads file and returns it. Must have file
+        name set correctly in variable
+        """
         fileStructure = Path(__file__).parent.parent.parent / "dataFiles"
         with open(f"{fileStructure}/{fileName}",
                     "r", newline="", encoding="utf-8")as read_file:
             return json.load(read_file)
 
     def _writeFile(self, fileName: str, writeData: dict) -> None:
-        """VANTAR"""
+        """Writes incoming information to file File name must
+        be correctly typed
+        """
         fileStructure = Path(__file__).parent.parent.parent / "dataFiles"
         with open(f"{fileStructure}/{fileName}",
                      "w", newline="", encoding="utf-8")as write_file:

@@ -39,7 +39,7 @@ class PhysicalCopyData:
         return result
 
     def _toDict(self, copy: PhysicalCopy) -> dict:
-        """VANTAR"""
+        """Converts incoming model into a dictionary"""
         return {
             "bookID": copy.bookID,
             "branchID": copy.branchID,
@@ -49,7 +49,7 @@ class PhysicalCopyData:
         }
     
     def _fromDict(self, copy: dict) -> PhysicalCopy:
-        """VANTAR"""
+        """Converts incoming data into model class"""
         status = PhysicalCopy.AVAILABLE
         return PhysicalCopy(
             bookID= copy["bookID"],

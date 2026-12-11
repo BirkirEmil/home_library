@@ -22,5 +22,5 @@ class Loan:
         self.status = status
 
     def __repr__(self):
-        """VANTAR"""
+        """Formats the code in a structured way, and returns it"""
         return f"Loan info: {self.memberID},{self.copyID},{self.loanDate},{self.loanDueDate},{self.returnDate}, {self.status}"
