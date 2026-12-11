@@ -1097,5 +1097,12 @@
         "copyID": 157,
         "copyTitle": "Brave New World",
         "copyStatus": "available"
+    },
+    {
+        "bookID": 32,
+        "branchID": 3,
+        "copyID": 158,
+        "copyTitle": "A Brief History of Time",
+        "copyStatus": "available"
     }
 ]

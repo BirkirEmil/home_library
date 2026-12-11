@@ -41,7 +41,7 @@ class LogicWrapper:
         self.bookLogic2 = BookLogic(self.datawrapper)
         self.branchLogic = BranchLogic(self.datawrapper)
         self.fineLogic = FineLogic(self.datawrapper)
-        self.reservationLogic = ReservationLogic(self.datawrapper, self.bookLogic2)
+        self.reservationLogic = ReservationLogic(self.datawrapper, self.bookLogic2, self.memberLogic)
         self.loanLogic = LoanLogic(self.datawrapper)
         self.memberLogic = MemberLogic(self.datawrapper)
         self.categoryLogic = CategoryLogic(self.datawrapper)
@@ -54,18 +54,18 @@ class LogicWrapper:
         return self.memberLogic.registerMember(member)
 
     def listMembers(self) -> list[Member]:
-        """Calls upon all members and returns a list."""
+        """Calls upon member and returns a list of all members."""
         return self.memberLogic.listMembers()
 
-    def infoMember(self, memberID: int) -> Member:
-        """Calls upon the given member and returns appropriate info."""
+    def infoMember(self, memberID: str) -> Member:
+        """Calls upon member and returns info on a particular member."""
         return self.memberLogic.infoMember(memberID)
 
     def editMember(self, member: Member) -> Member:
         """Calls upon member and returns newly modified member data."""
         return self.memberLogic.editMember(member)
 
-    def existsMemberIDMember(self, memberID: int):
+    def existsMemberIDMember(self, memberID: str):
         """Checks if a member with the given ID already exists."""
         return self.memberLogic.existsMemberIDMember(memberID)
 
@@ -78,7 +78,7 @@ class LogicWrapper:
         """Calls upon book and returns list of books."""
         return self.bookLogic2.listBooks()
 
-    def infoBook(self, bookID: int) -> Book:
+    def infoBook(self, bookID: str) -> Book:
         """Calls upon book and returns info about said book."""
         return self.bookLogic2.infoBook(bookID)
 
@@ -87,16 +87,16 @@ class LogicWrapper:
         return self.bookLogic2.editBook(book)
 
     # Copies
-    def registerCopy(self, bookID: int, branchID: int) -> PhysicalCopy:
-        """Calls upon book and registers a new copy of a book"""
+    def registerCopy(self, bookID: str, branchID: str) -> PhysicalCopy:
+        """Calls upon physicalcopy and registers a new copy of a book"""
         return self.copyLogic.registerCopy(bookID, branchID)
 
-    def listBookCopies(self, bookID: int) -> list[PhysicalCopy]:
-        """Calls upon book and list copies of books"""
+    def listBookCopies(self, bookID: str) -> list[PhysicalCopy]:
+        """Calls upon physical copy and lists copies of a particular book"""
         return self.copyLogic.listBookCopies(bookID)
 
     # Loans
-    def registerLoan(self, memberID: int, copyID:int) -> Loan| str | None:
+    def registerLoan(self, memberID: str, copyID:str) -> Loan| str | None:
         """Calls upon loan and registers a new loan."""
         return self.loanLogic.registerLoan(memberID, copyID)
 
@@ -104,16 +104,16 @@ class LogicWrapper:
         """Calls upon loan and returns a list of all current loans."""
         return self.loanLogic.listLoans()
 
-    def listLoanMember(self, memberID: int) -> list[Loan]:
-        """Calls upon loan and returns a list of all member's current loan."""
+    def listLoanMember(self, memberID: str) -> list[Loan]:
+        """Calls upon loan and returns a list of all member's current loans."""
         return self.loanLogic.listLoanMember(memberID)
 
-    def infoLoanCopy(self, copyID: int) -> Loan| None:
-        """Calls upon loan and returns info loaned copy."""
+    def infoLoanCopy(self, copyID: str) -> Loan| None:
+        """Calls upon loan and returns info on a loaned copy."""
         return self.loanLogic.infoLoanCopy(copyID)
 
-    def registerReturnCopy(self, copyID: int) -> str:
-        """Calls upon loan and registers new return for copy."""
+    def registerReturnCopy(self, copyID: str) -> str:
+        """Calls upon loan and registers the return of a copy."""
         return self.loanLogic.registerReturnCopy(copyID)
 
     def listCurrentOverdues(self)-> list[Loan]:
@@ -121,32 +121,32 @@ class LogicWrapper:
         return self.loanLogic.listCurrentOverdues()
     
     # Reservations
-    def registerReserve(self, memberID: int, bookID: int) -> Reservation:
-        """Calls reservation and registers new reservation for book."""
+    def registerReserve(self, memberID: str, bookID: str) -> Reservation:
+        """Calls reservation and registers a new reservation for book."""
         return self.reservationLogic.registerReserve(memberID, bookID)
 
-    def listBookReserve(self, bookID: int) -> list[Reservation]:
+    def listBookReserve(self, bookID: str) -> list[Reservation]:
         """Calls reservation and returns a list of reservations made for a book."""
         return self.reservationLogic.listBookReserve(bookID)
 
-    def listMemberReserve(self, memberID: int) -> list[Reservation]:
-        """Calls reservation and returns a list of reservation for a member."""
+    def listMemberReserve(self, memberID: str) -> list[Reservation]:
+        """Calls reservation and returns a list of reservations for a member."""
         return self.reservationLogic.listMemberReserve(memberID)
 
-    def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
-        """Calls reservation and cancels reservation for a member."""
+    def cancelReserve(self, memberID: str, bookID: str) -> Reservation:
+        """Calls reservation and cancels a reservation for a member."""
         return self.reservationLogic.cancelReserve(memberID, bookID)
 
-    def notifyCopyAvailable(self, bookID: int) -> Reservation | None:
+    def notifyCopyAvailable(self, bookID: str) -> Reservation | None:
         """Sets an expiration date for the first waiting reservation when a copy becomes available."""
         return self.reservationLogic.notifyCopyAvailable(bookID)
 
     # Fines
     def listCurrentOverdues(fine) -> list[Fine]:
-        """Calls fine and returns a list of all current overdue's and fines."""
+        """Calls fine and returns a list of all current overdues and fines."""
         return fine
 
-    def listFinesMember(self, memberID: int) -> list[Fine]:
+    def listFinesMember(self, memberID: str) -> list[Fine]:
         """Calls fine and returns a list of fines for a member."""
         return self.fineLogic.listFinesMember(memberID)
 
@@ -154,7 +154,7 @@ class LogicWrapper:
         """Calls fine and returns a list of all paid fines."""
         return fine
 
-    def calcFine(self,memberID: int) -> int:
+    def calcFine(self,memberID: str) -> int:
         """Calculates and returns the fine for the member with the given ID."""
         return self.fineLogic.calcFine(memberID)
 
@@ -167,12 +167,12 @@ class LogicWrapper:
         """Calls branch and returns a list of branches."""
         return self.branchLogic.listBranches()
 
-    def infoBranch(self, branchID: int) -> Branch:
+    def infoBranch(self, branchID: str) -> Branch:
         """Calls branch and returns information on said branch."""
         return self.branchLogic.infoBranch(branchID)
 
-    def listCopiesInBranch(self, branchID: int) -> list[PhysicalCopy]:
-        """Calls upon copy and returns a list of physicalCopies in a given branch."""
+    def listCopiesInBranch(self, branchID: str) -> list[PhysicalCopy]:
+        """Calls upon copy and returns a list of physical copies in a given branch."""
         return self.branchLogic.listCopiesInBranch(branchID)
 
     def registerBranch(self, branch: Branch) -> Branch:
@@ -193,7 +193,7 @@ class LogicWrapper:
         return self.categoryLogic.listCategories()
 
     def editCategory(self, currentCategoryName: str, newCategoryName: str) -> bool:
-        """Update a category name and return whether it succeeded."""
+        """Updates a category name and returns whether it succeeded."""
         return self.categoryLogic.editCategory(currentCategoryName, newCategoryName)
 
     def registerAuthor(self, author: Author) -> Author:
@@ -204,7 +204,7 @@ class LogicWrapper:
         """Returns a list of the authors."""
         return self.datawrapper.listAuthors()
 
-    def findAuthorByID(self, authorID: int) -> Author | None:
+    def findAuthorByID(self, authorID: str) -> Author | None:
         """Calls author to find if the author exists by ID."""
         for author in self.listAuthors():
             if author.authorID == authorID:
@@ -212,5 +212,5 @@ class LogicWrapper:
         return None
 
     def editAuthor(self, author: Author) -> bool:
-        """Updeate a author name and return wether it succeeded."""
+        """Update an author name and return whether it succeeded."""
         return self.datawrapper.editAuthor(author)

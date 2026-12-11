@@ -3,23 +3,24 @@ from data.DataWrapper import DataWrapper
 from datetime import date, timedelta
 from models.exceptions import NotFoundError, MemberAlreadyInQueue
 from logic.BookLogic2 import BookLogic
+from logic.MemberLogic import MemberLogic
 
 class ReservationLogic:
-    def __init__(self, dataWrapper : DataWrapper, bookLogic2 : BookLogic) -> None:
+    def __init__(self, dataWrapper : DataWrapper, bookLogic2 : BookLogic, memberLogic : MemberLogic) -> None:
         self.dataWrapper = dataWrapper
         self.bookLogic2 = bookLogic2
+        self.memberLogic = memberLogic
 
-    def registerReserve(self, memberID: int, bookID: int) -> Reservation:
+    def registerReserve(self, memberID: str, bookID: str) -> Reservation:
         """Registers a member's new reservation for book."""
-        if self.dataWrapper.infoMember(memberID) is None:
-            raise NotFoundError(f"No member with ID {memberID}")
-        if self.bookLogic2.infoBook(bookID) is None:
-            raise NotFoundError(f"No book with ID {bookID}")
-
-        queue = self.dataWrapper.listBookReserve(bookID)
+        memberID = int(memberID)
+        bookID = int(bookID)
+        self.memberLogic.infoMember(memberID)
+        self.bookLogic2.infoBook(bookID)
+        queue = self.listBookReserve(bookID)
         for res in queue:
             if res.memberID == memberID:
-                raise MemberAlreadyInQueue()
+                raise MemberAlreadyInQueue("Member already has a reservation for this book")
 
         reservation = Reservation(
             memberID= memberID,
@@ -30,39 +31,48 @@ class ReservationLogic:
         self.dataWrapper.registerReserve(reservation)
         return reservation
 
-    def listBookReserve(self, bookID: int) -> list[Reservation]:
+    def listBookReserve(self, bookID: str) -> list[Reservation]:
         """Lists active reservations for a book, oldest first"""
+        bookID = int(bookID)
         self.bookLogic.infoBook(bookID)
         resi = self.dataWrapper.listBookReserve()
-        resultList = []
+        result = []
         for res in resi:
-            if res["bookID"] == bookID and res["status"] == Reservation.ACTIVE:
+            if res.bookID == bookID and res.status == Reservation.ACTIVE:
                 if res.expirationDate == None:
-                    resultList.append(res)
+                    result.append(res)
                 elif date.today() < res.expirationDate:
-                    resultList.append(res)
-        return resultList
+                    result.append(res)
+        return result
           
-    def listMemberReserve(self, memberID: int) -> list[Reservation]:
+    def listMemberReserve(self, memberID: str) -> list[Reservation]:
         """Lists active reservations for a member."""
-        if self.dataWrapper.infoMember(memberID) is None:
-            raise NotFoundError(f"No member with ID {memberID}")
-        return self.dataWrapper.listMemberReserve(memberID)
+        memberID = int(memberID)
+        self.memberLogic.infoMember(memberID)
+        resi = self.dataWrapper.listMemberReserve()
+        result = []
+        for res in resi:
+            if res.memberID == memberID and res.status == Reservation.ACTIVE:
+                result.append(res)
+        return result
     
-    def cancelReserve(self, memberID: int, bookID: int) -> Reservation:
+    def cancelReserve(self, memberID: str, bookID: str) -> Reservation:
         """Cancels a member's active reservation for a book."""
+        memberID = int(memberID)
+        bookID = int(bookID)
         for reservation in self.listMemberReserve(memberID):
             if reservation.bookID == bookID:
                 reservation.status = Reservation.CANCELLED
-                self.dataWrapper.cancelReserve(reservation)
+                self.dataWrapper.updateReserve(reservation)
                 return reservation
         raise NotFoundError("No active reservation found for that member and book")
     
-    def notifyCopyAvailable(self, bookID: int) -> Reservation | None:
+    def notifyCopyAvailable(self, bookID: str) -> Reservation | None:
         """Called when a copy of a book is available, sets expiration date for the first waiting reservation."""
-        for reservation in self.dataWrapper.listBookReserve(bookID):
+        bookID = int(bookID)
+        for reservation in self.listBookReserve(bookID):
             if reservation.expirationDate is None:
                 reservation.expirationDate = date.today() + timedelta(days= reservation.RESERVATION_PERIOD)
-                self.dataWrapper.cancelReserve(reservation)
+                self.dataWrapper.updateReserve(reservation)
                 return reservation
     
