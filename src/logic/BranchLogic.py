@@ -8,6 +8,7 @@ class BranchLogic:
         self.dataWrapper = dataWrapper
 
     def _validZip(self, branchZip: str) -> bool:
+        branchZip = str(branchZip)
         """Checks if Zip code conforms to the Icelandic standard."""
         return len(branchZip) == 3 and branchZip.isdigit()
 

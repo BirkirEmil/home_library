@@ -47,7 +47,6 @@ class MemberUI:
                 return
 
             elif selection == "1":
-                self.fancyTerminal.bannerClear()
                 change: str = self._prompt("Please enter new name: ")
                 if change == "back":
                     self.fancyTerminal.removeCrumb()
@@ -57,7 +56,6 @@ class MemberUI:
                 tempMember.memberName = change
 
             elif selection == "2":
-                self.fancyTerminal.bannerClear()
                 change: str = self._prompt("Please enter new Phone Number: ")
                 if change == "back":
                     self.fancyTerminal.removeCrumb()
@@ -67,7 +65,6 @@ class MemberUI:
                 tempMember.memberPhone = change
 
             elif selection == "3":
-                self.fancyTerminal.bannerClear()
                 change: str = self._prompt("Please enter new Email Address: ")
                 if change == "back":
                     self.fancyTerminal.removeCrumb()
@@ -95,7 +92,7 @@ class MemberUI:
                 member = updatedMember
                 self.fancyTerminal.bannerClear()
                 print("Information successfully updated!\n")
-                self._prompt("Press 'Enter' to continue: ")
+                input("Press 'Enter' to continue: ")
                 self.fancyTerminal.bannerClear()
 
             else:
