@@ -19,8 +19,10 @@ class LoanUI:
         self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper
 
+    
     def menuLoan(self) -> None:
         """Show the loan menu and run the selected action."""
+        self.fancyTerminal.clearScreen()
         while True:
             self.fancyTerminal.topBanner()
             print("Loans: \n"
@@ -33,7 +35,7 @@ class LoanUI:
                   "[7] Return Loan\n"
                   "[8] View all current overdue loans\n"
                   )
-            choice: str = self._prompt("Please choose an action [1-8]:")
+            choice: str = self._prompt("Please choose an action [1-8]: ")
             if choice == "back":
                 self.fancyTerminal.removeCrumb()
                 return
@@ -83,10 +85,9 @@ class LoanUI:
     def registerLoan(self) -> None:
         """Create a new loan.
         Gets information about the new loan and sends it to the wrapper."""
-        self.fancyTerminal.topBanner()
 
         print("Register New Loan:")
-        memberID = self._prompt("Enter Member ID:")
+        memberID = self._prompt("Enter Member ID: ")
         if memberID == "back":
             self.fancyTerminal.removeCrumb()
             return
@@ -97,7 +98,7 @@ class LoanUI:
 
         inMotion = True
         while inMotion:
-            confirmation = self._prompt("Please confirm registeration (Y/N):")
+            confirmation = self._prompt("Please confirm registeration (Y/N): ")
             if confirmation == "back":
                 self.fancyTerminal.removeCrumb()
                 return
@@ -147,7 +148,6 @@ class LoanUI:
             for info in getList:
                 print(f"│{info.copyID:<14} │ {info.loanDate:<24} │ {info.loanDueDate:<24}│")
             print(f"└{"─"*15}┴{"─"*26}┴{"─"*25}┘")
-
             input("Press 'Enter' to continue")
             return
 
@@ -167,7 +167,6 @@ class LoanUI:
         input("Press 'Enter' to continue")
 
     def listLoanCopyHistory(self):
-        self.fancyTerminal.topBanner()
         """Returns a list of all  loans for a given copy"""
         copyID = self._prompt("Please enter copyID: ")
         loanList: list[Loan] = self.logicWrapper.listLoanCopyHistory(copyID)
@@ -178,14 +177,13 @@ class LoanUI:
         for info in loanList:
             print(f"│{info["copyID"]:<15}│{info["loanDate"]:<17}│{info["loanDueDate"]:<17}│{info["fineStatus"]:<15}│")
         print(f"└{"─"*15}┴{"─"*17}┴{"─"*17}┴{"─"*15}┘")
-        
         input("Press Enter to continue")
 
 
     def listLoans(self):
         """Returns a list of all registered loans."""
         self.fancyTerminal.topBanner()
-        print("View all Current Loans:")
+        print("View all Current Loans: ")
         loanList: list[Loan] = self.logicWrapper.listLoans()
 
         print(f"┌{"─"*15}┬{"─"*17}┬{"─"*17}┬{"─"*15}┐")
@@ -199,10 +197,9 @@ class LoanUI:
 
     def infoLoanCopy(self):
         """Returns all loan information of a book copy."""
-        self.fancyTerminal.topBanner()
         print("Information of Loaned Copy:")
         
-        copyID = self._prompt("Please enter Copy ID:")
+        copyID = self._prompt("Please enter Copy ID: ")
         if copyID == "back":
             self.fancyTerminal.removeCrumb()
             return
@@ -219,22 +216,20 @@ class LoanUI:
 
     def registerReturnCopy(self) -> None:
         """Allows to returns of a book copy by entering a valid physical book copy ID."""
-        self.fancyTerminal.topBanner()
         print("Register Return:")
 
-        copyID = self._prompt("Please enter Copy ID:")
+        copyID = self._prompt("Please enter Copy ID: ")
         if copyID == "back":
             self.fancyTerminal.removeCrumb()
             return
 
-        registerReturn = self.logicWrapper.registerReturnCopy(copyID)
+        self.logicWrapper.registerReturnCopy(copyID)
 
         print(f"Copy: {copyID} succesfully returned")
-        input("Press Enter to continue")
+        input("Press 'Enter' to continue")
 
     def listCurrentOverdues(self) -> None:
         """Returns a list of all overdue loans."""
-        self.fancyTerminal.topBanner()
 
         try:        
             getList:list[Loan] = self.logicWrapper.listCurrentOverdues()
@@ -250,4 +245,3 @@ class LoanUI:
             self.fancyTerminal.resetAfterError(error)
             input("Press 'Enter' to go back")
             return
-
