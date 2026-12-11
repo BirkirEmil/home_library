@@ -58,7 +58,7 @@ class MemberUI:
 
             else:
                 self.fancyTerminal.resetAfterError("Wrong input, try again")
-                input("Press anything to try again: ")
+                input("Press 'Enter' to try again: ")
                 self.fancyTerminal.bannerClear()
                 continue
                 
@@ -75,12 +75,12 @@ class MemberUI:
                 member = updatedMember
                 self.fancyTerminal.bannerClear()
                 print("Member successfully updated!\n")
-                self._prompt("Press anything to continue")
+                self._prompt("Press 'Enter' to continue")
                 self.fancyTerminal.bannerClear()
 
             else:
                 self.fancyTerminal.resetAfterError("Could not update member!")
-                input("Press anything to try again: ")
+                input("Press 'Enter' to try again: ")
                 self.fancyTerminal.bannerClear()
 
 #-----------------------------------------------------------------------------------------------------
@@ -110,15 +110,15 @@ class MemberUI:
             self.fancyTerminal.bannerClear()
 
             print("Member:\n\n"
-                  "[1] Register New Member\n"
+                  "[1] List All Members\n"
                   "[2] View Info on Any Member\n"
-                  "[3] List All Members\n"
+                  "[3] Register a New Member\n"
                   "[4] Update Info on an Existing Member\n")
             
             choice: str = self._prompt("Please choose an action [1-4]: ")
             print()
 
-            if choice == "1":
+            if choice == "3":
                 self.fancyTerminal.addCrumb("Register")
                 self.fancyTerminal.bannerClear()
                 self.registerMember()
@@ -128,7 +128,7 @@ class MemberUI:
                 self.fancyTerminal.bannerClear()
                 self.findAndViewMember()
  
-            elif choice == "3":
+            elif choice == "1":
                 self.fancyTerminal.addCrumb("List")
                 self.fancyTerminal.bannerClear()
                 self.listMembers()
@@ -142,7 +142,7 @@ class MemberUI:
                 return
             else:
                 self.fancyTerminal.resetAfterError("Invalid input, please try again")
-                input("Press anything to try again: ")
+                input("Press 'Enter' to try again: ")
                 self.fancyTerminal.bannerClear()
 
 #-----------------------------------------------------------------------------------------------------
@@ -193,7 +193,7 @@ class MemberUI:
                         f"│ Email Address: │ {newMember.memberEmail: <29}│\n"
                         f"└{"─"*16}┴{"─"*30}┘\n")
 
-                input("Press anything to go back: ")
+                input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 self.menuMember()
@@ -259,19 +259,19 @@ class MemberUI:
 
                     else:
                         self.fancyTerminal.resetAfterError("Wrong input, try again")
-                        input("Press anything to try again: ")
+                        input("Press 'Enter' to try again: ")
                         self.fancyTerminal.bannerClear()
                         continue
                         
             else:
                 self.fancyTerminal.resetAfterError("This member ID does not exist")
-                input("Press anything to try again: ")
+                input("Press 'Enter' to try again: ")
                 self.fancyTerminal.bannerClear()
                 continue
 
         # else:
         #     self.fancyTerminal.resetAfterError("Wrong input, try again",error)
-        #     input("Press anything to try again: ")
+        #     input("Press 'Enter' to try again: ")
         #     self.fancyTerminal.bannerClear()
         #     continue
 
@@ -283,7 +283,7 @@ class MemberUI:
         print("All Members: \n")
 
         self._printMembers()
-        input("\nPress anything to go back: ")
+        input("\nPress 'Enter' to go back: ")
         return
    
 #-----------------------------------------------------------------------------------------------------
@@ -317,12 +317,12 @@ class MemberUI:
 
             else:
                 self.fancyTerminal.resetAfterError("This member ID does not exist")
-                input("Press anything to try again: ")
+                input("Press 'Enter' to try again: ")
                 self.fancyTerminal.bannerClear()
                 continue
 
         # else:
         #     self.fancyTerminal.resetAfterError("Wrong input, try again")
-        #     input("Press anything to try again: ")
+        #     input("Press 'Enter' to try again: ")
         #     self.fancyTerminal.bannerClear()
         #     continue
