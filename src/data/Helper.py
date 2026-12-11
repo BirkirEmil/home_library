@@ -7,13 +7,11 @@ class Helpers:
     """
 
     def _readFile(self, fileName: str) -> dict:
-            try:
-                fileStructure = Path(__file__).parent.parent.parent / "dataFiles"
-                with open(f"{fileStructure}/{fileName}",
-                            "r", newline="", encoding="utf-8")as read_file:
-                    return json.load(read_file)
-            except FileNotFoundError:
-                raise FileNotFoundError("Json file is missing")
+        fileStructure = Path(__file__).parent.parent.parent / "dataFiles"
+        with open(f"{fileStructure}/{fileName}",
+                    "r", newline="", encoding="utf-8")as read_file:
+            return json.load(read_file)
+
 
 
     def _writeFile(self, fileName: str, writeData: dict) -> None:
