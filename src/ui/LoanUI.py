@@ -19,8 +19,10 @@ class LoanUI:
         self.fancyTerminal = fancyTerminal
         self.logicWrapper = logicWrapper
 
+    
     def menuLoan(self) -> None:
         """Show the loan menu and run the selected action."""
+        self.fancyTerminal.clearScreen()
         while True:
             self.fancyTerminal.topBanner()
             print("Loans: \n"
