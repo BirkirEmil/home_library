@@ -28,7 +28,7 @@ class MemberUI:
                                         memberID = member.memberID)
 
             if selection == "back":
-                #self.fancyTerminal.removeCrumb()
+                self.fancyTerminal.removeCrumb()
                 self.fancyTerminal.bannerClear()
                 return
 
@@ -73,7 +73,7 @@ class MemberUI:
             if updatedMember:
                 member = updatedMember
                 self.fancyTerminal.bannerClear()
-                print("Member successfully updated!\n")
+                print("Information successfully updated!\n")
                 self._prompt("Press 'Enter' to continue: ")
                 self.fancyTerminal.bannerClear()
 
@@ -281,6 +281,7 @@ class MemberUI:
             self.fancyTerminal.removeCrumb()
             return
         input("\nPress 'Enter' to go back: ")
+        self.fancyTerminal.removeCrumb()
         return
    
 

@@ -67,7 +67,9 @@ class BranchUI:
                 return
 
             else:
-                self.fancyTerminal.resetAfterError("Invalid input, please try again")
+                self.fancyTerminal.resetAfterError("Wrong input, try again\n")
+                input("Press 'Enter' to try again: ")
+                self.fancyTerminal.bannerClear()
 
 
     def _printBranches(self) -> None:
@@ -137,14 +139,18 @@ class BranchUI:
                 except NotFoundError as error:
                     branch.branchName, branch.branchAddress, branch.branchZip = original
                     self.fancyTerminal.resetAfterError(error)
+                    self._prompt("Press 'Enter' to continue: ")
+                    self.fancyTerminal.bannerClear()
                     continue
                 self.fancyTerminal.bannerClear()
-                print("Information Successfully Updated!")
-                print()
+                print("Information Successfully Updated!\n")
+                self._prompt("Press 'Enter' to continue: ")
+                self.fancyTerminal.bannerClear()
             else:
                 self.fancyTerminal.bannerClear()
-                print("Wrong input, try again")
-                print()
+                print("Wrong input, try again\n")
+                self._prompt("Press 'Enter' to continue: ")
+                self.fancyTerminal.bannerClear()
 
 
     def listBranches(self) -> None:
@@ -174,9 +180,13 @@ class BranchUI:
                 branchInfo: Branch = self.logicWrapper.infoBranch(branchID)
             except NotFoundError as error:
                 self.fancyTerminal.resetAfterError(error)
+                self._prompt("Press 'Enter' to continue: ")
+                self.fancyTerminal.bannerClear()
                 continue
             except ValueError as error:
                 self.fancyTerminal.resetAfterError(error)
+                self._prompt("Press 'Enter' to continue: ")
+                self.fancyTerminal.bannerClear()
                 continue
             self.fancyTerminal.bannerClear()
             print(
@@ -235,8 +245,8 @@ class BranchUI:
                 continue
             branchCopies: list[PhysicalCopy] = self.logicWrapper.listCopiesInBranch(branchID)
             if not branchCopies:
-                self.fancyTerminal.resetAfterError("Branch does not have physical copies yet")
-                input("Press 'Enter' to go back to the branch menu: ")
+                self.fancyTerminal.resetAfterError("Branch does not have physical copies yet\n")
+                input("Press 'Enter' to go back: ")
                 self.fancyTerminal.removeCrumb()
                 continue
             else:
