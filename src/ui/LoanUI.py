@@ -182,7 +182,6 @@ class LoanUI:
 
     def listLoans(self):
         """Returns a list of all registered loans."""
-        self.fancyTerminal.topBanner()
         print("View all Current Loans: ")
         loanList: list[Loan] = self.logicWrapper.listLoans()
 
