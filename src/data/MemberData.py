@@ -3,6 +3,8 @@ from models.exceptions import NotFoundError
 from data.Helper import Helpers
 
 class MemberData:
+    """VANTAR"""
+    
     def __init__(self) -> None:
         self.helpers = Helpers()
         self.fileName = "members.json"

@@ -12,7 +12,8 @@ class Loan:
             loanDate: date = None,
             loanDueDate: date = None,
             returnDate: date = None,
-            status: str = "Active") -> None:
+            status: str = "Active"
+            ) -> None:
         self.memberID = memberID
         self.copyID = copyID
         self.loanDate = loanDate
@@ -21,5 +22,5 @@ class Loan:
         self.status = status
 
     def __repr__(self):
+        """VANTAR"""
         return f"Loan info: {self.memberID},{self.copyID},{self.loanDate},{self.loanDueDate},{self.returnDate}, {self.status}"
-    

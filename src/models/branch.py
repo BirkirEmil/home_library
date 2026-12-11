@@ -1,5 +1,6 @@
 class Branch():
     """Represents separate locations of a library."""
+    
     def __init__(
         self,
         branchName: str,

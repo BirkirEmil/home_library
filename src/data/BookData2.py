@@ -6,6 +6,8 @@ from data.Helper import Helpers
 
 
 class BookData:
+    """VANTAR"""
+    
     def __init__(self) -> None:
         self.helpers = Helpers()
         self.fileName = "bookData.json"

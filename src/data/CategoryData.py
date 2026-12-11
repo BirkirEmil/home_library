@@ -3,6 +3,8 @@ from data.Helper import Helpers
 
 
 class CategoryData:
+    """VANTAR"""
+
     def __init__(self) -> None:
         self.helpers = Helpers()
         self.fileName = "categories.json"

@@ -10,6 +10,8 @@ if TYPE_CHECKING:
     from logic.LogicWrapper import LogicWrapper
 
 class BookUI:
+    """VANTAR"""
+    
     def __init__(
         self, _prompt: Callable,
         menuMainMenu: Callable,

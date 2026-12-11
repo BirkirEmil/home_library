@@ -4,6 +4,8 @@ from datetime import date, timedelta
 from models.exceptions import AlreadyExistsError, NotFoundError
 
 class LoanLogic:
+    """VANTAR"""
+
     def __init__(self, dataWrapper: DataWrapper) -> None:
         self.dataWrapper = dataWrapper
 

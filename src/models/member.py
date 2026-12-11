@@ -2,6 +2,7 @@ class Member:
     """Initializes Member class module.
     Serves as the base for any functions where member is needed
     """
+    
     def __init__(
         self,
         memberName: str,
