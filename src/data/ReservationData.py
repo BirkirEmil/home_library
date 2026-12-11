@@ -4,6 +4,7 @@ from datetime import date
 from models.exceptions import NotFoundError
 from data.Helper import Helpers
 
+
 class ReservationData:
 
     reservationCache:list = None
@@ -30,7 +31,6 @@ class ReservationData:
             position += 1
             result.append(reservation)
         return result
-
     
     def loadMemberReserve(self):
         """Gets active reservations for a member."""
@@ -51,7 +51,6 @@ class ReservationData:
                return reservation
         raise NotFoundError("Reservation not found")
 
-
     def _toDict(self, reservation: Reservation) -> dict:
         """Turns a reservation into a dictionary and its dates into strings."""
         #isoformat eða dd/mm/yy ????
@@ -65,6 +64,7 @@ class ReservationData:
             "status": reservation.status,
             "expirationDate": expiration,
         }
+    
     def _fromDict(self, res: dict) -> Reservation:
         """Creates a Reservation from a dictionary and converts the date strings back to dates."""
         expiration = None

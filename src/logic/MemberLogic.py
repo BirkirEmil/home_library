@@ -1,12 +1,12 @@
 from models.member import Member
 from data.DataWrapper import DataWrapper
-from models.exceptions import NotFoundError, AlreadyExistsError
+from models.exceptions import NotFoundError
 import re
+
 
 class MemberLogic:
     def __init__(self, dataWrapper: DataWrapper) -> None:
         self.dataWrapper = dataWrapper
-        
 
     def _validPhone(self, memberPhone: str) -> bool:
         """Checks if phone number is all digits and the length of 7"""
@@ -20,7 +20,6 @@ class MemberLogic:
         """Checks if an input is a digit / int"""
         return inputs.isdigit()
 
-
     def registerMember(self, member: Member) -> Member:
         """Registers a new member and adds them to Members."""
         members: list[Member] = self.dataWrapper.listMembers()
@@ -33,13 +32,11 @@ class MemberLogic:
 
         return self.dataWrapper.registerMember(member)
 
-
     def listMembers(self) -> list[Member]:
         """Gets and returns information about all members.
         Does not need to touch the information being passed along."""
 
         return self.dataWrapper.listMembers()
-
 
     def infoMember(self, memberID: str) -> Member:
         """Gets a list with information about all members.
@@ -59,7 +56,6 @@ class MemberLogic:
                 return member
 
         raise NotFoundError("ID does not exist, please try again")
-
 
     def editMember(self, member: Member) -> Member:
         """Recieves information about what to change, changes it and sends the changes.

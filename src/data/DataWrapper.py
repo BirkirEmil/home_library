@@ -3,26 +3,19 @@ from models.author import Author
 from models.book import Book
 from models.branch import Branch
 from models.category import Category
-from models.fine import Fine
 from models.loan import Loan
 from models.member import Member
 from models.physicalCopy import PhysicalCopy
 from models.reservation import Reservation
-
 # data layer
 from data.AuthorData import AuthorData
 from data.BookData2 import BookData
 from data.BranchData import BranchData
 from data.CategoryData import CategoryData
-from data.FineData import FineData
 from data.LoanData import LoanData
 from data.MemberData import MemberData
 from data.PhysicalCopyData import PhysicalCopyData
 from data.ReservationData import ReservationData
-
-# from data.UserIDData import
-
-# from models import *  # Gert til að aðeins þurfi að henda inn Member eða öðru fyrir typehints
 
 
 class DataWrapper:
@@ -85,10 +78,6 @@ class DataWrapper:
 
     def updateCopy(self, copy: PhysicalCopy) -> PhysicalCopy:
         return self.copyData.updateCopy(copy)
-
-    # def infoCopy(self) -> PhysicalCopy:
-    #     """Calls upon PhysicalCopy and returns info about said copy"""
-    #     return self.
 
     def loadCopies(self) -> list[PhysicalCopy]:
         """Calls upon PhysicalCopy and returns a list of all copies of a book"""

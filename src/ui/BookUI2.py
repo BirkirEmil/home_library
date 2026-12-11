@@ -38,7 +38,7 @@ class BookUI:
                 "[6] Register a new Copy\n"
             )
 
-            choice: str = self._prompt("Please choose an Action [1-5]: ")
+            choice: str = self._prompt("Please choose an Action [1-6]: ")
             print()
 
             if choice == "1":

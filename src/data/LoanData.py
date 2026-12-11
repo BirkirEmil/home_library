@@ -1,15 +1,10 @@
 import json
-from datetime import datetime,timedelta
+from datetime import datetime, timedelta
 from models.loan import Loan
 
 class LoanData:
 
     cache:list = None
-
-    def __init__(self) -> None:
-        pass
-
-
     
     def bookFile(self):
         """Reads and returns book data from bookData.json."""
@@ -71,8 +66,6 @@ class LoanData:
                 self.saveFile(data)
                 return True
         
-            
-
     def loadLoans(self):
         """Loads member loans and adds the matching book titles."""
         loans = self.readFile()
@@ -93,7 +86,6 @@ class LoanData:
                         })
         return returnList
 
-
     def loadLoanMember(self, memberID):
         """Returns all loans for the member with the given ID."""
         loans = self.readFile()
@@ -109,7 +101,6 @@ class LoanData:
                         "fineStatus": loanInfo["fineStatus"]
                     })
         return returnList
-
 
     def loadLoanCopy(self, copyID: int):
         """Returns the first loan for the given copy, or None if no loan is found."""

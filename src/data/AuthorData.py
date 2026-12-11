@@ -3,6 +3,7 @@ from models.author import Author
 
 
 class AuthorData:
+
     def __init__(self) -> None:
         self.helpers = Helpers()
         self.authorFile = "authors.json"
