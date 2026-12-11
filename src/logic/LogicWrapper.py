@@ -182,35 +182,3 @@ class LogicWrapper:
     def editBranch(self, branch: Branch) -> Branch:
         """Calls branch and returns a modified branch."""
         return self.branchLogic.editBranch(branch)
-
-    # Categories & Authors
-    def registerCategory(self, category: Category) -> Category:
-        """Calls category and returns a newly registered category."""
-        return self.categoryLogic.registerCategory(category)
-
-    def listCategories(self) -> list[Category]:
-        """Returns a list of the categories."""
-        return self.categoryLogic.listCategories()
-
-    def editCategory(self, currentCategoryName: str, newCategoryName: str) -> bool:
-        """Updates a category name and returns whether it succeeded."""
-        return self.categoryLogic.editCategory(currentCategoryName, newCategoryName)
-
-    def registerAuthor(self, author: Author) -> Author:
-        """Calls author and returns a new author."""
-        return self.datawrapper.registerAuthor(author)
-
-    def listAuthors(self) -> list[Author]:
-        """Returns a list of the authors."""
-        return self.datawrapper.listAuthors()
-
-    def findAuthorByID(self, authorID: str) -> Author | None:
-        """Calls author to find if the author exists by ID."""
-        for author in self.listAuthors():
-            if author.authorID == authorID:
-                return author
-        return None
-
-    def editAuthor(self, author: Author) -> bool:
-        """Update an author name and return whether it succeeded."""
-        return self.datawrapper.editAuthor(author)
