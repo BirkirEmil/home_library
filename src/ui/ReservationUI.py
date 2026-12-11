@@ -1,7 +1,7 @@
 #from models.reservation import Reservation
 from logic.LogicWrapper import LogicWrapper 
 from ui.Terminal import FancyTerminal
-from models.exceptions import LibraryError, QuitInput
+from models.exceptions import LibraryError
 
 class ReservationUI:
     def __init__(self, _prompt: Callable, menuMainMenu: Callable, fancyTerminal: FancyTerminal, logicWrapper: LogicWrapper) -> None:
