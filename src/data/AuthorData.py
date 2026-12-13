@@ -3,14 +3,14 @@ from models.author import Author
 
 
 class AuthorData:
-    """Saves author information to author file and retrieves information and returns to logic layer"""
+    """Saves author information."""
 
     def __init__(self) -> None:
         self.helpers = Helpers()
         self.authorFile = "authors.json"
 
     def saveAuthor(self, author: Author) -> Author:
-        """Returns a list of informations to fill to save author,
+        """Returns a list of information to fill to save author,
         users have to fill in the authors ID, name, books and their birth year.
         The author is given a author ID and is their information is saved.
         """
@@ -50,7 +50,7 @@ class AuthorData:
         return True
 
     def loadAuthor(self) -> list[Author]:
-        """Reads and returns athors information."""
+        """Reads and returns authors information."""
         savedAuthors = self.helpers._readFile(self.authorFile)
 
         authors = []
