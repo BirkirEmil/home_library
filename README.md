@@ -1,21 +1,17 @@
-## T-113-VLN1 — Practical Project 1 (2026)
-### Group 2
+## B-Lib-S the first
 
 ---
 
 # Greatest Library System (G.Lib-S)
 
-**Group 2 Library System** is a command-line application for managing a small library chain. Librarians use it to register members, add books and physical copies, and record loans and returns across branches. All data is stored in JSON files, so no database server is needed.
+A command-line application for managing a small "library". The user can register members, add books and record what book are being loaned. 
+All data is stored in JSON files, so no database server is needed.
 
-## Group members
+## Creator
 
 | Name                           | GitHub username                |
 | ------------------------------ | ------------------------------ |
-| Ágúst Már Þórðarson            | `GustiKall`                    |
 | Birkir Emil Ásdísarson         | `BirkirEmil`                   |
-| Iðunn Hrafnkelsdóttir          | `IdunnHrafnkels`               |
-| Karolina Staselyte             | `KarolinaStaselyte-creator`    |
-| Ragnheiður M. Bergsveinsdóttir | `millabergsveinsdottir-design` | 
 
 
 ## Setup and running the project
@@ -38,8 +34,8 @@
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Verklegt-1-2026/group2-vln1-2026.git
-cd group2-vln1-2026
+git clone https://github.com/BirkirEmil/home_library.git
+cd home_library
 ```
 
 
@@ -67,12 +63,11 @@ and press **Enter**. Choose `q` to go back by one or quit the program if in the 
 
 Welcome, what do you want to do?
 
-[1] Member
-[2] Books 
-[3] Loans 
-[4] Reservations
-[5] Branches
-[6] Fines
+[1] Books 
+[2] Loans
+[3] Members
+
+
 ```
 
 
@@ -96,20 +91,10 @@ group2-vln1-2026/
 │   ├── bookData.json
 │   ├── bookData.py
 │   ├── books.csv
-│   ├── branchData.json
-│   ├── branchData.py
-│   ├── branches.csv
-│   ├── copies.csv
-│   ├── copies.json
-│   ├── copies.py
 │   ├── memberData.py
 │   ├── members.csv
-│   ├── members.json
-│   └── reservations.json
+│   └── members.json
 ├── docs/
-│   ├── design_report.pdf
-│   ├── team_contract.md
-│   ├── team_contract.pdf
 │   └── project_diary/
 └── src/
     ├── main.py              # Entry point: starts the main menu
@@ -124,6 +109,3 @@ The code follows a layered design: the **UI layer** only talks to the
 **logic layer**, and only the logic layer talks to the **data layer**. Model
 classes are shared by all layers.
 
-## Design report
-
-See [docs/Design-report_Group-2_11-dec.pdf](./docs/Design-report_Group-2_11-dec.pdf).
