@@ -1,4 +1,4 @@
-import os
+import os # there is a better way to do this
 
 
 class Colours:
@@ -23,16 +23,17 @@ class FancyTerminal:
     def __init__(self) -> None:
         self.trail = ["Main Menu"]
 
-    def addCrumb(self, crumb: str) -> None:
+# Crumbs
+    def add_crumb(self, crumb: str) -> None:
         """Adds a crumb to the list"""
         self.trail.append(crumb)
 
-    def removeCrumb(self) -> None:
+    def pop_crumb(self) -> None:
         """Removes a crumb to the list"""
         if len(self.trail) > 1:
             self.trail.pop()
 
-    def resetCrumbs(self) -> None:
+    def reset_crumbs(self) -> None:
         """Removes everything from the crumb list."""
         self.trail = ["Main Menu"]
 
@@ -40,20 +41,21 @@ class FancyTerminal:
         """Builds the crumbs"""
         return ">".join(self.trail)
 
-    def clearScreen(self) -> None:
+# Banner and screen
+    def clear_screen(self) -> None: # there is a better way to do this.
             """Removes everything from the terminal."""
             if os.name =="nt":
                 os.system("cls")
             else:
                 os.system("clear")
 
-    def topBanner(self) -> None:
+    def create_banner(self) -> None:
         """Shows the banner and breadcrumbs on top."""
         print(
             f"┌{"─"*12}┬{"─"*55}┐\n"
             f"│{" "*12}│   {Colours.GRAY}{"Press 'q' at any point to go back": <52}{Colours.ENDC}│\n"
             f"│   {Colours.HEADER}{" /-/|":<9}{Colours.ENDC}├{"─"*55}┤\n"
-            f"│   {Colours.HEADER}{"/_/ |":<9}{Colours.ENDC}│   {Colours.HEADER}{"Greatest Library System":<52}{Colours.ENDC}│\n"
+            f"│   {Colours.HEADER}{"/_/ |":<9}{Colours.ENDC}│   {Colours.HEADER}{"Birkir's Library System":<52}{Colours.ENDC}│\n"
             f"│   {Colours.HEADER}{"| |/|":<9}{Colours.ENDC}│   {"Get a Glimpse With G.Lib-S":<52}│\n"
             f"│   {Colours.HEADER}{"|^| |":<9}{Colours.ENDC}│{" ":<55}│\n"
             f"│   {Colours.HEADER}{"|_|/ ":<9}{Colours.ENDC}│   {self.crumbs():<52.52}│\n"
@@ -66,12 +68,12 @@ class FancyTerminal:
 #Separator	├       ┼       ┤
 #Bottom     └       ┴       ┘
 
-    def bannerClear(self) -> None:
+    def clear_and_create_banner(self) -> None:
         """"Clears the screen and shows the banner and breadcrumbs on top."""
         self.clearScreen()
         self.topBanner()
 
-    def resetAfterError(self, errorMessage) -> None:
+    def reset_after_error(self, errorMessage) -> None:
         """Redraw the banner and display the error message."""
         self.bannerClear()
         print(f"{Colours.WARNING}{errorMessage}{Colours.ENDC}")
