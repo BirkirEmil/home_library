@@ -9,31 +9,37 @@ from ui.ReservationUI import ReservationUI
 from logic.LogicWrapper import LogicWrapper
 
 class MainMenuUI:
-    """Displays the systems main menu and gives access to all its operations.
-     Acts as the program's main loop."""
+    """The main menu of the program.
+    Displays the programs main menu, gives access to all it's sub-operations.
+    """
 
     def __init__(self) -> None:
-        self.fancyTerminal = FancyTerminal()
-        self.logicWrapper = LogicWrapper()
+        self.terminal = FancyTerminal()
+        self.logic_wrapper = LogicWrapper()
 
-        self.memberMenu = MemberUI(self._prompt, self.menuMainMenu,
-                                    self.fancyTerminal, self.logicWrapper)
-        self.bookMenu2 = BookUI(self._prompt, self.menuMainMenu,
-                                    self.fancyTerminal, self.logicWrapper)
-        self.loanMenu = LoanUI(self._prompt, self.menuMainMenu,
-                                    self.fancyTerminal, self.logicWrapper)
-        self.reservationMenu = ReservationUI(self._prompt,
-                                    self.menuMainMenu, self.fancyTerminal, self.logicWrapper)
-        self.branchMenu = BranchUI(self._prompt, self.menuMainMenu,
-                                    self.fancyTerminal, self.logicWrapper)
+        self.book_menu = BookUI(self._prompt, self.menu_main_menu,
+                                self.terminal, self.logic_wrapper
+                                )
+        self.member_menu = MemberUI(self._prompt, self.menu_main_menu,
+                                    self.terminal, self.logic_wrapper
+                                    )
+        self.loan_menu = LoanUI(self._prompt, self.menu_main_menu,
+                                self.terminal, self.logic_wrapper
+                                )
 
     def _prompt(self, question: str) -> str:
-        """Read a stripped response and return 'back' when the user enters 'q'."""
-        answer = input(f"{question}").strip()
+        """Check if user wants to go back.
+
+        Args:
+            question: the programs message to display when asking for an input.
+
+        Returns:
+            Either "back" when input was 'q' or else the users stripped input.
+        """
+        answer = input(question).strip()
         if answer.lower() == "q":
             return "back"
-        else:
-            return answer
+        return answer
 
     def menuMainMenu(self) -> None:
         """Display the main menu and open the selected submenu."""
@@ -41,16 +47,13 @@ class MainMenuUI:
             self.fancyTerminal.resetCrumbs()
             self.fancyTerminal.bannerClear()
             print(
-                "Welcome, what do you want to do?\n\n"
-                "[1] Members\n"
-                "[2] Books \n"
+                "Welcome, what do you want to open?\n\n"
+                "[1] Books\n"
+                "[2] Members \n"
                 "[3] Loans \n"
-                "[4] Reservations\n"
-                "[5] Branches\n"
-                "[6] Fines\n"
             )
 
-            choice = self._prompt("Please choose an action [1-6]: ")
+            choice = self._prompt("Please choose [1-3]: ")
 
 
             if choice == "1":
