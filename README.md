@@ -1,8 +1,8 @@
-## B-Lib-S the first
+## B_Lib_S the first
 
 ---
 
-# Greatest Library System (G.Lib-S)
+# Birkir's Library System (B_Lib_S)
 
 A command-line application for managing a small "library". The user can register members, add books and record what book are being loaned. 
 All data is stored in JSON files, so no database server is needed.
