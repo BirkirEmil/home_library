@@ -54,8 +54,8 @@ and press **Enter**. Choose `q` to go back by one or quit the program if in the 
 ┌────────────┬───────────────────────────────────────────────────────┐
 │            │   Press 'q' at any point to go back                   │
 │    /-/|    ├───────────────────────────────────────────────────────┤
-│   /_/ |    │   Greatest Library System                             │
-│   | |/|    │   Get a Glimpse With G.Lib-S                          │
+│   /_/ |    │   Birkir's Library System                             │
+│   | |/|    │   Get a Glimpse With B_Lib_S                          │
 │   |^| |    │                                                       │
 │   |_|/     │   Main Menu                                           │
 │            │                                                       │
@@ -83,7 +83,7 @@ Welcome, what do you want to do?
 ## Project structure
 
 ```
-group2-vln1-2026/
+home_library/
 ├── README.md
 ├── dataFiles/                # JSON files holding the stored data, scripts and CSV example data
 │   ├── authorData.py
