@@ -41,7 +41,7 @@ class MainMenuUI:
             return "back"
         return answer
 
-    def menuMainMenu(self) -> None:
+    def main_menu(self) -> None:
         """Display the main menu and open the selected submenu."""
         while True:
             self.fancyTerminal.resetCrumbs()
